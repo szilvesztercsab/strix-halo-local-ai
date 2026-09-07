@@ -1,0 +1,26 @@
+# qwen3.8 — GMKtec EVO-X2 / Strix Halo (gfx1151) GPU-stability pin
+#
+# WHY: On the AMD RADV Vulkan backend, a single prefill submit whose work
+#      (ubatch x context) exceeds the kernel's GPU-job watchdog crashes the
+#      device — `ggml_vulkan: device lost on Vulkan0` / vk::DeviceLostError —
+#      reliably around ~53k+ tokens of context on this DENSE 27B model.
+#      (Reproduced with raw curl, so it's below any client; known upstream:
+#       llama.cpp #20515 & #21724. Full write-up in ../README.md.)
+#      Default ubatch is 2048; pinning num_batch=128 keeps each Vulkan submit
+#      small enough to stay under the watchdog.
+#
+# COST: full 131072 context retained; ~10% slower prefill; NO effect on
+#       token-generation speed (batch only matters during prefill).
+#
+# APPLY:  ollama create qwen3.8:latest -f qwen3.8.Modelfile
+#         (re-run after any `ollama pull qwen3.8` — a pull resets the tag)
+# VERIFY: `journalctl -u ollama -f` prompt-processing lines should step by
+#         +128 tokens, not +2048; long-context prefills complete without
+#         "device lost".
+#
+# `FROM qwen3.8:latest` inherits the stock template + all sampling params
+# (temp 1 / top_k 20 / top_p 0.95 / draft_num_predict 4); the only change is
+# the added num_batch below.
+
+FROM qwen3.8:latest
+PARAMETER num_batch 128
