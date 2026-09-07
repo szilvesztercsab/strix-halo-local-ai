@@ -60,7 +60,7 @@ pi is agentic; tool-calling fidelity collapses below a threshold:
 
 A ≤4B as a pi *driver* would be **worse, not snappier**.
 
-The only pi angle with any merit is **batched clerical subagent offload** — and that was already benchmarked (NPU subagent) as *not worth it* for single tasks ([BENCHMARKING.md](BENCHMARKING.md)).
+The only pi angle with any merit is **batched clerical subagent offload** — and that was already benchmarked (NPU subagent) as *not worth it* for single tasks ([README.md §4](README.md)).
 Delegation overhead beats inline unless you're batching to keep the main context lean.
 
 ### 5. 🌐 Network compute — be selective
@@ -79,7 +79,7 @@ Your recurring **"curate, don't blindly transfer"** instinct applies:
 | Fact | Home |
 |---|---|
 | NPU/FLM setup, e4b 1-tool-call vs 88, subagent note | [README.md §4](README.md) |
-| e4b ranked row (row 18) + subagent benchmark | [BENCHMARKING.md](BENCHMARKING.md) |
+| e4b ranked row (row 18) | [BENCHMARKING.md](BENCHMARKING.md) |
 | NPU embeddings failure → NPU stays generation-only | [JOURNAL.md](JOURNAL.md) |
 
 ## 🎯 Bottom line

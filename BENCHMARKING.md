@@ -66,7 +66,7 @@ Task: 4-round accumulating agentic session, `ollama gemma4` vs `swa-full gemma4`
 
 ## 🔧 llama.cpp tuning — keep/drop (settled 2026-08-31)
 
-> ⚡ **Update 2026-08-31.** OpenClaw retired (POC → `pi` + `pi-web` on `llama.cpp`); the llama.cpp perf findings settled as follows. (ollama-era sampling history — stock `temperature 1`, the reverted `-tuned` Modelfiles — is a separate track: [README.md §2.7](README.md). Both eras labeled.)
+> ⚡ **Update 2026-08-31.** OpenClaw retired (POC → `pi` + `pi-web` on `llama.cpp`); the llama.cpp perf findings settled as follows. (ollama-era sampling history — stock `temperature 1`, the reverted `-tuned` Modelfiles — is a separate track: [README.md §2.6](README.md). Both eras labeled.)
 
 | | Flag | Measured effect on gfx1151/Vulkan |
 | --- | --- | --- |
@@ -289,7 +289,7 @@ flowchart TD
 
 | Doc | What's there |
 | --- | --- |
-| [README.md](README.md) | the **one rule** (212 GB/s ÷ active bytes), **current state** (ports, topology, AUR prebuilt), **the roster**, DeviceLost fix (§2.6), sampling history (§2.7), NPU (§4) |
+| [README.md](README.md) | the **one rule** (212 GB/s ÷ active bytes), **current state** (ports, topology, AUR prebuilt), **the roster**, DeviceLost fix (§2.5), sampling history (§2.6), NPU (§4) |
 | [JOURNAL.md](JOURNAL.md) | harness pivot (2026-08-31), ollama decommission (2026-09-02), AUR prebuilt migration (2026-09-03), postmortem, timeline |
 | [gemma4-swa/README.md](gemma4-swa/README.md) | SWA mechanism, the disproven premise, the 28× `--swa-full` numbers, fresh-penalty experiment |
 | [rocm-experiment/README.md](rocm-experiment/README.md) | the Vulkan-vs-ROCm backend A/B verdict (2026-08-29) |
