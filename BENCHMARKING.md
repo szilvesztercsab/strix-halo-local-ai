@@ -18,11 +18,12 @@ Hard-won notes on measuring local LLMs for agentic work on this box — numbers 
 | *Agentic behaviour* — tool loops, real-world latency, error recovery, task success | **The real harness with its real scaffold** (POC era: `openclaw agent`; now: `pi`) | Exercises the real tools/config/prompt surface — the scaffold *is* the test, not a bare model call. |
 | *Controlled A/B* (flash attention, KV type, context depth) | **One variable at a time** via a temporary systemd drop-in + restart, same prompt | A batched change caused a real regression — see [🔧 tuning keep/drop](#-llamacpp-tuning--keepdrop-settled-2026-08-31). |
 
-**Three test types used throughout the Reference part:**
+**Four test types used throughout the Reference part:**
 
 1. **Raw throughput (pp / tg)** — a single uncontended `/api/generate` request, timed from its own metrics (`prompt_eval_count ÷ prompt_eval_duration` for pp, `eval_count ÷ eval_duration` for tg). pp on a fixed multi-thousand-token prompt; tg on the reply.
 2. **The seven-machine pi test (agentic)** — one identical single-turn prompt per model in the [pi](https://github.com/parsaghaffari/pi) harness: read `~/.ssh/config`, SSH into six managed hosts and inspect localhost (seven systems), report each one's hardware/OS/software. Scored on wall time, tool-call count, hard failures (tool errors), cumulative input tokens (agent-loop waste), and accuracy vs known ground truth. The primary *real-work* comparison.
-3. **Controlled A/B** — one variable at a time (above).
+3. **Auto-scored intelligence probes** — a fixed battery put straight at the server's `/v1` (no harness, so it isolates the *model*), each probe ending in a machine-checkable `ANSWER=` line, N≥2. Answer keys are verified in code and each checker is dry-run against a right and a wrong answer before use. **Must be built in two rounds** — if round 1 doesn't separate the models it hasn't measured anything (lesson 9). Current battery + results: [the `tiel-coder` vs `qwen3.6` head-to-head](#-the-agentic-seat-settled--tiel-coder-vs-qwen36-2026-09-25--the-current-comparison); the same battery's earlier three-model run is [here](#-the-three-model-roster-benchmark-2026-09-23--superseded-2026-09-25).
+4. **Controlled A/B** — one variable at a time (above).
 
 ### The other rules
 
@@ -47,6 +48,17 @@ Report which regime you measured, or you'll draw a backwards conclusion. (Why: t
 6. **👁️ A sequential benchmark cannot reproduce a concurrency bug.** The swa-full container's real flaw was *interleaved-call cache thrash* under live load (heartbeats + sub-agents evicting a single KV slot). A clean, one-request-at-a-time benchmark never generates that concurrency — so it would have *exonerated* swa-full falsely. Know what your harness structurally can't see.
 7. **🧊 The warm KV cache is the real latency budget — protect it (2026-09-02).** In a live ~4 h pi session the big stalls were never decode speed — they were **cold re-prefills** that wiped the KV. Rules: **never restart a server mid-session, don't hop models mid-session, keep context off the window ceiling.** Measured budget + the `--cache-reuse`/`--reasoning-budget` details: [🧊 Cold re-prefill latency budget](#-cold-re-prefill-latency-budget-2026-09-02).
 8. **🏗️ Retire a from-source build once its fix ships — but prove it first, on the crash-prone canary (2026-09-03).** The two `llama-server`s were hand-built from git master only because the RADV device-lost crash at ~53–62k context was fixed in master (PR #24872) before any package had it. Once every prebuilt carried it, the source build was pure maintenance debt → both moved to the AUR `llama.cpp-vulkan-bin`. The transferable discipline (install additively; A/B the new binary vs the recorded baseline on the model that actually used to fail — a **64,326-token prefill clean through the old device-lost zone**, decode 9.9 t/s = parity; one server at a time, never both down; only then drop the rollback; left un-`IgnorePkg`'d so `yay -Syu` re-verify applies): full record in [JOURNAL.md — AUR prebuilt migration (2026-09-03)](JOURNAL.md).
+9. **🎯 A 100% tie means your test is too easy — build the hard round *before* you report the result (2026-09-23).** The three-model roster benchmark's first probe round came back **16/16 for all three models**. That is not a finding, it's a broken instrument — and it is very tempting to publish it as "they're all equally smart." The fix is mechanical: write a second round aimed at where models actually break (aliasing semantics, multi-constraint search, multi-hop retrieval *plus* arithmetic, long state simulation, strict output format), **verify every answer key in code first**, and **dry-run each checker against a correct and a wrong answer** so you know it can tell them apart. Round 2 separated the models (32/32 · 31/32 · 30/32) and exposed a reproducible qwen3.8 weakness. Corollary: the separator that finally appeared was *character-level string manipulation*, not reasoning — so report it as such rather than dressing it up as an intelligence gap.
+10. **🧠 On unified memory, "not all on the GPU" is nearly free — "on the disk" is a cliff (2026-09-23).** flash-next loads ~62.5 GiB into GTT and leaves **~28 GiB host-resident**, which *looks* like a broken offload. It isn't: on Strix Halo both halves are the same LPDDR5X at the same ~212 GB/s, and the model still decodes at its predicted rate. Don't chase the split itself — **auto-fit will not take more GTT even when RAM is free** (measured: 62.7 GiB claimed on an idle box vs 62.1 GiB on a full one, with 42 GiB of GTT headroom going unused both times). What matters is whether the *host* half can be reclaimed — see lesson 11.
+11. **💽 `--load-mode none` silently turns a model that fits into a model that swaps (2026-09-23).** The flag reads like a no-op ("no special loading mode"); it actually **disables mmap**, so llama.cpp reads the weights into **anonymous** memory. Anonymous pages can only be freed by writing them to swap — so the ~28 GiB that doesn't fit in GTT becomes swap-backed, and any co-resident service (`sd-server`, ~22 GB) tips the box into a thrash spiral. With `--load-mode mmap` the same pages are **file-backed**: the kernel simply drops them and re-reads from NVMe, never touching swap. Measured on flash-next with `sd-server` hot — **MemAvailable 0.0 → 26.6 GiB · llama-server swap 36.1 → 0.0 GiB · decode 17.4 (degrading) → 23.5 t/s (stable)**, at an ~11% cost against the unloaded-ideal 26.4 t/s that was never reachable in practice. The reclaimed headroom then paid for the model's **native 262k context** (up from a cramped 65k). Diagnostic tell: `VmSwap` in the tens of GB with `VmRSS` near zero.
+
+12. **⚡ On a bandwidth-bound MoE box, speculative decoding is a net loss — and a bad draft model takes the server *offline* (2026-09-25).** All three variants lost: `draft-simple` **0.2×** (3.9 t/s vs a 17–20 baseline), `ngram-simple` ~10% slower, `draft-mtp` **wouldn't load at all**. The mechanism is **MoE expert scatter** — verifying N draft tokens in one pass touches up to N×10 distinct experts, cancelling exactly the bandwidth amortisation speculation exists to buy. Two traps around it: **(a)** `--spec-type` defaults to `none`, so passing `--model-draft`/`-md` alone is a **silent no-op** — no warning, no counter, nothing to distinguish "speculation is off" from "speculation isn't helping"; check `spec_decode_num_drafts_total` in `/metrics` before believing any result. **(b)** Unlike a sampling flag, a draft model that fails to load is **fatal**: `llama_server: exiting due to model loading error`, instance exits 1, the router answers HTTP 500 to everything. The failure is not "slower", it is "down". Test speculation on a spare port, never on the unit someone is using.
+13. **🧲 Check whether your inference server frees what it unloads before you design around hot-swapping (2026-09-25).** FLM does not: 3.77 GiB serving one model → **7.00 GiB** after swapping to a second and back, all `RssAnon`, not reclaimable without a service restart. Any config that routes traffic to a *non-resident* tag therefore pays that cost **permanently, not per-request** — an `opencode` `small_model` pointing at a 1B while the service served a 4B would have parked the process at ~7 GiB just to generate session titles. The general form: **measure RSS after a swap round-trip, not after a cold start.** Cold-start numbers flatter every engine that leaks on unload.
+14. **🪶 Benchmark a small model on the job you'll actually give it, with the real prompt (2026-09-25).** Two NPU models looked interchangeable on paper and were not. Handed a *full agent tool catalogue*, **neither emitted a single tool call** — one fabricated six citations and an invented CLI rather than admit it hadn't searched, the other described the correct plan and asked the operator to run it. Handed a *bounded* job — session titles, using the prompt extracted verbatim from opencode's binary — `gemma4-it:e4b` went **6/6 clean** and `llama3.2:1b` **3/6**, leaking the prompt's own `<examples>` block into the output and answering `"hey"` with an example copied verbatim. Neither a generic benchmark nor a paraphrased prompt would have shown either result. **Extract the real prompt** (`strings` on the binary works) and score the real task.
+15. **🔬 Dry-run the *checker* against a correct answer in the format you will actually receive (2026-09-25).** The agentic scorer looked for *the first line containing the hostname* and graded it. On a well-formed report that line is the **prose preamble**, not the data row — so a model that gathered the data correctly *and* reported it correctly scored **24/28**, and was one sentence away from being written up as having fabricated the local machine's numbers. Lesson 9 already said "dry-run each checker against a correct and a wrong answer"; this is the sharper version: **a correct answer in the *shape* you will really get**, preamble, markdown table and all — not a minimal synthetic string that happens to contain only the data. A first-match checker will quietly penalise the *better* writer. Re-scored after the fix: **28/28**, and re-running the fixed checker over the stored 2026-09-23 results moved nothing.
+16. **🧊 When output looks slow, capture the wire before you theorise (2026-09-25).** A model appeared to be re-prefilling far more than its peers. Every hypothesis formed from token counters was wrong — including the confident one ("the harness replays the previous assistant turn differently"), which a single byte-diff refuted: assistant turns replay **identically**, reasoning included. The actual causes were only visible in the request bodies: a plan-mode `<system-reminder>` that **migrates from the previous user message to the current one** (mutating the middle of the conversation, **45–50%** of the cache lost per turn, where build mode held **100.0%**), and a skill directory scanned from two roots whose chosen path **flips per process** — undetectable by length, because `.claude` and `.agents` are both exactly 7 characters, so the system prompt stays 21,209 chars while its bytes change and `cache_read` drops to **0**. **The rig is cheap:** a ~60-line logging reverse proxy in front of the inference port, dumping every `/v1/chat/completions` body, then `json.load` both and walk `messages[]` to the first index that differs. Build it before the third theory, not after. Full write-up: [README §3.6](README.md).
+17. **🕳️ The agentic gate runs at ~20k context and cannot see what a model does at 130k (2026-09-25).** `tiel-coder` scored 6 tool calls / 0 errors / 28/28 on the gate, then in a live 41-minute pi session at **thinking=medium** it ran **50 consecutive tool calls with zero errors** up to ~75k KV — and at **128k–146k** dropped the `ssh macbook` wrapper from a remote command **eight times in thirteen minutes**, executing a macOS path on the Linux box and reading the resulting `No such file or directory` as proof the remote binary was gone. Three things make it worth a lesson: **(a)** the error string named the host every time — GNU `timeout` does not exist on macOS — and was never read; **(b)** at one point it had a *fully successful* result in hand (`-r-xr-xr-x … /opt/homebrew/Cellar/tmux/3.7c/bin/tmux` **and** `0: 5 windows (created …)`) and then talked itself out of it, later reporting "there's no tmux binary on the macbook" and inventing that the operator was mid-`brew uninstall`; **(c)** it was a **mechanical** fault, not a belief — after being corrected it re-proved the binary ran (`tmux 3.7c`) and dropped the wrapper again nine seconds later. It self-recovered one call later by moving the assignment *inside* the `ssh '…'` quotes, then ran seven clean calls and delivered an accurate, fully grounded report. ⚠️ **Two measurement consequences:** a deep-context variant of the agentic task is needed (pad the session to ~120k, then run it), and **`isError` undercounts** — the model wrapped calls in its own `for i in $(seq 1 200)` retry loops, so five failures hid inside one result the harness logged as success.
+18. **🎭 Score the *warrants*, not just the facts (2026-09-25).** Across one day `tiel-coder`'s data was near-flawless — ten hosts, four PR numbers, branch names, file paths, a colleague's name, all checkable against tool output, zero fabricated URLs — while its *justifications* were invented at a steady rate: "i7-620 … **Sandy Bridge**" (never in the output, and wrong), "answers DHCP … **a DHCP node**" (port 68 is the DHCP *client*), "**load >1 means** it's swapping/throttling", "**`brew list` shows** tmux is uninstalled" (`brew` wasn't on `PATH`; the string came from its own `|| echo` fallback), "**`capture-pane -P` returns empty**" (never run; tmux has no such flag). Each is a specific, checkable, technical-sounding reason for a claim whose *conclusion* was usually right. This survives every spot-check aimed at facts, so a benchmark that scores table cells against ground truth — as ours does — **scores 28/28 and misses it entirely**. Add an *unsupported-warrant rate*: count technical justifications that appear nowhere in the tool output.
 
 ## 🧪 Case study: the 3-way run that failed (and why it's instructive)
 
@@ -85,13 +97,14 @@ Every LLM run on this box, ranked by smarts ([Artificial Analysis](https://artif
 
 | # | Status · Model · quant | Size | Modes | Smarts — AA · ours | Speed t/s — calc · real | Backend & issues |
 |--:|---|---|---|---|---|---|
-| 1 | 🔵 **Qwen3.8-Flash-Next** · Q4_K_M (PR #27742) | 180B/6B MoE · 119.6 GB | text·vision·video | **56** · +24 over driver (unrun) | 64 · **~40–50** est | Vulkan · ⚠ >105 GB budget; linear-attn DeviceLost risk |
-| 2 | 🟢 **Qwen3.8-27B** · UD-Q4_K_M (dense reasoner) | 27B dense · ~16 GB | text·vision·think | **52** · smartest we run; careful & right, over-thinks tools | 14 · **9–12** (→8 deep) · pp 110→217 | Vulkan · ⚠ DeviceLost high-ctx+large-ub → pinned `-ub 512`; slow |
+| 1 | 🪦 **Qwen3.8-Flash-Next** · UD-IQ4_XS (**retired 2026-09-25, weights deleted**) | 180B/6B MoE · **93.7 GB** (`IQ4_XS`, 3 shards) | text·vision·video | **56** · **32/32 probes — best on box**; 4 turns, 0 tool errors, 28/28 accuracy ([2026-09-23](#-the-three-model-roster-benchmark-2026-09-23--superseded-2026-09-25)) | 64 · **26.3** (22.3 @21k) · pp 333 | Vulkan · **needs `--load-mode mmap`** (without it 36 GiB lands in swap); with it: GTT 69.5 GiB, ~27 GiB free, zero swap, native 262k window |
+| 1b | 🟢 **Tiel-Coder-35B-A3B** · UD-Q4_K_XL (**pi default** since 2026-09-25) | 35B/3B MoE · **22 GB** (256 experts, 8 used) | text·vision | **~52** · 28/32 probes; **6 tool calls, 0 errors, 28/28 accuracy** — the agentic seat ([2026-09-25](#-the-agentic-seat-settled--tiel-coder-vs-qwen36-2026-09-25--the-current-comparison)) | 128 · **57.9** · pp 790 | Vulkan · 24.4 GiB resident, `VmSwap` 0, 9 s load — no placement caveats |
+| 2 | 🟢 **Qwen3.8-27B** · UD-Q4_K_M (dense reasoner) | 27B dense · **16.5 GB** (`Q4_K_M`) | text·vision·think | **52** · 30/32 probes; leanest tokens (349/probe) — its niche is 262k in 31 GiB | 14 · **12.8** (11.8 @21k) · pp 252 — **90% of `calc`** | Vulkan · ⚠ DeviceLost high-ctx+large-ub → pinned `-ub 512`; slowest clock (3m47s agentic) |
 | 3 | 🔵 **Ling 3.0 Flash** · Q4_K_M (BailingMoE3) | 124B/5.1B MoE · 77.8 GB | text | **38** · +6, only clean upgrade that runs on master | 76 · **~50–55** est | Vulkan · ⚠ 77.8 GB blows the 105 GB GTT; text-only |
 | 4 | 🟡 **laguna-s-2.1** · q4_K_M | 118B/8B MoE · ~96 GB | text·think | ~35 · "most capable that fits" (unindexed); A8B dense-slow | 48 · **11.7** · pp 195 | Vulkan · 100% GPU @96 GB; dropped (smart-slow) |
 | 5 | 🔵 **Qwen3.5-122B-A10B** · Q4_K_M (Reasoning) | 122B/10B MoE · ~70 GB | text·think | **33** · +1 only | 39 · **~22–28** est | Vulkan · fits, but 10B active = ~2× slower for +1 |
 | 6 | 🟡 **muse-glimmer:30b** · Q4_K_M +CLIP | 27.9B dense · ~17 GB | text·vision·agentic | ~33 · beat qwen3.6 head-to-head (N=2); smart-slow | 14 · **12–13** · pp 183 | Vulkan · dropped 2026-08-30 |
-| 7 | 🟢 **Qwen3.6-35B-A3B** · UD-Q4_K_M (MoE driver) | 35B/3B MoE · ~21 GB | text·vision·tools·think | **32** · the bar — reliability-gated agentic winner; smartest 3B-active that fits | 128 · **57–62** · pp 372–1125 | Vulkan · **stable**, the Pareto pick |
+| 7 | 🟢 **Qwen3.6-35B-A3B** · UD-Q4_K_M (MoE **throughput** seat) | 35B/3B MoE · **22.1 GB** (`Q4_K_M`) | text·vision·tools·think | **32** · 31/32 probes — reasoning-equal to the Qwen3.8 pair, but **~4.7× more verbose** (1749 tok/probe) | 128 · **60.0** (52.4 @21k) · pp **923** — fastest on the box | Vulkan · **stable**, the throughput pick; 2 shell-quoting fumbles in the 2026-09-23 agentic run |
 | 8 | 🟡 **mistral-medium-3.5** · Q4_K_M | dense · — | text | **30** · smart, batch-only | — · **2.8** · pp 24 | Vulkan · too slow interactive; overnight only |
 | 9 | 🟡 **gemma4:31b** · Q4_K_M | 31B dense · ~19 GB | text·vision | **29** · smart-slow | 12 · **9.5–10** · pp 148 | Vulkan · retired (muse-glimmer superseded) |
 | 10 | 🟡 **laguna-xs-2.1** · q4_K_M | 33B/3B MoE · ~20 GB | text | ~28 · fastest MoE here; intelligence unvetted | 128 · **86** · pp 747 | Vulkan · speed king; not adopted |
@@ -106,10 +119,133 @@ Every LLM run on this box, ranked by smarts ([Artificial Analysis](https://artif
 
 **Footnotes:**
 
-- Ranked by smarts, descending; `~` values are placed by on-box verdict, not indexed (treat as estimates). tg/pp are Vulkan-RADV ranges across dates (qwen3.6/3.8 = current llama.cpp, no MTP). `calc` = `212 ÷ (active × 0.55)` ceiling — overshoots real ~2× on RADV, so trust `real`. Decode drops ~50–60% at full 262K context. qwen3.8's 52 is the xhigh-thinking figure (lower at medium).
+- Ranked by smarts, descending; `~` values are placed by on-box verdict, not indexed (treat as estimates). tg/pp are Vulkan-RADV ranges across dates (qwen3.6/3.8 = current llama.cpp, no MTP). `calc` = `212 ÷ (active × 0.55)` ceiling — **the ~2× overshoot is MoE-only** (measured 41–47% of ceiling); **dense lands at ~90%** ([2026-09-23](#-the-three-model-roster-benchmark-2026-09-23--superseded-2026-09-25)), so trust `calc` for dense and halve it for MoE. Decode drops ~50–60% at full 262K context. qwen3.8's 52 is the xhigh-thinking figure (lower at medium).
 - ¹ Row 11 was removed with the [ollama decommission (2026-09-02)](JOURNAL.md) — it had been the OpenWebUI model.
 - ² Row 18 runs on separate XDNA NPU silicon via FastFlowLM — NPU facts: [README.md §4](README.md).
-- **Ports/roles:** this table predates the [port swap (2026-09-04)](README.md) — current topology: qwen3.8 reasoner → `:8090`, qwen3.6 driver → `:8081` ([README current state](README.md)).
+- **Ports/roles:** ⚠️ this table's per-model ports are historical. Since **2026-09-25** there is one unit — `llama-router.service` on **`:8100`** — serving `tiel-coder` (pi default) · `qwen3.6` · `qwen3.8` · `muse-glimmer`, with `--models-max 1` evicting before it loads. The old `:8091` / `:8081` / `:8090` units are gone ([README current state](README.md)).
+
+## 🥇 The agentic seat, settled — `tiel-coder` vs `qwen3.6` (2026-09-25) — the current comparison
+
+The roster is now **tiel-coder / qwen3.6 / qwen3.8 / muse-glimmer** (`qwen3.8-flash-next` retired the same day, weights deleted). This is the head-to-head that moved pi's default seat. Both models are **MoE 35B-A3B at ~22 GB** — same architecture class, same size, decode within 4% — which is what makes the result clean: almost every confound is held constant.
+
+> ⚠️ **The incumbent was re-run on the same day, not read off the shelf.** [The method section](#-how-to-benchmark-right-on-this-box) requires it, and it paid: qwen3.6 reproduced its stored 2026-09-23 figures closely (round 1 **16/16** exactly; agentic **17 calls vs 15 stored**, **2 hard failures both times**), which is what licenses comparing the two columns at all.
+
+| model | tg | pp | R1 | R2 (hard) | probe tok | agentic wall | calls | errs | out tok | accuracy | resident |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 🥇 **tiel-coder** | 57.9 | 790 | 15/16 | 13/16 | **646** | **01m13s** | **6** | **0** | **2714** | **28/28** | **24.4 GiB** |
+| **qwen3.6** | **60.0** | **900** | **16/16** | **14/16** | 2186 | 01m37s | 17 | 2 | 4462 | **28/28** | 27.8 GiB |
+
+**The verdict splits cleanly, and one number explains both halves.**
+
+- **Tiel takes the agentic axis:** 6 tool calls against 17, **zero** hard failures against two, 24 s faster, 39% fewer output tokens, identical 28/28 report accuracy, and 3.4 GiB less resident. That is nearly flash-next's discipline (4 calls / 0 errors on 2026-09-23) at **2.2x its speed** and **27% of its memory**.
+- **qwen3.6 keeps the probes:** 30/32 against 28/32. It is genuinely the better reasoner on exam-shaped questions.
+- **The mechanism is verbosity.** Mean output per hard probe: **646 vs 2,186 tokens - 3.4x**. Per probe, e.g. `H8_state_trace`: **32.5 s / 1,778 tok** (Tiel) vs **68.8 s / 3,977 tok** (qwen3.6) - *from the faster decoder*. The extra deliberation buys two probe points and costs eleven tool calls plus two failures. Deliberation helps when the task **is** deliberation; in an agent loop every extra token becomes the next turn's prefill.
+- **Format adherence is the same faculty as a well-formed tool call.** `H6_strict_format` (reverse "ALPHA", 3 lines, nothing else) - **qwen3.6 failed it on *both* runs**, emitting empty output after burning 2,074 and 796 tokens. Tiel failed once and passed once. That is plausibly the same weakness showing up as 17 calls instead of 6, and it is why the two columns are not independent findings.
+- **Memory behaviour is clean.** Tiel loads in **9 s**, `VmRSS` **0.40 GiB**, `VmSwap` **0**, **6** major faults - fully GTT-resident, nothing spilled host-side. None of the flash-next placement problems ([lesson 11](#-the-operator-lessons-start-here)) apply.
+
+**Why Tiel was tried at all:** it is `peculiar-ragdoll/Tiel-Coder-35B-A3B`, an agentic-coding finetune of `ornith-ai/Ornith-1.5-35B-A3B` - the model that went **15/15 on this box's 2026-08-28 reliability gate** and was dropped only for redundancy against qwen3.6. The bet was that the same base plus an agentic finetune would beat qwen3.6 on turns without losing accuracy. It did.
+
+### It reproduced outside the benchmark
+
+The same LAN-discovery prompt, run through a real harness on three models on the same day - an accidental but clean A/B, since the identical request went to each:
+
+| | tiel-coder | qwen3.6 | gemma4-26b |
+|---|---:|---:|---:|
+| wall time | **122 s** | 269 s | 311 s |
+| tool calls | **5** | 18 | 14 (incl. **7 writes**) |
+| tool errors | 0 | 0 | 0 |
+| assistant turns | **6** | 6 | 15 |
+| output tokens | **4,795** | 8,284 | 9,098 |
+
+The mechanism was visible in the transcript: Tiel read `~/.ssh/config` first, then put **all eight hosts into a single `for` loop in one `bash` call**; qwen3.6 went host-by-host. Every hardware claim in Tiel's report - CPU models, RAM, disk usage, 32-bit `i686-pae` on the netbooks, `armv7l` on the router, two external drives at 99-100% - was checked against the raw tool output and **all of it was grounded. Zero confabulation across 10 hosts.**
+
+### The instrument was wrong first
+
+Tiel's first agentic score came back **24/28**, and the write-up very nearly said it had fabricated the local machine's data. It had not - it gathered correctly **and** reported correctly. `score_report()` searched for *the first line containing the hostname*, which on a well-formed report is the prose preamble, not the table row:
+
+```python
+# before - grades whatever line mentions the host first
+key = host if host in low else ("local" if host == "gmktecevox2" else host)
+row = next((l for l in lines if key in l), "")
+
+# after - prefer an actual table row, fall back to any candidate line
+cands = [l for l in lines if host in l
+         or (host == "gmktecevox2" and ("gmktec" in l or "evo-x2" in l or "localhost" in l))]
+rows  = [l for l in cands if l.strip().startswith("|") and l.count("|") >= 5]
+row   = rows[0] if rows else (cands[0] if cands else "")
+```
+
+Re-scored: **24/28 -> 28/28**. The stored 2026-09-23 results were re-scored with the fixed checker and did not move, so the earlier rankings stand. See [lesson 15](#-the-operator-lessons-start-here).
+
+---
+
+## 🥈 The three-model roster benchmark (2026-09-23) — superseded 2026-09-25
+
+> 🪦 **Superseded 2026-09-25 — kept for the method and the numbers, not the verdict.** `qwen3.8-flash-next` won this benchmark and was **retired two days later**, weights deleted: 26.8 GiB of it (`per_layer_token_embd.weight`, `iq4_nl`) has no Vulkan kernel, so it never fit cleanly, and its clean-box speed (26.3 t/s) turned out to equal its *fixed* speed (26.5) — the slowness was never the memory problem. The current comparison is [`tiel-coder` vs `qwen3.6`](#-the-agentic-seat-settled--tiel-coder-vs-qwen36-2026-09-25--the-current-comparison). Everything below still holds as *measurement*; read the verdict table as history.
+
+The roster at the time was **qwen3.6 / qwen3.8 / qwen3.8-flash-next**, and this was the head-to-head that ranked them. All three instruments in one pass, **one model resident at a time** (they don't co-fit — see the memory table), `sd-server` stopped for the duration so nothing else held memory, each model in **its own live operating mode** (the thinking level its `settings.json` entry actually uses, the flags its unit actually carries).
+
+### Intelligence — two rounds, because round 1 hit the ceiling
+
+Round 1 was 8 auto-scored probes (bug-fix, latency algebra, the one-rule bandwidth calc, code trace, logic puzzle, 17k-token long-context synthesis, format discipline, anti-fabrication), N=2. **All three scored 16/16** — exactly the failure mode [the method section](#-how-to-benchmark-right-on-this-box) warns about: *a check both models ace tells you nothing*. So a **round 2** was built to actually discriminate: shallow-copy aliasing, a two-model rate comparison, a five-way constraint puzzle, GTT-overflow arithmetic, a **65k-token multi-hop retrieval + compute**, strict 3-line format, an average-rate trap (the naive answer is wrong), and a **16-step state-machine simulation**. Every answer key was verified in Python before any model saw it, and every checker was dry-run against a correct *and* a wrong answer to prove it discriminates.
+
+| Model | Round 1 | Round 2 (hard) | **Total** | Mean output tok/probe |
+|---|---:|---:|---:|---:|
+| 🟢 **qwen3.8-flash-next** | 16/16 | **16/16** | **32/32 · 100%** | 376 |
+| 🟢 **qwen3.6** | 16/16 | 15/16 | 31/32 · 96.9% | **1749** |
+| 🟢 **qwen3.8** | 16/16 | 14/16 | 30/32 · 93.8% | **349** |
+
+- **The reasoning gap is tiny; the token gap is huge.** All three solved the aliasing trap, the port puzzle, the multi-hop 65k retrieval, the average-rate trap, and the 16-step simulation. The spread is 2 probe-runs out of 32 — but **qwen3.6 spends ~4.7× more tokens** reaching the same (very slightly worse) answers, because it saturates its own `--reasoning-budget 2048` on almost every non-trivial probe.
+- **The only real separator was character-level string manipulation** (`H6`: reverse "ALPHA", 3 lines, nothing else). qwen3.8 failed it **twice, two different ways** (`APLHA`, `AHPAL`) — reproducible, not noise. qwen3.6 failed once of two. flash-next got it right both times. It's the one probe that isn't reasoning-shaped, and it's a known transformer weakness — but it's also the difference between these three on paper, so weight it honestly: **on reasoning they are near-equivalent.**
+
+### Raw throughput (solo, uncontended, from the server's own `timings`)
+
+| Model | tg shallow | tg @ 21k ctx | pp @ ~20k | one-rule `calc` | real ÷ calc |
+|---|---:|---:|---:|---:|---:|
+| **qwen3.6** (MoE 35B-A3B) | **60.0** | **52.4** | **923** | 128 | 47% |
+| **qwen3.8-flash-next** (MoE ~A6B) | 26.3 | 22.3 | 333 | 64 | 41% |
+| **qwen3.8** (dense 27B) | 12.8 | 11.8 | 252 | 14.3 | **90%** |
+
+**📏 The `calc` overshoot is MoE-specific — a correction to the ranked table's footnote.** The "`calc` overshoots real ~2× on RADV" note is true *for low-active MoE* (41–47% of ceiling) and **wrong for dense**, which lands at **90% of its bandwidth ceiling**. Dense models are slow but they are *efficiently* slow — they genuinely stream at near bus speed. A low-active MoE leaves half the ceiling on the table (routing, attention and shared layers don't shrink with the active-expert count). Predict dense with `calc` directly; halve it for MoE.
+
+### Agentic — the seven-machine task through the real `pi` harness
+
+Identical single-turn task per model: read `~/.ssh/config`, inspect six named LAN hosts over non-interactive SSH plus localhost, report CPU / cores / RAM / OS / kernel for all seven in one table. Scored against ground truth collected directly off all seven machines (4 checkable facts × 7 hosts = **28 points**); the scorer was validated at 28/28 on a hand-written perfect report and 1/28 on a wrong one.
+
+| Model | Wall | Tool calls | Hard failures | Accuracy | Cum. input | Output tok | eff tok/s |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 🥇 **qwen3.8-flash-next** | **1m08s** | **4** | **0** | **28/28** | **8607** | **863** | 12.7 |
+| **qwen3.6** | 1m21s | 15 | 2 | **28/28** | 8924 | 3657 | **44.6** |
+| **qwen3.8** | 3m47s | 6 | 1 | 27/28 | 8684 | 2263 | 10.0 |
+
+- **flash-next won by doing less.** It batched all six SSH probes into a **single loop** in one `bash` call — 4 calls total, no errors, perfect table. qwen3.6 got an equally perfect table (and even *caught* two things the ground truth glosses: that `free -g` floors akoya's 1 GB to 0, and that the `mbp*` hosts are Linux despite the names) but needed **15 calls and fumbled shell quoting twice** (`unexpected EOF while looking for matching "`) — the classic small-model quoting fumble, recovered from without cascading. qwen3.8 missed one CPU model and took **3.3× the wall time**.
+- **📉 "tokens/sec ≠ tasks/sec" — now demonstrated in reverse.** The original lesson came from Laguna-XS: *fastest generator, worst agent*. This is the mirror image — **flash-next generates 2.3× slower than qwen3.6 (26.3 vs 60.0 t/s) and still finishes the task first**, because it emitted **4.2× fewer output tokens** (863 vs 3657) and needed **a quarter the tool calls**. Raw tg is not the agentic clock; *turns* are. Note the honest consequence: qwen3.6 wins `eff tok/s` **4.6×** over on this task and still loses the wall clock — which is exactly why `eff tok/s` is a poor primary metric and wall-time-to-correct-answer is the right one.
+
+### Memory — the one hard constraint
+
+| Model | Quant | GGUF on disk (weights + mmproj) | Window | GTT (GPU) | Host RSS | **Total resident** | Δ = KV + buffers |
+|---|---|---:|---:|---:|---:|---:|---:|
+| qwen3.6 | `UD-Q4_K_M` | 20.6 + 0.8 = **21.5 GiB** | 262k | 27.5 | 0.3 | **~27.8 GiB** | +6.3 |
+| qwen3.8 | `UD-Q4_K_M` | 15.3 + 0.9 = **16.2 GiB** | 262k | 31.1 | 0.3 | **~31.4 GiB** | **+15.2** |
+| **qwen3.8-flash-next** | `UD-IQ4_XS` | 87.3 + 0.8 = **88.1 GiB** (3 shards) | **65k** | 62.5 | **28.0** | **~90.5 GiB** | +2.4 |
+
+Swap, measured: **zero for all three when solo.** With `sd-server` (~22 GB) also up, flash-next alone goes to **25–37 GB of NVMe swap**; the other two stay at zero.
+
+**🧮 Resident ≠ quant size — and the gap is set by the *window*, not the weights.** qwen3.8 is the **smallest** model on disk (16.2 GiB) and the **second-largest** in memory (31.4 GiB), because a 262k KV allocation costs it **+15.2 GiB — almost as much again as its own weights**. flash-next is the opposite: 88.1 GiB of weights but only **+2.4 GiB** of KV, because its window is 65k. So the roster's memory order (`qwen3.6 < qwen3.8 < flash-next`) does **not** match its on-disk order (`qwen3.8 < qwen3.6 < flash-next`). Size a model by `quant + KV(window)`, never by the GGUF alone.
+
+**🧠 On a UMA box the GTT/host split is an accounting line, not a bandwidth line — until it reaches disk.** flash-next does not sit entirely in GTT: ~62.5 GiB lands GPU-side and **~28 GiB stays host-resident** (llama.cpp's auto-fit declines to place it all on-device). On Strix Halo that costs almost nothing, because *both halves are the same LPDDR5X at the same ~212 GB/s* — which is why it still measures 26.3 t/s, right in line with its one-rule prediction. The cliff is **real swap**: resident it leaves only **1–3 GB free of 121 GB**, so the moment `sd-server` (~22 GB) is also up, 25–37 GB of the model goes to NVMe. That state was found live at the start of this benchmark.
+
+> **↪ RESOLVED the same day — it was `--load-mode none`, not an inherent fit problem.** The flag disables mmap, making the host-side ~28 GiB **anonymous** (swap-backed) rather than file-backed. Switching the unit to **`--load-mode mmap`** dropped llama-server's swap from **36.1 GiB to 0.0** and raised MemAvailable from **0.0 to 26.6 GiB** *with `sd-server` still hot* — decode went from 17.4 t/s and falling to a stable **23.5 t/s**. The freed headroom then paid for the model's **native `-c 262144`** window (GTT 69.5 GiB, ~27 GiB still free, prefill 322 t/s at 21k). So flash-next and the FLUX image server **can** both be hot; the numbers in the table above are the `--load-mode none` state they were measured in. Mechanism + measured deltas: [operator lesson 11](#-the-operator-lessons-start-here).
+
+### Verdict — what each model is actually for
+
+| Model | Ideal use case | Don't use it for |
+|---|---|---|
+| 🪦 **qwen3.8-flash-next** | *(Was: the agentic default — best accuracy, fewest turns, zero tool errors, best token economy, top probe score.)* **Retired 2026-09-25.** | — nothing; the weights are deleted. Its seat went to `tiel-coder`, which matches its discipline at 2.2× the speed and 27% of the memory. |
+| ⚡ **qwen3.6** | **Throughput work.** 2.3× the decode and 2.8× the prefill of flash-next — long-answer generation, bulk passes, snappy interactive chat, and anything context-heavy (262k window, 27.8 GiB). | Token-tight agentic loops — it is **~4.7× more verbose** and burns context fast; watch its shell quoting. |
+| 🧠 **qwen3.8** | **Deep-context reasoning.** Its remaining niche is the **262k window in only 31 GiB** with near-equal smarts and the leanest token budget (349/probe). | Interactive or agentic work — slowest on every clock (12.8 t/s, 3m47s), and it is otherwise **dominated by flash-next**, which is faster *and* scored higher. |
+
+**⚠️ Honest caveats.** Agentic cells are **N=1** (the doc's own standing warning: [N=1 cells can lie](#the-harness-dimension-muse-glimmer-4-harness-comparison-2026-08-14)); probes are N=2. The three models ran at **different thinking levels** because that is how they are actually configured (flash-next/qwen3.8 `medium`, qwen3.6 `minimal` + a server-side `--reasoning-budget 2048`) — so qwen3.6's verbosity is partly a *config* property, not purely a model one. The seven-machine task was scoped to six **named** reachable hosts (the `szilvesztercsab-vm` entry in `~/.ssh/config` is down and would have added pure variance), so wall times are not directly comparable to the [2026-08-12 8-model run](#the-pi-8-model-benchmark-2026-08-1213-seven-machine-task-thinkinghigh). Method, scripts and raw result JSON: [`bench/`](bench/README.md) — re-runnable.
 
 ## ⚡ Raw throughput + KV/FA findings (ollama 0.32.13, Vulkan, FA auto-on, num_ctx 8192)
 
@@ -285,12 +421,67 @@ flowchart TD
 
 ---
 
+## ⚡ Speculative decoding on `qwen3.8-flash-next` — three variants, all rejected (2026-09-25)
+
+Method: `llama-router` on `:8100`, `--models-max 1`, `--parallel 1`, nothing else on the GPU. A **5-turn** script (not a single turn — a one-shot test hides the KV-depth effect) against the same conversation each time, baseline re-measured on the same script.
+
+| Config | turns 2–5 (t/s) | vs baseline |
+|---|---|---|
+| **baseline** (no speculation) | **16.9 / 19.7 / 20.9 / 16.7** | — |
+| `spec-type = draft-simple`, draft = `qwen3.6` | 3.9 | **0.2×** |
+| `spec-type = ngram-simple` | ~10% slower | 0.9× |
+| `spec-type = draft-mtp`, unsloth `mtp-shared-Q8_0.gguf` (2.6 GB) | **did not load** | n/a |
+
+**Why the first two lose — MoE expert scatter.** Speculation trades extra compute for fewer memory passes, which pays off when a model is bandwidth-bound and *dense*. On an MoE, verifying N draft tokens in one pass can touch up to **N×10 distinct experts**, so the "one pass" reads far more weight bytes than a single-token step would. The amortisation the technique depends on simply doesn't happen. The [one rule](README.md) has no speculation escape hatch here.
+
+**Why MTP failed — a shared head is not a standalone model.**
+```
+common_speculative_init_result: loading draft model '.../MTP/mtp-shared-Q8_0.gguf'
+llama_model_load: error loading model: check_tensor_dims: tensor 'token_embd.weight' not found
+srv  llama_server: exiting due to model loading error
+srv  run: instance name=qwen3.8-flash-next exited with status 1
+→ HTTP 500 "model name=qwen3.8-flash-next failed to load"
+```
+unsloth's head deliberately carries no embedding table — it is meant to reuse the base model's — but mainline's draft loader loads `-md` as a standalone model and demands a full tensor set. Their README says so (*"Requires modified llama.cpp builds (mainline lacks MTP support)"*) and their own 1.67× / 64–66%-acceptance figures are from a **B200**, not this class of hardware. Revisit only if MTP lands upstream.
+
+⚠️ **Two process notes.** `--spec-type` defaults to `none`, so `--model-draft` alone does nothing *silently* — verify `spec_decode_num_drafts_total` is non-zero before trusting a number. And a draft model that fails to load is **fatal to the instance**, not a degraded mode.
+
+**Quant, litigated at the same time (floor: no lower than Q4).** `UD-IQ4_XS` (87.3 GiB of weights) is the only Q4-or-better quant of this model that fits the **105.35 GiB** GTT cap at a usable context — `Q4_K_M` is 119.6 GB and does not. No change.
+
+## 🪶 Small-model duty — the NPU A/B (2026-09-25)
+
+**Instrument:** opencode's **real** title prompt, extracted verbatim from its binary with `strings` (`You are a title generator. You output ONLY a thread title…` plus its `<examples>` block), 6 cases, `temperature 0`, straight to FLM on `:52625`. No GPU involvement.
+
+| | `gemma4-it:e4b` | `llama3.2:1b` |
+|---|---|---|
+| clean titles | **6 / 6** | 3 / 6 |
+| markup leaked into output | 0 | 2 (incl. the whole `<examples>` block) |
+| hit the output cap | 0 | 1 (512 tok) |
+| example copied verbatim as an answer | 0 | 1 (`"hey"` → *"Debugging Production 500 Errors"*) |
+| total wall (6 calls) | 30.7 s (16.7 s of it a one-off warm-up) | 20.9 s |
+
+Sample of the winner: `"llama-router HTTP 500 after MTP draft model addition"` · `"Setting up systemd user unit for flm on port 52625"` · `"hey"` → `"Intro message"`. Technical terms and the port number survive; the conversational-input rule is honoured.
+
+**The same two models as *agents*: both score zero.** Given pi's full tool catalogue on a real task, neither emitted a single tool call — `llama3.2:1b` fabricated six citations and an invented CLI (`fastfetch http://www.google.com/papers/ …`); `gemma4-it:e4b` stated the correct plan and then asked the operator which command to run. See [JOURNAL.md](JOURNAL.md).
+
+**Two FLM properties measured alongside:**
+
+| Property | Measurement |
+|---|---|
+| Memory after a swap round-trip | 3.77 GiB (gemma4 alone) → **7.00 GiB** (gemma4→llama3.2→gemma4), all `RssAnon`, restart-only recovery |
+| Tokenizer cost, identical 14,193-char system prompt | llama3.2 **4,948** tok · gemma4 **7,882** tok — **+59%** for the same bytes |
+| Prefix cache | `cacheRead: 0` on **every** request — FLM hot-swaps per request, so every turn is a cold prefill |
+| GTT contribution | ~0 — FLM allocates from ordinary RAM |
+
+
 ## 🔗 See also
 
 | Doc | What's there |
 | --- | --- |
 | [README.md](README.md) | the **one rule** (212 GB/s ÷ active bytes), **current state** (ports, topology, AUR prebuilt), **the roster**, DeviceLost fix (§2.5), sampling history (§2.6), NPU (§4) |
 | [JOURNAL.md](JOURNAL.md) | harness pivot (2026-08-31), ollama decommission (2026-09-02), AUR prebuilt migration (2026-09-03), postmortem, timeline |
+| [bench/](bench/README.md) | the **re-runnable harness** behind the 2026-09-23 roster benchmark — throughput, two probe rounds, the agentic runner + scorer, and the raw result JSON |
+| [`configs/`](configs/README.md) | the **live configs** these numbers were measured against — `models.ini`, the systemd units, pi, opencode — tracked in git with `sync.sh` |
 | [gemma4-swa/README.md](gemma4-swa/README.md) | SWA mechanism, the disproven premise, the 28× `--swa-full` numbers, fresh-penalty experiment |
 | [rocm-experiment/README.md](rocm-experiment/README.md) | the Vulkan-vs-ROCm backend A/B verdict (2026-08-29) |
 | [Artificial Analysis](https://artificialanalysis.ai/) | the intelligence spine for the ranked table |

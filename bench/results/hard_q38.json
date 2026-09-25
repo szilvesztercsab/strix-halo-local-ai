@@ -1,0 +1,160 @@
+{
+ "model": "qwen3.8",
+ "port": 8090,
+ "runs": 2,
+ "round": "hard",
+ "started": "2026-09-23T15:59:17",
+ "probes": {
+  "H1_aliasing": [
+   {
+    "ok": true,
+    "wall_s": 36.6,
+    "out_tok": 437,
+    "think_chars": 1586,
+    "answer": "1|['A', 'B']",
+    "tail": "ANSWER=1|['A', 'B']"
+   },
+   {
+    "ok": true,
+    "wall_s": 54.2,
+    "out_tok": 651,
+    "think_chars": 2326,
+    "answer": "1|['A', 'B']",
+    "tail": "`dict(tmpl)` makes a shallow copy, so both dicts share the same `\"tags\"` list object. That shared list is mutated twice.\n\nANSWER=1|['A', 'B']"
+   }
+  ],
+  "H2_two_model_rate": [
+   {
+    "ok": true,
+    "wall_s": 41.8,
+    "out_tok": 492,
+    "think_chars": 1697,
+    "answer": "X|4",
+    "tail": "ANSWER=X|4"
+   },
+   {
+    "ok": true,
+    "wall_s": 52.3,
+    "out_tok": 626,
+    "think_chars": 1370,
+    "answer": "X|4",
+    "tail": "- Y: 212 / (27 \u00d7 0.55) \u2248 14.28 tg\n\nReal-world rates are both 45% of theoretical, so the ratio remains:\n\n64.24 / 14.28 = 4.5\n\nFloor to an integer: 4.\n\nANSWER=X|4"
+   }
+  ],
+  "H3_port_puzzle": [
+   {
+    "ok": true,
+    "wall_s": 51.6,
+    "out_tok": 617,
+    "think_chars": 1193,
+    "answer": "8091|8090|8080|8092|8081",
+    "tail": "ANSWER=8091|8090|8080|8092|8081"
+   },
+   {
+    "ok": true,
+    "wall_s": 49.3,
+    "out_tok": 590,
+    "think_chars": 1198,
+    "answer": "8091|8090|8080|8092|8081",
+    "tail": "ANSWER=8091|8090|8080|8092|8081"
+   }
+  ],
+  "H4_gtt_budget": [
+   {
+    "ok": true,
+    "wall_s": 21.8,
+    "out_tok": 242,
+    "think_chars": 608,
+    "answer": "122|OVERFLOWS",
+    "tail": "90 GiB (model weights) + 4 \u00d7 8 GiB (KV cache) = 122 GiB required, which exceeds the 105 GiB budget.\n\nANSWER=122|OVERFLOWS"
+   },
+   {
+    "ok": true,
+    "wall_s": 37.2,
+    "out_tok": 438,
+    "think_chars": 1163,
+    "answer": "122|OVERFLOWS",
+    "tail": "Model weights: 90 GiB  \nKV cache: 4 parallel slots \u00d7 8 GiB = 32 GiB  \nTotal required: 90 + 32 = 122 GiB  \nBudget: 105 GiB \u2192 overflows\n\nANSWER=122|OVERFLOWS"
+   }
+  ],
+  "H5_longctx_multihop": [
+   {
+    "ok": true,
+    "wall_s": 104.3,
+    "out_tok": 261,
+    "think_chars": 730,
+    "answer": "27648|548|99",
+    "tail": "ANSWER=27648|548|99"
+   },
+   {
+    "ok": true,
+    "wall_s": 108.8,
+    "out_tok": 310,
+    "think_chars": 877,
+    "answer": "27648|548|99",
+    "tail": "ANSWER=27648|548|99"
+   }
+  ],
+  "H6_strict_format": [
+   {
+    "ok": false,
+    "wall_s": 11.2,
+    "out_tok": 105,
+    "think_chars": 336,
+    "answer": "",
+    "tail": "APLHA\n27\nC"
+   },
+   {
+    "ok": false,
+    "wall_s": 13.6,
+    "out_tok": 136,
+    "think_chars": 441,
+    "answer": "",
+    "tail": "AHPAL\n27\nC"
+   }
+  ],
+  "H7_avg_rate_trap": [
+   {
+    "ok": true,
+    "wall_s": 37.9,
+    "out_tok": 448,
+    "think_chars": 720,
+    "answer": "809",
+    "tail": "Generation time = 200 / 50 = 4 sec  \nTotal time = 37.333... sec  \n\nAverage throughput = 30,200 / 37.333... \u2248 808.93 tokens/sec, which rounds to 809.\n\nANSWER=809"
+   },
+   {
+    "ok": true,
+    "wall_s": 43.1,
+    "out_tok": 514,
+    "think_chars": 890,
+    "answer": "809",
+    "tail": ".333... sec\n\nTotal tokens = 30,000 + 200 = 30,200\n\nAverage throughput = 30,200 / 37.333... \u2248 808.93 tokens/sec\n\nRounded to the nearest whole number:\n\nANSWER=809"
+   }
+  ],
+  "H8_state_trace": [
+   {
+    "ok": true,
+    "wall_s": 65.1,
+    "out_tok": 791,
+    "think_chars": 1560,
+    "answer": "16|5",
+    "tail": "ANSWER=16|5"
+   },
+   {
+    "ok": true,
+    "wall_s": 75.3,
+    "out_tok": 920,
+    "think_chars": 2068,
+    "answer": "16|5",
+    "tail": "ANSWER=16|5"
+   }
+  ]
+ },
+ "score": {
+  "passed": 14,
+  "total": 16,
+  "pct": 87.5,
+  "mean_out_tokens": 474
+ },
+ "finished": "2026-09-23T16:12:46"
+}

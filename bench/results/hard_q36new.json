@@ -1,0 +1,160 @@
+{
+ "model": "qwen3.6",
+ "port": 8100,
+ "runs": 2,
+ "round": "hard",
+ "started": "2026-09-25T18:36:06",
+ "probes": {
+  "H1_aliasing": [
+   {
+    "ok": true,
+    "wall_s": 43.2,
+    "out_tok": 2473,
+    "think_chars": 5917,
+    "answer": "1|['A', 'B']",
+    "tail": " list object referenced by the `\"tags\"` key across the two dicts.\nThe final value of that list (and thus `out[0][\"tags\"]`) is `[\"A\", \"B\"]`.\n\nANSWER=1|['A', 'B']"
+   },
+   {
+    "ok": true,
+    "wall_s": 45.6,
+    "out_tok": 2627,
+    "think_chars": 5758,
+    "answer": "1|['A', 'B']",
+    "tail": "cross the returned dicts.\n*   The final value of `out[0][\"tags\"]` reflects the state of list `L1` after all appends, which is `[\"A\", \"B\"]`.\n\nANSWER=1|['A', 'B']"
+   }
+  ],
+  "H2_two_model_rate": [
+   {
+    "ok": true,
+    "wall_s": 38.7,
+    "out_tok": 2220,
+    "think_chars": 5658,
+    "answer": "X|4",
+    "tail": "27B / 6B = 4.5\n- Real-world throughput ratio is also 4.5\n- Rounding down to the nearest whole number: \u230a4.5\u230b = 4\n\nModel X is faster by a factor of 4.\n\nANSWER=X|4"
+   },
+   {
+    "ok": true,
+    "wall_s": 42.7,
+    "out_tok": 2446,
+    "think_chars": 6020,
+    "answer": "X|4",
+    "tail": "X}{\\text{Real throughput}_Y} = \\frac{28.91}{6.43} = 4.5$\n- Model X is faster.\n- Rounding down to the nearest whole number: $\\lfloor 4.5 \\rfloor = 4$\n\nANSWER=X|4"
+   }
+  ],
+  "H3_port_puzzle": [
+   {
+    "ok": true,
+    "wall_s": 41.1,
+    "out_tok": 2358,
+    "think_chars": 4589,
+    "answer": "8091|8090|8080|8092|8081",
+    "tail": "**E = 8081**.\n7. This leaves **C = 8080**. Clue 1 (8091 > 8080) is satisfied.\n\nAll constraints are met with unique assignments.\n\nANSWER=8091|8090|8080|8092|8081"
+   },
+   {
+    "ok": true,
+    "wall_s": 41.8,
+    "out_tok": 2406,
+    "think_chars": 4473,
+    "answer": "8091|8090|8080|8092|8081",
+    "tail": "\n7. Verification: A(8091) > C(8080) \u2713, B=8090 \u2713, D(8092) = A(8091)+1 \u2713, E(8081) is neither 8080 nor 8092 \u2713. All conditions met.\n\nANSWER=8091|8090|8080|8092|8081"
+   }
+  ],
+  "H4_gtt_budget": [
+   {
+    "ok": true,
+    "wall_s": 32.3,
+    "out_tok": 1812,
+    "think_chars": 5243,
+    "answer": "122|OVERFLOWS",
+    "tail": "l required: 90 + 32 = 122 GiB  \n\nThe available budget is 105 GiB. Since 122 GiB > 105 GiB, the configuration exceeds the available memory.\n\nANSWER=122|OVERFLOWS"
+   },
+   {
+    "ok": true,
+    "wall_s": 31.5,
+    "out_tok": 1764,
+    "think_chars": 5305,
+    "answer": "122|OVERFLOWS",
+    "tail": " KV cache per slot)  \n= 90 GiB + (4 \u00d7 8 GiB)  \n= 90 GiB + 32 GiB  \n= 122 GiB  \n\nSince 122 GiB exceeds the 105 GiB budget, it will not fit.\n\nANSWER=122|OVERFLOWS"
+   }
+  ],
+  "H5_longctx_multihop": [
+   {
+    "ok": true,
+    "wall_s": 48.1,
+    "out_tok": 1032,
+    "think_chars": 2637,
+    "answer": "27648|548|99",
+    "tail": "ANSWER=27648|548|99"
+   },
+   {
+    "ok": true,
+    "wall_s": 55.6,
+    "out_tok": 1432,
+    "think_chars": 3571,
+    "answer": "27648|548|99",
+    "tail": "`27648`.\n(b) The hot whisper model (`ggml-large-v3-turbo-q5_0`) is `548` MB.\n(c) A 768x768 FLUX.1-dev image takes `99` seconds to generate.\n\nANSWER=27648|548|99"
+   }
+  ],
+  "H6_strict_format": [
+   {
+    "ok": false,
+    "wall_s": 36.2,
+    "out_tok": 2074,
+    "think_chars": 5526,
+    "answer": "",
+    "tail": "AHP LA\n27\nC"
+   },
+   {
+    "ok": false,
+    "wall_s": 14.5,
+    "out_tok": 796,
+    "think_chars": 2392,
+    "answer": "",
+    "tail": "AHPHA\n27\nC"
+   }
+  ],
+  "H7_avg_rate_trap": [
+   {
+    "ok": true,
+    "wall_s": 40.3,
+    "out_tok": 2319,
+    "think_chars": 5058,
+    "answer": "809",
+    "tail": "ime\n   = 30,200 / (112/3)\n   = 30,200 \u00d7 3 / 112\n   = 90,600 / 112\n   \u2248 808.92857... tokens/sec\n\nRounded to the nearest whole number, this gives 809.\n\nANSWER=809"
+   },
+   {
+    "ok": true,
+    "wall_s": 32.2,
+    "out_tok": 1842,
+    "think_chars": 3916,
+    "answer": "809",
+    "tail": "2/3)  \n= 30,200 \u00d7 3 \u00f7 112  \n= 90,600 \u00f7 112  \n\u2248 808.92857... tokens/sec\n\n**Step 4: Round to the nearest whole number**\n808.92857... rounds to **809**\n\nANSWER=809"
+   }
+  ],
+  "H8_state_trace": [
+   {
+    "ok": true,
+    "wall_s": 68.8,
+    "out_tok": 3977,
+    "think_chars": 3555,
+    "answer": "16|5",
+    "tail": " 17:**\n- Check: Is `5` in `seen`? Yes (added in Iteration 1).\n- Loop terminates.\n\nThe function returns the tuple `(steps, x)`.\n`steps` = 16\n`x` = 5\n\nANSWER=16|5"
+   },
+   {
+    "ok": true,
+    "wall_s": 59.1,
+    "out_tok": 3395,
+    "think_chars": 3588,
+    "answer": "16|5",
+    "tail": "Iteration 17:**\n- Check: `5` is in `seen` (it was added in Iteration 1).\n- Loop terminates.\n\nThe function returns `(steps, x)`, which is `(16, 5)`.\n\nANSWER=16|5"
+   }
+  ]
+ },
+ "score": {
+  "passed": 14,
+  "total": 16,
+  "pct": 87.5,
+  "mean_out_tokens": 2186
+ },
+ "finished": "2026-09-25T18:47:21"
+}

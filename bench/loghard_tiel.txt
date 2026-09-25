@@ -1,0 +1,18 @@
+  [H1_aliasing r0] ok=True wall=10.9s tok=547 ans='1|["A", "B"]'
+  [H1_aliasing r1] ok=True wall=8.3s tok=397 ans="1|['A', 'B']"
+  [H2_two_model_rate r0] ok=True wall=20.6s tok=1090 ans='X|4'
+  [H2_two_model_rate r1] ok=True wall=12.5s tok=637 ans='X|4'
+  [H3_port_puzzle r0] ok=True wall=14.7s tok=766 ans='8091|8090|8080|8092|8081'
+  [H3_port_puzzle r1] ok=True wall=17.7s tok=938 ans='8091|8090|8080|8092|8081'
+  [H4_gtt_budget r0] ok=False wall=5.8s tok=256 ans='122 GiB|OVERFLOWS'
+  [H4_gtt_budget r1] ok=False wall=7.9s tok=373 ans='122 GiB|OVERFLOWS'
+  [H5_longctx_multihop r0] ok=True wall=42.8s tok=489 ans='27648|548|99'
+  [H5_longctx_multihop r1] ok=True wall=39.2s tok=303 ans='27648|548|99'
+  [H6_strict_format r0] ok=False wall=3.6s tok=130 ans=''
+  [H6_strict_format r1] ok=True wall=4.2s tok=168 ans=''
+  [H7_avg_rate_trap r0] ok=True wall=11.0s tok=555 ans='809'
+  [H7_avg_rate_trap r1] ok=True wall=9.2s tok=453 ans='809'
+  [H8_state_trace r0] ok=True wall=32.5s tok=1778 ans='16|5'
+  [H8_state_trace r1] ok=True wall=26.9s tok=1455 ans='16|5'
+
+== tiel-coder HARD: 13/16 = 81.2% (mean 646 out-tok) ==

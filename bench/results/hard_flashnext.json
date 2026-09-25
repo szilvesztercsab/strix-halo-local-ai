@@ -1,0 +1,160 @@
+{
+ "model": "qwen3.8-flash-next",
+ "port": 8091,
+ "runs": 2,
+ "round": "hard",
+ "started": "2026-09-23T16:25:54",
+ "probes": {
+  "H1_aliasing": [
+   {
+    "ok": true,
+    "wall_s": 16.5,
+    "out_tok": 405,
+    "think_chars": 1292,
+    "answer": "1|['A', 'B']",
+    "tail": "The `dict(tmpl)` call makes a shallow copy, so each `d[\"tags\"]` refers to the same list object. Appends mutate that shared list.\n\nANSWER=1|['A', 'B']"
+   },
+   {
+    "ok": true,
+    "wall_s": 25.0,
+    "out_tok": 623,
+    "think_chars": 2303,
+    "answer": "1|['A', 'B']",
+    "tail": "ANSWER=1|['A', 'B']"
+   }
+  ],
+  "H2_two_model_rate": [
+   {
+    "ok": true,
+    "wall_s": 20.3,
+    "out_tok": 500,
+    "think_chars": 1008,
+    "answer": "X|4",
+    "tail": "real-world efficiency factor are the same, the real throughput ratio is:\n\n\\[\n\\frac{27}{6} = 4.5\n\\]\n\nRound down to an integer: 4.\n\nModel X is faster.\n\nANSWER=X|4"
+   },
+   {
+    "ok": true,
+    "wall_s": 33.9,
+    "out_tok": 857,
+    "think_chars": 2084,
+    "answer": "X|4",
+    "tail": "mes 0.55) \\approx 14.28\\) tokens/s  \n- Model Y real: \\(14.28 \\times 0.45 \\approx 6.42\\) tokens/s  \n\nRatio: \\(28.91 / 6.42 = 4.5\\), rounded down = 4.\n\nANSWER=X|4"
+   }
+  ],
+  "H3_port_puzzle": [
+   {
+    "ok": true,
+    "wall_s": 20.8,
+    "out_tok": 513,
+    "think_chars": 1020,
+    "answer": "8091|8090|8080|8092|8081",
+    "tail": "A=8091, B=8090, C=8080, D=8092, E=8081\n\nANSWER=8091|8090|8080|8092|8081"
+   },
+   {
+    "ok": true,
+    "wall_s": 24.4,
+    "out_tok": 608,
+    "think_chars": 1083,
+    "answer": "8091|8090|8080|8092|8081",
+    "tail": "A=8091, B=8090, C=8080, D=8092, E=8081\n\nANSWER=8091|8090|8080|8092|8081"
+   }
+  ],
+  "H4_gtt_budget": [
+   {
+    "ok": true,
+    "wall_s": 9.3,
+    "out_tok": 211,
+    "think_chars": 407,
+    "answer": "122|OVERFLOWS",
+    "tail": "ights: 90 GiB\n- KV cache: 4 slots \u00d7 8 GiB = 32 GiB\n- Total: 90 + 32 = 122 GiB\n\nBudget: 105 GiB  \nSince 122 GiB > 105 GiB, it does not fit.\n\nANSWER=122|OVERFLOWS"
+   },
+   {
+    "ok": true,
+    "wall_s": 8.3,
+    "out_tok": 185,
+    "think_chars": 299,
+    "answer": "122|OVERFLOWS",
+    "tail": "f KV cache:\n\n4 \u00d7 8 GiB = 32 GiB\n\nTotal required:\n\n90 GiB + 32 GiB = 122 GiB\n\nThe GPU memory budget is 105 GiB, so this exceeds the budget.\n\nANSWER=122|OVERFLOWS"
+   }
+  ],
+  "H5_longctx_multihop": [
+   {
+    "ok": true,
+    "wall_s": 78.0,
+    "out_tok": 348,
+    "think_chars": 823,
+    "answer": "27648|548|99",
+    "tail": "(a) 27,648,000 \u00f7 1000 = 27648  \n(b) 548 MB  \n(c) 99 seconds  \n\nANSWER=27648|548|99"
+   },
+   {
+    "ok": true,
+    "wall_s": 75.5,
+    "out_tok": 295,
+    "think_chars": 751,
+    "answer": "27648|548|99",
+    "tail": "ANSWER=27648|548|99"
+   }
+  ],
+  "H6_strict_format": [
+   {
+    "ok": true,
+    "wall_s": 6.2,
+    "out_tok": 128,
+    "think_chars": 374,
+    "answer": "",
+    "tail": "AHPLA\n27\nC"
+   },
+   {
+    "ok": true,
+    "wall_s": 12.1,
+    "out_tok": 289,
+    "think_chars": 847,
+    "answer": "",
+    "tail": "AHPLA\n27\nC"
+   }
+  ],
+  "H7_avg_rate_trap": [
+   {
+    "ok": true,
+    "wall_s": 14.9,
+    "out_tok": 361,
+    "think_chars": 517,
+    "answer": "809",
+    "tail": "eration time = 200 / 50 = 4 seconds.  \nTotal time = 37.333... seconds.\n\nAverage throughput = 30,200 / 37.333... \u2248 808.93 tokens/sec, rounded to 809.\n\nANSWER=809"
+   },
+   {
+    "ok": true,
+    "wall_s": 15.8,
+    "out_tok": 386,
+    "think_chars": 553,
+    "answer": "809",
+    "tail": " = 33.33 sec  \nGeneration time: 200 / 50 = 4 sec  \nTotal time: 37.33 sec  \nTotal tokens: 30,200  \n\nAverage throughput: 30,200 / 37.33 \u2248 808.93 \u2192 809\n\nANSWER=809"
+   }
+  ],
+  "H8_state_trace": [
+   {
+    "ok": true,
+    "wall_s": 59.2,
+    "out_tok": 1512,
+    "think_chars": 1452,
+    "answer": "16|5",
+    "tail": "7 | 15 |\n| 16 | 7 | {5, 16, 15, 12, 3, 10, 14, 9, 11, 0, 1, 4, 13, 6, 2, 7} | 5 | 16 |\n\nNow `x = 5`, which is already in `seen`, so the loop stops.\n\nANSWER=16|5"
+   },
+   {
+    "ok": true,
+    "wall_s": 33.4,
+    "out_tok": 849,
+    "think_chars": 1326,
+    "answer": "16|5",
+    "tail": "` \u2192 `4`\n- `4` \u2192 `13`\n- `13` \u2192 `6`\n- `6` \u2192 `2`\n- `2` \u2192 `7`\n- `7` \u2192 `5`\n\nNow `x = 5`, which is already in `seen`, so the loop stops after `16` steps.\n\nANSWER=16|5"
+   }
+  ]
+ },
+ "score": {
+  "passed": 16,
+  "total": 16,
+  "pct": 100.0,
+  "mean_out_tokens": 504
+ },
+ "finished": "2026-09-23T16:33:29"
+}

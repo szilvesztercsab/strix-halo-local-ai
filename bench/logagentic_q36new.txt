@@ -1,0 +1,15 @@
+{
+ "provider": "llama-router",
+ "model": "qwen3.6",
+ "thinking": "minimal",
+ "wall_s": 97.0,
+ "wall_hms": "01m37s",
+ "tool_calls": 17,
+ "hard_failures": 2,
+ "assistant_turns": 6,
+ "cum_input_tokens": 9914,
+ "cum_output_tokens": 4462,
+ "eff_tok_per_s": 45.98,
+ "report_chars": 918
+}
+accuracy: 28/28

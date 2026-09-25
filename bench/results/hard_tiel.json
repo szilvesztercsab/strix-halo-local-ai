@@ -1,0 +1,160 @@
+{
+ "model": "tiel-coder",
+ "port": 8100,
+ "runs": 2,
+ "round": "hard",
+ "started": "2026-09-25T18:20:58",
+ "probes": {
+  "H1_aliasing": [
+   {
+    "ok": true,
+    "wall_s": 10.9,
+    "out_tok": 547,
+    "think_chars": 1129,
+    "answer": "1|[\"A\", \"B\"]",
+    "tail": " \u2192 `L` becomes `[\"A\", \"B\"]`\n\nBoth returned dicts point to the same list, so there is **1** distinct list object, and it holds `[\"A\", \"B\"]`.\n\nANSWER=1|[\"A\", \"B\"]"
+   },
+   {
+    "ok": true,
+    "wall_s": 8.3,
+    "out_tok": 397,
+    "think_chars": 758,
+    "answer": "1|['A', 'B']",
+    "tail": "` mutates it again. No new list is created per row.\n\n- Distinct list objects referenced by `\"tags\"`: **1**\n- `out[0][\"tags\"]`: `[\"A\", \"B\"]`\n\nANSWER=1|['A', 'B']"
+   }
+  ],
+  "H2_two_model_rate": [
+   {
+    "ok": true,
+    "wall_s": 20.6,
+    "out_tok": 1090,
+    "think_chars": 1869,
+    "answer": "X|4",
+    "tail": "\nModel X wins because its 6B active footprint (vs. Y's 27B dense) makes it far more bandwidth-bound, and quantization bytes cancel out in the ratio.\n\nANSWER=X|4"
+   },
+   {
+    "ok": true,
+    "wall_s": 12.5,
+    "out_tok": 637,
+    "think_chars": 745,
+    "answer": "X|4",
+    "tail": "5e9 = 14.28 tok/s\n- Real = 0.45 \u00d7 14.28 = **6.43 tok/s**\n\n**Factor:** 28.91 / 6.43 = 4.498 \u2192 floor = 4. (The 45% cancels, so it's just 64.24/14.28.)\n\nANSWER=X|4"
+   }
+  ],
+  "H3_port_puzzle": [
+   {
+    "ok": true,
+    "wall_s": 14.7,
+    "out_tok": 766,
+    "think_chars": 867,
+    "answer": "8091|8090|8080|8092|8081",
+    "tail": "emaining ports for C and E are 8080 and 8081. Clue 4 forbids E from being 8080, so E = 8081 and C = 8080.\n\nAll clues check out.\n\nANSWER=8091|8090|8080|8092|8081"
+   },
+   {
+    "ok": true,
+    "wall_s": 17.7,
+    "out_tok": 938,
+    "think_chars": 938,
+    "answer": "8091|8090|8080|8092|8081",
+    "tail": ".\n\nVerification: A=8091 > C=8080 \u2713; B=8090 \u2713; D=8092 = 8091+1 \u2713; E=8081 (not 8080 or 8092) \u2713; all five ports used exactly once.\n\nANSWER=8091|8090|8080|8092|8081"
+   }
+  ],
+  "H4_gtt_budget": [
+   {
+    "ok": false,
+    "wall_s": 5.8,
+    "out_tok": 256,
+    "think_chars": 432,
+    "answer": "122 GiB|OVERFLOWS",
+    "tail": " model weights + parallel KV reservations = 90 GiB + (4 slots \u00d7 8 GiB) = 90 + 32 = 122 GiB.\n\nBudget is 105 GiB, so 122 GiB exceeds it.\n\nANSWER=122 GiB|OVERFLOWS"
+   },
+   {
+    "ok": false,
+    "wall_s": 7.9,
+    "out_tok": 373,
+    "think_chars": 834,
+    "answer": "122 GiB|OVERFLOWS",
+    "tail": "Weights: 90 GiB.\n\nKV cache: 4 parallel slots \u00d7 8 GiB each = 32 GiB.\n\nTotal: 90 + 32 = 122 GiB, which exceeds the 105 GiB budget.\n\nANSWER=122 GiB|OVERFLOWS"
+   }
+  ],
+  "H5_longctx_multihop": [
+   {
+    "ok": true,
+    "wall_s": 42.8,
+    "out_tok": 489,
+    "think_chars": 895,
+    "answer": "27648|548|99",
+    "tail": " 1000 = **27648**.\n(b) The hot whisper model `ggml-large-v3-turbo-q5_0` is **548 MB**.\n(c) A 768\u00d7768 FLUX.1-dev generation takes **\u224899 s**.\n\nANSWER=27648|548|99"
+   },
+   {
+    "ok": true,
+    "wall_s": 39.2,
+    "out_tok": 303,
+    "think_chars": 448,
+    "answer": "27648|548|99",
+    "tail": " 1000 = **27648**.\n(b) The hot whisper model `ggml-large-v3-turbo-q5_0` is **548 MB**.\n(c) A 768\u00d7768 FLUX.1-dev image takes **99 seconds**.\n\nANSWER=27648|548|99"
+   }
+  ],
+  "H6_strict_format": [
+   {
+    "ok": false,
+    "wall_s": 3.6,
+    "out_tok": 130,
+    "think_chars": 347,
+    "answer": "",
+    "tail": "AHPHA\n27\nC"
+   },
+   {
+    "ok": true,
+    "wall_s": 4.2,
+    "out_tok": 168,
+    "think_chars": 476,
+    "answer": "",
+    "tail": "AHPLA\n27\nC"
+   }
+  ],
+  "H7_avg_rate_trap": [
+   {
+    "ok": true,
+    "wall_s": 11.0,
+    "out_tok": 555,
+    "think_chars": 655,
+    "answer": "809",
+    "tail": " 50 = 4 sec\n**Total time:** 33.333\u2026 + 4 = 112/3 \u2248 37.333 sec\n**Total tokens:** 30,200\n\nAverage throughput = 30,200 / (112/3) = 90,600 / 112 \u2248 808.93\n\nANSWER=809"
+   },
+   {
+    "ok": true,
+    "wall_s": 9.2,
+    "out_tok": 453,
+    "think_chars": 524,
+    "answer": "809",
+    "tail": "* 200 tokens \u00f7 50 tokens/sec = 4 sec\n\n- Total tokens = 30,200\n- Total time = 33.333 + 4 = 37.333 sec\n- Average = 30,200 \u00f7 37.333 = 808.93 tokens/sec\n\nANSWER=809"
+   }
+  ],
+  "H8_state_trace": [
+   {
+    "ok": true,
+    "wall_s": 32.5,
+    "out_tok": 1778,
+    "think_chars": 2689,
+    "answer": "16|5",
+    "tail": " | 6 | 6 | 2 |\n| 14 | 2 | 2 | 7 |\n| 15 | 7 | 7 | 5 |\n\nAfter 16 steps, `x` returns to 5, which is already in `seen`, so the loop exits with `x = 5`.\n\nANSWER=16|5"
+   },
+   {
+    "ok": true,
+    "wall_s": 26.9,
+    "out_tok": 1455,
+    "think_chars": 2024,
+    "answer": "16|5",
+    "tail": "| yes | 5 |\n| 17 | 5 | **in seen \u2192 exit** | \u2014 |\n\n16 distinct values were added before `x=5` reappears, so `steps=16` and the loop exits with `x=5`.\n\nANSWER=16|5"
+   }
+  ]
+ },
+ "score": {
+  "passed": 13,
+  "total": 16,
+  "pct": 81.2,
+  "mean_out_tokens": 646
+ },
+ "finished": "2026-09-25T18:25:28"
+}

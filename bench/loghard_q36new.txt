@@ -1,0 +1,18 @@
+  [H1_aliasing r0] ok=True wall=43.2s tok=2473 ans="1|['A', 'B']"
+  [H1_aliasing r1] ok=True wall=45.6s tok=2627 ans="1|['A', 'B']"
+  [H2_two_model_rate r0] ok=True wall=38.7s tok=2220 ans='X|4'
+  [H2_two_model_rate r1] ok=True wall=42.7s tok=2446 ans='X|4'
+  [H3_port_puzzle r0] ok=True wall=41.1s tok=2358 ans='8091|8090|8080|8092|8081'
+  [H3_port_puzzle r1] ok=True wall=41.8s tok=2406 ans='8091|8090|8080|8092|8081'
+  [H4_gtt_budget r0] ok=True wall=32.3s tok=1812 ans='122|OVERFLOWS'
+  [H4_gtt_budget r1] ok=True wall=31.5s tok=1764 ans='122|OVERFLOWS'
+  [H5_longctx_multihop r0] ok=True wall=48.1s tok=1032 ans='27648|548|99'
+  [H5_longctx_multihop r1] ok=True wall=55.6s tok=1432 ans='27648|548|99'
+  [H6_strict_format r0] ok=False wall=36.2s tok=2074 ans=''
+  [H6_strict_format r1] ok=False wall=14.5s tok=796 ans=''
+  [H7_avg_rate_trap r0] ok=True wall=40.3s tok=2319 ans='809'
+  [H7_avg_rate_trap r1] ok=True wall=32.2s tok=1842 ans='809'
+  [H8_state_trace r0] ok=True wall=68.8s tok=3977 ans='16|5'
+  [H8_state_trace r1] ok=True wall=59.1s tok=3395 ans='16|5'
+
+== qwen3.6 HARD: 14/16 = 87.5% (mean 2186 out-tok) ==

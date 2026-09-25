@@ -65,6 +65,8 @@ On this hardware the *constraints* win — one GPU, one memory bus, one slot. Si
 
 *(#1–2 came out of this postmortem; #3–6 out of the SRE review of the stack — this table is where both land.)*
 
+> ↪ **Two of these have live successors, recorded 2026-09-25.** **#1 (falsification gate)** is now routine practice: `bench/ggufcheck.py` reads a GGUF's tensor dtypes over an HTTP **Range** request, turning "download 66 GB and find out" into a pre-flight — it is what disqualified `Qwen3.8-Flash-Next-GSQ-RCO` before a byte was pulled; and the capture-proxy rig ([lesson 16](BENCHMARKING.md)) killed a confident premise in one diff. **#6 (config under git instead of `.bak`)** is **done** for the current stack — fourteen `.bak-*` files deleted, the six live files tracked in [`configs/`](configs/README.md) with `sync.sh`. #2–#5 died with the gateway they targeted; the security shape of #4 survives as the standing rule that **uncensored/abliterated models are barred from an `exec`-capable agent seat**.
+
 ---
 
 ## 🗓️ Timeline — reconstructed from the box's own logs
@@ -84,6 +86,11 @@ timeline
     Sep 1-2 : ollama decommissioned : OpenWebUI re-homed 100% local : llama.cpp hardening
     Sep 3 : AUR prebuilt migration : SearXNG fix (CORRECTED)
     Sep 4 : Port swap (8081/8090) + unit renames
+    Sep 21-23 : qwen3.8-flash-next trial (:8091) : docker.service re-enabled : 3-model roster benchmark - flash-next takes the default seat : --load-mode mmap fix - swap gone, native 262k ctx restored
+    Sep 25 : 3 units -> 1 llama-router (:8100) : gemma4-26b dropped, muse-glimmer back : speculative decoding rejected x3 : omp uninstalled
+           : FLM trimmed 7 models -> 1 : configs/ tracked in git, 14 .bak files purged
+           : flash-next retired + weights deleted (+90 GB) : tiel-coder arrives, wins head-to-head, default -> tiel-coder
+           : opencode mothballed - pi is the sole harness again : 2 harness-side KV-cache killers found by wire capture : ~120 GB reclaimed
 ```
 
 ### Jul 16–17 — Arrival & the backend bake-off (2 days)
@@ -270,3 +277,163 @@ Stable, native, **all-local**:
 | Web-search caveat | SearXNG's scraping engines are IP-blocked → needs an API-key engine (Tavily/Serper) for durable results |
 
 Config is reversible; nothing half-applied. The retired-OpenClaw [Action-items table](#-action-items) above is historical (that gateway is gone); the live loose thread is the stale `PI_REASONING_LEVEL=high` export.
+
+---
+
+## 🥇 Sep 21–23 — qwen3.8-flash-next joins, then takes the default seat (2026-09-23)
+
+*The state below supersedes the 2026-09-04 entry above. Canonical current table: the [README current-state box](README.md); the measured tables: [BENCHMARKING.md](BENCHMARKING.md).*
+
+**Sep 21–22 — the trial.** `unsloth/Qwen3.8-Flash-Next-GGUF` at **`UD-IQ4_XS`** (**87.3 GiB** of weights across 3 shards + a 0.8 GiB F16 mmproj = **88.1 GiB / 93.7 GB** on disk) landed in `~/Models/qwen3.8-flash-next/` and got a third unit, `llama-qwen3.8-flash-next.service` on **`:8091`** (the port the retired SWA experiment used to hold), at **`-c 65536`** — the largest window its weights leave room for. The [ranked table](BENCHMARKING.md) had previously listed this model as 🔵 *researched-only* with a `⚠ >105 GB budget` warning against the **Q4_K_M** (119.6 GB) quant; the smaller UD-IQ4_XS is what made it fit at all. An earlier attempt had failed outright — the journal for the unit still carries `unknown model architecture: 'qwen4exp'` from **Sep 22 17:44**, before the `llama.cpp-vulkan-bin` update to **b11103** that added the arch.
+
+**Sep 22 — promoted on vibes, which is worth recording as such.** On qualitative use alone ("responsive and fast… the lowered context window didn't bite… kept us in the smart-zone") it was made pi's `defaultModel`/`defaultProvider`. **That is action item #1 — the falsification gate — run backwards:** the config change shipped *before* the cheap test that could have killed it. It happened to survive the test (below), but the ordering was luck, not process. The honest lesson is the same one the postmortem already draws: the gate is only a control if it runs *first*.
+
+**Also Sep 22–23 — SearXNG was down for an unrelated reason.** `web_search` had been failing because **`docker.service` was `disabled`/`inactive`**, so no containers were running at all; `systemctl enable --now docker.service` brought `searxng` and `open-webui` straight back on their own restart policies (no compose file or new unit needed). A detour investigating **DuckDuckGo's HTML endpoint** as a SearXNG replacement was rejected on evidence: it returns `200` with real results occasionally but `202` + an anomaly/CAPTCHA page under any sustained use — confirmed **independent of GET vs POST** and of request spacing (single, 12s-spaced, and burst patterns all blocked). The one hand-tested `curl` that worked was a fluke landing in a gap, not a method. SearXNG's single-working-leg `google cse` dependency therefore stands unchanged ([memory `searxng-web-search-config`](README.md)).
+
+### Sep 23 — the three-model roster benchmark
+
+All three models measured in one pass on three instruments — throughput, auto-scored intelligence probes, and the seven-machine agentic task — **one model resident at a time** (they don't co-fit), with `sd-server` stopped so nothing else held memory. Full tables, method and caveats: [BENCHMARKING.md — the three-model roster benchmark](BENCHMARKING.md). The outcome:
+
+| | quant | GGUF | probes | agentic wall | calls | errs | accuracy | tg | resident |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **qwen3.8-flash-next** | `UD-IQ4_XS` | 88.1 GiB | **32/32** | **1m08s** | **4** | **0** | **28/28** | 26.3 | ~90.5 GiB |
+| qwen3.6 | `UD-Q4_K_M` | 21.5 GiB | 31/32 | 1m21s | 15 | 2 | 28/28 | **60.0** | ~27.8 GiB |
+| qwen3.8 | `UD-Q4_K_M` | 16.2 GiB | 30/32 | 3m47s | 6 | 1 | 27/28 | 12.8 | ~31.4 GiB |
+
+**The verdict held: flash-next earns the default seat**, and the roster re-sorted into three non-overlapping jobs — flash-next *agentic*, qwen3.6 *throughput*, qwen3.8 *deep context in a small footprint*. Four things came out of it worth keeping:
+
+- **A 100% tie is a broken instrument, not a result.** Round 1 of the probes came back **16/16 for all three**. A second, harder round had to be built (aliasing semantics, a five-way constraint puzzle, 65k-token multi-hop retrieval + arithmetic, a 16-step state simulation, strict output format) before anything separated them — and it then did (32/31/30). Recorded as [operator lesson 9](BENCHMARKING.md).
+- **The separator was string manipulation, not reasoning.** All three solved every reasoning-shaped probe. The only reproducible failure was reversing the word "ALPHA": qwen3.8 got it wrong **twice, two different ways** (`APLHA`, `AHPAL`). Reported as what it is rather than inflated into an intelligence gap.
+- **"tokens/sec ≠ tasks/sec" reproduced in the mirror direction.** The original lesson came from Laguna-XS being the fastest generator and the worst agent. Here flash-next decodes **2.3× slower** than qwen3.6 and still wins the wall clock, on a quarter the tool calls and 4.2× fewer output tokens. qwen3.6 wins `eff tok/s` by 4.6× *and loses the task* — which is why that metric is not the one to rank on.
+- **The `calc` overshoot is MoE-only.** Measured against the one rule: dense qwen3.8 hits **90%** of its `212 ÷ active-bytes` ceiling; the two MoEs reach only **41–47%**. The ranked table's blanket "overshoots ~2×" footnote was corrected accordingly.
+
+### The cost of the default: no headroom
+
+flash-next is **~90.5 GiB resident — 62.5 GiB in GTT plus ~28 GiB host-side** (llama.cpp's auto-fit declines to place it all on-device). On unified memory that split is almost free — both halves are the same LPDDR5X at ~212 GB/s, which is why it still decodes at its predicted rate — but it leaves only **1–3 GB of 121 GB**. The live consequence was found at the start of the benchmark: with `sd-server` (~22 GB) also up, **28.5 GB of the model had been pushed into NVMe swap**. So the standing rule is now **one big thing at a time**: flash-next and the FLUX image server cannot both be hot, and only flash-next's unit is `enabled` at boot ([operator lesson 10](BENCHMARKING.md)).
+
+### The headroom problem solved — it was `--load-mode none` (same day)
+
+The "no headroom" conclusion above was **half wrong**, and a live `pi` session caught it: aborted tool calls and turns that appeared to stop dead. The session log plus the server journal told the real story — `llama-server` sat at **`VmSwap` 36.1 GiB with `VmRSS` 0.0**, `MemAvailable` **0.0 GiB**, decode down to **17.4 t/s**; the `/proc`-walking diagnostics the model was running blew `pi`'s bash timeout (*"Command aborted"*), and one turn generated **2,355 tokens over 135 s** while `ss` showed **no client connected** — `pi` had already given up. Nothing was wrong with the model.
+
+The cause was the unit's **`--load-mode none`**, which disables mmap and reads the weights into **anonymous** memory — the only kind the kernel must write to swap rather than simply drop. Switching to **`--load-mode mmap`** (drop-in, with `sd-server` hot throughout):
+
+| | `--load-mode none` | `--load-mode mmap` |
+|---|---:|---:|
+| MemAvailable | 0.0 GiB | **26.6 GiB** |
+| llama-server swap | 36.1 GiB | **0.0 GiB** |
+| decode under load | 17.4 t/s, falling | **23.5 t/s, stable** |
+
+The reclaimed headroom then paid for the model's **native `-c 262144`** window (up from a cramped 65536; GTT 69.5 GiB, ~27 GiB still free, prefill 322 t/s at 21k) — so `pi`'s `contextWindow` was raised to match, and the compaction-then-cold-reprefill stalls go away with it. **flash-next and the FLUX image server can both be hot after all.** Transferable form: [operator lesson 11](BENCHMARKING.md).
+
+**Four hypotheses died on the way — worth recording, because the falsification gate worked this time.** (1) *"`pi` isn't sending `reasoning_effort`, so the template defaults to `xhigh`"* — a logging proxy showed it sends `"medium"` on every request. (2) *"cap thinking with `--reasoning-budget 2048`"* and (3) *"disable reasoning-preserve"* — the operator pushed back asking whether those fought the model's own guidance, and they do: Qwen3.8-Flash-Next **deliberately** preserves reasoning traces across history (a reversal of older Qwen3) and specifies a **262,144-token** reasoning budget, warning that cutting reasoning *raises* latency through retries; the sanctioned lever is the soft `reasoning_effort`, already set correctly. (4) *"42 GiB of GTT is going unused — auto-fit will take it on a quiet box"* — it claimed 62.7 GiB idle vs 62.1 GiB loaded. Identical. Three of the four were the assistant's; the one that survived contact came from reading the unit file, not from theorising.
+
+*Still open:* all three units run `--temp 0.6`, but Qwen specifies **1.0** for thinking mode. Left alone deliberately — the probe suite scored **32/32 at 0.6**, so changing it on spec alone without an A/B is exactly the move [action item #1](#-action-items) exists to prevent.
+
+---
+
+## 🔀 Sep 25 — three units become one router; gemma and flash-next out, muse-glimmer and tiel-coder in; speculation closed; opencode mothballed
+
+*Supersedes the Sep 21–23 entry above. Canonical current table: the [README current-state box](README.md); measured tables: [BENCHMARKING.md](BENCHMARKING.md); the live files themselves: [`configs/`](configs/README.md).*
+
+**The consolidation.** The three per-model systemd units (`:8091` / `:8090` / `:8081`) were replaced by a single **`llama-router.service`** on **`:8100`** — one `llama-server` in router mode, `--models-preset models.ini --models-autoload --models-max 1 --jinja`. Each model is a section in `models.ini`, one flag for one flag against the old units, and the section name becomes the `--alias` a client asks for. `--models-max 1` **evicts before it loads**, which is what makes the arrangement safe: the roster totalled 149 GB of GGUF on a box with a **105.35 GiB** GTT cap, and never co-resided. *(By the end of the same day it was **78 GB** — see the flash-next retirement below — at which point the flag stopped being load-bearing and stayed only because one resident model is the predictable case.)* The practical win is that a model hop stopped being a `systemctl` dance — it is a `model` field in the request. It is still not free (eviction plus a cold KV), so the "pick before the session" rule survives intact.
+
+**Roster churn.** `gemma4-26b` was dropped from the router entirely; `muse-glimmer` came back after its 2026-08-30 drop; the **default seat moved from `qwen3.8-flash-next` to `qwen3.6`** at thinking `minimal`. That reversed the 2026-09-23 promotion — not because the benchmark was wrong (flash-next really was the better agent per turn) but because at 91 GB it evicts the entire box and re-prefills cold on every hop, which a 22 GB model does not. ⚠️ **The seat moved once more before the day was out**, to `tiel-coder` — and that time on a measured head-to-head rather than a footprint argument. See below.
+
+**The gemma degenerate loop — diagnosed, mitigated, never reproduced.** A `gemma4-26b` session stalled with zero output. The cause was concrete: one phrase repeated **621 times**, filling all 16,384 reasoning tokens. DRY sampling was applied as the mitigation — and then **21 clean reproduction attempts failed to trigger the fault again**, which means the fix is *unproven*, not *proven*. The model was retired rather than trusted, which is the honest resolution when you cannot re-run the failure. The weights were deleted the same day — 21 GB reclaimed, `~/Models` down to 147 GB across the four live models *(and to **78 GB** by the end of the day)*.
+
+**`n-predict` is not a cap.** Measured directly: a client asking `max_tokens: 8000` is honoured against a server started with `--n-predict 4096`. Server-side `n-predict` is a *default*, not a ceiling. The real bound belongs in the client (`maxTokens` in pi, `limit.output` in opencode).
+
+### Speculative decoding — three variants, all rejected
+
+The most expensive thread of the day, and worth recording in full because the prediction was confidently wrong.
+
+| variant | result |
+|---|---|
+| `draft-simple` (qwen3.6 as draft) | **3.9 t/s** against a 17–20 t/s baseline — **0.2×** |
+| `ngram-simple` | ~10% slower than baseline |
+| `draft-mtp` (unsloth's native MTP head) | **does not load on mainline llama.cpp** |
+
+The root cause for the first two is **MoE expert scatter**: verifying N draft tokens in a single pass touches up to N×10 distinct experts, which cancels precisely the bandwidth amortisation speculation exists to buy. On a bandwidth-bound MoE box, *the one rule has no speculation escape hatch.*
+
+The MTP attempt failed differently and more sharply. unsloth ship a **shared** MTP head that deliberately has no embedding table — it is meant to reuse the base model's — but mainline's draft loader loads `-md` as a standalone model and demands a full tensor set: `check_tensor_dims: tensor 'token_embd.weight' not found`, `llama_server: exiting due to model loading error`, instance exits 1, router answers **HTTP 500** to everything. Their README's caveat (*"Requires modified llama.cpp builds"*) was read beforehand and the risk was flagged beforehand; it landed anyway. ⚠️ **The blast radius is the lesson:** a bad `spec-draft-model` is not a tuning knob that degrades quality, it is a load-time hard failure that takes the model **offline**.
+
+Three mistakes on the way, all mine:
+- **`--model-draft` was set without `--spec-type`.** It defaults to `none`, so the draft model was a **silent no-op** — no warning, no counter, nothing. I misread the silence as the architecture rejecting the draft.
+- **The predicted gain was 1.5–2×.** Measured 0.2×. The prediction came from transferring another model's published MTP acceptance rates (70–85%) onto this one — and the model isn't even the one I thought it was: it is `qwen3.8-flash-next` (arch `qwen4exp`), not Qwen3-Next. The operator corrected me.
+- **flash-next's 7–20 t/s variance was attributed to expert paging.** Wrong. Filtering to turns with minimal new input showed a clean monotonic decline with KV depth.
+
+The verdict now lives in `models.ini` as a comment block, so the next person to reach for it reads the measurements first.
+
+### The NPU's job got smaller and much better defined
+
+Two pi sessions settled what FLM's models can and cannot do. Handed pi's full tool catalogue on a real task, **neither emitted a single tool call** — and they failed in mirror images. `llama3.2:1b` **confabulated**: it narrated running an invented CLI (`fastfetch -machine -news`, `fastfetch http://www.google.com/papers/ …`), then fabricated six citations, three different spellings of "omarchy", a non-existent subreddit, and the conclusion that the machine is a smart speaker — contradicting itself inside a single answer. `gemma4-it:e4b` **abdicated**: it correctly identified that it needed `fastfetch` first, then asked *"Which command should I run first?"*, the question it had just answered, with `bash` sitting in its catalogue. One fills the void with fiction, the other hands it back; neither does the work.
+
+So the `flm` provider was removed from pi entirely, and FLM kept exactly one bounded job: **opencode's session titles**, plus open-webui chat. *(Hours later opencode itself was mothballed, so the titles consumer went idle and open-webui chat is the live job that remains — the conclusion about bounded jobs stands, its best application is now vacant.)* Within that envelope it is genuinely good — `gemma4-it:e4b` scored **6/6 clean** against opencode's real title prompt (extracted from the binary) where `llama3.2:1b` scored 3/6, answering `"hey"` with an example copied verbatim from the prompt and leaking the whole `<examples>` block into another title. That last is the origin of the `<crITICAL>` / `<task>` titles seen earlier — not noise, the model echoing the prompt's own markup.
+
+**Two measured FLM properties worth keeping:**
+- **It never frees a swapped-out model.** 3.77 GiB serving gemma4 alone → **7.00 GiB** after `gemma4 → llama3.2:1b → gemma4`, all `RssAnon`, not reclaimable; only a service restart recovers it. With `small_model` pointed at a non-resident tag, *every session title* forces a swap and parks FLM at ~7 GiB permanently — double the stated 3.5 GB budget, to generate titles. Pointed at the resident tag it sits at **3.93 GiB**. This is why `small_model` is `flm/gemma4-it:e4b` and not something smaller.
+- **Its tokenizer is expensive on agent prose.** Same 14,193-character system prompt: llama3.2 **4,948** tokens, gemma4 **7,882** — 59% more for identical bytes. And `cacheRead: 0` on every FLM request: it hot-swaps per request, so every turn is a cold prefill.
+
+Installed FLM models went from seven to one (**8,850 MiB reclaimed**, 17.5 GB → 8.7 GB). ⚠️ FLM's `/v1/models` still advertises the entire **36-entry catalog** regardless of what is installed, and requesting an uninstalled tag **silently downloads it** — the real gate is each client's own allow-list.
+
+### Housekeeping: omp gone, and configs under git instead of under `.bak`
+
+**`omp` (oh-my-pi) was uninstalled** with no traces left (363 MB; sessions archived first).
+
+And the config-versioning habit was ended. Fourteen files like `models.ini.bak-swafull-105448`, `opencode.json.bak-20260925-110717` and `settings.json.bak-20260925-122528` had accumulated *next to the live configs* — undated in any meaningful sense, unordered, and carrying no reason for any change. They were deleted and replaced by [`configs/`](configs/README.md): the six live files tracked in git, with `configs/sync.sh` to pull, `--check` for drift, `--restore` to push back. Git carries what a `.bak` never could — *why*. ⚠️ `pi` writes its last-used model and thinking level back into `settings.json`, so that one drifts on its own; `--check` will say so.
+
+### Operator lessons from the day itself
+
+- **Self-matching `pgrep`/`pkill` hit ~9 times** (exit 144), including four deadlocked wait-loops and one that killed my own shell mid-command. Bracketing the pattern (`[m]ultiturn.py`) is **not sufficient** when the unbracketed name also appears elsewhere on the same command line — a `nohup foo.py & until ! pgrep -f '[f]oo.py'` loop matches *itself*. Kill and wait by **PID**.
+- **Benchmarking against the operator's live session busts their cache.** With `--parallel 1` there is one slot; test traffic evicts the working KV. Twice the operator had to point out that prefill had slowed to a crawl because of my probes. Read-only observation first, and never benchmark a slot someone is using.
+- **A 31 MB / 1.5M-line tool result is a harness bug, not a model bug.** An opencode loop was first diagnosed as "reasoning bleeding into tool arguments." Wrong causally — the oversized tool output blew the context and the confabulation followed *downstream*. Bound tool output before blaming the model.
+
+### `qwen3.8-flash-next` retired — and the reason it won on 09-23 was never the reason it was kept
+
+The day's biggest reversal. flash-next had taken the default seat on 2026-09-23 on a genuinely good benchmark (32/32 probes, 4 tool calls, 0 errors), lost it to `qwen3.6` that morning on footprint grounds, and by evening was **deleted**.
+
+The root cause was found first. Its **26.8 GiB `per_layer_token_embd.weight` (`iq4_nl`) has no Vulkan kernel** and is forced into a CPU buffer regardless of quant or total size — `-ot ...=Vulkan0` aborts with a core dump, and it is *not* a memory-budget problem (auto-fit logs "no changes needed" with 42 GiB of GTT headroom free). A placement A/B settled on `load-mode none` + `ctx-size 65536`: **GTT 60.7 GiB, RSS 27.3 GiB, `VmSwap` 0.00, 3–18 major faults, 26.5 t/s** — up from the 17–21 t/s it had been delivering.
+
+Then the finding that ended it: **its clean-box speed on 2026-09-23 (26.3 t/s) already equalled its "fixed" speed (26.5).** The slowness was never the memory problem. Even a hypothetical upstream Vulkan kernel would leave 87.3 GiB of weights against a 105.35 GiB cap. The operator's word for it — *"fragile"* — was the accurate one, and my own framing ("parts of it are read from NVMe every time") was **over-diagnosed**: a clean measurement showed IDLE 0 faults and GENERATE 18 faults / 17 MiB at 25.8 t/s. It is pressure-dependent fragility, not a permanent round-trip. Removed from every config, then **weights deleted: +90 GB**.
+
+Counting the day: flash-next 90 GB + `gemma4-26b-q5` 21 GB + 6 FLM models 8.85 GB + omp/`.bak` ~0.4 GB ≈ **120 GB reclaimed**, `~/Models` at **78 GB**, disk at **925 GB free**.
+
+### `tiel-coder` arrives, wins the agentic seat, and takes the default
+
+`peculiar-ragdoll/Tiel-Coder-35B-A3B` is an agentic-coding finetune of `ornith-ai/Ornith-1.5-35B-A3B` — the model that went **15/15 on this box's 2026-08-28 reliability gate** and was dropped only for redundancy against qwen3.6. Same MoE 35B-A3B class, same ~22 GB, so the head-to-head holds nearly every variable constant.
+
+| model | tg | pp | R1 | R2 | probe tok | agentic wall | calls | errs | accuracy | resident |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **tiel-coder** | 57.9 | 790 | 15/16 | 13/16 | **646** | **01m13s** | **6** | **0** | 28/28 | **24.4 GiB** |
+| **qwen3.6** | 60.0 | 900 | 16/16 | 14/16 | 2186 | 01m37s | 17 | 2 | 28/28 | 27.8 GiB |
+
+The incumbent was **re-run the same day** rather than read off the shelf, and it reproduced its stored figures (R1 16/16 exactly; 17 calls vs 15 stored, 2 hard failures both times) — which is what makes the comparison legitimate. Tiel takes the agentic axis, qwen3.6 keeps the probes 30/32 to 28/32, and the single number behind both columns is **mean output per hard probe: 646 vs 2,186 — 3.4×**. qwen3.6 failed `H6_strict_format` on **both** runs (empty output after 2,074 and 796 tokens) where Tiel failed once; format adherence and well-formed tool calls look like the same faculty.
+
+It then reproduced in the field on the identical LAN-discovery prompt: **tiel 122 s / 5 tool calls · qwen3.6 269 s / 18 · gemma4-26b 311 s / 14**, Tiel batching all eight hosts into one `ssh` loop, with **every** hardware claim grounded in the raw tool output across 10 hosts. `defaultModel` moved to **`tiel-coder`**.
+
+⚠️ **I nearly wrote the opposite result.** Tiel first scored 24/28 and the draft said it had fabricated the local machine's data. It had not — it gathered *and* reported correctly. `score_report()` graded the first line containing the hostname, which on a well-formed report is the prose preamble. Fixed in `bench/agentic.py`; re-scored 28/28; the stored 09-23 results were re-scored with the fixed checker and did not move. **Check the instrument before you publish the verdict** — [BENCHMARKING lesson 15](BENCHMARKING.md).
+
+### opencode mothballed — and two portable KV-cache findings on the way out
+
+`opencode` had earned a second-harness seat on 2026-09-23. It was **put away on 2026-09-25**, returning the box to **pi alone, as originally planned**. Nothing was uninstalled: still mise-managed at 1.18.32, config still tracked, NPU `small_model` wiring still in place but idle. The reason is not a defect verdict — the box has one driver's worth of agentic work and two harnesses meant two config surfaces, two skill mechanisms and two sets of cache behaviour to reason about.
+
+The investigation that preceded it produced the day's most portable results. A model *appeared* to be re-prefilling far more than its peers, so a **logging reverse proxy** was put between the harness and `:8100` to capture every `/v1/chat/completions` body. The first hypothesis — mine, stated confidently — was that the harness replayed the previous assistant turn differently. **A single byte-diff refuted it:** assistant turns replay identically, `reasoning_content` included. Two real mechanisms turned up instead, neither model-related:
+
+- **(a) Plan mode migrates a `<system-reminder>` between messages.** The harness attaches a ~1,570-char reminder to the *current* user message, then strips it from that message next turn. A message in the **middle** of the conversation mutates, so everything after it re-prefills. Controlled A/B, same server process, same three turns, only the agent changed: **plan mode lost 445 then 5,376 tokens at the turn boundaries; build mode lost 1 and 1 — 100.0% retention.** Cost in the live session: **39,586 tokens ≈ 12% of model time**.
+- **(b) A skill tree scanned from two roots, with the winner flipping per process.** `~/.claude/skills/{caveman,diagnose-crash,omarchy,ponytail,tmux}` are **symlinks into `~/.agents/skills/`**, so each skill is discovered twice and one resolved path is written into the system prompt — 10/7 in one run, 9/8 in the next. `.claude` and `.agents` are **both exactly 7 characters**, so the prompt stayed **21,209 chars** in both while its bytes differed at index 9,636. Result: `cache_read = 0`, whole conversation re-prefilled — two wipes of **62,426 and 108,698 tokens** in one session.
+
+This also retroactively answers a question raised earlier in the week (do skill injections also invalidate the warm KV cache?) — with a yes and a mechanism. ⚠️ **Not fixed, deliberately:** the duplicate symlinks exist for another tool's benefit, and removing them was not mine to decide. Recorded as a known cost.
+
+**Housekeeping:** the four proxy test sessions were deleted from opencode's SQLite DB (FK cascade verified — zero orphaned messages or parts), the capture proxy and headless server killed by PID, and `configs/opencode/opencode.json` restored to its pre-test provider list.
+
+### The deep-context ceiling — watched live, same evening
+
+`tiel-coder` had just taken the default seat on a benchmark run at ~20k context. A live pi session that evening (19:14–20:18, thinking **medium**, 16 user turns) showed what the gate cannot: **50 consecutive tool calls, zero errors, KV 8,677 → 75,608 with no prefix breaks** — and then, at **128k–146k**, a thirteen-minute collapse on a trivial task.
+
+Asked to read tmux on the MacBook, it dropped the `ssh macbook` wrapper **eight times**, running a macOS path on the Linux box and reading `No such file or directory` as proof the remote binary was gone. The error named the host every time — GNU `timeout` doesn't exist on macOS — and was never read. Worse: at 20:01:49 it had a *fully successful* SSH result in hand (the binary, `-r-xr-xr-x … 1000784 bytes`, **and** `0: 5 windows (created Fri Sep 4 17:55:30 2026)`), then talked itself out of it and reported at 20:04:07 that *"there's no tmux binary on the macbook"*, inventing that the operator was mid-`brew uninstall`. Its "evidence" was three artifacts of the same unexamined cause — `/opt/homebrew/bin` missing from the non-interactive SSH `PATH` — including a `brew list … || echo "tmux NOT in brew list (uninstalled)"` fallback string it wrote itself and then read back as fact.
+
+**The fault was mechanical, not epistemic.** After the operator corrected it, it re-proved the binary ran (`tmux 3.7c`, over SSH) and dropped the wrapper **again nine seconds later**. Every failure had one shape — assign a remote path to a local variable, then invoke it — and every call that put the command *inside* `ssh '…'` worked. It self-recovered one call later by moving the assignment inside the quotes, then ran seven clean calls and delivered an accurate, fully grounded report of five tmux windows. It also **asked before running `brew reinstall`** rather than doing it, which is the only reason none of this touched the MacBook.
+
+⚠️ **Three things this changes.** (1) The agentic gate runs at ~20k and **structurally cannot see this** — a deep-context variant is needed. (2) **`isError` undercounts**: the model wrapped calls in its own `for i in $(seq 1 200)` loops, hiding five failures inside one result pi logged as success. (3) The day's real signature is **unsupported warrants** — across three unrelated tasks its *data* was near-flawless (ten hosts, four PR numbers, branch names, zero fabricated URLs) while its *justifications* were invented at a steady rate: "Sandy Bridge", "a DHCP node", "load >1 means swapping", "`brew list` shows uninstalled", "`capture-pane -P` returns empty" — none observed, each attached to a conclusion that was usually right. A benchmark that scores facts against ground truth gives that **28/28**. Lessons 17–18: [BENCHMARKING.md](BENCHMARKING.md).
+
+⚠️ **Two analyst errors on the way, both the same shape as the scorer bug.** A "fabricated memory" accusation (the 5-window listing) was **wrong** — the listing was real, found by reading a search hit truncated at 300 characters. And a "more thinking → correct call" correlation reported as suggestive collapsed three data points later. *Read the full match, not the preview; n=12 is not a finding.*

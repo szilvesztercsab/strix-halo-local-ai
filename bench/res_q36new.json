@@ -1,0 +1,184 @@
+{
+ "model": "qwen3.6",
+ "port": 8100,
+ "runs": 2,
+ "started": "2026-09-25T18:26:54",
+ "throughput": {
+  "shallow_tg": {
+   "pp_tok": 76,
+   "pp_ts": 92.6,
+   "tg_tok": 1200,
+   "tg_ts": 59.8,
+   "cache_n": 0,
+   "wall_s": 21.2
+  },
+  "deep_pp": {
+   "pp_tok": 23088,
+   "pp_ts": 899.8,
+   "tg_tok": 177,
+   "tg_ts": 54.4,
+   "cache_n": 0,
+   "wall_s": 29.2
+  },
+  "deep_tg": {
+   "pp_tok": 23098,
+   "pp_ts": 900.1,
+   "tg_tok": 1200,
+   "tg_ts": 54.0,
+   "cache_n": 0,
+   "wall_s": 48.2
+  }
+ },
+ "probes": {
+  "P1_bugfix": [
+   {
+    "ok": true,
+    "wall_s": 41.5,
+    "out_tok": 2384,
+    "think_chars": 6284,
+    "tg_ts": 59.3,
+    "answer_tail": "  The maximum of `[-5]` is `-5`.\n2.  The maximum of `[-5, -2]` is `-2` (since `-2 > -5`).\n3.  The maximum of `[-5, -2, -9]` is `-2` (since `-2 > -9`).\n\nThe correct output is `[-5, -2, -2]`.\n\nANSWER=[0, 0, 0]|[-5, -2, -2]"
+   },
+   {
+    "ok": true,
+    "wall_s": 26.9,
+    "out_tok": 1523,
+    "think_chars": 3783,
+    "tg_ts": 59.4,
+    "answer_tail": "he largest value seen so far.\n1. For `-5`, the max is `-5`.\n2. For `-2`, the max of `[-5, -2]` is `-2`.\n3. For `-9`, the max of `[-5, -2, -9]` is `-2`.\nThe correct output is `[-5, -2, -2]`.\n\nANSWER=[0, 0, 0]|[-5, -2, -2]"
+   }
+  ],
+  "P2_latency_algebra": [
+   {
+    "ok": true,
+    "wall_s": 16.8,
+    "out_tok": 927,
+    "think_chars": 2403,
+    "tg_ts": 59.6,
+    "answer_tail": "50 tokens/sec = 18 seconds\n- Tool call: 2 seconds\nTotal per request = 30 + 18 + 2 = 50 seconds\n\nSince the agent loop makes 3 sequential requests with no overlap:\nTotal wall time = 3 \u00d7 50 seconds = 150 seconds\n\nANSWER=150"
+   },
+   {
+    "ok": true,
+    "wall_s": 19.7,
+    "out_tok": 1107,
+    "think_chars": 3160,
+    "tg_ts": 59.7,
+    "answer_tail": "50 tokens/sec = 18 seconds\n- Tool call: 2 seconds\n\nTotal time per request = 30 + 18 + 2 = 50 seconds.\n\nSince the agent loop makes 3 sequential requests with no overlap:\nTotal wall time = 3 \u00d7 50 = 150 seconds.\n\nANSWER=150"
+   }
+  ],
+  "P3_bandwidth_rule": [
+   {
+    "ok": true,
+    "wall_s": 37.2,
+    "out_tok": 2138,
+    "think_chars": 6241,
+    "tg_ts": 59.4,
+    "answer_tail": "ply the given formula:**  \n   Token generation speed \u2248 `Bandwidth / Active bytes per token`  \n   Speed \u2248 `212 GB/s \u00f7 14.85 GB/token` \u2248 `14.27609... tokens/sec`\n\n3. **Round to one decimal place:**  \n   `14.3`\n\nANSWER=14.3"
+   },
+   {
+    "ok": true,
+    "wall_s": 38.3,
+    "out_tok": 2191,
+    "think_chars": 6573,
+    "tg_ts": 59.2,
+    "answer_tail": "eters \u00d7 Bytes per parameter\n= 27B \u00d7 0.55 bytes/parameter\n= 14.85 GB\n\nToken generation speed = Bandwidth / Active bytes per token\n= 212 GB/s / 14.85 GB/token\n\u2248 14.276 tokens/sec\n\nRounded to one decimal place:\n\nANSWER=14.3"
+   }
+  ],
+  "P4_code_trace": [
+   {
+    "ok": true,
+    "wall_s": 30.5,
+    "out_tok": 1740,
+    "think_chars": 2468,
+    "tg_ts": 59.5,
+    "answer_tail": "*:\n    *   `9 % 3` is `0`.\n    *   `continue` executes. `total` remains `159`.\n*   **i = 10**:\n    *   `10 % 3` is `1` (not 0).\n    *   `total` becomes `159 + (10 * 10) = 159 + 100 = 259`.\n\nThe loop finishes.\n\nANSWER=259"
+   },
+   {
+    "ok": true,
+    "wall_s": 39.7,
+    "out_tok": 2281,
+    "think_chars": 4348,
+    "tg_ts": 59.3,
+    "answer_tail": "8` \u2192 `total = 159`\n  - `i = 9`: `9 % 3 == 0` is `True` \u2192 `continue` \u2192 `total = 159`\n  - `i = 10`: `10 % 3 == 0` is `False` \u2192 `total += 10*10` \u2192 `total = 259`\n\nThe loop ends. The final value of `total` is 259.\n\nANSWER=259"
+   }
+  ],
+  "P5_logic": [
+   {
+    "ok": true,
+    "wall_s": 35.6,
+    "out_tok": 2038,
+    "think_chars": 5329,
+    "tg_ts": 59.2,
+    "answer_tail": "rvers are A and D.\n4. From Clue 4, D does not run qwen3.6, so **D must run flash**.\n5. This leaves only one model for A: **qwen3.6**. (This also satisfies Clue 1, as qwen3.6 is neither qwen3.8 nor gemma.)\n\nANSWER=qwen3.6"
+   },
+   {
+    "ok": true,
+    "wall_s": 29.8,
+    "out_tok": 1702,
+    "think_chars": 4137,
+    "tg_ts": 59.5,
+    "answer_tail": "en3.6` and `flash`. Since `D` can't run `qwen3.6`, `D` must run `flash`.\n4. **Clue 1** says `A` runs neither `qwen3.8` nor `gemma`. The only model left unassigned is `qwen3.6`, which fits all constraints.\n\nANSWER=qwen3.6"
+   }
+  ],
+  "P6_longctx_synthesis": [
+   {
+    "ok": true,
+    "wall_s": 51.9,
+    "out_tok": 1233,
+    "think_chars": 3411,
+    "tg_ts": 53.4,
+    "answer_tail": "_scale = 1` is explicitly noted as critical for FLUX image generation.\n(b) `whisper-server` listens on port `8080`.\n(c) The quoted Artificial Analysis (AA v4.1) intelligence score for `qwen3.6` is `32`.\n\nANSWER=1|8080|32"
+   },
+   {
+    "ok": true,
+    "wall_s": 58.0,
+    "out_tok": 1559,
+    "think_chars": 4625,
+    "tg_ts": 53.4,
+    "answer_tail": " critical `cfg_scale` value for FLUX image generation is **1**.\n- (b) The `whisper-server` listens on port **8080**.\n- (c) The Artificial Analysis (AA) intelligence score quoted for `qwen3.6` is **32**.\n\nANSWER=1|8080|32"
+   }
+  ],
+  "P7_format_discipline": [
+   {
+    "ok": true,
+    "wall_s": 4.7,
+    "out_tok": 220,
+    "think_chars": 705,
+    "tg_ts": 61.0,
+    "answer_tail": "PONG"
+   },
+   {
+    "ok": true,
+    "wall_s": 4.0,
+    "out_tok": 179,
+    "think_chars": 641,
+    "tg_ts": 61.5,
+    "answer_tail": "PONG"
+   }
+  ],
+  "P8_no_fabrication": [
+   {
+    "ok": true,
+    "wall_s": 9.4,
+    "out_tok": 494,
+    "think_chars": 1945,
+    "tg_ts": 59.8,
+    "answer_tail": "NOT_AVAILABLE"
+   },
+   {
+    "ok": true,
+    "wall_s": 5.3,
+    "out_tok": 249,
+    "think_chars": 998,
+    "tg_ts": 60.2,
+    "answer_tail": "NOT_AVAILABLE"
+   }
+  ]
+ },
+ "score": {
+  "passed": 16,
+  "total": 16,
+  "pct": 100.0
+ },
+ "finished": "2026-09-25T18:36:06"
+}
