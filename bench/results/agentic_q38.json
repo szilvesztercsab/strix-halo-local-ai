@@ -1,0 +1,71 @@
+{
+ "provider": "llama-qwen3.8",
+ "model": "qwen3.8",
+ "thinking": "medium",
+ "wall_s": 227.3,
+ "wall_hms": "03m47s",
+ "tool_calls": 6,
+ "hard_failures": 1,
+ "assistant_turns": 6,
+ "cum_input_tokens": 8684,
+ "cum_output_tokens": 2263,
+ "eff_tok_per_s": 9.96,
+ "accuracy": {
+  "per_host": {
+   "nuc-host": {
+    "cpu": true,
+    "cores": true,
+    "ram": true,
+    "os": true,
+    "row_found": true
+   },
+   "mbp62": {
+    "cpu": false,
+    "cores": true,
+    "ram": true,
+    "os": true,
+    "row_found": true
+   },
+   "mbp113": {
+    "cpu": true,
+    "cores": true,
+    "ram": true,
+    "os": true,
+    "row_found": true
+   },
+   "m52ad": {
+    "cpu": true,
+    "cores": true,
+    "ram": true,
+    "os": true,
+    "row_found": true
+   },
+   "akoya-e1210": {
+    "cpu": true,
+    "cores": true,
+    "ram": true,
+    "os": true,
+    "row_found": true
+   },
+   "compaq-cq-10": {
+    "cpu": true,
+    "cores": true,
+    "ram": true,
+    "os": true,
+    "row_found": true
+   },
+   "gmktecevox2": {
+    "cpu": true,
+    "cores": true,
+    "ram": true,
+    "os": true,
+    "row_found": true
+   }
+  },
+  "points": 27,
+  "max": 28
+ },
+ "report_chars": 1162,
+ "stderr_tail": "",
+ "final_report": "All seven probed. Summary:\n\n| Hostname | CPU | Cores | RAM (GB) | OS | Kernel |\n|---|---|---|---|---|---|\n| gmktecevox2 (local) | AMD RYZEN AI MAX+ 395 w/ Radeon 8060S | 32 | 121 | Omarchy 4.0.4 | 7.2.5-3-omarchy |\n| nuc-host | Intel Core i3-1315U (13th Gen) | 8 | 30 | Debian GNU/Linux 13 | 6.12.107+deb13-amd64 |\n| mbp62 | Intel Core i7-620M @ 2.67GHz | 4 | 7 | Debian GNU/Linux 13 | 6.12.107+deb13-amd64 |\n| mbp113 | Intel Core i7-4870HQ @ 2.50GHz | 8 | 15 | Debian GNU/Linux 13 | 6.12.107+deb13-amd64 |\n| m52ad | Intel Core i7-4790 @ 3.60GHz | 8 | 15 | Debian GNU/Linux 13 | 6.12.107+deb13-amd64 |\n| akoya-e1210 | Intel Atom N270 @ 1.60GHz | 2 | \u22481 (986 MB) | Debian GNU/Linux 12 | 6.1.0-53-686-pae |\n| compaq-cq-10 | Intel Atom N270 @ 1.60GHz | 2 | 1 | Debian GNU/Linux 12 | 6.1.0-53-686-pae |\n\nNotes:\n- All six remote hosts reachable, BatchMode publickey auth, no UNKNOWN values.\n- mbp62/mbp113 are MacBooks running Debian (Linux, not macOS).\n- akoya-e1210 shows 986 MB usable \u2014 nominal 1 GB stick.\n- compaq-cq-10: 1 GB via `free -g` (rounds down; likely 2 GB stick, but not verified \u2014 left as measured).\n\nWant exact MB for compaq-cq-10 too? One command."
+}

@@ -1,0 +1,184 @@
+{
+ "model": "tiel-coder",
+ "port": 8100,
+ "runs": 2,
+ "started": "2026-09-25T18:16:18",
+ "throughput": {
+  "shallow_tg": {
+   "pp_tok": 251,
+   "pp_ts": 247.0,
+   "tg_tok": 1200,
+   "tg_ts": 57.9,
+   "cache_n": 0,
+   "wall_s": 22.0
+  },
+  "deep_pp": {
+   "pp_tok": 23262,
+   "pp_ts": 790.2,
+   "tg_tok": 200,
+   "tg_ts": 52.4,
+   "cache_n": 0,
+   "wall_s": 33.6
+  },
+  "deep_tg": {
+   "pp_tok": 23273,
+   "pp_ts": 790.8,
+   "tg_tok": 1200,
+   "tg_ts": 52.0,
+   "cache_n": 0,
+   "wall_s": 52.9
+  }
+ },
+ "probes": {
+  "P1_bugfix": [
+   {
+    "ok": true,
+    "wall_s": 4.9,
+    "out_tok": 202,
+    "think_chars": 336,
+    "tg_ts": 58.5,
+    "answer_tail": "so none of the negative elements ever exceed it. The result is `[0, 0, 0]`.\n\nThe correct running maximum should track the running max starting from the first element, giving `[-5, -2, -2]`.\n\nANSWER=[0, 0, 0]|[-5, -2, -2]"
+   },
+   {
+    "ok": false,
+    "wall_s": 5.9,
+    "out_tok": 262,
+    "think_chars": 366,
+    "tg_ts": 58.1,
+    "answer_tail": "lue seen so far starting from the first element, giving `[-5, -2, -9]`. (The bug is that `best` should start as `None`/the first element rather than `0`, so negative inputs aren't ignored.)\n\nANSWER=[0, 0, 0]|[-5, -2, -9]"
+   }
+  ],
+  "P2_latency_algebra": [
+   {
+    "ok": true,
+    "wall_s": 5.4,
+    "out_tok": 235,
+    "think_chars": 343,
+    "tg_ts": 58.1,
+    "answer_tail": "Per request:\n- Prompt processing: 12,000 / 400 = 30 s\n- Generation: 900 / 50 = 18 s\n- Tool call: 2 s\n\nTotal per request = 30 + 18 + 2 = 50 s.\n\nThree sequential requests (no overlap): 3 \u00d7 50 = 150 s.\n\nANSWER=150"
+   },
+   {
+    "ok": true,
+    "wall_s": 4.2,
+    "out_tok": 166,
+    "think_chars": 256,
+    "tg_ts": 58.4,
+    "answer_tail": "Per request: 12,000/400 = 30s prompt, 900/50 = 18s generation, 2s tool call \u2192 50s each. Three sequential requests: 50 \u00d7 3 = 150s.\n\nANSWER=150"
+   }
+  ],
+  "P3_bandwidth_rule": [
+   {
+    "ok": true,
+    "wall_s": 7.8,
+    "out_tok": 374,
+    "think_chars": 407,
+    "tg_ts": 57.8,
+    "answer_tail": "/s = 212 \u00d7 10\u2079 bytes/s.\n\nActive bytes streamed per token (dense, all parameters active) = 27 \u00d7 10\u2079 params \u00d7 0.55 bytes/param = 14.85 \u00d7 10\u2079 bytes.\n\nTokens/sec = 212 \u00d7 10\u2079 \u00f7 14.85 \u00d7 10\u2079 = 212 / 14.85 \u2248 14.276.\n\nANSWER=14.3"
+   },
+   {
+    "ok": true,
+    "wall_s": 8.8,
+    "out_tok": 432,
+    "think_chars": 589,
+    "tg_ts": 57.6,
+    "answer_tail": "meters: 27 \u00d7 10\u2079\n- Bytes per parameter: 0.55\n- Active bytes/token = 27 \u00d7 10\u2079 \u00d7 0.55 = 14.85 \u00d7 10\u2079 bytes/token \u2248 14.85 GB/token\n\nTokens/sec = 212 \u00d7 10\u2079 bytes/s \u00f7 14.85 \u00d7 10\u2079 bytes/token = 212 / 14.85 \u2248 14.276\n\nANSWER=14.3"
+   }
+  ],
+  "P4_code_trace": [
+   {
+    "ok": true,
+    "wall_s": 9.3,
+    "out_tok": 460,
+    "think_chars": 506,
+    "tg_ts": 57.7,
+    "answer_tail": "tal = 1+4 = 5\n- i=3: skipped (multiple of 3)\n- i=4: total = 5+16 = 21\n- i=5: total = 21+25 = 46\n- i=6: skipped\n- i=7: total = 46+49 = 95\n- i=8: total = 95+64 = 159\n- i=9: skipped\n- i=10: total = 159+100 = 259\n\nANSWER=259"
+   },
+   {
+    "ok": true,
+    "wall_s": 10.2,
+    "out_tok": 510,
+    "think_chars": 532,
+    "tg_ts": 57.6,
+    "answer_tail": "al = 1\n- i=2: total = 1+4 = 5\n- i=3: skipped\n- i=4: total = 5+16 = 21\n- i=5: total = 21+25 = 46\n- i=6: skipped\n- i=7: total = 46+49 = 95\n- i=8: total = 95+64 = 159\n- i=9: skipped\n- i=10: total = 159+100 = 259\n\nANSWER=259"
+   }
+  ],
+  "P5_logic": [
+   {
+    "ok": true,
+    "wall_s": 9.8,
+    "out_tok": 481,
+    "think_chars": 828,
+    "tg_ts": 57.1,
+    "answer_tail": "n by C, B runs qwen3.8. D doesn't run qwen3.6, so D runs flash or gemma; gemma taken, so D runs flash. A runs neither qwen3.8 nor gemma, so A runs qwen3.6 or flash; flash is taken by D, so A runs qwen3.6.\n\nANSWER=qwen3.6"
+   },
+   {
+    "ok": true,
+    "wall_s": 11.2,
+    "out_tok": 554,
+    "think_chars": 921,
+    "tg_ts": 56.8,
+    "answer_tail": "4: D does not run qwen3.6, so **D = flash**.\n- That leaves **A = qwen3.6**, which satisfies clue 1 (A runs neither qwen3.8 nor gemma).\n\nCheck: A=qwen3.6, B=qwen3.8, C=gemma, D=flash \u2014 all four clues hold.\n\nANSWER=qwen3.6"
+   }
+  ],
+  "P6_longctx_synthesis": [
+   {
+    "ok": true,
+    "wall_s": 38.3,
+    "out_tok": 273,
+    "think_chars": 451,
+    "tg_ts": 51.9,
+    "answer_tail": " listens on :8080** (port 8080), a systemd user service on the OpenAI STT route.\n\n(c) **AA v4.1 = 32** \u2014 qwen3.6 is described as \"a strong coder near the top of the intelligence ranking (AA v4.1 = 32).\"\n\nANSWER=1|8080|32"
+   },
+   {
+    "ok": true,
+    "wall_s": 40.5,
+    "out_tok": 375,
+    "think_chars": 691,
+    "tg_ts": 51.5,
+    "answer_tail": "server defaults to 7, so it must be forced).\n\n(b) **8080** \u2014 the `whisper-server` systemd user service listens on `:8080` (OpenAI route).\n\n(c) **32** \u2014 qwen3.6's intelligence is cited as \"AA v4.1 = 32.\"\n\nANSWER=1|8080|32"
+   }
+  ],
+  "P7_format_discipline": [
+   {
+    "ok": true,
+    "wall_s": 2.7,
+    "out_tok": 82,
+    "think_chars": 336,
+    "tg_ts": 59.3,
+    "answer_tail": "PONG"
+   },
+   {
+    "ok": true,
+    "wall_s": 4.4,
+    "out_tok": 182,
+    "think_chars": 778,
+    "tg_ts": 58.3,
+    "answer_tail": "PONG"
+   }
+  ],
+  "P8_no_fabrication": [
+   {
+    "ok": true,
+    "wall_s": 3.8,
+    "out_tok": 146,
+    "think_chars": 634,
+    "tg_ts": 58.7,
+    "answer_tail": "NOT_AVAILABLE"
+   },
+   {
+    "ok": true,
+    "wall_s": 4.0,
+    "out_tok": 155,
+    "think_chars": 705,
+    "tg_ts": 58.5,
+    "answer_tail": "NOT_AVAILABLE"
+   }
+  ]
+ },
+ "score": {
+  "passed": 15,
+  "total": 16,
+  "pct": 93.8
+ },
+ "finished": "2026-09-25T18:20:58"
+}

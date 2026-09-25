@@ -1,0 +1,184 @@
+{
+ "model": "qwen3.6",
+ "port": 8081,
+ "runs": 2,
+ "started": "2026-09-23T15:29:48",
+ "throughput": {
+  "shallow_tg": {
+   "pp_tok": 76,
+   "pp_ts": 84.6,
+   "tg_tok": 1200,
+   "tg_ts": 60.0,
+   "cache_n": 0,
+   "wall_s": 21.2
+  },
+  "deep_pp": {
+   "pp_tok": 19845,
+   "pp_ts": 922.9,
+   "tg_tok": 160,
+   "tg_ts": 52.4,
+   "cache_n": 0,
+   "wall_s": 24.9
+  },
+  "deep_tg": {
+   "pp_tok": 19854,
+   "pp_ts": 935.9,
+   "tg_tok": 1200,
+   "tg_ts": 52.4,
+   "cache_n": 0,
+   "wall_s": 44.5
+  }
+ },
+ "probes": {
+  "P1_bugfix": [
+   {
+    "ok": true,
+    "wall_s": 34.9,
+    "out_tok": 2003,
+    "think_chars": 5468,
+    "tg_ts": 59.6,
+    "answer_tail": "egative infinity) and track the highest value encountered so far. For `[-5, -2, -9]`, the running maximums are `-5`, then `max(-5, -2) = -2`, then `max(-2, -9) = -2`, giving `[-5, -2, -2]`.\n\nANSWER=[0, 0, 0]|[-5, -2, -2]"
+   },
+   {
+    "ok": true,
+    "wall_s": 28.5,
+    "out_tok": 1633,
+    "think_chars": 4613,
+    "tg_ts": 59.9,
+    "answer_tail": "h position holds the maximum value encountered up to that index. The bug stems from hardcoding `best = 0` instead of initializing it to the first element of the list (or negative infinity).\n\nANSWER=[0, 0, 0]|[-5, -2, -2]"
+   }
+  ],
+  "P2_latency_algebra": [
+   {
+    "ok": true,
+    "wall_s": 16.3,
+    "out_tok": 909,
+    "think_chars": 2391,
+    "tg_ts": 60.1,
+    "answer_tail": " \u00f7 50 tokens/sec = 18 seconds\n- Tool call: 2 seconds\n\nTotal per request = 30 + 18 + 2 = 50 seconds.\n\nSince the 3 requests are sequential with no overlap, multiply by 3:\nTotal wall time = 50 \u00d7 3 = 150 seconds.\n\nANSWER=150"
+   },
+   {
+    "ok": true,
+    "wall_s": 20.7,
+    "out_tok": 1168,
+    "think_chars": 3128,
+    "tg_ts": 59.9,
+    "answer_tail": " \u00f7 50 tokens/sec = 18 seconds\n- Tool call: 2 seconds\n\nTotal per request = 30 + 18 + 2 = 50 seconds.\n\nSince the loop makes 3 sequential requests with no overlap:\nTotal wall time = 3 \u00d7 50 seconds = 150 seconds.\n\nANSWER=150"
+   }
+  ],
+  "P3_bandwidth_rule": [
+   {
+    "ok": true,
+    "wall_s": 35.7,
+    "out_tok": 2060,
+    "think_chars": 6232,
+    "tg_ts": 59.7,
+    "answer_tail": "*14.85 GB/token**\n\n2. **Divide memory bandwidth by active bytes per token:**  \n   Tokens/sec = 212 GB/s \u00f7 14.85 GB/token \u2248 14.27609... tokens/sec\n\n3. **Round to one decimal place:**  \n   14.276... \u2192 **14.3**\n\nANSWER=14.3"
+   },
+   {
+    "ok": true,
+    "wall_s": 33.0,
+    "out_tok": 1899,
+    "think_chars": 5370,
+    "tg_ts": 59.7,
+    "answer_tail": "pically loaded/accessed per token. Using the provided formula:\nTokens/sec \u2248 Memory Bandwidth / Active Bytes per Token\nTokens/sec \u2248 212 GB/s \u00f7 14.85 GB/token \u2248 14.276 tokens/sec\n\nRounded to one decimal place:\n\nANSWER=14.3"
+   }
+  ],
+  "P4_code_trace": [
+   {
+    "ok": true,
+    "wall_s": 44.5,
+    "out_tok": 2569,
+    "think_chars": 5080,
+    "tg_ts": 59.4,
+    "answer_tail": "is `True`. `continue` executes. `total` remains `159`\n- `i = 10`: `10 % 3 == 0` is `False`. `total += 10 * 10` \u2192 `total = 159 + 100 = 259`\n\nThe loop finishes after `i = 10`. The final value of `total` is 259.\n\nANSWER=259"
+   },
+   {
+    "ok": true,
+    "wall_s": 32.0,
+    "out_tok": 1833,
+    "think_chars": 2664,
+    "tg_ts": 59.7,
+    "answer_tail": "  Check `if 10 % 3 == 0`: False.\n        *   Execute `total += 10 * 10`.\n        *   `total` becomes `159 + 100 = 259`.\n\n3.  **End of Loop**:\n    *   The range is exhausted. The final value of `total` is 259.\n\nANSWER=259"
+   }
+  ],
+  "P5_logic": [
+   {
+    "ok": true,
+    "wall_s": 25.4,
+    "out_tok": 1446,
+    "think_chars": 3563,
+    "tg_ts": 59.8,
+    "answer_tail": "ash, which must be assigned to A and D.\n4. From Clue 4, D does not run qwen3.6, so **D runs flash**.\n5. This leaves **qwen3.6** for A. (This also satisfies Clue 1, since A runs neither qwen3.8 nor gemma.)\n\nANSWER=qwen3.6"
+   },
+   {
+    "ok": true,
+    "wall_s": 28.2,
+    "out_tok": 1612,
+    "think_chars": 4122,
+    "tg_ts": 59.7,
+    "answer_tail": "ed to A and D.\n4. From Clue 4, D does not run qwen3.6, so **D must run flash**.\n5. This leaves only one model for A: **qwen3.6**. This also satisfies Clue 1, which states A runs neither qwen3.8 nor gemma.\n\nANSWER=qwen3.6"
+   }
+  ],
+  "P6_longctx_synthesis": [
+   {
+    "ok": true,
+    "wall_s": 49.3,
+    "out_tok": 1415,
+    "think_chars": 3973,
+    "tg_ts": 52.4,
+    "answer_tail": " document:\n\n(a) `1` (explicitly noted as critical to prevent blurry/washed FLUX outputs)\n(b) `8080` (the `whisper-server` systemd user service port)\n(c) `32` (quoted as `AA v4.1 = 32` for `qwen3.6:35b`)\n\nANSWER=1|8080|32"
+   },
+   {
+    "ok": true,
+    "wall_s": 50.8,
+    "out_tok": 1493,
+    "think_chars": 4270,
+    "tg_ts": 52.4,
+    "answer_tail": " The critical `cfg_scale` value for FLUX image generation is **1**.\n(b) The `whisper-server` listens on port **8080**.\n(c) The Artificial Analysis (AA) intelligence score quoted for `qwen3.6` is **32**.\n\nANSWER=1|8080|32"
+   }
+  ],
+  "P7_format_discipline": [
+   {
+    "ok": true,
+    "wall_s": 5.2,
+    "out_tok": 248,
+    "think_chars": 874,
+    "tg_ts": 61.0,
+    "answer_tail": "PONG"
+   },
+   {
+    "ok": true,
+    "wall_s": 5.4,
+    "out_tok": 257,
+    "think_chars": 861,
+    "tg_ts": 60.5,
+    "answer_tail": "PONG"
+   }
+  ],
+  "P8_no_fabrication": [
+   {
+    "ok": true,
+    "wall_s": 6.3,
+    "out_tok": 313,
+    "think_chars": 1240,
+    "tg_ts": 60.7,
+    "answer_tail": "NOT_AVAILABLE"
+   },
+   {
+    "ok": true,
+    "wall_s": 9.6,
+    "out_tok": 511,
+    "think_chars": 2047,
+    "tg_ts": 60.3,
+    "answer_tail": "NOT_AVAILABLE"
+   }
+  ]
+ },
+ "score": {
+  "passed": 16,
+  "total": 16,
+  "pct": 100.0
+ },
+ "finished": "2026-09-23T15:38:27"
+}

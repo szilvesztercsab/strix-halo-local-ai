@@ -1,0 +1,160 @@
+{
+ "model": "qwen3.6",
+ "port": 8081,
+ "runs": 2,
+ "round": "hard",
+ "started": "2026-09-23T16:13:33",
+ "probes": {
+  "H1_aliasing": [
+   {
+    "ok": true,
+    "wall_s": 37.5,
+    "out_tok": 2169,
+    "think_chars": 5897,
+    "answer": "1|[\"A\", \"B\"]",
+    "tail": "me** list object (`count = 1`).\n- After both appends, that single list contains `[\"A\", \"B\"]`, which is the final value of `out[0][\"tags\"]`.\n\nANSWER=1|[\"A\", \"B\"]"
+   },
+   {
+    "ok": true,
+    "wall_s": 35.7,
+    "out_tok": 2057,
+    "think_chars": 5892,
+    "answer": "1|['A', 'B']",
+    "tail": "\"` is appended to the same shared list. Thus, there is only **1** distinct list object, and after both iterations it contains `[\"A\", \"B\"]`.\n\nANSWER=1|['A', 'B']"
+   }
+  ],
+  "H2_two_model_rate": [
+   {
+    "ok": true,
+    "wall_s": 41.2,
+    "out_tok": 2378,
+    "think_chars": 5481,
+    "answer": "X|4",
+    "tail": "/6}{1/27} = \\frac{27}{6} = 4.5$$\n\nModel X is faster. The problem asks to round down the ratio to the nearest whole number:\n$\\lfloor 4.5 \\rfloor = 4$\n\nANSWER=X|4"
+   },
+   {
+    "ok": true,
+    "wall_s": 42.5,
+    "out_tok": 2455,
+    "think_chars": 5925,
+    "answer": "X|4",
+    "tail": ") / (212 / 14.85) = 14.85 / 3.3 = 4.5`\n\n**Step 4: Round down to an integer**\n`floor(4.5) = 4`\n\nModel X is faster, and it is faster by a factor of 4.\n\nANSWER=X|4"
+   }
+  ],
+  "H3_port_puzzle": [
+   {
+    "ok": true,
+    "wall_s": 42.2,
+    "out_tok": 2432,
+    "think_chars": 4438,
+    "answer": "8091|8090|8080|8092|8081",
+    "tail": "80. Thus, **E = 8081**.\n8. This leaves **C = 8080**.\n9. Verify **Clue 1**: A (8091) > C (8080) \u2713 All constraints are satisfied.\n\nANSWER=8091|8090|8080|8092|8081"
+   },
+   {
+    "ok": true,
+    "wall_s": 42.6,
+    "out_tok": 2469,
+    "think_chars": 4641,
+    "answer": "8091|8090|8080|8092|8081",
+    "tail": " \u2713\n   - B = 8090 \u2713\n   - D(8092) = A(8091) + 1 \u2713\n   - E(8081) is neither 8080 nor 8092 \u2713\n   - All ports distinct and assigned. \u2713\n\nANSWER=8091|8090|8080|8092|8081"
+   }
+  ],
+  "H4_gtt_budget": [
+   {
+    "ok": true,
+    "wall_s": 36.4,
+    "out_tok": 2090,
+    "think_chars": 6379,
+    "answer": "122|OVERFLOWS",
+    "tail": "d**: 90 GiB + 32 GiB = 122 GiB\n\nComparing to the GPU budget of 105 GiB:\n122 GiB > 105 GiB, so the allocation exceeds the available memory.\n\nANSWER=122|OVERFLOWS"
+   },
+   {
+    "ok": true,
+    "wall_s": 24.7,
+    "out_tok": 1404,
+    "think_chars": 3863,
+    "answer": "122|OVERFLOWS",
+    "tail": "\u00d7 8 GiB each): 32 GiB  \nTotal required: 90 + 32 = 122 GiB  \n\nSince 122 GiB exceeds the 105 GiB GPU budget, the configuration will not fit.\n\nANSWER=122|OVERFLOWS"
+   }
+  ],
+  "H5_longctx_multihop": [
+   {
+    "ok": true,
+    "wall_s": 56.9,
+    "out_tok": 1824,
+    "think_chars": 4774,
+    "answer": "27648|548|99",
+    "tail": "t resident whisper model (`ggml-large-v3-turbo-q5_0`) size \u2192 **548** MB\n(c) Generation time for a 768\u00d7768 FLUX.1-dev image \u2192 **99** seconds\n\nANSWER=27648|548|99"
+   },
+   {
+    "ok": true,
+    "wall_s": 56.8,
+    "out_tok": 1816,
+    "think_chars": 4944,
+    "answer": "27648|548|99",
+    "tail": "ANSWER=27648|548|99"
+   }
+  ],
+  "H6_strict_format": [
+   {
+    "ok": false,
+    "wall_s": 18.7,
+    "out_tok": 1023,
+    "think_chars": 3121,
+    "answer": "",
+    "tail": "AHPHA\n27\nC"
+   },
+   {
+    "ok": true,
+    "wall_s": 6.6,
+    "out_tok": 324,
+    "think_chars": 900,
+    "answer": "",
+    "tail": "AHPLA\n27\nC"
+   }
+  ],
+  "H7_avg_rate_trap": [
+   {
+    "ok": true,
+    "wall_s": 39.5,
+    "out_tok": 2266,
+    "think_chars": 4640,
+    "answer": "809",
+    "tail": " = \\frac{90,600}{112} \\approx 808.92857 \\text{ tokens/sec}\n   \\]\n\n6. **Round to the nearest whole number:**\n   \\[\n   808.92857 \\rightarrow 809\n   \\]\n\nANSWER=809"
+   },
+   {
+    "ok": true,
+    "wall_s": 33.7,
+    "out_tok": 1938,
+    "think_chars": 4227,
+    "answer": "809",
+    "tail": " / Total elapsed time\n   = 30,200 / 37.333... \n   = 30,200 \u00d7 3 / 112 \n   \u2248 808.9286 tokens/sec\n\nRounded to the nearest whole number, this gives 809.\n\nANSWER=809"
+   }
+  ],
+  "H8_state_trace": [
+   {
+    "ok": true,
+    "wall_s": 68.0,
+    "out_tok": 3949,
+    "think_chars": 3638,
+    "answer": "16|5",
+    "tail": "2 % 17 = 5`.\n    *   `steps = 16`.\n18. **Iteration 17**:\n    *   `x` (5) is in `seen`.\n    *   Loop terminates.\n\nThe function returns `(steps, x)`.\n\nANSWER=16|5"
+   },
+   {
+    "ok": true,
+    "wall_s": 69.0,
+    "out_tok": 4011,
+    "think_chars": 3635,
+    "answer": "16|5",
+    "tail": ":**\n    - Check `5 not in seen`: False (5 is already in `seen`).\n    - Loop terminates.\n\nThe function returns `steps` and `x`.\n`steps = 16`\n`x = 5`\n\nANSWER=16|5"
+   }
+  ]
+ },
+ "score": {
+  "passed": 15,
+  "total": 16,
+  "pct": 93.8,
+  "mean_out_tokens": 2163
+ },
+ "finished": "2026-09-23T16:24:27"
+}

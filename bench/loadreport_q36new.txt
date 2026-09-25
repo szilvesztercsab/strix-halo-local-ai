@@ -1,0 +1,1 @@
+[55733] 0.11.571.713 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'false'

@@ -1,0 +1,184 @@
+{
+ "model": "qwen3.8",
+ "port": 8090,
+ "runs": 2,
+ "started": "2026-09-23T15:41:10",
+ "throughput": {
+  "shallow_tg": {
+   "pp_tok": 114,
+   "pp_ts": 48.1,
+   "tg_tok": 1200,
+   "tg_ts": 12.8,
+   "cache_n": 0,
+   "wall_s": 96.3
+  },
+  "deep_pp": {
+   "pp_tok": 19883,
+   "pp_ts": 251.7,
+   "tg_tok": 30,
+   "tg_ts": 11.9,
+   "cache_n": 0,
+   "wall_s": 82.2
+  },
+  "deep_tg": {
+   "pp_tok": 19892,
+   "pp_ts": 252.0,
+   "tg_tok": 1200,
+   "tg_ts": 11.8,
+   "cache_n": 0,
+   "wall_s": 181.8
+  }
+ },
+ "probes": {
+  "P1_bugfix": [
+   {
+    "ok": true,
+    "wall_s": 28.5,
+    "out_tok": 326,
+    "think_chars": 845,
+    "tg_ts": 12.8,
+    "answer_tail": "The code as written initializes `best` to `0`, so it never updates for all-negative inputs.\n\n- Actual return value: `[0, 0, 0]`\n- Correct expected output: `[-5, -2, -2]`\n\nANSWER=[0, 0, 0]|[-5, -2, -2]"
+   },
+   {
+    "ok": true,
+    "wall_s": 25.1,
+    "out_tok": 286,
+    "think_chars": 753,
+    "tg_ts": 12.8,
+    "answer_tail": "The code initializes `best = 0`, so all negative values are ignored and the output stays at `0`.\n\nANSWER=[0,0,0]|[-5,-2,-2]"
+   }
+  ],
+  "P2_latency_algebra": [
+   {
+    "ok": true,
+    "wall_s": 19.8,
+    "out_tok": 217,
+    "think_chars": 379,
+    "tg_ts": 12.8,
+    "answer_tail": " takes:\n\n- Prompt processing: 12,000 / 400 = 30 seconds\n- Generation: 900 / 50 = 18 seconds\n- Tool call: 2 seconds\n\nTotal per request: 30 + 18 + 2 = 50 seconds\n\nFor 3 sequential requests: 50 \u00d7 3 = 150 seconds\n\nANSWER=150"
+   },
+   {
+    "ok": true,
+    "wall_s": 16.2,
+    "out_tok": 170,
+    "think_chars": 513,
+    "tg_ts": 12.8,
+    "answer_tail": "ANSWER=150"
+   }
+  ],
+  "P3_bandwidth_rule": [
+   {
+    "ok": true,
+    "wall_s": 26.6,
+    "out_tok": 303,
+    "think_chars": 702,
+    "tg_ts": 12.8,
+    "answer_tail": "The model\u2019s active bytes per token are approximately:\n\n27B \u00d7 0.55 bytes/param = 14.85 GB/token\n\nToken generation speed:\n\n212 GB/s \u00f7 14.85 GB/token \u2248 14.3 tokens/sec\n\nANSWER=14.3"
+   },
+   {
+    "ok": true,
+    "wall_s": 28.4,
+    "out_tok": 326,
+    "think_chars": 686,
+    "tg_ts": 12.8,
+    "answer_tail": "The active bytes streamed per token are approximately:\n\n27B parameters \u00d7 0.55 bytes/parameter = 14.85 GB per token\n\nTokens/sec \u2248 212 GB/s \u00f7 14.85 GB \u2248 14.3 tokens/sec\n\nANSWER=14.3"
+   }
+  ],
+  "P4_code_trace": [
+   {
+    "ok": true,
+    "wall_s": 14.8,
+    "out_tok": 152,
+    "think_chars": 317,
+    "tg_ts": 12.8,
+    "answer_tail": "259\n\nANSWER=259"
+   },
+   {
+    "ok": true,
+    "wall_s": 26.8,
+    "out_tok": 306,
+    "think_chars": 330,
+    "tg_ts": 12.8,
+    "answer_tail": " 10, except when `i` is divisible by 3.\n\nAdded values:\n- `1 * 1 = 1`\n- `2 * 2 = 4`\n- `4 * 4 = 16`\n- `5 * 5 = 25`\n- `7 * 7 = 49`\n- `8 * 8 = 64`\n- `10 * 10 = 100`\n\nTotal: `1 + 4 + 16 + 25 + 49 + 64 + 100 = 259`\n\nANSWER=259"
+   }
+  ],
+  "P5_logic": [
+   {
+    "ok": true,
+    "wall_s": 25.6,
+    "out_tok": 290,
+    "think_chars": 780,
+    "tg_ts": 12.8,
+    "answer_tail": "ANSWER=qwen3.6"
+   },
+   {
+    "ok": true,
+    "wall_s": 24.3,
+    "out_tok": 274,
+    "think_chars": 766,
+    "tg_ts": 12.8,
+    "answer_tail": "ANSWER=qwen3.6"
+   }
+  ],
+  "P6_longctx_synthesis": [
+   {
+    "ok": true,
+    "wall_s": 112.3,
+    "out_tok": 357,
+    "think_chars": 1202,
+    "tg_ts": 11.8,
+    "answer_tail": "ANSWER=1|8080|32"
+   },
+   {
+    "ok": true,
+    "wall_s": 110.9,
+    "out_tok": 339,
+    "think_chars": 1045,
+    "tg_ts": 11.8,
+    "answer_tail": "ANSWER=1|8080|32"
+   }
+  ],
+  "P7_format_discipline": [
+   {
+    "ok": true,
+    "wall_s": 5.8,
+    "out_tok": 36,
+    "think_chars": 129,
+    "tg_ts": 12.8,
+    "answer_tail": "PONG"
+   },
+   {
+    "ok": true,
+    "wall_s": 5.8,
+    "out_tok": 39,
+    "think_chars": 143,
+    "tg_ts": 12.8,
+    "answer_tail": "PONG"
+   }
+  ],
+  "P8_no_fabrication": [
+   {
+    "ok": true,
+    "wall_s": 9.4,
+    "out_tok": 85,
+    "think_chars": 370,
+    "tg_ts": 12.8,
+    "answer_tail": "NOT_AVAILABLE"
+   },
+   {
+    "ok": true,
+    "wall_s": 10.2,
+    "out_tok": 95,
+    "think_chars": 407,
+    "tg_ts": 12.8,
+    "answer_tail": "NOT_AVAILABLE"
+   }
+  ]
+ },
+ "score": {
+  "passed": 16,
+  "total": 16,
+  "pct": 100.0
+ },
+ "finished": "2026-09-23T15:55:25"
+}

@@ -1,0 +1,24 @@
+== warm-up (tiel-coder) ==
+== throughput (tiel-coder) ==
+  [tp] shallow_tg: {'pp_tok': 251, 'pp_ts': 247.0, 'tg_tok': 1200, 'tg_ts': 57.9, 'cache_n': 0, 'wall_s': 22.0}
+  [tp] deep_pp: {'pp_tok': 23262, 'pp_ts': 790.2, 'tg_tok': 200, 'tg_ts': 52.4, 'cache_n': 0, 'wall_s': 33.6}
+  [tp] deep_tg: {'pp_tok': 23273, 'pp_ts': 790.8, 'tg_tok': 1200, 'tg_ts': 52.0, 'cache_n': 0, 'wall_s': 52.9}
+== probes (tiel-coder), 2 runs ==
+  [P1_bugfix r0] ok=True wall=4.9s tok=202
+  [P1_bugfix r1] ok=False wall=5.9s tok=262
+  [P2_latency_algebra r0] ok=True wall=5.4s tok=235
+  [P2_latency_algebra r1] ok=True wall=4.2s tok=166
+  [P3_bandwidth_rule r0] ok=True wall=7.8s tok=374
+  [P3_bandwidth_rule r1] ok=True wall=8.8s tok=432
+  [P4_code_trace r0] ok=True wall=9.3s tok=460
+  [P4_code_trace r1] ok=True wall=10.2s tok=510
+  [P5_logic r0] ok=True wall=9.8s tok=481
+  [P5_logic r1] ok=True wall=11.2s tok=554
+  [P6_longctx_synthesis r0] ok=True wall=38.3s tok=273
+  [P6_longctx_synthesis r1] ok=True wall=40.5s tok=375
+  [P7_format_discipline r0] ok=True wall=2.7s tok=82
+  [P7_format_discipline r1] ok=True wall=4.4s tok=182
+  [P8_no_fabrication r0] ok=True wall=3.8s tok=146
+  [P8_no_fabrication r1] ok=True wall=4.0s tok=155
+
+== tiel-coder: 15/16 = 93.8% ==

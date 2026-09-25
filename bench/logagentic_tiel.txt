@@ -1,0 +1,15 @@
+{
+ "provider": "llama-router",
+ "model": "tiel-coder",
+ "thinking": "minimal",
+ "wall_s": 73.8,
+ "wall_hms": "01m13s",
+ "tool_calls": 6,
+ "hard_failures": 0,
+ "assistant_turns": 6,
+ "cum_input_tokens": 11051,
+ "cum_output_tokens": 2714,
+ "eff_tok_per_s": 36.75,
+ "report_chars": 1059
+}
+accuracy: 24/28

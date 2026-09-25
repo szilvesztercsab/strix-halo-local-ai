@@ -1,0 +1,24 @@
+== warm-up (qwen3.6) ==
+== throughput (qwen3.6) ==
+  [tp] shallow_tg: {'pp_tok': 76, 'pp_ts': 92.6, 'tg_tok': 1200, 'tg_ts': 59.8, 'cache_n': 0, 'wall_s': 21.2}
+  [tp] deep_pp: {'pp_tok': 23088, 'pp_ts': 899.8, 'tg_tok': 177, 'tg_ts': 54.4, 'cache_n': 0, 'wall_s': 29.2}
+  [tp] deep_tg: {'pp_tok': 23098, 'pp_ts': 900.1, 'tg_tok': 1200, 'tg_ts': 54.0, 'cache_n': 0, 'wall_s': 48.2}
+== probes (qwen3.6), 2 runs ==
+  [P1_bugfix r0] ok=True wall=41.5s tok=2384
+  [P1_bugfix r1] ok=True wall=26.9s tok=1523
+  [P2_latency_algebra r0] ok=True wall=16.8s tok=927
+  [P2_latency_algebra r1] ok=True wall=19.7s tok=1107
+  [P3_bandwidth_rule r0] ok=True wall=37.2s tok=2138
+  [P3_bandwidth_rule r1] ok=True wall=38.3s tok=2191
+  [P4_code_trace r0] ok=True wall=30.5s tok=1740
+  [P4_code_trace r1] ok=True wall=39.7s tok=2281
+  [P5_logic r0] ok=True wall=35.6s tok=2038
+  [P5_logic r1] ok=True wall=29.8s tok=1702
+  [P6_longctx_synthesis r0] ok=True wall=51.9s tok=1233
+  [P6_longctx_synthesis r1] ok=True wall=58.0s tok=1559
+  [P7_format_discipline r0] ok=True wall=4.7s tok=220
+  [P7_format_discipline r1] ok=True wall=4.0s tok=179
+  [P8_no_fabrication r0] ok=True wall=9.4s tok=494
+  [P8_no_fabrication r1] ok=True wall=5.3s tok=249
+
+== qwen3.6: 16/16 = 100.0% ==
