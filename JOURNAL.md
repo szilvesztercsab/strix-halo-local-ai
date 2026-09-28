@@ -365,6 +365,40 @@ whose rules are semantic has to be read, not just parsed** — automation can on
 half of the spec that is syntax, and the half it cannot score is the half that decides
 whether a small model is usable.
 
+**Then the swap turned up two things the docs had wrong.** A live pi session on the new
+model showed the assistant writing its reasoning out as visible prose, prefixed with a bare
+`thought` and terminated by a stray `<channel|>`. Gemma4's reasoning channel uses an
+**asymmetric delimiter pair** — `<|channel>thought\n` open, `\n<channel|>` close — and
+neither is a tokenizer token; they are plain text the chat template emits. Probed directly
+against `:52625`, **FLM parses them correctly with `stream:false` and unreliably with
+`stream:true`**: four non-streaming configurations came back clean, and the streaming path
+reproduced the session byte-for-byte, with `reasoning_content` **empty** on the hop after a
+tool result. The splitter handles at most the *first* thought channel per completion, so it
+only bites when a model reasons, calls a tool, then reasons again. `e4b` is affected too and
+worse, so this predates the swap; the 6-case title gate re-run over the streaming path leaked
+**0/6**, so the NPU's actual jobs are untouched.
+
+That session also settles a claim this repo had asserted twice: `gemma4-it:e2b`, handed pi's
+full tool catalogue, **emitted a well-formed `read` tool call**, consumed the result and
+reported all nine `~/.ssh/config` hosts correctly. *"Neither NPU model emitted a single tool
+call"* does not reproduce — and given the leak, some of what read as **abdication** on
+2026-09-25 was plausibly reasoning rendered as prose, which looks exactly like a model
+narrating a plan instead of acting.
+
+**And the per-turn token counts were not what they looked like.** pi showed `input: 8360 →
+54 → 606` across three turns. That is not dropped history: a strictly *longer* second prompt
+reported **18** tokens against the first's **2722**, while a *changed* system prompt of the
+same length reported the full **2719**. **FLM does ordinary prefix caching and reports only
+the uncached delta**, leaving `prompt_tokens_details` null so nothing populates `cacheRead`.
+README §4's *"every FLM turn is a cold prefill … because it hot-swaps per request"* was wrong
+on both halves, and pi's cumulative input for an flm session is badly under-counted.
+
+**One operational trap, found the hard way.** Setting `ui.default_models` did not put the new
+model in OpenWebUI's picker. OpenWebUI keeps a **per-model `is_active` flag in the `model`
+table**, and only the old tag had it; the default is not the gate. The fallback tag is now
+held at `is_active=0` deliberately, so a stray selection cannot trigger a hot-swap that never
+frees.
+
 Two side notes. `flm serve` cannot share the NPU with `flm.service`: a second process gets
 `DRM_IOCTL_AMDXDNA_CREATE_HWCTX IOCTL failed (err=-22)` — the first three-quarters of a
 bake-off run silently produced `'choices'` errors for exactly this reason before the
