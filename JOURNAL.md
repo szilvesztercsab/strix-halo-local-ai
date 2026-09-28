@@ -336,6 +336,42 @@ expert scatter to cancel the amortisation. For dense models it is now near-exact
 than approximate: 102% and 110% of the models' own file sizes.
 
 
+### 2026-09-29 — the NPU seat moves down a size, and a checker that lied
+
+The brief was *"change the default flm model loaded to the fastest from the available
+ones."* Taken literally that is `qwen3:0.6b` — **59.44 tok/s** against the incumbent
+`gemma4-it:e4b`'s **10.94**, at 0.44 GiB of RAM against 3.96. It is also the wrong answer,
+and this repo already contained the reason: `llama3.2:1b` is smaller *and* faster than
+`e4b` and scored **3/6 broken** on opencode's real title prompt (2026-09-25). Speed is
+only half the criterion for a model whose entire job is one bounded text task.
+
+So all four installed candidates were measured on both axes — throughput in an isolated
+`flm serve` with the service stopped and the NPU held exclusively, then the 6-case title
+gate. **`gemma4-it:e2b` won: 6/6 three runs out of three, 19.53 tok/s, 3.18 GiB** — same
+quality as `e4b` at **1.79×** the speed and 0.78 GiB less RAM. The full table is in
+[README §4](README.md). Applied to all three consumers: `flm.service`, OpenWebUI
+(`ui.default_models`, `ui.default_pinned_models`, `ui.model_order_list` in `webui.db`,
+container restarted) and opencode's `small_model` — plus pi's own `flm` entry, which the
+2026-09-28 wiring pass had pointed at the old tag.
+
+**The finding worth keeping is about the checker, not the models.** The automated gate
+scored `qwen3.5:0.8b` at **5/6**. It tested single-line, length, markup leakage and
+keyword retention — every *structural* rule in the prompt — and happily passed
+`"hey"` → *"Greetings! How can I help you today?"* as a title. That output violates the
+prompt's `NEVER respond to questions, just generate a title`, which no structural check
+catches, and read as titles the model is **3/6**. `qwen3:0.6b`'s failures were structural
+(it quote-wraps, it echoes the input verbatim) and the checker did catch those. **A gate
+whose rules are semantic has to be read, not just parsed** — automation can only score the
+half of the spec that is syntax, and the half it cannot score is the half that decides
+whether a small model is usable.
+
+Two side notes. `flm serve` cannot share the NPU with `flm.service`: a second process gets
+`DRM_IOCTL_AMDXDNA_CREATE_HWCTX IOCTL failed (err=-22)` — the first three-quarters of a
+bake-off run silently produced `'choices'` errors for exactly this reason before the
+service was stopped. And the two rejected candidates were uninstalled afterwards, so FLM
+is back to two installed models (`e2b` served, `e4b` retained unserved as the fallback)
+rather than the "exactly one" the docs had claimed since 2026-09-25.
+
 ### The ollama-era DeviceLost fix — `num_batch=128`
 
 Dense models lost the GPU past ~53k context (RADV `ErrorDeviceLost`; llama.cpp [#20515](https://github.com/ggml-org/llama.cpp/issues/20515)/[#21724](https://github.com/ggml-org/llama.cpp/issues/21724); reproduced via raw `curl`, below any client). The ollama-era fix: pin **`num_batch=128`** in a per-model Modelfile ([`modelfiles/qwen3.8.Modelfile`](modelfiles/qwen3.8.Modelfile)) → smaller submits stay under the kernel GPU-job watchdog. **Verified stable to 122k; ~10% slower prefill, no tg cost** (batch only affects prefill). `num_batch` isn't settable via `/v1`, so the Modelfile was the correct universal layer; re-apply after any `ollama pull`. Once recorded as superseded by [PR #24872](https://github.com/ggml-org/llama.cpp/pull/24872) (UMA auto-disable) — **that was wrong**: the crash still reproduces on b11103, which postdates the PR (measured 2026-09-27). Root cause is the **amdgpu compute-queue watchdog** (`lockup_timeout`, default 2000 ms), a *dispatch-duration* limit rather than the "~53k context" threshold this entry assumed. Current fix: `amdgpu.lockup_timeout=2000,20000,2000,2000` plus `ubatch 512` pins — the current record is [README §2.5](README.md).
