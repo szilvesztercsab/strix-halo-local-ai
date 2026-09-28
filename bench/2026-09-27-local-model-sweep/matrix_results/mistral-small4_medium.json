@@ -1,0 +1,68 @@
+{
+ "model": "mistral-small4",
+ "thinking": "medium",
+ "wall_s": 14.7,
+ "tool_calls": 0,
+ "hard_failures": 0,
+ "assistant_turns": 4,
+ "cum_input": 0,
+ "cum_output": 0,
+ "thinking_chars": 0,
+ "eff_tok_per_s": 0.0,
+ "points": 0,
+ "max": 28,
+ "report_chars": 0,
+ "stderr_tail": "",
+ "per_host": {
+  "nuc-host": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  },
+  "mbp62": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  },
+  "mbp113": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  },
+  "m52ad": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  },
+  "akoya-e1210": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  },
+  "compaq-cq-10": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  },
+  "gmktecevox2": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  }
+ },
+ "final_report": ""
+}

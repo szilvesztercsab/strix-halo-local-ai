@@ -1,0 +1,20 @@
+{"model": "laguna-xs", "target_ctx": 1000, "prompt_n": 1440, "prefill_tok_s": 782.7, "gen_n": 128, "gen_tok_s": 73.59, "prefill_ms": 1839.7, "gen_ms": 1725.7, "draft_n": null, "draft_acc": null}
+{"model": "laguna-xs", "target_ctx": 8000, "prompt_n": 11554, "prefill_tok_s": 844.6, "gen_n": 128, "gen_tok_s": 62.51, "prefill_ms": 13679.3, "gen_ms": 2031.7, "draft_n": null, "draft_acc": null}
+{"model": "laguna-xs", "target_ctx": 32000, "prompt_n": 46212, "prefill_tok_s": 271.5, "gen_n": 128, "gen_tok_s": 44.32, "prefill_ms": 170187.8, "gen_ms": 2865.5, "draft_n": null, "draft_acc": null}
+{"model": "laguna-xs", "target_ctx": 120000, "error": "timed out"}
+{"model": "laguna-xs", "target_ctx": 120000, "partial": true, "prompt_n": 133120, "prefill_tok_s": 76.14, "prefill_ms": 1748250.0, "note": "client gave up at 1800s; server had reached 133120 tokens (77%) at 76.14 tok/s", "source": "llama-router journal"}
+{"model": "laguna-xs-q8", "target_ctx": 1000, "prompt_n": 1440, "prefill_tok_s": 755.7, "gen_n": 128, "gen_tok_s": 59.73, "prefill_ms": 1905.6, "gen_ms": 2126.2, "draft_n": null, "draft_acc": null}
+{"model": "laguna-xs-q8", "target_ctx": 8000, "prompt_n": 11554, "prefill_tok_s": 815.0, "gen_n": 128, "gen_tok_s": 53.23, "prefill_ms": 14176.8, "gen_ms": 2385.9, "draft_n": null, "draft_acc": null}
+{"model": "laguna-xs-q8", "target_ctx": 32000, "prompt_n": 46212, "prefill_tok_s": 273.2, "gen_n": 128, "gen_tok_s": 39.39, "prefill_ms": 169123.1, "gen_ms": 3224.4, "draft_n": null, "draft_acc": null}
+{"model": "laguna-xs-q8", "target_ctx": 120000, "error": "timed out"}
+{"model": "gpt-oss", "target_ctx": 1000, "prompt_n": 1383, "prefill_tok_s": 1400.7, "gen_n": 128, "gen_tok_s": 73.39, "prefill_ms": 987.3, "gen_ms": 1730.5, "draft_n": null, "draft_acc": null}
+{"model": "laguna-xs-q8", "target_ctx": 120000, "partial": true, "prompt_n": 133120, "prefill_tok_s": 75.98, "prefill_ms": 1752010.0, "note": "client gave up at 1800s; server had reached 133120 tokens (77%) at 75.98 tok/s. Q4 twin reached the SAME 133120 at 76.14 -- prefill quant-independence holds to 0.2% at extreme depth.", "source": "llama-router journal, task 427"}
+{"model": "gpt-oss", "target_ctx": 8000, "prompt_n": 11108, "prefill_tok_s": 1295.5, "gen_n": 128, "gen_tok_s": 66.45, "prefill_ms": 8574.1, "gen_ms": 1911.2, "draft_n": null, "draft_acc": null}
+{"model": "gpt-oss", "target_ctx": 32000, "prompt_n": 44433, "prefill_tok_s": 710.4, "gen_n": 128, "gen_tok_s": 52.9, "prefill_ms": 62546.8, "gen_ms": 2400.9, "draft_n": null, "draft_acc": null}
+{"model": "gpt-oss", "target_ctx": 80000, "prompt_n": 111108, "prefill_tok_s": 244.2, "gen_n": 128, "gen_tok_s": 37.65, "prefill_ms": 455002.8, "gen_ms": 3373.2, "draft_n": null, "draft_acc": null}
+{"model": "gpt-oss-eagle", "target_ctx": 1000, "prompt_n": 1383, "prefill_tok_s": 1088.8, "gen_n": 128, "gen_tok_s": 83.49, "prefill_ms": 1270.2, "gen_ms": 1521.1, "draft_n": 156, "draft_acc": 87}
+{"model": "gpt-oss-eagle", "target_ctx": 32000, "prompt_n": 44433, "prefill_tok_s": 621.6, "gen_n": 128, "gen_tok_s": 18.77, "prefill_ms": 71482.5, "gen_ms": 6766.0, "draft_n": 478, "draft_acc": 5}
+{"model": "mistral-small4", "target_ctx": 1000, "prompt_n": 1386, "prefill_tok_s": 410.2, "gen_n": 128, "gen_tok_s": 39.66, "prefill_ms": 3379.1, "gen_ms": 3202.5, "draft_n": null, "draft_acc": null}
+{"model": "mistral-small4", "target_ctx": 8000, "prompt_n": 11111, "prefill_tok_s": 353.3, "gen_n": 128, "gen_tok_s": 32.58, "prefill_ms": 31453.2, "gen_ms": 3898.4, "draft_n": null, "draft_acc": null}
+{"model": "mistral-small4", "target_ctx": 32000, "prompt_n": 44436, "prefill_tok_s": 208.8, "gen_n": 128, "gen_tok_s": 20.29, "prefill_ms": 212835.8, "gen_ms": 6257.9, "draft_n": null, "draft_acc": null}
+{"model": "mistral-small4", "target_ctx": 80000, "prompt_n": 111111, "prefill_tok_s": 113.4, "gen_n": 128, "gen_tok_s": 11.39, "prefill_ms": 979550.8, "gen_ms": 11149.4, "draft_n": null, "draft_acc": null}

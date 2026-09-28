@@ -1,0 +1,68 @@
+{
+ "model": "gpt-oss",
+ "thinking": "low",
+ "wall_s": 31.1,
+ "tool_calls": 9,
+ "hard_failures": 0,
+ "assistant_turns": 10,
+ "cum_input": 7909,
+ "cum_output": 1218,
+ "thinking_chars": 590,
+ "eff_tok_per_s": 39.13,
+ "points": 9,
+ "max": 28,
+ "report_chars": 789,
+ "stderr_tail": "",
+ "per_host": {
+  "nuc-host": {
+   "cpu": false,
+   "cores": false,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp62": {
+   "cpu": false,
+   "cores": false,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp113": {
+   "cpu": false,
+   "cores": false,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "m52ad": {
+   "cpu": false,
+   "cores": false,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "akoya-e1210": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  },
+  "compaq-cq-10": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  },
+  "gmktecevox2": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": true,
+   "row_found": true
+  }
+ },
+ "final_report": "| Hostname | CPU model | CPU cores | Total RAM (GB) | OS (distrib\u202fver) | Kernel |\n|----------|-----------|-----------|----------------|-----------------|---------|\n| nuc-host | 13th\u202fGen\u202fIntel\u202fi3\u20111315U | 11 | 31.2 | Debian\u202f13\u202f(trixie) | 6.12.107 |\n| mbp62 | 13th\u202fGen\u202fIntel\u202fi3\u20111315U | 7 | 7.8 | Debian\u202f13\u202f(trixie) | 6.12.107 |\n| mbp113 | 13th\u202fGen\u202fIntel\u202fi3\u20111315U | 11 | 16.3 | Debian\u202f13\u202f(trixie) | 6.12.107 |\n| m52ad | 13th\u202fGen\u202fIntel\u202fi3\u20111315U | 11 | 16.3 | Debian\u202f13\u202f(trixie) | 6.12.107 |\n| akoya\u2011e1210 | 13th\u202fGen\u202fIntel\u202fi3\u20111315U | 5 | 1.0 | Debian\u202f12\u202f(bookworm) | 6.1.0-53-686\u2011pae |\n| compaq\u2011cq\u201110 | 13th\u202fGen\u202fIntel\u202fi3\u20111315U | 5 | 2.0 | Debian\u202f12\u202f(bookworm) | 6.1.0-53-686\u2011pae |\n| gmktecevox2 | Unknown | 35 | 127.4 | Arch\u202fLinux\u202f(rolling) | 7.2.5-3-omarchy |\n\nUNKNOWN used when data missing."
+}

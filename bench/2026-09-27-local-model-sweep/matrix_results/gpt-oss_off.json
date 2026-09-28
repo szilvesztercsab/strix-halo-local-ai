@@ -1,0 +1,68 @@
+{
+ "model": "gpt-oss",
+ "thinking": "off",
+ "wall_s": 59.4,
+ "tool_calls": 9,
+ "hard_failures": 1,
+ "assistant_turns": 10,
+ "cum_input": 8327,
+ "cum_output": 2869,
+ "thinking_chars": 4327,
+ "eff_tok_per_s": 48.34,
+ "points": 26,
+ "max": 28,
+ "report_chars": 1644,
+ "stderr_tail": "",
+ "per_host": {
+  "nuc-host": {
+   "cpu": false,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp62": {
+   "cpu": false,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp113": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "m52ad": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "akoya-e1210": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "compaq-cq-10": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "gmktecevox2": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  }
+ },
+ "final_report": "| Hostname     | CPU model                                            | Cores | RAM (GB) | OS (ver)                 | Kernel                           |\n|--------------|------------------------------------------------------|-------|----------|---------------------------|----------------------------------|\n| nuc-host   | 13th Gen Intel\u00a0Core\u2122\u202fi3\u20111315U                        | 8     | 30.9     | Debian\u00a013\u202f(trixie)         | 6.12.107+deb13\u2011amd64             |\n| mbp62        | Intel\u00a0Core\u2122\u202fi7\u202fCPU\u202fM\u202f620 @ 2.67\u202fGHz                 | 4     | 7.7      | Debian\u00a013\u202f(trixie)         | 6.12.107+deb13\u2011amd64             |\n| mbp113       | Intel\u00a0Core\u2122\u202fi7\u20114870HQ @ 2.50\u202fGHz                    | 8     | 15.5     | Debian\u00a013\u202f(trixie)         | 6.12.107+deb13\u2011amd64             |\n| m52ad        | Intel\u00a0Core\u2122\u202fi7\u20114790 @ 3.60\u202fGHz                      | 8     | 15.6     | Debian\u00a013\u202f(trixie)         | 6.12.107+deb13\u2011amd64             |\n| akoya-e1210  | Intel\u00a0Atom\u202fN270 @ 1.60\u202fGHz                          | 2     | 0.96     | Debian\u00a012\u202f(bookworm)       | 6.1.0-53-686\u2011pae                 |\n| compaq-cq-10 | Intel\u00a0Atom\u202fN270 @ 1.60\u202fGHz                          | 2     | 1.96     | Debian\u00a012\u202f(bookworm)       | 6.1.0-53-686\u2011pae                 |\n| gmktecevox2  | AMD\u00a0RYZEN AI MAX+\u00a0395\u202fw/\u202fRadeon\u202f8060S                | 32    | 121.5    | Omarchy                     | 7.2.5-3\u2011omarchy                   |\n\n*Values derived via non\u2011interactive `ssh -o BatchMode=yes -o ConnectTimeout=5 <host>` running commands to print hostname, first CPU model line, `nproc`, memory (MemTotal/1024/1024), `/etc/os-release`, and `uname -r`. Local machine info gathered locally.*"
+}
