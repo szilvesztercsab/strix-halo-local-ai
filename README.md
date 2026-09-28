@@ -416,8 +416,10 @@ WhatsApp voice notes transcribe **locally** (they used to go to OpenAI's cloud).
 > 🪦 **Status: installed, configured, not used.** `opencode` held a second-harness seat for two days (2026-09-23 → 09-25) and was then put away in favour of **pi alone, as originally planned**. Nothing was uninstalled — it is still mise-managed at **1.18.32**, [`configs/opencode/opencode.json`](configs/README.md) is still tracked, and the NPU `small_model` wiring is still in place but idle. This section is kept **canonical rather than historical** because the measurements in it are about *harnesses in general* and two of them — the KV-cache findings below — are the most portable results on this page.
 
 ```json
-{ "model": "llama-router/qwen3.6", "small_model": "flm/gemma4-it:e4b" }
+{ "model": "llama-router/tiel-coder", "small_model": "flm/gemma4-it:e4b" }
 ```
+
+*(Updated 2026-09-28: the provider block now carries **all nine** router models, names matching pi's, and the main model follows pi's default seat. `small_model` stays on the NPU — see below, it is the one choice here that is load-bearing.)*
 
 **Why it was put away.** Not a defect verdict. The box has one agentic driver's worth of work, pi was always the intended one, and running two harnesses meant two config surfaces, two skill mechanisms and two sets of cache behaviour to reason about. The specific costs below made the second surface hard to justify.
 
