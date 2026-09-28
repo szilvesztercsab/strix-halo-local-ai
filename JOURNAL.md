@@ -250,6 +250,52 @@ sudo systemctl daemon-reload && sudo systemctl restart ollama
 
 **Sanity checks:** `curl -s localhost:11434/api/version` · `cat /sys/class/drm/card1/device/mem_info_gtt_total` (~108 GB) · `free -h` (~121 GiB) · a loaded model shows **100% GPU** in `ollama ps` · `using device Vulkan0 (… RADV STRIX_HALO)` in the journal.
 
+### The full sweep, and four things the docs had wrong (2026-09-27/28)
+
+Benchmarked every roster model across four context depths, five thinking levels and a
+real-prose corpus, then deduped on the results. Roster 15 → **9**, ~130 GB reclaimed.
+Data, scripts and 25 findings: [`bench/2026-09-27-local-model-sweep/`](bench/2026-09-27-local-model-sweep/).
+
+**DeviceLost was never a context limit.** It is the **amdgpu compute-queue watchdog** —
+`lockup_timeout`, 2000 ms by default — killing any dispatch that overruns it
+(`ring comp_1.1.1 timeout`, then a MODE2 GPU reset). 63 timeouts + 2 resets on one dense
+Q4 run. Depth matters only because deeper prefill makes each dispatch slower, which is
+why the "~53k" threshold never reproduced consistently. Fixed with
+`amdgpu.lockup_timeout=2000,20000,2000,2000` on the kernel cmdline: `gemma4-dense-q5`
+then reached **124,928 tokens, `truncated=0`, zero ring timeouts**, having died at
+~92,160 before. `ubatch 512` fixes the sparse case but not the dense one — keep both.
+
+**Four claims in these docs were falsified by the data and have been corrected in place:**
+PR #24872 did *not* fix DeviceLost (it still reproduces on b11103, and the entry read
+"🟢 live" — which would have justified removing the load-bearing ubatch pins);
+"speculative decoding rejected, all three variants" tested only qwen3 heads, while
+gemma4's *standalone* MTP heads win (dense **1.67× flat across depth**); the agentic
+scorer mis-scored **26% of cells** across six fault classes, 10 of 11 corrections being
+undercounts (`qwen3.6` was recorded 24/28, is really 28/28); and `laguna-xs`, dropped
+2026-08-13, scores **28/28 at all five thinking levels** under llama.cpp.
+
+**Two models earn warnings rather than trust.** `gpt-oss` is the fastest model measured
+at every depth *and* fabricated a complete hardware inventory in 1 run of 5 — one host's
+CPU copied into six others, every core count invented, while printing "UNKNOWN used when
+data missing". Barred from an exec seat. `mistral-small4` returns HTTP 500 on
+`--thinking low|medium` (its own chat template rejects the value) and scores 0/28 at
+`off`; it costs 61% of GTT and loses every cell to a model 5.7× smaller.
+
+**The thinking axis works on exactly one model of seven.** `reasoning_effort` is
+delivered correctly end-to-end — proven when mistral's template *validated* it and
+raised — but a measured noise floor (3.7–10.2× within-level spread) swallows every
+apparent effect except `gpt-oss`'s 287× range. Chat templates do not predict which
+models respond.
+
+**Operational.** After a live empty-answer turn (7,263 thinking chars, `truncated=0`, no
+text and no tool call — invisible under `hideThinkingBlock`), every model got a
+`reasoning-budget` backstop; only `qwen3.6` had one, and `tiel-coder`, the default, did
+not. Config comments were stripped to the
+[rationale archive](bench/2026-09-27-local-model-sweep/models.ini-rationale.md),
+pi model names normalised, and `/etc/default/limine` brought under `configs/` so git is
+its only backup.
+
+
 ### The ollama-era DeviceLost fix — `num_batch=128`
 
 Dense models lost the GPU past ~53k context (RADV `ErrorDeviceLost`; llama.cpp [#20515](https://github.com/ggml-org/llama.cpp/issues/20515)/[#21724](https://github.com/ggml-org/llama.cpp/issues/21724); reproduced via raw `curl`, below any client). The ollama-era fix: pin **`num_batch=128`** in a per-model Modelfile ([`modelfiles/qwen3.8.Modelfile`](modelfiles/qwen3.8.Modelfile)) → smaller submits stay under the kernel GPU-job watchdog. **Verified stable to 122k; ~10% slower prefill, no tg cost** (batch only affects prefill). `num_batch` isn't settable via `/v1`, so the Modelfile was the correct universal layer; re-apply after any `ollama pull`. Once recorded as superseded by [PR #24872](https://github.com/ggml-org/llama.cpp/pull/24872) (UMA auto-disable) — **that was wrong**: the crash still reproduces on b11103, which postdates the PR (measured 2026-09-27). Root cause is the **amdgpu compute-queue watchdog** (`lockup_timeout`, default 2000 ms), a *dispatch-duration* limit rather than the "~53k context" threshold this entry assumed. Current fix: `amdgpu.lockup_timeout=2000,20000,2000,2000` plus `ubatch 512` pins — the current record is [README §2.5](README.md).

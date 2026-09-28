@@ -93,6 +93,105 @@ Task: 4-round accumulating agentic session, `ollama gemma4` vs `swa-full gemma4`
 
 **Measured decode:** MoE ~57–62 t/s, dense ~11–12 t/s (bandwidth-bound); dense prefill ~330 t/s at `-ub 512`. **Bench one knob at a time** — a batched change caused a real regression. Why MoE fast / dense slow: the [one rule](README.md).
 
+## 🔬 The full sweep — model × depth × thinking effort (2026-09-27/28) — **current reference**
+
+Every roster model across four context depths, five thinking levels, a real-prose corpus
+and a measured noise floor. Raw data, scripts and 25 findings:
+[`bench/2026-09-27-local-model-sweep/`](bench/2026-09-27-local-model-sweep/).
+
+### Speed — prefill / generation, tokens per second
+
+| Model | ~1.4k | ~11k | ~45k | at depth |
+|---|---|---|---|---|
+| `gemma4-moe-mtp` | 1376 / **119.5** | — | 683 / 47.8 | — |
+| `gpt-oss` | **1401** / 73.4 | 1296 / 66.5 | 710 / 52.9 | 244 / 37.7 @111k |
+| `laguna-xs` | 783 / 73.6 | 845 / 62.5 | 272 / 44.3 | 76 / — @133k ᵖ |
+| `qwen3.6` | 888 / 60.8 | 1040 / 55.4 | 812 / 49.9 | 397 / 36.3 @167k |
+| `tiel-coder` | 920 / 59.4 | 1067 / 56.4 | 827 / 48.7 | 400 / 35.7 @167k |
+| `mistral-small4` | 410 / 39.7 | 353 / 32.6 | 209 / 20.3 | 113 / 11.4 @111k |
+| `gemma4-dense-mtp` | 231 / 34.0 | — | 100 / 23.4 | — |
+| `muse-glimmer` | 286 / 13.8 | 282 / 13.6 | 256 / 13.2 | 210 / 12.6 @108k |
+| `qwen3.8` | 238 / 12.6 | 282 / 12.4 | 237 / 11.5 | 139 / 9.1 @167k |
+
+ᵖ partial — client gave up at 1800 s; rate recovered from the router journal.
+
+**Three findings that change how to read the one rule:**
+
+1. **Prefill is not bandwidth-bound.** The laguna Q4 and Q8 twins both stalled at *exactly*
+   133,120 tokens at **76.14 and 75.98 t/s** — 0.2% apart across a doubling of weight
+   precision. `gpt-oss` and `gemma4-moe` have near-identical prefill curves (within 3.5% at
+   every depth) despite 1.18× different weight sizes. Prefill is compute-bound.
+2. **Generation follows the one rule almost exactly — for dense.** Implied active bytes
+   (212 GB/s ÷ gen rate) land at **102%** of `qwen3.8`'s own weight size and 110% of
+   `gemma4-dense`'s. Dense reads everything, as predicted. `mistral-small4` implies **7.7%**
+   — 119B params, a fifteenth touched per token.
+3. **The quant penalty SHRINKS with depth**, confirmed in two families: gemma4 Q8 retains
+   66→68→72→80% of Q4 generation across depths, laguna 81→85→**89%**. As context grows,
+   attention (indifferent to weight precision) takes a larger share of the work.
+
+### Accuracy — after fixing six scorer faults
+
+| Model | off | low | medium | high | max |
+|---|---|---|---|---|---|
+| `tiel-coder` | 28 | 28 | 28 | 28 | 28 |
+| `laguna-xs` | 28 | 28 | 28 | 28 | 28 |
+| `gemma4-moe` | 28 | 28 | 28 | 28 | 28 |
+| `qwen3.8` | 27 | 27 | 28 | 28 | 28 |
+| `qwen3.6` | 28 | 28 | 28 | **21** | 28 |
+| `gpt-oss` | 28 | **14** ⚠ | 28 | 28 | 28 |
+| `mistral-small4` | **0** | 500 | 500 | 21 | 25 |
+
+Out of 28. `500` = HTTP 500: mistral's own chat template raises on any `reasoning_effort`
+outside `none`/`high`. See [lesson 15](#-the-operator-lessons-start-here) for the six
+scorer faults — **26% of cells were mis-scored and 10 of 11 corrections were undercounts**.
+
+**`gpt-oss` fabricated.** At `low` it made 9 tool calls with zero errors, ignored the
+results, and invented the table: one host's CPU copied into six others (including two
+32-bit Atom netbooks and the local Strix Halo box), every core count wrong — while
+printing *"UNKNOWN used when data missing"* at the foot. It is the fastest model measured
+and is barred from an exec-capable seat. This reproduces the 2026-08-28 gate result.
+
+### Thinking effort — the axis works on one model of seven
+
+`reasoning_effort` **is** delivered end-to-end: pi sends it, llama.cpp passes it to the
+chat template, and the template decides. Proven by mistral, whose template *validates* the
+value and raises. But a measured noise floor (`tiel-coder`, 3 repeats per level) shows
+**within-level spread of 3.7–10.2×**, which swallows every apparent effect except one:
+
+| Model | thinking-char range | Kendall tau | verdict |
+|---|---|---|---|
+| `gpt-oss` | 590 → 169,233 (**287×**) | +0.60 | **real** |
+| `tiel-coder` | 294 → 4,054 | +0.60 | inside noise (Welch t = 1.08, p ≈ 0.33) |
+| `qwen3.6` / `gemma4` / `laguna-xs` / `qwen3.8` | ≤ 5× | 0.00 … −0.40 | noise |
+
+Chat templates do **not** predict this: `gpt-oss`'s template never mentions
+`reasoning_effort` yet shows the largest effect, while `tiel-coder`'s mentions it five
+times and shows nothing. The mechanism behind gpt-oss's response is **unverified**.
+
+### Speculative decoding — measure it on real text or not at all
+
+| Config | gain @1k | @9k | @37k | acceptance | verdict |
+|---|---|---|---|---|---|
+| `gemma4-dense-mtp` | 1.66× | 1.67× | **1.67×** | 33→44% | **keep — flat with depth** |
+| `gemma4-moe-mtp` | 1.44× | 1.13× | 1.07× | 69→53% | marginal past ~10k |
+| `gpt-oss-eagle` | **0.68×** | 0.42× | 0.36× | 22→**1.3%** | **retired 2026-09-28** |
+
+Synthetic filler measured EAGLE3 acceptance at **55.8%**; real repo prose measured
+**22.2%** at comparable depth. That 2.5× inflation reversed the recommendation from
+"worth it for short prompts" to "never worth it" — it is a net loss end-to-end at *every*
+point on both corpora. Filler is exactly what a draft head finds easy, so it is the worst
+possible corpus for this metric. MTP survived the same test; EAGLE3 did not.
+
+### Roster outcome
+
+15 sections during the sweep → **9**. Every quantisation rung lost to its Q4 twin at every
+depth with no accuracy gain (`gemma4-moe-q8`, `gemma4-dense-q5`, `laguna-xs-q8`); the plain
+gemma4 sections lost to their MTP variants, which share the same weights file. `gpt-oss-eagle`
+retired. `mistral-small4` kept by operator decision despite being beaten in every cell by a
+model 5.7× smaller. ~130 GB reclaimed.
+
+---
+
 ## 🏆 Every model benchmarked — ranked by intelligence (2026-09-01)
 
 Every LLM run on this box, ranked by smarts ([Artificial Analysis](https://artificialanalysis.ai/) Index v4.1.1 as the spine; `~` = placed by our on-box verdict, not indexed). **Status:** 🟢 active · 🟡 shelved · 🔴 rejected/broke · 🔵 researched-only. **The law:** decode ≈ 212 GB/s ÷ active bytes — the full version with worked examples is the [one rule in README.md](README.md).
@@ -126,7 +225,7 @@ Every LLM run on this box, ranked by smarts ([Artificial Analysis](https://artif
 - ² Row 18 runs on separate XDNA NPU silicon via FastFlowLM — NPU facts: [README.md §4](README.md).
 - **Ports/roles:** ⚠️ this table's per-model ports are historical. Since **2026-09-25** there is one unit — `llama-router.service` on **`:8100`** — serving `tiel-coder` (pi default) · `qwen3.6` · `qwen3.8` · `muse-glimmer`, with `--models-max 1` evicting before it loads. The old `:8091` / `:8081` / `:8090` units are gone ([README current state](README.md)).
 
-## 🥇 The agentic seat, settled — `tiel-coder` vs `qwen3.6` (2026-09-25) — the current comparison
+## 🥇 The agentic seat, settled — `tiel-coder` vs `qwen3.6` (2026-09-25) — superseded 2026-09-27
 
 The roster is now **tiel-coder / qwen3.6 / qwen3.8 / muse-glimmer** (`qwen3.8-flash-next` retired the same day, weights deleted). This is the head-to-head that moved pi's default seat. Both models are **MoE 35B-A3B at ~22 GB** — same architecture class, same size, decode within 4% — which is what makes the result clean: almost every confound is held constant.
 
