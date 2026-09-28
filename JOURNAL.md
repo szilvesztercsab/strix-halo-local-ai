@@ -295,6 +295,46 @@ not. Config comments were stripped to the
 pi model names normalised, and `/etc/default/limine` brought under `configs/` so git is
 its only backup.
 
+### Same day — the harness seat changes hands, and three things the box never wrote down
+
+**`qwen-code` dropped, `opencode` back as the alternative.** `qwen-code` had held the
+"robust alternative" label since the 2026-09-23 head-to-head on the strength of one clean
+matrix — but it was never adopted, never configured against the nine-model roster, and its
+own result showed no edge outside Qwen weights. It was dropped. **`opencode`, mothballed
+2026-09-25, took the seat instead**: slower and more ceremonious than pi — bigger system
+prompt, a duplicated skill scan that costs real prefill — and robust for exactly that
+reason. Its provider block was resynced to all nine router models with `small_model`
+deliberately left on the NPU, since the router is `--models-max 1` evict-before-load and a
+router-based `small_model` would destroy the main model's KV cache on every title request.
+pi remains the daily driver; the costs recorded in README §3.6 are now accepted rather
+than disqualifying.
+
+**Three undocumented facts, found while updating the docs and verified on the box:**
+
+- **The kernel is not stock Arch.** `linux-omarchy 7.2.5-3` (built 09-14, installed
+  **2026-09-19 11:56**) is what boots, with stock `linux 7.2.3.arch1-3` still installed as
+  the fallback and limine's `BOOT_ORDER` choosing between them. Every sweep measurement and
+  the whole DeviceLost root-cause were taken on the Omarchy build — which is now stated
+  where it belongs (README §1.6) instead of being silently assumed.
+- **SearXNG serves pi, not just OpenWebUI.** pi's `web_search` is a hand-written 59-line
+  extension (`~/.pi/agent/extensions/searxng-web-search.ts`) pointed at the same
+  `127.0.0.1:8888` container, deliberately *not* registering `web_fetch` so `pi-smart-fetch`
+  keeps page extraction. It is load-bearing and was not in git; it is now tracked and in
+  `sync.sh`.
+- **The documented zram size was wrong.** `/etc/systemd/zram-generator.conf` says
+  `zram-size = 16384`, but `/usr/lib/systemd/zram-generator.conf.d/90-omarchy.conf`
+  overrides it with `zram-size = ram` — live zram0 is **121.5 GiB** at priority 100, over a
+  62.4 GiB disk swapfile at priority 0 that `resume=` hibernates to. Read `zramctl`, not the
+  config file.
+
+**The one rule survived the sweep, with three amendments** (README): it over-predicts MoE
+by 1.4–1.9× (routing, attention and shared layers are read regardless of which experts
+fire), its denominator grows with depth (KV is bandwidth too — which is *why* the quant
+penalty shrinks as context grows), and speculative decoding is a genuine escape hatch
+because the denominator is bytes per *forward pass* — but only on dense, where there is no
+expert scatter to cancel the amortisation. For dense models it is now near-exact rather
+than approximate: 102% and 110% of the models' own file sizes.
+
 
 ### The ollama-era DeviceLost fix — `num_batch=128`
 

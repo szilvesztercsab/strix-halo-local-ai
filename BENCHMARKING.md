@@ -115,7 +115,7 @@ and a measured noise floor. Raw data, scripts and 25 findings:
 
 ᵖ partial — client gave up at 1800 s; rate recovered from the router journal.
 
-**Three findings that change how to read the one rule:**
+**Four findings that change how to read the one rule:**
 
 1. **Prefill is not bandwidth-bound.** The laguna Q4 and Q8 twins both stalled at *exactly*
    133,120 tokens at **76.14 and 75.98 t/s** — 0.2% apart across a doubling of weight
@@ -128,6 +128,14 @@ and a measured noise floor. Raw data, scripts and 25 findings:
 3. **The quant penalty SHRINKS with depth**, confirmed in two families: gemma4 Q8 retains
    66→68→72→80% of Q4 generation across depths, laguna 81→85→**89%**. As context grows,
    attention (indifferent to weight precision) takes a larger share of the work.
+4. **The rule *over*-predicts MoE by ~1.4–1.9× — treat it as a ceiling, not a forecast.**
+   Implied bytes/token as a share of the model's own file: `tiel-coder` **16%**,
+   `laguna-xs` **16%**, `gemma4-moe` **22%**, `gpt-oss` **26%** — each well above its
+   nominal active-parameter share (9–18%). Routing, attention and shared layers are read
+   every token whichever experts fire, and scattered expert reads do not sustain a
+   contiguous sweep's bandwidth. (Bytes-vs-params, so the multiplier is indicative — but
+   it holds across four architectures. `mistral-small4` is the exception that lands on
+   nominal at 7.7%.) Dense stays the only case the rule predicts outright.
 
 ### Accuracy — after fixing six scorer faults
 
