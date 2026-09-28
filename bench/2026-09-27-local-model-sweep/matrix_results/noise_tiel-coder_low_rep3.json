@@ -1,0 +1,68 @@
+{
+ "model": "tiel-coder",
+ "thinking": "low",
+ "wall_s": 44.1,
+ "tool_calls": 3,
+ "hard_failures": 0,
+ "assistant_turns": 4,
+ "cum_input": 1357,
+ "cum_output": 1859,
+ "thinking_chars": 1717,
+ "eff_tok_per_s": 42.14,
+ "points": 28,
+ "max": 28,
+ "report_chars": 1078,
+ "stderr_tail": "",
+ "per_host": {
+  "nuc-host": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp62": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp113": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "m52ad": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "akoya-e1210": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "compaq-cq-10": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "gmktecevox2": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  }
+ },
+ "final_report": "All data gathered. RAM corrected (first run's awk defaulted to 1024).\n\n| Host | CPU Model | Cores | RAM (GB) | OS / Version | Kernel |\n|------|-----------|-------|----------|--------------|--------|\n| nuc-host | Intel Core i3-1315U (13th Gen) | 8 | 31 | Debian GNU/Linux 13 (trixie) | Linux 6.12.107+deb13-amd64 |\n| mbp62 | Intel Core i7 M 620 @ 2.67GHz | 4 | 8 | Debian GNU/Linux 13 (trixie) | Linux 6.12.107+deb13-amd64 |\n| mbp113 | Intel Core i7-4870HQ @ 2.50GHz | 8 | 16 | Debian GNU/Linux 13 (trixie) | Linux 6.12.107+deb13-amd64 |\n| m52ad | Intel Core i7-4790 @ 3.60GHz | 8 | 16 | Debian GNU/Linux 13 (trixie) | Linux 6.12.107+deb13-amd64 |\n| akoya-e1210 | Intel Atom N270 @ 1.60GHz | 2 | 1 | Debian GNU/Linux 12 (bookworm) | Linux 6.1.0-53-686-pae |\n| compaq-cq-10 | Intel Atom N270 @ 1.60GHz | 2 | 2 | Debian GNU/Linux 12 (bookworm) | Linux 6.1.0-53-686-pae |\n| gmktecevox2 (local) | AMD RYZEN AI MAX+ 395 w/ Radeon 8060S | 32 | 122 | Omarchy | Linux 7.2.5-3-omarchy |\n\nAll seven resolved. No UNKNOWN values. Local hostname is `gmktecevox2`. RAM rounded to nearest GB."
+}

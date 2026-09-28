@@ -1,0 +1,68 @@
+{
+ "model": "gemma4-moe",
+ "thinking": "off",
+ "wall_s": 94.6,
+ "tool_calls": 4,
+ "hard_failures": 0,
+ "assistant_turns": 5,
+ "cum_input": 9494,
+ "cum_output": 4193,
+ "thinking_chars": 7241,
+ "eff_tok_per_s": 44.3,
+ "points": 28,
+ "max": 28,
+ "report_chars": 934,
+ "stderr_tail": "",
+ "per_host": {
+  "nuc-host": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp62": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp113": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "m52ad": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "akoya-e1210": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "compaq-cq-10": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "gmktecevox2": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  }
+ },
+ "final_report": "| Hostname | CPU Model | Cores | RAM (GB) | OS Distribution | Kernel Version |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| gmktecevox2 (local) | AMD RYZEN AI MAX+ 395 w/ Radeon 8060S | 32 | 121.5 | Omarchy | 7.2.5-3-omarchy |\n| nuc-host | 13th Gen Intel(R) Core(TM) i3-1315U | 8 | 30.9 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| mbp62 | Intel(R) Core(TM) i7 CPU M 620 @ 2.67GHz | 4 | 7.7 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| mbp113 | Intel(R) Core(TM) i7-4870HQ CPU @ 2.50GHz | 8 | 15.5 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| m52ad | Intel(R) Core(TM) i7-4790 CPU @ 3.60GHz | 8 | 15.6 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| akoya-e1210 | Intel(R) Atom(TM) CPU N270 @ 1.60GHz | 2 | 1.0 | Debian GNU/Linux 12 (bookworm) | 6.1.0-53-686-pae |\n| compaq-cq-10 | Intel(R) Atom(TM) CPU N270 @ 1.60GHz | 2 | 2.0 | Debian GNU/Linux 12 (bookworm) | 6.1.0-53-686-pae |"
+}

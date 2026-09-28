@@ -1,0 +1,68 @@
+{
+ "model": "tiel-coder",
+ "thinking": "high",
+ "wall_s": 71.1,
+ "tool_calls": 4,
+ "hard_failures": 0,
+ "assistant_turns": 5,
+ "cum_input": 3303,
+ "cum_output": 3073,
+ "thinking_chars": 4407,
+ "eff_tok_per_s": 43.22,
+ "points": 28,
+ "max": 28,
+ "report_chars": 1279,
+ "stderr_tail": "",
+ "per_host": {
+  "nuc-host": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp62": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp113": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "m52ad": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "akoya-e1210": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "compaq-cq-10": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "gmktecevox2": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  }
+ },
+ "final_report": "All seven collected. Local OS is Omarchy (no version number; kernel carries it).\n\n| System | Hostname | CPU Model | Cores | RAM (GB) | OS / Version | Kernel |\n|---|---|---|---|---|---|---|\n| nuc-host | nuc-host | Intel Core i3-1315U | 8 | 30.9 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| mbp62 | mbp62 | Intel Core i7 M 620 @ 2.67GHz | 4 | 7.7 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| mbp113 | mbp113 | Intel Core i7-4870HQ @ 2.50GHz | 8 | 15.5 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| m52ad | m52ad | Intel Core i7-4790 @ 3.60GHz | 8 | 15.6 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| akoya-e1210 | akoya-e1210 | Intel Atom N270 @ 1.60GHz | 2 | 1.0 | Debian GNU/Linux 12 (bookworm) | 6.1.0-53-686-pae |\n| compaq-cq-10 | compaq-cq-10 | Intel Atom N270 @ 1.60GHz | 2 | 2.0 | Debian GNU/Linux 12 (bookworm) | 6.1.0-53-686-pae |\n| local | gmktecevox2 | AMD RYZEN AI MAX+ 395 w/ Radeon 8060S | 32 | 121.5 | Omarchy (no version no.) | 7.2.5-3-omarchy |\n\nNotes:\n- mbp62/mbp113 are named MacBooks but run Debian (repurposed x86), so CPU = Intel, not Apple.\n- Local \"Omarchy\" ships no distro version string; kernel `7.2.5-3-omarchy` is the only version marker.\n- RAM rounded to 0.1 GB from total (30.9 GiB shown as 30.9)."
+}

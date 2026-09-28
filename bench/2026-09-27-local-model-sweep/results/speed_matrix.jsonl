@@ -1,0 +1,17 @@
+{"model": "tiel-coder", "target_ctx": 1000, "prompt_n": 1383, "prefill_tok_s": 920.3, "gen_n": 128, "gen_tok_s": 59.43, "prefill_ms": 1502.8, "gen_ms": 2137.1}
+{"model": "tiel-coder", "target_ctx": 8000, "prompt_n": 11108, "prefill_tok_s": 1066.7, "gen_n": 128, "gen_tok_s": 56.41, "prefill_ms": 10413.0, "gen_ms": 2251.4}
+{"model": "tiel-coder", "target_ctx": 32000, "prompt_n": 44433, "prefill_tok_s": 826.6, "gen_n": 128, "gen_tok_s": 48.68, "prefill_ms": 53751.9, "gen_ms": 2608.7}
+{"model": "tiel-coder", "target_ctx": 120000, "prompt_n": 166658, "prefill_tok_s": 399.7, "gen_n": 128, "gen_tok_s": 35.7, "prefill_ms": 417008.8, "gen_ms": 3557.9}
+{"model": "qwen3.6", "target_ctx": 1000, "prompt_n": 1383, "prefill_tok_s": 887.6, "gen_n": 128, "gen_tok_s": 60.84, "prefill_ms": 1558.2, "gen_ms": 2087.4}
+{"model": "qwen3.6", "target_ctx": 8000, "prompt_n": 11108, "prefill_tok_s": 1040.3, "gen_n": 128, "gen_tok_s": 55.38, "prefill_ms": 10677.8, "gen_ms": 2293.4}
+{"model": "qwen3.6", "target_ctx": 32000, "prompt_n": 44433, "prefill_tok_s": 812.4, "gen_n": 128, "gen_tok_s": 49.94, "prefill_ms": 54694.9, "gen_ms": 2542.9}
+{"model": "qwen3.6", "target_ctx": 120000, "prompt_n": 166658, "prefill_tok_s": 396.7, "gen_n": 128, "gen_tok_s": 36.27, "prefill_ms": 420104.2, "gen_ms": 3501.8}
+{"model": "qwen3.8", "target_ctx": 1000, "prompt_n": 1383, "prefill_tok_s": 238.2, "gen_n": 128, "gen_tok_s": 12.64, "prefill_ms": 5805.7, "gen_ms": 10049.0}
+{"model": "qwen3.8", "target_ctx": 8000, "prompt_n": 11108, "prefill_tok_s": 281.5, "gen_n": 128, "gen_tok_s": 12.36, "prefill_ms": 39464.7, "gen_ms": 10277.7}
+{"model": "qwen3.8", "target_ctx": 32000, "prompt_n": 44433, "prefill_tok_s": 236.8, "gen_n": 128, "gen_tok_s": 11.51, "prefill_ms": 187613.2, "gen_ms": 11035.6}
+{"model": "qwen3.8", "target_ctx": 120000, "prompt_n": 166658, "prefill_tok_s": 138.8, "gen_n": 128, "gen_tok_s": 9.11, "prefill_ms": 1201138.6, "gen_ms": 13935.4}
+{"model": "muse-glimmer", "target_ctx": 1000, "prompt_n": 1384, "prefill_tok_s": 285.7, "gen_n": 128, "gen_tok_s": 13.76, "prefill_ms": 4844.0, "gen_ms": 9231.8}
+{"model": "muse-glimmer", "target_ctx": 8000, "prompt_n": 11109, "prefill_tok_s": 281.8, "gen_n": 128, "gen_tok_s": 13.55, "prefill_ms": 39420.2, "gen_ms": 9371.4}
+{"model": "muse-glimmer", "target_ctx": 32000, "prompt_n": 44434, "prefill_tok_s": 255.8, "gen_n": 128, "gen_tok_s": 13.23, "prefill_ms": 173712.4, "gen_ms": 9602.2}
+{"model": "muse-glimmer", "target_ctx": 120000, "error": "HTTP Error 400: Bad Request"}
+{"model": "muse-glimmer", "target_ctx": 78000, "prompt_n": 108334, "prefill_tok_s": 209.6, "gen_n": 128, "gen_tok_s": 12.55, "prefill_ms": 516922.4, "gen_ms": 10123.3, "draft_n": null, "draft_acc": null}

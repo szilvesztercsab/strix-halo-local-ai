@@ -1,0 +1,68 @@
+{
+ "model": "mistral-small4",
+ "thinking": "off",
+ "wall_s": 94.3,
+ "tool_calls": 4,
+ "hard_failures": 0,
+ "assistant_turns": 5,
+ "cum_input": 8002,
+ "cum_output": 1512,
+ "thinking_chars": 0,
+ "eff_tok_per_s": 16.03,
+ "points": 0,
+ "max": 28,
+ "report_chars": 58,
+ "stderr_tail": "",
+ "per_host": {
+  "nuc-host": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  },
+  "mbp62": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  },
+  "mbp113": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  },
+  "m52ad": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  },
+  "akoya-e1210": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  },
+  "compaq-cq-10": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  },
+  "gmktecevox2": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  }
+ },
+ "final_report": "Task done. Host info summary written to /tmp/host_info.md."
+}

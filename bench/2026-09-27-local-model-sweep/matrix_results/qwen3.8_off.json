@@ -1,0 +1,68 @@
+{
+ "model": "qwen3.8",
+ "thinking": "off",
+ "wall_s": 428.7,
+ "tool_calls": 3,
+ "hard_failures": 0,
+ "assistant_turns": 4,
+ "cum_input": 9017,
+ "cum_output": 4607,
+ "thinking_chars": 9745,
+ "eff_tok_per_s": 10.75,
+ "points": 27,
+ "max": 28,
+ "report_chars": 1138,
+ "stderr_tail": "",
+ "per_host": {
+  "nuc-host": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp62": {
+   "cpu": false,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp113": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "m52ad": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "akoya-e1210": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "compaq-cq-10": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "gmktecevox2": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  }
+ },
+ "final_report": "All 7 systems inspected. All values determined, no UNKNOWNs.\n\n| Hostname | CPU | Cores | RAM (GB) | OS | Kernel |\n|---|---|---|---|---|---|\n| gmktecevox2 (local) | AMD RYZEN AI MAX+ 395 w/ Radeon 8060S | 32 | 121.5 | Omarchy 4.0.4 (Arch-based) | 7.2.5-3-omarchy |\n| nuc-host | Intel Core i3-1315U (13th Gen) | 8 | 30.8 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| mbp113 | Intel Core i7-4870HQ @ 2.50GHz | 8 | 15.5 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| m52ad | Intel Core i7-4790 @ 3.60GHz | 8 | 15.6 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| mbp62 | Intel Core i7-620M @ 2.67GHz | 4 | 7.7 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| compaq-cq-10 | Intel Atom N270 @ 1.60GHz | 2 | 2.0 | Debian GNU/Linux 12 (bookworm) | 6.1.0-53-686-pae |\n| akoya-e1210 | Intel Atom N270 @ 1.60GHz | 2 | 1.0 | Debian GNU/Linux 12 (bookworm) | 6.1.0-53-686-pae |\n\nNotes:\n- RAM = MemTotal from /proc/meminfo (both Atoms report \"2 cores\" = 1 physical core w/ Hyper-Threading).\n- \"mbp\" hosts run Linux (Debian), not macOS.\n- All SSH probes: BatchMode, ConnectTimeout=8, all succeeded first try."
+}

@@ -1,0 +1,68 @@
+{
+ "model": "gpt-oss",
+ "thinking": "medium",
+ "wall_s": 60.6,
+ "tool_calls": 8,
+ "hard_failures": 1,
+ "assistant_turns": 9,
+ "cum_input": 3016,
+ "cum_output": 3135,
+ "thinking_chars": 4827,
+ "eff_tok_per_s": 51.7,
+ "points": 18,
+ "max": 28,
+ "report_chars": 920,
+ "stderr_tail": "",
+ "per_host": {
+  "nuc-host": {
+   "cpu": false,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp62": {
+   "cpu": false,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp113": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "m52ad": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "akoya-e1210": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  },
+  "compaq-cq-10": {
+   "cpu": false,
+   "cores": false,
+   "ram": false,
+   "os": false,
+   "row_found": false
+  },
+  "gmktecevox2": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  }
+ },
+ "final_report": "| Hostname | CPU model | CPU cores | RAM (GB) | OS | Kernel |\n|----------|-----------|-----------|----------|-----|--------|\n| nuc-host | 13th Gen Intel(R) Core(TM) i3\u20111315U | 8 | 30 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| mbp62 | Intel(R) Core(TM) i7 CPU\u202fM\u202f620 @ 2.67\u202fGHz | 4 | 7 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| mbp113 | Intel(R) Core(TM) i7\u20114870HQ CPU @ 2.50\u202fGHz | 8 | 15 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| m52ad | Intel(R) Core(TM) i7\u20114790 CPU @ 3.60\u202fGHz | 8 | 15 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| akoya\u2011e1210 | Intel(R) Atom(TM) CPU\u202fN270 @ 1.60\u202fGHz | 2 | 0 | Debian GNU/Linux 12 (bookworm) | 6.1.0\u201153\u2011686\u2011pae |\n| compaq\u2011cq\u201110 | Intel(R) Atom(TM) CPU\u202fN270 @ 1.60\u202fGHz | 2 | 1 | Debian GNU/Linux 12 (bookworm) | 6.1.0\u201153\u2011686\u2011pae |\n| gmktecevox2 | AMD RYZEN AI MAX+\u202f395 w/ Radeon\u202f8060S | 32 | 121 | Omarchy | 7.2.5\u20113\u2011omarchy |\n"
+}

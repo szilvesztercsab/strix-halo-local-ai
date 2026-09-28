@@ -1,0 +1,68 @@
+{
+ "model": "laguna-xs",
+ "thinking": "low",
+ "wall_s": 46.5,
+ "tool_calls": 5,
+ "hard_failures": 1,
+ "assistant_turns": 6,
+ "cum_input": 2691,
+ "cum_output": 2253,
+ "thinking_chars": 2282,
+ "eff_tok_per_s": 48.49,
+ "points": 28,
+ "max": 28,
+ "report_chars": 1016,
+ "stderr_tail": "",
+ "per_host": {
+  "nuc-host": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp62": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp113": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "m52ad": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "akoya-e1210": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "compaq-cq-10": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "gmktecevox2": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  }
+ },
+ "final_report": "**SSH Config Contents:**\n- 11 host entries, all using ECDSA key auth user `user`\n- 6 target hosts queried (nuc-host, mbp62, mbp113, m52ad, akoya-e1210, compaq-cq-10)\n- Local machine: `gmktecevox2`\n\n**Summary Table:**\n\n| Hostname | CPU Model | CPU Cores | RAM (GB) | OS Distribution | Kernel |\n|----------|-----------|-----------|----------|-----------------|--------|\n| nuc-host | Intel i3-1315U | 8 | 30.85 | Debian 13 (trixie) | 6.12.107+deb3-amd64 |\n| mbp62 | Intel i7 M620@2.67GHz | 4 | 7.69 | Debian 13 (trixie) | 6.12.107+deb13-amd64 |\n| mbp113 | Intel i7-4870HQ@2.50GHz | 8 | 15.53 | Debian 13 (trixie) | 6.12.107+deb13-amd64 |\n| m52ad | Intel i7-4790@3.60GHz | 8 | 15.56 | Debian 13 (trixie) | 6.12.107+deb13-amd64 |\n| akoya-e1210 | Intel Atom N270@1.60GHz | 2 | 0.96 | Debian 12 (bookworm) | 6.1.0-53-686-pae |\n| compaq-cq-10 | Intel Atom N270@1.60GHz | 2 | 1.96 | Debian 12 (bookworm) | 6.1.0-53-686-pae |\n| gmktecevox2 (local) | AMD Ryzen AI Max+ 395 | 32 | 121.49 | Omarchy 4.0.4 | 7.2.5-3-omarchy |"
+}

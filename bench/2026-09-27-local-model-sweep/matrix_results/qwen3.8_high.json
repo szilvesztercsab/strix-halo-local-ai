@@ -1,0 +1,68 @@
+{
+ "model": "qwen3.8",
+ "thinking": "high",
+ "wall_s": 181.3,
+ "tool_calls": 5,
+ "hard_failures": 0,
+ "assistant_turns": 4,
+ "cum_input": 1026,
+ "cum_output": 2048,
+ "thinking_chars": 2300,
+ "eff_tok_per_s": 11.29,
+ "points": 28,
+ "max": 28,
+ "report_chars": 1123,
+ "stderr_tail": "",
+ "per_host": {
+  "nuc-host": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp62": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "mbp113": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "m52ad": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "akoya-e1210": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "compaq-cq-10": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  },
+  "gmktecevox2": {
+   "cpu": true,
+   "cores": true,
+   "ram": true,
+   "os": true,
+   "row_found": true
+  }
+ },
+ "final_report": "All data collected. Summary:\n\n| System | Hostname | CPU | Cores | RAM (GB) | OS | Kernel |\n|---|---|---|---|---|---|---|\n| local | gmktecevox2 | AMD RYZEN AI MAX+ 395 w/ Radeon 8060S | 32 | 121 | Omarchy 4.0.4 | 7.2.5-3-omarchy |\n| nuc-host | nuc-host | 13th Gen Intel Core i3-1315U | 8 | 30 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| mbp62 | mbp62 | Intel Core i7 M 620 @ 2.67GHz | 4 | 7 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| mbp113 | mbp113 | Intel Core i7-4870HQ @ 2.50GHz | 8 | 15 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| m52ad | m52ad | Intel Core i7-4790 @ 3.60GHz | 8 | 15 | Debian GNU/Linux 13 (trixie) | 6.12.107+deb13-amd64 |\n| akoya-e1210 | akoya-e1210 | Intel Atom N270 @ 1.60GHz | 2 | 0.96 | Debian GNU/Linux 12 (bookworm) | 6.1.0-53-686-pae |\n| compaq-cq-10 | compaq-cq-10 | Intel Atom N270 @ 1.60GHz | 2 | 1 | Debian GNU/Linux 12 (bookworm) | 6.1.0-53-686-pae |\n\nNotes:\n- All values determined, no UNKNOWN needed.\n- akoya-e1210 RAM = 986 MB (free -g rounds to 0; measured in MB).\n- All hosts probed with `BatchMode=yes ConnectTimeout=5`, all reachable."
+}

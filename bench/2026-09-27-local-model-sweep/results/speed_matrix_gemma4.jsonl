@@ -1,0 +1,23 @@
+{"model": "gemma4-moe", "target_ctx": 1000, "prompt_n": 1385, "prefill_tok_s": 1402.5, "gen_n": 128, "gen_tok_s": 65.15, "prefill_ms": 987.5, "gen_ms": 1949.4, "draft_n": null, "draft_acc": null}
+{"model": "gemma4-moe", "target_ctx": 8000, "prompt_n": 11110, "prefill_tok_s": 1251.5, "gen_n": 128, "gen_tok_s": 56.67, "prefill_ms": 8877.7, "gen_ms": 2240.9, "draft_n": null, "draft_acc": null}
+{"model": "gemma4-moe", "target_ctx": 32000, "prompt_n": 44435, "prefill_tok_s": 709.3, "gen_n": 128, "gen_tok_s": 46.83, "prefill_ms": 62641.9, "gen_ms": 2712.1, "draft_n": null, "draft_acc": null}
+{"model": "gemma4-moe", "target_ctx": 120000, "error": "HTTP Error 500: Internal Server Error"}
+{"model": "gemma4-moe-q8", "target_ctx": 1000, "prompt_n": 1385, "prefill_tok_s": 1417.1, "gen_n": 128, "gen_tok_s": 42.8, "prefill_ms": 977.4, "gen_ms": 2967.5, "draft_n": null, "draft_acc": null}
+{"model": "gemma4-moe-q8", "target_ctx": 8000, "prompt_n": 11110, "prefill_tok_s": 1260.0, "gen_n": 128, "gen_tok_s": 38.6, "prefill_ms": 8817.4, "gen_ms": 3289.8, "draft_n": null, "draft_acc": null}
+{"model": "gemma4-moe-q8", "target_ctx": 32000, "prompt_n": 44435, "prefill_tok_s": 701.8, "gen_n": 128, "gen_tok_s": 33.8, "prefill_ms": 63316.3, "gen_ms": 3757.8, "draft_n": null, "draft_acc": null}
+{"model": "gemma4-moe-q8", "target_ctx": 120000, "error": "HTTP Error 500: Internal Server Error"}
+{"model": "gemma4-moe-mtp", "target_ctx": 1000, "prompt_n": 1385, "prefill_tok_s": 1375.7, "gen_n": 128, "gen_tok_s": 119.45, "prefill_ms": 1006.8, "gen_ms": 1063.2, "draft_n": 103, "draft_acc": 101}
+{"model": "gemma4-moe-mtp", "target_ctx": 32000, "prompt_n": 44435, "prefill_tok_s": 683.4, "gen_n": 128, "gen_tok_s": 47.74, "prefill_ms": 65019.9, "gen_ms": 2660.0, "draft_n": 167, "draft_acc": 85}
+{"model": "gemma4-dense", "target_ctx": 1000, "prompt_n": 1385, "prefill_tok_s": 239.2, "gen_n": 128, "gen_tok_s": 11.11, "prefill_ms": 5790.1, "gen_ms": 11433.8, "draft_n": null, "draft_acc": null}
+{"model": "gemma4-dense", "target_ctx": 8000, "prompt_n": 11110, "prefill_tok_s": 214.9, "gen_n": 128, "gen_tok_s": 10.5, "prefill_ms": 51704.8, "gen_ms": 12100.6, "draft_n": null, "draft_acc": null}
+{"model": "gemma4-dense", "target_ctx": 32000, "prompt_n": 44435, "prefill_tok_s": 101.7, "gen_n": 128, "gen_tok_s": 8.83, "prefill_ms": 436740.9, "gen_ms": 14383.6, "draft_n": null, "draft_acc": null}
+{"model": "gemma4-dense", "target_ctx": 120000, "error": "timed out"}
+{"model": "gemma4-dense-mtp", "target_ctx": 1000, "prompt_n": 1385, "prefill_tok_s": 230.8, "gen_n": 128, "gen_tok_s": 34.02, "prefill_ms": 6000.4, "gen_ms": 3733.6, "draft_n": 120, "draft_acc": 97}
+{"model": "gemma4-dense", "target_ctx": 120000, "partial": true, "prompt_n": 94208, "prefill_tok_s": 52.6, "prefill_ms": 1791180.0, "note": "client gave up at 1800s; server log shows prefill had reached 94208/166658 tokens (57%) at 52.6 tok/s and still decaying. Full 166658 extrapolates to >55 min.", "source": "llama-router journal, slot print_timing task 426"}
+{"model": "gemma4-dense-mtp", "target_ctx": 32000, "prompt_n": 44435, "prefill_tok_s": 99.7, "gen_n": 128, "gen_tok_s": 23.36, "prefill_ms": 445591.3, "gen_ms": 5436.2, "draft_n": 115, "draft_acc": 98}
+{"model": "gemma4-dense-q5", "target_ctx": 1000, "prompt_n": 1385, "prefill_tok_s": 215.3, "gen_n": 128, "gen_tok_s": 9.09, "prefill_ms": 6434.0, "gen_ms": 13976.7, "draft_n": null, "draft_acc": null}
+{"model": "gemma4-dense-q5", "target_ctx": 8000, "prompt_n": 11110, "prefill_tok_s": 193.9, "gen_n": 128, "gen_tok_s": 8.61, "prefill_ms": 57292.5, "gen_ms": 14748.7, "draft_n": null, "draft_acc": null}
+{"model": "gemma4-dense-q5", "target_ctx": 32000, "prompt_n": 44435, "prefill_tok_s": 93.6, "gen_n": 128, "gen_tok_s": 7.48, "prefill_ms": 474923.1, "gen_ms": 16979.3, "draft_n": null, "draft_acc": null}
+{"model": "gemma4-dense-q5", "target_ctx": 120000, "error": "HTTP Error 500: Internal Server Error"}
+{"model": "gemma4-moe", "target_ctx": 120000, "prompt_n": 166660, "prefill_tok_s": 346.7, "gen_n": 128, "gen_tok_s": 29.58, "prefill_ms": 480704.1, "gen_ms": 4293.0, "draft_n": null, "draft_acc": null}
+{"model": "gemma4-moe-q8", "target_ctx": 120000, "prompt_n": 166660, "prefill_tok_s": 363.5, "gen_n": 128, "gen_tok_s": 23.59, "prefill_ms": 458445.1, "gen_ms": 5383.0, "draft_n": null, "draft_acc": null}
