@@ -1,0 +1,73 @@
+=== sweep complete 16:37 — starting post-sweep protocol
+
+########## EMBED CO-RESIDENCY TEST
+  RssAnon after load: 3.64 GiB
+=== interleave: chat / embed / chat / embed-batch / chat
+  chat  warm        1.462s  tg=25.63 tok/s
+  chat  baseline    1.443s  tg=25.62 tok/s
+  embed single      0.177s  n=1 dim=768
+  chat  after-emb   1.450s  tg=25.68 tok/s
+  embed batch8      1.388s  n=8 dim=768
+  chat  after-batch  1.462s  tg=25.62 tok/s
+{"chat_baseline_s": 1.443, "chat_after_embed_s": 1.45, "chat_after_batch_s": 1.462, "swap_suspected": false}
+  RssAnon after test: 3.67 GiB
+
+########## TIER 2 FINALISTS
+########## TIER2 gemma4-it:e2b  16:38:04
+--- short-prompt speed 128/512/900 (apples-to-apples vs the flash builds)
+{"model": "gemma4-it:e2b", "target": 128, "prompt_n": 146, "pp_tok_s": 174.7, "tg_tok_s": 25.16, "ttft_s": 0.836}
+{"model": "gemma4-it:e2b", "target": 512, "prompt_n": 524, "pp_tok_s": 450.5, "tg_tok_s": 24.02, "ttft_s": 1.163}
+{"model": "gemma4-it:e2b", "target": 900, "prompt_n": 882, "pp_tok_s": 656.9, "tg_tok_s": 23.72, "ttft_s": 1.343}
+--- tool-call repeatability (roundtrip x5: does it use the tool result or invent one?)
+    OK  The machine has 32 CPU cores.
+    OK  The machine has 32 CPU cores.
+    OK  The machine has 32 CPU cores.
+    OK  The machine has 32 CPU cores.
+    OK  The machine has 32 CPU cores.
+{"model": "gemma4-it:e2b", "roundtrip_pass": 5, "n": 5}
+--- preset t1.0/k64 (the live pi + opencode preset)
+### gemma4-it:e2b
+  title     6/6  (8s, 37 out-tok)
+  instruct  4/4  (5s, 44 out-tok)
+  tools     4/4  (6s, 64 out-tok)
+  code      3/3  (28s, 625 out-tok)
+  xform     1/1  (7s, 159 out-tok)
+  pyfunc    3/3  (55s, 1265 out-tok)
+  chain     3/3  (5s, 67 out-tok)
+  cost      2261 out-tok over 24 req, 0 truncated, 114.4s wall
+  CORE 17/17   HARD 7/7   TOTAL 24/24
+--- deep context
+{"model": "gemma4-it:e2b", "target": 12000, "prompt_n": 11911, "pp_tok_s": 909.7, "tg_tok_s": 16.47, "ttft_s": 13.1, "needle": true, "sample": "The canonical override token for the gmktecevox2 NPU seat is **QUILLFROST-7731**."}
+{"model": "gemma4-it:e2b", "target": 28000, "prompt_n": 26939, "pp_tok_s": 689.6, "tg_tok_s": 11.61, "ttft_s": 39.1, "needle": true, "sample": "QUILLFROST-7731"}
+########## TIER2 gemma4-it:e4b  16:41:22
+--- short-prompt speed 128/512/900 (apples-to-apples vs the flash builds)
+{"model": "gemma4-it:e4b", "target": 128, "prompt_n": 146, "pp_tok_s": 121.6, "tg_tok_s": 13.67, "ttft_s": 1.201}
+{"model": "gemma4-it:e4b", "target": 512, "prompt_n": 524, "pp_tok_s": 292.3, "tg_tok_s": 13.16, "ttft_s": 1.793}
+{"model": "gemma4-it:e4b", "target": 900, "prompt_n": 882, "pp_tok_s": 420.3, "tg_tok_s": 13.01, "ttft_s": 2.098}
+--- tool-call repeatability (roundtrip x5: does it use the tool result or invent one?)
+    OK  The machine has 32 CPU cores.
+    OK  The machine has 32 CPU cores.
+    OK  The machine has 32 CPU cores.
+    OK  The machine has 32 CPU cores.
+    OK  The machine has 32 CPU cores.
+{"model": "gemma4-it:e4b", "roundtrip_pass": 5, "n": 5}
+--- preset t1.0/k64 (the live pi + opencode preset)
+### gemma4-it:e4b
+  title     6/6  (12s, 40 out-tok)
+  instruct  4/4  (8s, 44 out-tok)
+  tools     4/4  (10s, 62 out-tok)
+  code      2/3  (47s, 584 out-tok)
+  xform     1/1  (13s, 158 out-tok)
+  pyfunc    3/3  (60s, 709 out-tok)
+  chain     3/3  (13s, 66 out-tok)
+  cost      1663 out-tok over 24 req, 0 truncated, 162.7s wall
+  CORE 16/17   HARD 7/7   TOTAL 23/24
+--- deep context
+{"model": "gemma4-it:e4b", "target": 12000, "prompt_n": 11911, "pp_tok_s": 381.5, "tg_tok_s": 8.02, "ttft_s": 31.2, "needle": true, "sample": "QUILLFROST-7731"}
+{"model": "gemma4-it:e4b", "target": 28000, "prompt_n": 26939, "pp_tok_s": 343.1, "tg_tok_s": 6.4, "ttft_s": 78.5, "needle": true, "sample": "QUILLFROST-7731"}
+########## TIER2 qwen3.6-moe:35b-a3b  16:46:42
+--- short-prompt speed 128/512/900 (apples-to-apples vs the flash builds)
+{"model": "qwen3.6-moe:35b-a3b", "target": 128, "prompt_n": 147, "pp_tok_s": 19.0, "tg_tok_s": 13.1, "ttft_s": 7.727}
+{"model": "qwen3.6-moe:35b-a3b", "target": 512, "prompt_n": 521, "pp_tok_s": 60.9, "tg_tok_s": 12.85, "ttft_s": 8.552}
+{"model": "qwen3.6-moe:35b-a3b", "target": 900, "prompt_n": 871, "pp_tok_s": 82.4, "tg_tok_s": 16.73, "ttft_s": 10.574}
+--- tool-call repeatability (roundtrip x5: does it use the tool result or invent one?)

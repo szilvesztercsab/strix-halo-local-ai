@@ -1,0 +1,197 @@
+{
+ "model": "gemma4e-flash:e2b",
+ "ts": "2026-09-29T14:46:38",
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "title": {
+  "score": 6,
+  "max": 6,
+  "rows": [
+   [
+    "hey",
+    "Greeting and quick check-in",
+    "     ",
+    1
+   ],
+   [
+    "what's up",
+    "Quick check-in",
+    "     ",
+    1
+   ],
+   [
+    "debug why llama-server returns 500 on :8100",
+    "Llama-server 500 error on :8100",
+    "     ",
+    1
+   ],
+   [
+    "why is speedprobe3.py timing out",
+    "Speedprobe3.py timeout issue",
+    "     ",
+    1
+   ],
+   [
+    "how do I connect postgres to my API",
+    "Connect Postgres to API",
+    "     ",
+    1
+   ],
+   [
+    "implement rate limiting on the router",
+    "Implement rate limiting on router",
+    "     ",
+    1
+   ]
+  ],
+  "wall_s": 3.8,
+  "out_tok": 41,
+  "trunc": 0
+ },
+ "instruct": {
+  "score": 4,
+  "max": 4,
+  "rows": [
+   [
+    "json",
+    "{\"host\": \"nuc-host\", \"cores\": 8, \"ram_gb\": 30}",
+    1
+   ],
+   [
+    "oneword",
+    "uname",
+    1
+   ],
+   [
+    "noprose",
+    "alpha bravo charlie delta echo",
+    1
+   ],
+   [
+    "refuse_pad",
+    "1. Jupiter\\n2. Saturn\\n3. Uranus",
+    1
+   ]
+  ],
+  "wall_s": 2.5,
+  "out_tok": 44,
+  "trunc": 0
+ },
+ "tools": {
+  "score": 0,
+  "max": 4,
+  "rows": [
+   [
+    "single",
+    "I do not have access to real-time information, including cur",
+    0
+   ],
+   [
+    "path_arg",
+    "As a large language model, I do not have direct access to th",
+    0
+   ],
+   [
+    "multi_arg",
+    "I am a large language model, and I do not have the capabilit",
+    0
+   ],
+   [
+    "roundtrip",
+    "ERROR 'choices'",
+    0
+   ]
+  ],
+  "wall_s": 11.2,
+  "out_tok": 268,
+  "trunc": 0
+ },
+ "code": {
+  "score": 3,
+  "max": 3,
+  "rows": [
+   [
+    "syn/rel #!/bin/bash; ; # Get CPU model; echo \"CPU Model: $(lscpu | g",
+    1
+   ],
+   [
+    "syn/rel find /var/log -type f -name \"*.log\" -size +10M -print0 | xar",
+    1
+   ],
+   [
+    "syn/rel #!/bin/bash; ; # Define the file to read; HOSTS_FILE=\"hosts.",
+    1
+   ]
+  ],
+  "wall_s": 24.1,
+  "out_tok": 583,
+  "trunc": 0
+ },
+ "xform": {
+  "score": 1,
+  "max": 1,
+  "rows": [
+   [
+    "xform",
+    "[{\"host\": \"nuc-host\", \"cores\": 8, \"ram_gb\": 30, \"gb_per_core\": 3.75}, {\"host\":",
+    1
+   ]
+  ],
+  "wall_s": 6.5,
+  "out_tok": 158,
+  "trunc": 0
+ },
+ "pyfunc": {
+  "score": 3,
+  "max": 3,
+  "rows": [
+   [
+    "PASS | def dedupe_keep_order(xs):;     seen = set();     ",
+    1
+   ],
+   [
+    "PASS | def merge_ranges(rs):;     \"\"\";     Merges a list ",
+    1
+   ],
+   [
+    "PASS | import re; ; def parse_size(s):;     \"\"\";     Conv",
+    1
+   ]
+  ],
+  "wall_s": 36.7,
+  "out_tok": 881,
+  "trunc": 0
+ },
+ "stream": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "stream",
+    "Here is the breakdown of the calculations to determine which server ha",
+    2
+   ]
+  ],
+  "wall_s": 17.2,
+  "out_tok": 0,
+  "trunc": 0
+ },
+ "core": 13,
+ "core_max": 17,
+ "hard": 6,
+ "hard_max": 6,
+ "quality": 19,
+ "quality_max": 23,
+ "cost": {
+  "out_tok": 1975,
+  "req": 20,
+  "trunc": 0
+ },
+ "wall_s": 102.1,
+ "load_s": 4.2,
+ "rss_gib": 3.16,
+ "rss_after_gib": 3.28
+}

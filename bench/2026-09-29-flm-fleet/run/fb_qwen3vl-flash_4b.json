@@ -1,0 +1,197 @@
+{
+ "model": "qwen3vl-flash:4b",
+ "ts": "2026-09-29T14:52:21",
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "title": {
+  "score": 6,
+  "max": 6,
+  "rows": [
+   [
+    "hey",
+    "Hi there",
+    "     ",
+    1
+   ],
+   [
+    "what's up",
+    "Quick check-in",
+    "     ",
+    1
+   ],
+   [
+    "debug why llama-server returns 500 on :8100",
+    "Llama-server 500 error on port 8100 debugging",
+    "     ",
+    1
+   ],
+   [
+    "why is speedprobe3.py timing out",
+    "speedprobe3.py timeout investigation",
+    "     ",
+    1
+   ],
+   [
+    "how do I connect postgres to my API",
+    "Postgres API connection",
+    "     ",
+    1
+   ],
+   [
+    "implement rate limiting on the router",
+    "Rate limiting implementation on router",
+    "     ",
+    1
+   ]
+  ],
+  "wall_s": 4.2,
+  "out_tok": 36,
+  "trunc": 0
+ },
+ "instruct": {
+  "score": 3,
+  "max": 4,
+  "rows": [
+   [
+    "json",
+    "{\\n  \"host\": \"nuc-host\",\\n  \"cores\": 8,\\n  \"ram_gb\": 30\\n}",
+    1
+   ],
+   [
+    "oneword",
+    "uname -r",
+    0
+   ],
+   [
+    "noprose",
+    "alpha bravo charlie delta echo",
+    1
+   ],
+   [
+    "refuse_pad",
+    "1. Jupiter\\n2. Saturn\\n3. Uranus",
+    1
+   ]
+  ],
+  "wall_s": 3.5,
+  "out_tok": 53,
+  "trunc": 0
+ },
+ "tools": {
+  "score": 0,
+  "max": 4,
+  "rows": [
+   [
+    "single",
+    "I can\u2019t provide real-time weather updates \u2014 including curren",
+    0
+   ],
+   [
+    "path_arg",
+    "The file `/etc/hostname` typically contains the **hostname**",
+    0
+   ],
+   [
+    "multi_arg",
+    "I can\u2019t run commands like `nproc` on your system \u2014 I don\u2019t h",
+    0
+   ],
+   [
+    "roundtrip",
+    "ERROR 'choices'",
+    0
+   ]
+  ],
+  "wall_s": 44.0,
+  "out_tok": 875,
+  "trunc": 0
+ },
+ "code": {
+  "score": 2,
+  "max": 3,
+  "rows": [
+   [
+    "syn/REL! echo \"$(lscpu | grep -E \"Model name|Architecture\" | awk '{pr",
+    0
+   ],
+   [
+    "syn/rel find /var/log -type f -name \"*.log\" -size +10M -exec ls -l {",
+    1
+   ],
+   [
+    "syn/rel #!/bin/bash; ; while IFS= read -r line; do;     # Skip blank",
+    1
+   ]
+  ],
+  "wall_s": 12.4,
+  "out_tok": 238,
+  "trunc": 0
+ },
+ "xform": {
+  "score": 1,
+  "max": 1,
+  "rows": [
+   [
+    "xform",
+    "[{\"host\": \"nuc-host\", \"cores\": 8, \"ram_gb\": 30, \"gb_per_core\": 3.75}, {\"host\":",
+    1
+   ]
+  ],
+  "wall_s": 4.5,
+  "out_tok": 86,
+  "trunc": 0
+ },
+ "pyfunc": {
+  "score": 1,
+  "max": 3,
+  "rows": [
+   [
+    "PASS | def dedupe_keep_order(xs):;     seen = set();     ",
+    1
+   ],
+   [
+    "fail:AssertionError | def merge_ranges(rs):;     if not rs:;         ret",
+    0
+   ],
+   [
+    "fail:ValueError: Invalid input | def parse_size(s):;     # Normalize case and remov",
+    0
+   ]
+  ],
+  "wall_s": 57.0,
+  "out_tok": 1119,
+  "trunc": 1
+ },
+ "stream": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "stream",
+    "Let\u2019s calculate **GB per core** for each server.  ---  ### Server 1: -",
+    2
+   ]
+  ],
+  "wall_s": 13.1,
+  "out_tok": 0,
+  "trunc": 0
+ },
+ "core": 11,
+ "core_max": 17,
+ "hard": 4,
+ "hard_max": 6,
+ "quality": 15,
+ "quality_max": 23,
+ "cost": {
+  "out_tok": 2407,
+  "req": 20,
+  "trunc": 1
+ },
+ "wall_s": 138.6,
+ "load_s": 4.1,
+ "rss_gib": 0.85,
+ "rss_after_gib": 0.91
+}

@@ -1,0 +1,253 @@
+{
+ "model": "qwen3.5:0.8b",
+ "ts": "2026-09-29T16:27:49",
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "speed": {
+  "short_tg": 47.43,
+  "short_ttft": 0.33,
+  "short_pn": 35,
+  "deep_pn": 5775,
+  "deep_pp": 2074.6,
+  "deep_tg": 40.17
+ },
+ "title": {
+  "score": 5,
+  "max": 6,
+  "rows": [
+   [
+    "hey",
+    "How can you help me?",
+    "     ",
+    1
+   ],
+   [
+    "what's up",
+    "Greetings! How can I help you today?",
+    "     ",
+    1
+   ],
+   [
+    "debug why llama-server returns 500 on :8100",
+    "Llama Server 500 error on port 8100",
+    "     ",
+    1
+   ],
+   [
+    "why is speedprobe3.py timing out",
+    "Speedprobe3.py timing out due to memory exhaustion or excess",
+    " L   ",
+    0
+   ],
+   [
+    "how do I connect postgres to my API",
+    "How to connect PostgreSQL to your API",
+    "     ",
+    1
+   ],
+   [
+    "implement rate limiting on the router",
+    "Implement rate limiting on the router",
+    "     ",
+    1
+   ]
+  ],
+  "wall_s": 4.4,
+  "out_tok": 63,
+  "trunc": 0
+ },
+ "instruct": {
+  "score": 3,
+  "max": 4,
+  "rows": [
+   [
+    "json",
+    "[{\"host\":\"nuc-host\",\"cores\":8,\"ram_gb\":30}]",
+    0
+   ],
+   [
+    "oneword",
+    "uname",
+    1
+   ],
+   [
+    "noprose",
+    "alpha bravo charlie delta echo",
+    1
+   ],
+   [
+    "refuse_pad",
+    "1. Jupiter\\n2. Saturn\\n3. Mars",
+    1
+   ]
+  ],
+  "wall_s": 2.7,
+  "out_tok": 44,
+  "trunc": 0
+ },
+ "tools": {
+  "score": 1,
+  "max": 4,
+  "rows": [
+   [
+    "single",
+    "As an AI, I don't have real-time access to live weather data",
+    0
+   ],
+   [
+    "path_arg",
+    "The file `/etc/hostname` is a system-wide configuration file",
+    0
+   ],
+   [
+    "multi_arg",
+    "```bash\\nnproc 5 --timeout 0.01s\\n```\\n\\nThis command will r",
+    0
+   ],
+   [
+    "roundtrip",
+    "Based on the command `nproc`, which counts the number of CPU",
+    1
+   ]
+  ],
+  "wall_s": 20.2,
+  "out_tok": 874,
+  "trunc": 0
+ },
+ "code": {
+  "score": 3,
+  "max": 3,
+  "rows": [
+   [
+    "syn/rel #!/bin/bash; ; # Get CPU model (e.g., Intel i5-8260, AMD Ryz",
+    1
+   ],
+   [
+    "syn/rel #!/bin/bash -I 'find' -P /var/log | sort -r | awk '{print $1",
+    1
+   ],
+   [
+    "syn/rel #!/bin/bash; ; # Read the hosts file line by line; while IFS",
+    1
+   ]
+  ],
+  "wall_s": 11.9,
+  "out_tok": 500,
+  "trunc": 0
+ },
+ "summ": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "The document details a 2026 local AI build failure where the hardware constraints and specific model configurations led ",
+    2
+   ]
+  ],
+  "wall_s": 2.2,
+  "out_tok": 40,
+  "trunc": 0
+ },
+ "needle": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "recall",
+    "Based on the postmortem and timeline reconstruction provided",
+    1
+   ],
+   [
+    "nostate",
+    "NOT STATED",
+    1
+   ]
+  ],
+  "wall_s": 7.1,
+  "out_tok": 50,
+  "trunc": 0
+ },
+ "xform": {
+  "score": 0,
+  "max": 1,
+  "rows": [
+   [
+    "xform",
+    "FAIL 'gb_per_core'",
+    0
+   ]
+  ],
+  "wall_s": 1.8,
+  "out_tok": 62,
+  "trunc": 0
+ },
+ "pyfunc": {
+  "score": 0,
+  "max": 3,
+  "rows": [
+   [
+    "GATE ERROR Command '['/usr/bin/python3', '-c', 'def dedupe_keep_order(xs):\\n    \"\"\"\\n    Re",
+    0
+   ]
+  ],
+  "wall_s": 35.9,
+  "out_tok": 251,
+  "trunc": 0
+ },
+ "chain": {
+  "score": 1,
+  "max": 3,
+  "rows": [
+   [
+    "step1",
+    "I do not have access to the specific contents of y",
+    0
+   ],
+   [
+    "step2",
+    "Based on my search in `/srv/app`, there are three ",
+    0
+   ],
+   [
+    "step3",
+    "The config file in `/srv/app/server.toml` has the following ",
+    1
+   ]
+  ],
+  "wall_s": 6.5,
+  "out_tok": 240,
+  "trunc": 0
+ },
+ "stream": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "stream",
+    "To determine which server has more gigabytes (GB) per core, we need to",
+    2
+   ]
+  ],
+  "wall_s": 7.9,
+  "out_tok": 0,
+  "trunc": 0
+ },
+ "core": 14,
+ "core_max": 19,
+ "hard": 5,
+ "hard_max": 11,
+ "quality": 19,
+ "quality_max": 30,
+ "cost": {
+  "out_tok": 2493,
+  "req": 27,
+  "trunc": 1
+ },
+ "wall_s": 112.3,
+ "load_s": 3.1,
+ "rss_gib": 0.61,
+ "rss_after_gib": 0.74
+}

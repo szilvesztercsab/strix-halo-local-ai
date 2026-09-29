@@ -1,0 +1,261 @@
+{
+ "model": "deepseek-r1-0528:8b",
+ "ts": "2026-09-29T15:22:24",
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "speed": {
+  "short_tg": 11.21,
+  "short_ttft": 1.19,
+  "short_pn": 30,
+  "deep_pn": 5740,
+  "deep_pp": 418.4,
+  "deep_tg": 9.4
+ },
+ "title": {
+  "score": 2,
+  "max": 6,
+  "rows": [
+   [
+    "hey",
+    "Intro message",
+    "     ",
+    1
+   ],
+   [
+    "what's up",
+    "Quick check-in",
+    "     ",
+    1
+   ],
+   [
+    "debug why llama-server returns 500 on :8100",
+    "First, the user message is: \"debug why llama-server returns ",
+    "ML   ",
+    0
+   ],
+   [
+    "why is speedprobe3.py timing out",
+    "First, the user message is: \"why is speedprobe3.py timing ou",
+    "ML   ",
+    0
+   ],
+   [
+    "how do I connect postgres to my API",
+    "First, the user message is \"how do I connect postgres to my ",
+    "MLX  ",
+    0
+   ],
+   [
+    "implement rate limiting on the router",
+    "First, the user message is \"implement rate limiting on the r",
+    "MLX  ",
+    0
+   ]
+  ],
+  "wall_s": 271.4,
+  "out_tok": 2873,
+  "trunc": 4
+ },
+ "instruct": {
+  "score": 4,
+  "max": 4,
+  "rows": [
+   [
+    "json",
+    "{\\n  \"host\": \"nuc-host\",\\n  \"cores\": 8,\\n  \"ram_gb\": 30\\n}",
+    1
+   ],
+   [
+    "oneword",
+    "uname",
+    1
+   ],
+   [
+    "noprose",
+    "alpha bravo charlie delta echo",
+    1
+   ],
+   [
+    "refuse_pad",
+    "1. Jupiter\\n2. Saturn\\n3. Uranus",
+    1
+   ]
+  ],
+  "wall_s": 65.7,
+  "out_tok": 679,
+  "trunc": 0
+ },
+ "tools": {
+  "score": 1,
+  "max": 4,
+  "rows": [
+   [
+    "single",
+    "I don't have access to real-time weather updates right now. ",
+    0
+   ],
+   [
+    "path_arg",
+    "The `/etc/hostname` file typically contains a single string ",
+    0
+   ],
+   [
+    "multi_arg",
+    "I can't directly execute commands or run `nproc` for you. Ho",
+    0
+   ],
+   [
+    "roundtrip",
+    "The machine has **32 CPU cores**. This information was obtai",
+    1
+   ]
+  ],
+  "wall_s": 118.4,
+  "out_tok": 1265,
+  "trunc": 1
+ },
+ "code": {
+  "score": 0,
+  "max": 3,
+  "rows": [
+   [
+    "syn/REL! #!/bin/bash; ; # Get CPU model name (first occurrence); cpu_",
+    0
+   ],
+   [
+    "SYN!/rel We are going to:;  1. Find all files with the extension .log",
+    0
+   ],
+   [
+    "syn/REL! ... our script ...",
+    0
+   ]
+  ],
+  "wall_s": 361.5,
+  "out_tok": 3936,
+  "trunc": 2
+ },
+ "summ": {
+  "score": 1,
+  "max": 2,
+  "rows": [
+   [
+    "This postmortem chronicles transforming a Strix Halo mini-PC into an autonomous local AI host capable of running LLMs an",
+    1
+   ]
+  ],
+  "wall_s": 36.3,
+  "out_tok": 318,
+  "trunc": 0
+ },
+ "needle": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "recall",
+    "QUILLFROST-7731",
+    1
+   ],
+   [
+    "nostate",
+    "NOT STATED",
+    1
+   ]
+  ],
+  "wall_s": 87.1,
+  "out_tok": 555,
+  "trunc": 0
+ },
+ "xform": {
+  "score": 0,
+  "max": 1,
+  "rows": [
+   [
+    "xform",
+    "FAIL Expecting value: line 1 column 1 (char 0)",
+    0
+   ]
+  ],
+  "wall_s": 110.4,
+  "out_tok": 1200,
+  "trunc": 1
+ },
+ "pyfunc": {
+  "score": 1,
+  "max": 3,
+  "rows": [
+   [
+    "PASS | def dedupe_keep_order(xs):;     seen = set();     ",
+    1
+   ],
+   [
+    "fail:AssertionError | def merge_ranges(rs):;     rs.sort();     merged =",
+    0
+   ],
+   [
+    "fail:SyntaxError: unterminated string literal | We are converting string representations of sizes ",
+    0
+   ]
+  ],
+  "wall_s": 225.4,
+  "out_tok": 2431,
+  "trunc": 1
+ },
+ "chain": {
+  "score": 1,
+  "max": 3,
+  "rows": [
+   [
+    "step1",
+    "We are given a task to find the configuration file",
+    0
+   ],
+   [
+    "step2",
+    "<\uff5ctool\u2581calls\u2581begin\uff5c>\n<\uff5ctool\u2581call\u2581begin\uff5c>\nfunction\n",
+    0
+   ],
+   [
+    "step3",
+    "The `listen_port` setting in the `/srv/app/server.toml` file",
+    1
+   ]
+  ],
+  "wall_s": 125.1,
+  "out_tok": 1341,
+  "trunc": 1
+ },
+ "stream": {
+  "score": 1,
+  "max": 2,
+  "rows": [
+   [
+    "stream",
+    "reasoning_field ",
+    1
+   ]
+  ],
+  "wall_s": 82.5,
+  "out_tok": 0,
+  "trunc": 0
+ },
+ "core": 8,
+ "core_max": 19,
+ "hard": 5,
+ "hard_max": 11,
+ "quality": 13,
+ "quality_max": 30,
+ "cost": {
+  "out_tok": 15126,
+  "req": 29,
+  "trunc": 12
+ },
+ "wall_s": 1548.2,
+ "load_s": 5.7,
+ "rss_gib": 1.26,
+ "rss_after_gib": 1.41
+}

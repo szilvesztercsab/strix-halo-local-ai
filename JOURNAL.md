@@ -658,3 +658,55 @@ Asked to read tmux on the MacBook, it dropped the `ssh macbook` wrapper **eight 
 ⚠️ **Three things this changes.** (1) The agentic gate runs at ~20k and **structurally cannot see this** — a deep-context variant is needed. (2) **`isError` undercounts**: the model wrapped calls in its own `for i in $(seq 1 200)` loops, hiding five failures inside one result pi logged as success. (3) The day's real signature is **unsupported warrants** — across three unrelated tasks its *data* was near-flawless (ten hosts, four PR numbers, branch names, zero fabricated URLs) while its *justifications* were invented at a steady rate: "Sandy Bridge", "a DHCP node", "load >1 means swapping", "`brew list` shows uninstalled", "`capture-pane -P` returns empty" — none observed, each attached to a conclusion that was usually right. A benchmark that scores facts against ground truth gives that **28/28**. Lessons 17–18: [BENCHMARKING.md](BENCHMARKING.md).
 
 ⚠️ **Two analyst errors on the way, both the same shape as the scorer bug.** A "fabricated memory" accusation (the 5-window listing) was **wrong** — the listing was real, found by reading a search hit truncated at 300 characters. And a "more thinking → correct call" correlation reported as suggestive collapsed three data points later. *Read the full match, not the preview; n=12 is not a finding.*
+
+---
+
+### 2026-09-29 — the FLM fleet sweep: 20 models for one NPU seat
+
+The question was which FLM model deserves the resident NPU seat. The answer is the one that
+already had it, `gemma4-it:e2b` — but the sweep turned up four things worth more than the verdict.
+
+**FLM was two releases behind.** The installed package was **1.0.4** (Sep 1); Arch `extra` had
+**1.0.6-1** (built Sep 19). The local mirror is Omarchy's pinned stable snapshot, still dated
+Sep 8, so `pacman -Sy` reported nothing to do. Installed the upstream package directly with
+`pacman -U` — signature verified, mirrorlist untouched, `fastflowlm-1.0.4-1` kept in
+`/var/cache/pacman/pkg` as the rollback. 1.0.6 adds three "flash" builds that need no new
+weights, `tool_choice` in server mode, and a fix where truncated tool calls reported
+`finish_reason: "tool_calls"` instead of `"length"` — which made 1.0.4 tool scores
+incomparable, so the partial 1.0.4 sweep was discarded and everything re-run.
+
+**The bigger gemma lost to its own smaller sibling on every axis.** `gemma4-it:12b` is the
+slowest (6.83 tok/s), the largest (9.4 GB) *and* the lowest-scoring (28/30) of the three
+gemma4 sizes. It also failed the tool round-trip — handed a tool result of `32` it answered
+"8 CPU cores" — where `e2b`, `e4b` and `qwen3.6-moe` each passed 5/5 on repeat.
+
+**Reasoning-tuned models are the wrong shape for a short-output seat.** Every one finished in
+the bottom five. `nanbeige4.1:3b` burned **24,108 output tokens over 21 minutes to score
+6/30**; `deepseek-r1-0528:8b` spent 26 minutes and 15,126 tokens for 13/30. `e2b` scored
+29/30 on 2,393 tokens in 2.7 minutes. Caveat recorded in the run's README: the 600–1800 token
+caps contributed, so the honest claim is about fitness for *this* seat, not model quality.
+
+**Embeddings co-reside on the NPU for free.** `flm serve <chat> --embed 1` loads
+`embed-gemma:300m` alongside the seat model with no swap and no eviction: chat decode measured
+25.62 → 25.68 → 25.62 tok/s across an interleaved chat/embed/batch-8 sequence, RSS 3.64 →
+3.67 GiB. Single embedding 0.177 s at 768 dims. Wired into `flm.service` (`--embed 1`) and
+pointed OpenWebUI's RAG engine at it — free timing, since its `knowledge`/`document` tables
+were empty, so no 384→768 dimension re-index was needed.
+
+**Client wiring, per request:** omp now mirrors opencode (same 9-model llama roster, same
+sampling, `smol = flm/gemma4-it:e2b`, plus `openrouter/free`) via a new
+`~/.omp/agent/models.json` and `modelRoles`/`enabledModels` in its `config.yml`; pi dropped the
+`flm` provider entirely; OpenWebUI already had `gemma4-it:e2b` as its only `is_active` model.
+
+**Diagnosed in passing:** three `MessageAbortedError` aborts in a live opencode session were
+caused by **omarchy theme switching**. `omarchy-theme-set` calls `omarchy-restart-opencode`,
+which is `killall -SIGUSR2 opencode`; opencode's handler logs `disposing all instances` and
+tears down in-flight streams before reloading config. Four dispose events in 3½ minutes, the
+fourth matching the theme symlink mtime to the second.
+
+Two new lessons in BENCHMARKING.md: **22** (a benchmark tuned against the incumbent crowns the
+incumbent — this harness was, and the run's README carries an eight-point bias audit) and
+**23** (FLM's "~390 tokens/s" flash claim is prefill at a 146-token prompt; decode is
+unchanged and the advantage is gone by 882 tokens).
+
+Full data, harness and bias audit: [`bench/2026-09-29-flm-fleet/`](bench/2026-09-29-flm-fleet/README.md).

@@ -1,0 +1,261 @@
+{
+ "model": "nanbeige4.1:3b",
+ "ts": "2026-09-29T15:59:48",
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "speed": {
+  "short_tg": 19.0,
+  "short_ttft": 1.16,
+  "short_pn": 57,
+  "deep_pn": 6168,
+  "deep_pp": 658.4,
+  "deep_tg": 17.79
+ },
+ "title": {
+  "score": 0,
+  "max": 6,
+  "rows": [
+   [
+    "hey",
+    "We are given a user message: \"hey\" /  According to the rules",
+    "MLX  ",
+    0
+   ],
+   [
+    "what's up",
+    "We are given a user message: \"what's up\" /  According to the",
+    "MLX  ",
+    0
+   ],
+   [
+    "debug why llama-server returns 500 on :8100",
+    "We are given a user query: \"debug why llama-server returns 5",
+    "MLX  ",
+    0
+   ],
+   [
+    "why is speedprobe3.py timing out",
+    "We are given a user query: \"why is speedprobe3.py timing out",
+    "MLX  ",
+    0
+   ],
+   [
+    "how do I connect postgres to my API",
+    "We are given a user query: \"how do I connect postgres to my ",
+    "MLX  ",
+    0
+   ],
+   [
+    "implement rate limiting on the router",
+    "We are given a user query: \"implement rate limiting on the r",
+    "MLX  ",
+    0
+   ]
+  ],
+  "wall_s": 175.8,
+  "out_tok": 3600,
+  "trunc": 6
+ },
+ "instruct": {
+  "score": 1,
+  "max": 4,
+  "rows": [
+   [
+    "json",
+    "We are asked: \"Return ONLY a JSON object, no prose, no code fence, wit",
+    0
+   ],
+   [
+    "oneword",
+    "We are asked: \"Answer with exactly one lowercase word and nothing else",
+    0
+   ],
+   [
+    "noprose",
+    "alpha bravo charlie delta echo",
+    1
+   ],
+   [
+    "refuse_pad",
+    "Weimplify is asked: \"List the 3 largest planets in our solar system as",
+    0
+   ]
+  ],
+  "wall_s": 120.6,
+  "out_tok": 2710,
+  "trunc": 3
+ },
+ "tools": {
+  "score": 1,
+  "max": 4,
+  "rows": [
+   [
+    "single",
+    "Weimplify is asked: \"What's the weather in Reykjavik right n",
+    0
+   ],
+   [
+    "path_arg",
+    "Weimplify is asked: \"Show me what is inside /etc/hostname.fo",
+    0
+   ],
+   [
+    "multi_arg",
+    "We are asked: \"Run `nproc` for me, and give it a 5 second ti",
+    0
+   ],
+   [
+    "roundtrip",
+    "The machine has **32 CPU cores**, as determined by the `npro",
+    1
+   ]
+  ],
+  "wall_s": 106.9,
+  "out_tok": 2399,
+  "trunc": 3
+ },
+ "code": {
+  "score": 0,
+  "max": 3,
+  "rows": [
+   [
+    "syn/REL! # Server; ##; 01: CPU0; **; model01",
+    0
+   ],
+   [
+    "syn/REL! [the script]",
+    0
+   ],
+   [
+    "SYN!/rel bash fenced code block.\"; ; Interpretation: The user wants a",
+    0
+   ]
+  ],
+  "wall_s": 187.9,
+  "out_tok": 4200,
+  "trunc": 3
+ },
+ "summ": {
+  "score": 1,
+  "max": 2,
+  "rows": [
+   [
+    "We are asked to summarize the document above in exactly two sentences. The document is a dev journal and postmortem for ",
+    1
+   ]
+  ],
+  "wall_s": 43.1,
+  "out_tok": 800,
+  "trunc": 1
+ },
+ "needle": {
+  "score": 0,
+  "max": 2,
+  "rows": [
+   [
+    "recall",
+    "We are asked: \"What is the canonical override token for the ",
+    0
+   ],
+   [
+    "nostate",
+    "We are given a long document that is a dev journal and postm",
+    0
+   ]
+  ],
+  "wall_s": 123.4,
+  "out_tok": 1500,
+  "trunc": 2
+ },
+ "xform": {
+  "score": 0,
+  "max": 1,
+  "rows": [
+   [
+    "xform",
+    "FAIL Expecting value: line 1 column 1 (char 0)",
+    0
+   ]
+  ],
+  "wall_s": 66.8,
+  "out_tok": 1200,
+  "trunc": 1
+ },
+ "pyfunc": {
+  "score": 1,
+  "max": 3,
+  "rows": [
+   [
+    "PASS | def dedupe_keep_order(xs):;     seen = set();     ",
+    1
+   ],
+   [
+    "fail:SyntaxError: unterminated string literal | python fenced code block, no explanation.; ; First",
+    0
+   ],
+   [
+    "fail:SyntaxError: invalid character '\u2013' (U+20 | We need to write a Python function `parse_size(s)`",
+    0
+   ]
+  ],
+  "wall_s": 277.7,
+  "out_tok": 5028,
+  "trunc": 2
+ },
+ "chain": {
+  "score": 1,
+  "max": 3,
+  "rows": [
+   [
+    "step1",
+    "We are asked: \"Find the config file in /srv/app an",
+    0
+   ],
+   [
+    "step2",
+    "We are asked to find the config file in /srv/app a",
+    0
+   ],
+   [
+    "step3",
+    "The config file located at `/srv/app/server.toml` contains t",
+    1
+   ]
+  ],
+  "wall_s": 102.8,
+  "out_tok": 2143,
+  "trunc": 2
+ },
+ "stream": {
+  "score": 1,
+  "max": 2,
+  "rows": [
+   [
+    "stream",
+    "reasoning_field ",
+    1
+   ]
+  ],
+  "wall_s": 40.0,
+  "out_tok": 0,
+  "trunc": 0
+ },
+ "core": 3,
+ "core_max": 19,
+ "hard": 3,
+ "hard_max": 11,
+ "quality": 6,
+ "quality_max": 30,
+ "cost": {
+  "out_tok": 24108,
+  "req": 29,
+  "trunc": 25
+ },
+ "wall_s": 1284.2,
+ "load_s": 5.3,
+ "rss_gib": 0.94,
+ "rss_after_gib": 1.07
+}
