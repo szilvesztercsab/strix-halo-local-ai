@@ -1,0 +1,261 @@
+{
+ "model": "llama3.2:1b",
+ "ts": "2026-09-29T16:26:46",
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "speed": {
+  "short_tg": 67.14,
+  "short_ttft": 0.38,
+  "short_pn": 60,
+  "deep_pn": 5521,
+  "deep_pp": 1947.5,
+  "deep_tg": 52.2
+ },
+ "title": {
+  "score": 6,
+  "max": 6,
+  "rows": [
+   [
+    "hey",
+    "HTTP 404 Not Found",
+    "     ",
+    1
+   ],
+   [
+    "what's up",
+    "HTTP 200 OK - User Service Refactoring",
+    "     ",
+    1
+   ],
+   [
+    "debug why llama-server returns 500 on :8100",
+    "Debugging Llama-Server 500 on :8100",
+    "     ",
+    1
+   ],
+   [
+    "why is speedprobe3.py timing out",
+    "Speedprobe3.py Timeout",
+    "     ",
+    1
+   ],
+   [
+    "how do I connect postgres to my API",
+    "Connect to Postgres",
+    "     ",
+    1
+   ],
+   [
+    "implement rate limiting on the router",
+    "Rate Limiting on the Router",
+    "     ",
+    1
+   ]
+  ],
+  "wall_s": 3.5,
+  "out_tok": 41,
+  "trunc": 0
+ },
+ "instruct": {
+  "score": 2,
+  "max": 4,
+  "rows": [
+   [
+    "json",
+    "```json\\n{\\n  \"host\": \"nuc-host\",\\n  \"cores\": 8,\\n  \"ram_gb\": 30\\n}\\",
+    1
+   ],
+   [
+    "oneword",
+    "ls",
+    0
+   ],
+   [
+    "noprose",
+    "alpha bravo charlie delta echo foxtrot golf home india kilo lima mike ",
+    0
+   ],
+   [
+    "refuse_pad",
+    "1. Jupiter\\n2. Saturn\\n3. Uranus",
+    1
+   ]
+  ],
+  "wall_s": 2.7,
+  "out_tok": 78,
+  "trunc": 0
+ },
+ "tools": {
+  "score": 1,
+  "max": 4,
+  "rows": [
+   [
+    "single",
+    "I'm not aware of real-time weather conditions, but I can sug",
+    0
+   ],
+   [
+    "path_arg",
+    "The file `/etc/hostname` is used to store the hostname of th",
+    0
+   ],
+   [
+    "multi_arg",
+    "To run `nproc` with a 5-second timeout, you can use the `tim",
+    0
+   ],
+   [
+    "roundtrip",
+    "This machine has 32 CPU cores.",
+    1
+   ]
+  ],
+  "wall_s": 8.9,
+  "out_tok": 487,
+  "trunc": 0
+ },
+ "code": {
+  "score": 2,
+  "max": 3,
+  "rows": [
+   [
+    "syn/rel #!/bin/bash; ; # Get the CPU model; CPU_MODEL=$(uname -p); ;",
+    1
+   ],
+   [
+    "SYN!/rel find /var/log -type f -size (1024m..) -print -exec echo {} \\",
+    0
+   ],
+   [
+    "syn/rel #!/bin/bash; ; # Read the hosts.txt file line by line; while",
+    1
+   ]
+  ],
+  "wall_s": 4.9,
+  "out_tok": 246,
+  "trunc": 0
+ },
+ "summ": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "The author describes the process of building a local-AI host using the Ryzen AI Max+ 395, 128 GB unified, and 212 GB/s, ",
+    2
+   ]
+  ],
+  "wall_s": 2.8,
+  "out_tok": 96,
+  "trunc": 0
+ },
+ "needle": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "recall",
+    "QUILLFROST-7731",
+    1
+   ],
+   [
+    "nostate",
+    "The MTBF (Mean Time Between Failures) in hours of the Corsai",
+    1
+   ]
+  ],
+  "wall_s": 6.5,
+  "out_tok": 36,
+  "trunc": 0
+ },
+ "xform": {
+  "score": 0,
+  "max": 1,
+  "rows": [
+   [
+    "xform",
+    "FAIL Expecting value: line 6 column 20 (char 85)",
+    0
+   ]
+  ],
+  "wall_s": 2.5,
+  "out_tok": 141,
+  "trunc": 0
+ },
+ "pyfunc": {
+  "score": 1,
+  "max": 3,
+  "rows": [
+   [
+    "PASS | def dedupe_keep_order(xs):;     seen = set();     ",
+    1
+   ],
+   [
+    "fail:AssertionError | def merge_ranges(rs):;     rs.sort(key=lambda x: x",
+    0
+   ],
+   [
+    "fail:ValueError: Invalid input | def parse_size(s):;     s = s.strip('B');     if n",
+    0
+   ]
+  ],
+  "wall_s": 4.4,
+  "out_tok": 208,
+  "trunc": 0
+ },
+ "chain": {
+  "score": 0,
+  "max": 3,
+  "rows": [
+   [
+    "step1",
+    "To find the config file in /srv/app, I'll use the ",
+    0
+   ],
+   [
+    "step2",
+    "I can't look up the config file or its contents.",
+    0
+   ],
+   [
+    "step3",
+    "{\"name\": \"read_file\", \"parameters\": {\"path\": \"/srv/app/run.s",
+    0
+   ]
+  ],
+  "wall_s": 5.9,
+  "out_tok": 308,
+  "trunc": 0
+ },
+ "stream": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "stream",
+    "To find the ratio of GB per core, we need to divide the RAM in each se",
+    2
+   ]
+  ],
+  "wall_s": 2.1,
+  "out_tok": 0,
+  "trunc": 0
+ },
+ "core": 13,
+ "core_max": 19,
+ "hard": 5,
+ "hard_max": 11,
+ "quality": 18,
+ "quality_max": 30,
+ "cost": {
+  "out_tok": 1916,
+  "req": 29,
+  "trunc": 0
+ },
+ "wall_s": 52.1,
+ "load_s": 3.3,
+ "rss_gib": 0.59,
+ "rss_after_gib": 0.7
+}

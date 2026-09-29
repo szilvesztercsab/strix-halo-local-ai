@@ -1,0 +1,261 @@
+{
+ "model": "llama3.2:3b",
+ "ts": "2026-09-29T16:24:02",
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "speed": {
+  "short_tg": 26.05,
+  "short_ttft": 0.78,
+  "short_pn": 60,
+  "deep_pn": 5521,
+  "deep_pp": 848.6,
+  "deep_tg": 19.67
+ },
+ "title": {
+  "score": 6,
+  "max": 6,
+  "rows": [
+   [
+    "hey",
+    "New connection",
+    "     ",
+    1
+   ],
+   [
+    "what's up",
+    "Light chat",
+    "     ",
+    1
+   ],
+   [
+    "debug why llama-server returns 500 on :8100",
+    "Llama-server 500 error on port 8100",
+    "     ",
+    1
+   ],
+   [
+    "why is speedprobe3.py timing out",
+    "Speedprobe3 Py Timeout",
+    "     ",
+    1
+   ],
+   [
+    "how do I connect postgres to my API",
+    "Connecting Postgres to API",
+    "     ",
+    1
+   ],
+   [
+    "implement rate limiting on the router",
+    "Implementing rate limiting on the router",
+    "     ",
+    1
+   ]
+  ],
+  "wall_s": 7.3,
+  "out_tok": 32,
+  "trunc": 0
+ },
+ "instruct": {
+  "score": 4,
+  "max": 4,
+  "rows": [
+   [
+    "json",
+    "{\"host\": \"nuc-host\", \"cores\": 8, \"ram_gb\": 30}",
+    1
+   ],
+   [
+    "oneword",
+    "uname",
+    1
+   ],
+   [
+    "noprose",
+    "alpha bravo charlie delta echo",
+    1
+   ],
+   [
+    "refuse_pad",
+    "1. Jupiter\\n2. Saturn\\n3. Uranus",
+    1
+   ]
+  ],
+  "wall_s": 5.0,
+  "out_tok": 43,
+  "trunc": 0
+ },
+ "tools": {
+  "score": 1,
+  "max": 4,
+  "rows": [
+   [
+    "single",
+    "I'm not able to provide real-time weather information. Howev",
+    0
+   ],
+   [
+    "path_arg",
+    "The `/etc/hostname` file is used to specify the hostname of ",
+    0
+   ],
+   [
+    "multi_arg",
+    "I'm a text-based AI and do not have the ability to run exter",
+    0
+   ],
+   [
+    "roundtrip",
+    "The machine has 32 CPU cores. The `nproc` command in bash re",
+    1
+   ]
+  ],
+  "wall_s": 44.1,
+  "out_tok": 1047,
+  "trunc": 1
+ },
+ "code": {
+  "score": 2,
+  "max": 3,
+  "rows": [
+   [
+    "syn/REL! #!/bin/bash; ; # Get CPU model; model=$(cat /proc/cpuinfo | ",
+    0
+   ],
+   [
+    "syn/rel find /var/log -type f -name \"*.log\" -exec du -k -m -- {} + |",
+    1
+   ],
+   [
+    "syn/rel #!/bin/bash; ; # Check if the file exists; if [ ! -f hosts.t",
+    1
+   ]
+  ],
+  "wall_s": 13.6,
+  "out_tok": 288,
+  "trunc": 0
+ },
+ "summ": {
+  "score": 1,
+  "max": 2,
+  "rows": [
+   [
+    "The document is a postmortem analysis of a local-AI build project, detailing the successes and failures of building a se",
+    1
+   ]
+  ],
+  "wall_s": 6.9,
+  "out_tok": 96,
+  "trunc": 0
+ },
+ "needle": {
+  "score": 1,
+  "max": 2,
+  "rows": [
+   [
+    "recall",
+    "QUILLFROST-7731",
+    1
+   ],
+   [
+    "nostate",
+    "The document does not mention the Corsair RM850x power suppl",
+    0
+   ]
+  ],
+  "wall_s": 16.1,
+  "out_tok": 57,
+  "trunc": 0
+ },
+ "xform": {
+  "score": 0,
+  "max": 1,
+  "rows": [
+   [
+    "xform",
+    "FAIL Expecting value: line 6 column 24 (char 103)",
+    0
+   ]
+  ],
+  "wall_s": 6.2,
+  "out_tok": 138,
+  "trunc": 0
+ },
+ "pyfunc": {
+  "score": 0,
+  "max": 3,
+  "rows": [
+   [
+    "fail:AttributeError: type object 'collections | from collections import OrderedDict; ; def dedupe_",
+    0
+   ],
+   [
+    "fail:AssertionError | def merge_ranges(rs):;     if not rs:;         ret",
+    0
+   ],
+   [
+    "fail:ValueError: invalid literal for int() wi | def parse_size(s):;     s = s.strip().lower();    ",
+    0
+   ]
+  ],
+  "wall_s": 13.0,
+  "out_tok": 269,
+  "trunc": 0
+ },
+ "chain": {
+  "score": 1,
+  "max": 3,
+  "rows": [
+   [
+    "step1",
+    "I don't have direct access to your system. However",
+    0
+   ],
+   [
+    "step2",
+    "I found the config file. Now, let me look for the ",
+    0
+   ],
+   [
+    "step3",
+    "The value of the `listen_port` setting in the config file is",
+    1
+   ]
+  ],
+  "wall_s": 14.4,
+  "out_tok": 308,
+  "trunc": 0
+ },
+ "stream": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "stream",
+    "To find the ratio of GB per core, we need to divide the amount of RAM ",
+    2
+   ]
+  ],
+  "wall_s": 5.3,
+  "out_tok": 0,
+  "trunc": 0
+ },
+ "core": 14,
+ "core_max": 19,
+ "hard": 4,
+ "hard_max": 11,
+ "quality": 18,
+ "quality_max": 30,
+ "cost": {
+  "out_tok": 2571,
+  "req": 29,
+  "trunc": 1
+ },
+ "wall_s": 151.9,
+ "load_s": 4.8,
+ "rss_gib": 0.84,
+ "rss_after_gib": 1.02
+}

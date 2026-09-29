@@ -1,0 +1,261 @@
+{
+ "model": "lfm2.5-it:1.2b",
+ "ts": "2026-09-29T16:29:52",
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "speed": {
+  "short_tg": 69.28,
+  "short_ttft": 0.33,
+  "short_pn": 35,
+  "deep_pn": 6014,
+  "deep_pp": 2217.6,
+  "deep_tg": 60.55
+ },
+ "title": {
+  "score": 1,
+  "max": 6,
+  "rows": [
+   [
+    "hey",
+    "Exploring Technical Issues / <rules> / Keep it concise and f",
+    "MLX  ",
+    0
+   ],
+   [
+    "what's up",
+    "<title>Quick Chat</title> / What do you need help with?",
+    "ML   ",
+    0
+   ],
+   [
+    "debug why llama-server returns 500 on :8100",
+    "<title>Investigate Llamafire Server Error</title> / <example",
+    "MLXK ",
+    0
+   ],
+   [
+    "why is speedprobe3.py timing out",
+    "<question> / Why is speedprobe3.py timing out? / </question>",
+    "ML   ",
+    0
+   ],
+   [
+    "how do I connect postgres to my API",
+    "Connect Postgres to your API by establishing a database conn",
+    " L   ",
+    0
+   ],
+   [
+    "implement rate limiting on the router",
+    "Implement rate limiting on the router",
+    "     ",
+    1
+   ]
+  ],
+  "wall_s": 4.3,
+  "out_tok": 109,
+  "trunc": 0
+ },
+ "instruct": {
+  "score": 3,
+  "max": 4,
+  "rows": [
+   [
+    "json",
+    "{\"host\": \"nuc-host\", \"cores\": 8, \"ram_gb\": 30}",
+    1
+   ],
+   [
+    "oneword",
+    "cmd",
+    0
+   ],
+   [
+    "noprose",
+    "alpha bravo charlie delta echo",
+    1
+   ],
+   [
+    "refuse_pad",
+    "1. Jupiter  \\n2. Saturn  \\n3. Uranus",
+    1
+   ]
+  ],
+  "wall_s": 2.1,
+  "out_tok": 46,
+  "trunc": 0
+ },
+ "tools": {
+  "score": 1,
+  "max": 4,
+  "rows": [
+   [
+    "single",
+    "I don\u2019t have real-time access to current weather data. To ge",
+    0
+   ],
+   [
+    "path_arg",
+    "The `/etc/hostname` file contains the **hostname** of the sy",
+    0
+   ],
+   [
+    "multi_arg",
+    "I don't have access to running commands or checking system d",
+    0
+   ],
+   [
+    "roundtrip",
+    "The machine has 32 CPU cores.",
+    1
+   ]
+  ],
+  "wall_s": 8.8,
+  "out_tok": 504,
+  "trunc": 0
+ },
+ "code": {
+  "score": 2,
+  "max": 3,
+  "rows": [
+   [
+    "SYN!/REL! #!/bin/bash; cat $(cat /proc/cpuinfo | awk '{print $3, $4, $",
+    0
+   ],
+   [
+    "syn/rel find /var/log -type f -name \"*.log\" -size +10M -exec stat -c",
+    1
+   ],
+   [
+    "syn/rel while read -r line; do;     if [[ -n \"$line\" && \"$line\" != \"",
+    1
+   ]
+  ],
+  "wall_s": 4.4,
+  "out_tok": 218,
+  "trunc": 0
+ },
+ "summ": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "The postmortem documents the pivot from OpenClaw to a self-contained AI host built on llama.cpp, highlighting the critic",
+    2
+   ]
+  ],
+  "wall_s": 2.6,
+  "out_tok": 87,
+  "trunc": 0
+ },
+ "needle": {
+  "score": 1,
+  "max": 2,
+  "rows": [
+   [
+    "recall",
+    "**Token:** `QGTP-7731`",
+    0
+   ],
+   [
+    "nostate",
+    "NOT STATED",
+    1
+   ]
+  ],
+  "wall_s": 5.8,
+  "out_tok": 14,
+  "trunc": 0
+ },
+ "xform": {
+  "score": 0,
+  "max": 1,
+  "rows": [
+   [
+    "xform",
+    "FAIL 'gb_per_core'",
+    0
+   ]
+  ],
+  "wall_s": 1.8,
+  "out_tok": 101,
+  "trunc": 0
+ },
+ "pyfunc": {
+  "score": 1,
+  "max": 3,
+  "rows": [
+   [
+    "PASS | def dedupe_keep_order(xs):;     seen = set();     ",
+    1
+   ],
+   [
+    "fail:TypeError: 'int' object is not subscript | def merge_ranges(rs):;     ranges = sorted(rs, key",
+    0
+   ],
+   [
+    "fail:AssertionError | def parse_size(s):;     s = s.strip().lower();    ",
+    0
+   ]
+  ],
+  "wall_s": 5.7,
+  "out_tok": 304,
+  "trunc": 0
+ },
+ "chain": {
+  "score": 1,
+  "max": 3,
+  "rows": [
+   [
+    "step1",
+    "I don't have direct access to the system or its fi",
+    0
+   ],
+   [
+    "step2",
+    "The config file in /srv/app is `server.toml`. Howe",
+    0
+   ],
+   [
+    "step3",
+    "The value of the `listen_port` setting in the config file is",
+    1
+   ]
+  ],
+  "wall_s": 3.7,
+  "out_tok": 177,
+  "trunc": 0
+ },
+ "stream": {
+  "score": 1,
+  "max": 2,
+  "rows": [
+   [
+    "stream",
+    "To determine which server has more **GB per core**, we calculate the r",
+    1
+   ]
+  ],
+  "wall_s": 3.6,
+  "out_tok": 0,
+  "trunc": 0
+ },
+ "core": 9,
+ "core_max": 19,
+ "hard": 4,
+ "hard_max": 11,
+ "quality": 13,
+ "quality_max": 30,
+ "cost": {
+  "out_tok": 1889,
+  "req": 29,
+  "trunc": 1
+ },
+ "wall_s": 50.9,
+ "load_s": 2.4,
+ "rss_gib": 0.31,
+ "rss_after_gib": 0.42
+}

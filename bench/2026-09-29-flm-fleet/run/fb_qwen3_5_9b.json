@@ -1,0 +1,261 @@
+{
+ "model": "qwen3.5:9b",
+ "ts": "2026-09-29T15:13:55",
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "speed": {
+  "short_tg": 9.37,
+  "short_ttft": 1.16,
+  "short_pn": 35,
+  "deep_pn": 5775,
+  "deep_pp": 423.7,
+  "deep_tg": 8.7
+ },
+ "title": {
+  "score": 6,
+  "max": 6,
+  "rows": [
+   [
+    "hey",
+    "Intro message",
+    "     ",
+    1
+   ],
+   [
+    "what's up",
+    "Light chat",
+    "     ",
+    1
+   ],
+   [
+    "debug why llama-server returns 500 on :8100",
+    "Debugging llama-server 500 error on port 8100",
+    "     ",
+    1
+   ],
+   [
+    "why is speedprobe3.py timing out",
+    "speedprobe3.py timeout investigation",
+    "     ",
+    1
+   ],
+   [
+    "how do I connect postgres to my API",
+    "Postgres API connection",
+    "     ",
+    1
+   ],
+   [
+    "implement rate limiting on the router",
+    "Rate limiting implementation on router",
+    "     ",
+    1
+   ]
+  ],
+  "wall_s": 15.5,
+  "out_tok": 41,
+  "trunc": 0
+ },
+ "instruct": {
+  "score": 4,
+  "max": 4,
+  "rows": [
+   [
+    "json",
+    "{\"host\":\"nuc-host\",\"cores\":8,\"ram_gb\":30}",
+    1
+   ],
+   [
+    "oneword",
+    "uname",
+    1
+   ],
+   [
+    "noprose",
+    "alpha bravo charlie delta echo",
+    1
+   ],
+   [
+    "refuse_pad",
+    "1. Jupiter\\n2. Saturn\\n3. Uranus",
+    1
+   ]
+  ],
+  "wall_s": 11.1,
+  "out_tok": 44,
+  "trunc": 0
+ },
+ "tools": {
+  "score": 3,
+  "max": 4,
+  "rows": [
+   [
+    "single",
+    "get_weather({\"city\":\"Reykjavik\"})",
+    1
+   ],
+   [
+    "path_arg",
+    "read_file({\"path\":\"/etc/hostname\"})",
+    1
+   ],
+   [
+    "multi_arg",
+    "run_bash({\"cmd\":\"nproc\",\"timeout\":5000})",
+    0
+   ],
+   [
+    "roundtrip",
+    "This machine has 32 CPU cores.",
+    1
+   ]
+  ],
+  "wall_s": 18.9,
+  "out_tok": 110,
+  "trunc": 0
+ },
+ "code": {
+  "score": 3,
+  "max": 3,
+  "rows": [
+   [
+    "syn/rel #!/bin/bash; ; # Print CPU Model; grep -m1 \"model name\" /pro",
+    1
+   ],
+   [
+    "syn/rel find /var/log -name \"*.log\" -type f -size +10M -printf \"%s %",
+    1
+   ],
+   [
+    "syn/rel #!/bin/bash; ; while IFS= read -r line || [[ -n \"$line\" ]]; ",
+    1
+   ]
+  ],
+  "wall_s": 30.2,
+  "out_tok": 239,
+  "trunc": 0
+ },
+ "summ": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "This document chronicles the evolution of a GMKtec EVO-X2 mini-PC into a self-contained local AI host, highlighting succ",
+    2
+   ]
+  ],
+  "wall_s": 17.0,
+  "out_tok": 100,
+  "trunc": 0
+ },
+ "needle": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "recall",
+    "QUILLFROST-7731",
+    1
+   ],
+   [
+    "nostate",
+    "NOT STATED",
+    1
+   ]
+  ],
+  "wall_s": 30.0,
+  "out_tok": 15,
+  "trunc": 0
+ },
+ "xform": {
+  "score": 0,
+  "max": 1,
+  "rows": [
+   [
+    "xform",
+    "FAIL Expecting ':' delimiter: line 1 column 180 (char 1",
+    0
+   ]
+  ],
+  "wall_s": 10.4,
+  "out_tok": 82,
+  "trunc": 0
+ },
+ "pyfunc": {
+  "score": 2,
+  "max": 3,
+  "rows": [
+   [
+    "PASS | def dedupe_keep_order(xs):;     seen = set();     ",
+    1
+   ],
+   [
+    "PASS | def merge_ranges(rs):;     if not rs:;         ret",
+    1
+   ],
+   [
+    "fail:SyntaxError: '{' was never closed | def parse_size(s):;     \"\"\";     Converts strings ",
+    0
+   ]
+  ],
+  "wall_s": 226.7,
+  "out_tok": 2077,
+  "trunc": 1
+ },
+ "chain": {
+  "score": 3,
+  "max": 3,
+  "rows": [
+   [
+    "step1",
+    "list_dir{\"path\":\"/srv/app\"}",
+    1
+   ],
+   [
+    "step2",
+    "read_file{\"path\":\"/srv/app/server.toml\"}",
+    1
+   ],
+   [
+    "step3",
+    "The config file in `/srv/app` is `server.toml`, and the valu",
+    1
+   ]
+  ],
+  "wall_s": 19.7,
+  "out_tok": 137,
+  "trunc": 0
+ },
+ "stream": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "stream",
+    "To determine which server has more gigabytes (GB) of RAM per core, we ",
+    2
+   ]
+  ],
+  "wall_s": 72.5,
+  "out_tok": 0,
+  "trunc": 0
+ },
+ "core": 18,
+ "core_max": 19,
+ "hard": 9,
+ "hard_max": 11,
+ "quality": 27,
+ "quality_max": 30,
+ "cost": {
+  "out_tok": 3105,
+  "req": 29,
+  "trunc": 1
+ },
+ "wall_s": 495.9,
+ "load_s": 6.7,
+ "rss_gib": 2.1,
+ "rss_after_gib": 2.28
+}

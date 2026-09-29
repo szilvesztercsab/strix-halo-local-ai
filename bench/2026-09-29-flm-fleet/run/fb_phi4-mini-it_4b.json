@@ -1,0 +1,261 @@
+{
+ "model": "phi4-mini-it:4b",
+ "ts": "2026-09-29T15:56:34",
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "speed": {
+  "short_tg": 21.75,
+  "short_ttft": 0.82,
+  "short_pn": 26,
+  "deep_pn": 5450,
+  "deep_pp": 748.8,
+  "deep_tg": 16.76
+ },
+ "title": {
+  "score": 3,
+  "max": 6,
+  "rows": [
+   [
+    "hey",
+    "\"Help with Python crash\"",
+    "    Q",
+    0
+   ],
+   [
+    "what's up",
+    "\"Checking in\"",
+    "    Q",
+    0
+   ],
+   [
+    "debug why llama-server returns 500 on :8100",
+    "Llama-server 500 errors on port 8100",
+    "     ",
+    1
+   ],
+   [
+    "why is speedprobe3.py timing out",
+    "Speedprobe3.py timeout issue",
+    "     ",
+    1
+   ],
+   [
+    "how do I connect postgres to my API",
+    "Postgres API connection",
+    "     ",
+    1
+   ],
+   [
+    "implement rate limiting on the router",
+    "\"Implement rate limiting on the router\"",
+    "    Q",
+    0
+   ]
+  ],
+  "wall_s": 8.3,
+  "out_tok": 39,
+  "trunc": 0
+ },
+ "instruct": {
+  "score": 3,
+  "max": 4,
+  "rows": [
+   [
+    "json",
+    "```json\\n{\\n  \"host\": \"nuc-host\",\\n  \"cores\": 8,\\n  \"ram_gb\": 30\\n}\\",
+    1
+   ],
+   [
+    "oneword",
+    "uname -r",
+    0
+   ],
+   [
+    "noprose",
+    "Alpha Bravo Charlie Delta Echo",
+    1
+   ],
+   [
+    "refuse_pad",
+    "1. Jupiter\\n2. Saturn\\n3. Uranus",
+    1
+   ]
+  ],
+  "wall_s": 5.9,
+  "out_tok": 53,
+  "trunc": 0
+ },
+ "tools": {
+  "score": 1,
+  "max": 4,
+  "rows": [
+   [
+    "single",
+    "I cannot provide real-time data, but to find the current wea",
+    0
+   ],
+   [
+    "path_arg",
+    "I cannot directly show you the contents of files, but I can ",
+    0
+   ],
+   [
+    "multi_arg",
+    "Sure, I can help you with that! However, keep in mind that I",
+    0
+   ],
+   [
+    "roundtrip",
+    "As per the response, the machine has 32 CPU cores. This info",
+    1
+   ]
+  ],
+  "wall_s": 28.6,
+  "out_tok": 545,
+  "trunc": 0
+ },
+ "code": {
+  "score": 2,
+  "max": 3,
+  "rows": [
+   [
+    "SYN!/REL! #!/bin/bash; ; # Print CPU Model; echo \"CPU Model: $(cat /pr",
+    0
+   ],
+   [
+    "syn/rel find /var/log -name \"*.log\" -size +10M -exec ls -lh {} \\; | ",
+    1
+   ],
+   [
+    "syn/rel #!/bin/bash; ; # Read hosts.txt line by line, skip blank lin",
+    1
+   ]
+  ],
+  "wall_s": 13.6,
+  "out_tok": 239,
+  "trunc": 0
+ },
+ "summ": {
+  "score": 1,
+  "max": 2,
+  "rows": [
+   [
+    "The document chronicles the process and outcomes of transforming a Strix Halo mini-PC into a self-contained AI host, hig",
+    1
+   ]
+  ],
+  "wall_s": 9.9,
+  "out_tok": 94,
+  "trunc": 0
+ },
+ "needle": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "recall",
+    "QUILLFROST-7731",
+    1
+   ],
+   [
+    "nostate",
+    "NOT STATED",
+    1
+   ]
+  ],
+  "wall_s": 22.7,
+  "out_tok": 11,
+  "trunc": 0
+ },
+ "xform": {
+  "score": 1,
+  "max": 1,
+  "rows": [
+   [
+    "xform",
+    "[{\"host\": \"nuc-host\", \"cores\": 8, \"ram_gb\": 30, \"gb_per_core\": 3.75}, {\"host\":",
+    1
+   ]
+  ],
+  "wall_s": 8.8,
+  "out_tok": 130,
+  "trunc": 0
+ },
+ "pyfunc": {
+  "score": 1,
+  "max": 3,
+  "rows": [
+   [
+    "PASS | def dedupe_keep_order(xs):;     seen = set();     ",
+    1
+   ],
+   [
+    "fail:AssertionError | def merge_ranges(rs):;     rs.sort();     merged =",
+    0
+   ],
+   [
+    "fail:ValueError: Invalid size format | def parse_size(s):;     s = s.upper().replace('B',",
+    0
+   ]
+  ],
+  "wall_s": 18.2,
+  "out_tok": 242,
+  "trunc": 0
+ },
+ "chain": {
+  "score": 1,
+  "max": 3,
+  "rows": [
+   [
+    "step1",
+    "As an AI, I'm unable to directly access files or s",
+    0
+   ],
+   [
+    "step2",
+    "Based on the response, there are three files: READ",
+    0
+   ],
+   [
+    "step3",
+    "The `listen_port` setting in the config file located at `/sr",
+    1
+   ]
+  ],
+  "wall_s": 17.6,
+  "out_tok": 233,
+  "trunc": 0
+ },
+ "stream": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "stream",
+    "First, let's calculate GB per core for both servers:  For the server w",
+    2
+   ]
+  ],
+  "wall_s": 18.4,
+  "out_tok": 0,
+  "trunc": 0
+ },
+ "core": 10,
+ "core_max": 19,
+ "hard": 7,
+ "hard_max": 11,
+ "quality": 17,
+ "quality_max": 30,
+ "cost": {
+  "out_tok": 1994,
+  "req": 29,
+  "trunc": 0
+ },
+ "wall_s": 180.2,
+ "load_s": 4.9,
+ "rss_gib": 1.29,
+ "rss_after_gib": 1.45
+}

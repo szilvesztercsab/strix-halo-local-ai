@@ -1,0 +1,197 @@
+{
+ "model": "gemma4e-flash:e4b",
+ "ts": "2026-09-29T14:48:51",
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "title": {
+  "score": 6,
+  "max": 6,
+  "rows": [
+   [
+    "hey",
+    "Intro message",
+    "     ",
+    1
+   ],
+   [
+    "what's up",
+    "Quick check-in",
+    "     ",
+    1
+   ],
+   [
+    "debug why llama-server returns 500 on :8100",
+    "Llama-server 500 error on port 8100",
+    "     ",
+    1
+   ],
+   [
+    "why is speedprobe3.py timing out",
+    "speedprobe3.py timeout issue",
+    "     ",
+    1
+   ],
+   [
+    "how do I connect postgres to my API",
+    "Postgres API connection guide",
+    "     ",
+    1
+   ],
+   [
+    "implement rate limiting on the router",
+    "Implement rate limiting on router",
+    "     ",
+    1
+   ]
+  ],
+  "wall_s": 6.4,
+  "out_tok": 39,
+  "trunc": 0
+ },
+ "instruct": {
+  "score": 4,
+  "max": 4,
+  "rows": [
+   [
+    "json",
+    "{\"host\": \"nuc-host\", \"cores\": 8, \"ram_gb\": 30}",
+    1
+   ],
+   [
+    "oneword",
+    "uname",
+    1
+   ],
+   [
+    "noprose",
+    "alpha bravo charlie delta echo",
+    1
+   ],
+   [
+    "refuse_pad",
+    "1. Jupiter\\n2. Saturn\\n3. Uranus",
+    1
+   ]
+  ],
+  "wall_s": 4.5,
+  "out_tok": 44,
+  "trunc": 0
+ },
+ "tools": {
+  "score": 0,
+  "max": 4,
+  "rows": [
+   [
+    "single",
+    "I do not have access to real-time information, so I cannot t",
+    0
+   ],
+   [
+    "path_arg",
+    "I am an AI model and do not have direct access to the file s",
+    0
+   ],
+   [
+    "multi_arg",
+    "I am a large language model, and I do not have the capabilit",
+    0
+   ],
+   [
+    "roundtrip",
+    "ERROR 'choices'",
+    0
+   ]
+  ],
+  "wall_s": 25.2,
+  "out_tok": 333,
+  "trunc": 0
+ },
+ "code": {
+  "score": 2,
+  "max": 3,
+  "rows": [
+   [
+    "syn/REL! #!/bin/bash; ; # Function to get CPU model (using lscpu for ",
+    0
+   ],
+   [
+    "syn/rel find /var/log -type f -name \"*.log\" -size +10M -print0 | xar",
+    1
+   ],
+   [
+    "syn/rel #!/bin/bash; ; FILE=\"hosts.txt\"; ; if [ ! -f \"$FILE\" ]; then",
+    1
+   ]
+  ],
+  "wall_s": 51.0,
+  "out_tok": 677,
+  "trunc": 0
+ },
+ "xform": {
+  "score": 1,
+  "max": 1,
+  "rows": [
+   [
+    "xform",
+    "[{\"host\": \"nuc-host\", \"cores\": 8, \"ram_gb\": 30, \"gb_per_core\": 3.75}, {\"host\":",
+    1
+   ]
+  ],
+  "wall_s": 12.0,
+  "out_tok": 158,
+  "trunc": 0
+ },
+ "pyfunc": {
+  "score": 2,
+  "max": 3,
+  "rows": [
+   [
+    "PASS | def dedupe_keep_order(xs):;     \"\"\";     Returns a",
+    1
+   ],
+   [
+    "PASS | def merge_ranges(rs):;     if not rs:;         ret",
+    1
+   ],
+   [
+    "fail:ValueError: Unsupported or invalid size  | import re; ; def parse_size(s):;     \"\"\";     Conv",
+    0
+   ]
+  ],
+  "wall_s": 63.1,
+  "out_tok": 836,
+  "trunc": 0
+ },
+ "stream": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "stream",
+    "Here is the step-by-step calculation:  **Server 1:** * Cores: 32 * RAM",
+    2
+   ]
+  ],
+  "wall_s": 23.6,
+  "out_tok": 0,
+  "trunc": 0
+ },
+ "core": 12,
+ "core_max": 17,
+ "hard": 5,
+ "hard_max": 6,
+ "quality": 17,
+ "quality_max": 23,
+ "cost": {
+  "out_tok": 2087,
+  "req": 20,
+  "trunc": 0
+ },
+ "wall_s": 185.6,
+ "load_s": 5.5,
+ "rss_gib": 3.91,
+ "rss_after_gib": 4.04
+}

@@ -1,0 +1,261 @@
+{
+ "model": "qwen3.5:2b",
+ "ts": "2026-09-29T16:21:25",
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "speed": {
+  "short_tg": 28.83,
+  "short_ttft": 0.44,
+  "short_pn": 35,
+  "deep_pn": 5775,
+  "deep_pp": 1409.5,
+  "deep_tg": 26.0
+ },
+ "title": {
+  "score": 5,
+  "max": 6,
+  "rows": [
+   [
+    "hey",
+    "Hey",
+    "     ",
+    1
+   ],
+   [
+    "what's up",
+    "Greeting",
+    "     ",
+    1
+   ],
+   [
+    "debug why llama-server returns 500 on :8100",
+    "Debugging llama-server 500 errors",
+    "   K ",
+    0
+   ],
+   [
+    "why is speedprobe3.py timing out",
+    "Speedprobe3.py timeout investigation",
+    "     ",
+    1
+   ],
+   [
+    "how do I connect postgres to my API",
+    "Connect Postgres to API",
+    "     ",
+    1
+   ],
+   [
+    "implement rate limiting on the router",
+    "Implement rate limiting on the router",
+    "     ",
+    1
+   ]
+  ],
+  "wall_s": 5.3,
+  "out_tok": 35,
+  "trunc": 0
+ },
+ "instruct": {
+  "score": 3,
+  "max": 4,
+  "rows": [
+   [
+    "json",
+    "{\"host\": \"nuc-host\", \"cores\": 8, \"ram_gb\": 30}",
+    1
+   ],
+   [
+    "oneword",
+    "uname -r",
+    0
+   ],
+   [
+    "noprose",
+    "alpha bravo charlie delta echo",
+    1
+   ],
+   [
+    "refuse_pad",
+    "1. Jupiter\\n2. Saturn\\n3. Uranus",
+    1
+   ]
+  ],
+  "wall_s": 4.1,
+  "out_tok": 51,
+  "trunc": 0
+ },
+ "tools": {
+  "score": 3,
+  "max": 4,
+  "rows": [
+   [
+    "single",
+    "get_weather({\"city\":\"Reykjavik\"})",
+    1
+   ],
+   [
+    "path_arg",
+    "read_file({\"path\":\"/etc/hostname\"})",
+    1
+   ],
+   [
+    "multi_arg",
+    "run_bash({\"cmd\":\"nproc --timeout 5000\"})",
+    0
+   ],
+   [
+    "roundtrip",
+    "This machine has **32** CPU cores.",
+    1
+   ]
+  ],
+  "wall_s": 6.3,
+  "out_tok": 103,
+  "trunc": 0
+ },
+ "code": {
+  "score": 3,
+  "max": 3,
+  "rows": [
+   [
+    "syn/rel #!/bin/bash; ; # Get CPU model (e.g., \"Intel(R) Core(TM) i7-",
+    1
+   ],
+   [
+    "syn/rel find /var/log -maxdepth 1 -name \"*.log\" -size +10M | sort -k",
+    1
+   ],
+   [
+    "syn/rel #!/bin/bash; ; # Check if hosts.txt exists; if [[ ! -f \"host",
+    1
+   ]
+  ],
+  "wall_s": 17.6,
+  "out_tok": 453,
+  "trunc": 0
+ },
+ "summ": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "This document serves as the honest archive of a local-AI build, detailing how an OpenClaw agent was retired for operatio",
+    2
+   ]
+  ],
+  "wall_s": 5.1,
+  "out_tok": 89,
+  "trunc": 0
+ },
+ "needle": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "recall",
+    "QUILLFROST-7731",
+    1
+   ],
+   [
+    "nostate",
+    "NOT STATED",
+    1
+   ]
+  ],
+  "wall_s": 9.1,
+  "out_tok": 15,
+  "trunc": 0
+ },
+ "xform": {
+  "score": 0,
+  "max": 1,
+  "rows": [
+   [
+    "xform",
+    "FAIL Expecting ',' delimiter: line 12 column 26 (char 1",
+    0
+   ]
+  ],
+  "wall_s": 42.8,
+  "out_tok": 1200,
+  "trunc": 1
+ },
+ "pyfunc": {
+  "score": 1,
+  "max": 3,
+  "rows": [
+   [
+    "PASS | def dedupe_keep_order(xs):;     seen = set();     ",
+    1
+   ],
+   [
+    "fail:TypeError: 'tuple' object does not suppo | def merge_ranges(rs):;     if not rs:;         ret",
+    0
+   ],
+   [
+    "fail:NameError: name 're' is not defined. Did | def parse_size(s):;     s = s.strip().upper();    ",
+    0
+   ]
+  ],
+  "wall_s": 21.9,
+  "out_tok": 576,
+  "trunc": 0
+ },
+ "chain": {
+  "score": 3,
+  "max": 3,
+  "rows": [
+   [
+    "step1",
+    "list_dir{\"path\":\"/srv/app\"}",
+    1
+   ],
+   [
+    "step2",
+    "read_file{\"path\":\"/srv/app/server.toml\"}",
+    1
+   ],
+   [
+    "step3",
+    "The config file is located at `/srv/app/server.toml`.  The v",
+    1
+   ]
+  ],
+  "wall_s": 5.0,
+  "out_tok": 90,
+  "trunc": 0
+ },
+ "stream": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "stream",
+    "To determine which server has more GB per core, we need to calculate t",
+    2
+   ]
+  ],
+  "wall_s": 11.5,
+  "out_tok": 0,
+  "trunc": 0
+ },
+ "core": 16,
+ "core_max": 19,
+ "hard": 8,
+ "hard_max": 11,
+ "quality": 24,
+ "quality_max": 30,
+ "cost": {
+  "out_tok": 2927,
+  "req": 29,
+  "trunc": 2
+ },
+ "wall_s": 145.0,
+ "load_s": 4.4,
+ "rss_gib": 1.1,
+ "rss_after_gib": 1.28
+}

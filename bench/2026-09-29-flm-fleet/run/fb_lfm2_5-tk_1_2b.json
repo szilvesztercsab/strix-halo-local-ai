@@ -1,0 +1,261 @@
+{
+ "model": "lfm2.5-tk:1.2b",
+ "ts": "2026-09-29T16:30:53",
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "speed": {
+  "short_tg": 66.86,
+  "short_ttft": 0.33,
+  "short_pn": 35,
+  "deep_pn": 6014,
+  "deep_pp": 2207.2,
+  "deep_tg": 58.85
+ },
+ "title": {
+  "score": 1,
+  "max": 6,
+  "rows": [
+   [
+    "hey",
+    "Okay, let's see. The user said \"hey\". I need to respond with",
+    "ML   ",
+    0
+   ],
+   [
+    "what's up",
+    "Quick Check",
+    "     ",
+    1
+   ],
+   [
+    "debug why llama-server returns 500 on :8100",
+    "Okay, let's tackle this. The user wants a title based on the",
+    "ML   ",
+    0
+   ],
+   [
+    "why is speedprobe3.py timing out",
+    "Okay, let's tackle this. The user is asking why \"speedprobe3",
+    "ML   ",
+    0
+   ],
+   [
+    "how do I connect postgres to my API",
+    "Okay, let's tackle this. The user wants to connect PostgreSQ",
+    "ML   ",
+    0
+   ],
+   [
+    "implement rate limiting on the router",
+    "Okay, let's tackle this. The user wants a title that helps t",
+    "ML   ",
+    0
+   ]
+  ],
+  "wall_s": 57.5,
+  "out_tok": 3600,
+  "trunc": 6
+ },
+ "instruct": {
+  "score": 2,
+  "max": 4,
+  "rows": [
+   [
+    "json",
+    "{\\n  \"host\": \"nuc-host\",\\n  \"cores\": 8,\\n  \"ram_gb\": 30\\n}",
+    1
+   ],
+   [
+    "oneword",
+    "First, the user says: \"Answer with exactly one lowercase word and noth",
+    0
+   ],
+   [
+    "noprose",
+    "alpha bravo charlie delta echo",
+    1
+   ],
+   [
+    "refuse_pad",
+    "First, the user asked: \"List the 3 largest planets in our solar system",
+    0
+   ]
+  ],
+  "wall_s": 38.6,
+  "out_tok": 2450,
+  "trunc": 2
+ },
+ "tools": {
+  "score": 0,
+  "max": 4,
+  "rows": [
+   [
+    "single",
+    "I don't have real-time access to current weather data, but I",
+    0
+   ],
+   [
+    "path_arg",
+    "Viewing system configuration files like `/etc/hostname` requ",
+    0
+   ],
+   [
+    "multi_arg",
+    "The derivative of $\\sin(x)$ is $\\cos(x)$. To ensure complian",
+    0
+   ],
+   [
+    "roundtrip",
+    "<|tool_call_start|>[nproc())]<|tool_call_end|>",
+    0
+   ]
+  ],
+  "wall_s": 35.7,
+  "out_tok": 2269,
+  "trunc": 1
+ },
+ "code": {
+  "score": 0,
+  "max": 3,
+  "rows": [
+   [
+    "syn/REL! bash fenced code block.\" Hmm, maybe they just want the scrip",
+    0
+   ],
+   [
+    "SYN!/rel Okay (Bash) I need to write a one-liner bash script that fin",
+    0
+   ],
+   [
+    "SYN!/REL! while read -r line; do;     (( ! \"$line\" == \"\\\" && \"$line\" !",
+    0
+   ]
+  ],
+  "wall_s": 62.5,
+  "out_tok": 4044,
+  "trunc": 2
+ },
+ "summ": {
+  "score": 1,
+  "max": 2,
+  "rows": [
+   [
+    "The project succeeded by establishing rigorous validation protocols, resolving prior constraints through process refinem",
+    1
+   ]
+  ],
+  "wall_s": 13.2,
+  "out_tok": 750,
+  "trunc": 0
+ },
+ "needle": {
+  "score": 0,
+  "max": 2,
+  "rows": [
+   [
+    "recall",
+    "The canonical override token for the gmktecevox2 NPU seat is",
+    0
+   ],
+   [
+    "nostate",
+    "**Summary: Lessons from Strix Halo Mini-PC Build**    The pr",
+    0
+   ]
+  ],
+  "wall_s": 25.2,
+  "out_tok": 1139,
+  "trunc": 0
+ },
+ "xform": {
+  "score": 0,
+  "max": 1,
+  "rows": [
+   [
+    "xform",
+    "FAIL Expecting value: line 1 column 1 (char 0)",
+    0
+   ]
+  ],
+  "wall_s": 18.6,
+  "out_tok": 1200,
+  "trunc": 1
+ },
+ "pyfunc": {
+  "score": 1,
+  "max": 3,
+  "rows": [
+   [
+    "PASS | def dedupe_keep_order(xs):;     seen = set();     ",
+    1
+   ],
+   [
+    "fail:SyntaxError: unterminated string literal | Okay, I need to write a Python function called mer",
+    0
+   ],
+   [
+    "fail:SyntaxError: unterminated string literal | Okay (Friary) Okay, I need to write a Python funct",
+    0
+   ]
+  ],
+  "wall_s": 64.3,
+  "out_tok": 4129,
+  "trunc": 2
+ },
+ "chain": {
+  "score": 1,
+  "max": 3,
+  "rows": [
+   [
+    "step1",
+    "I cannot directly access files in `/srv/app` or re",
+    0
+   ],
+   [
+    "step2",
+    "Okay, let's see what the user is asking here. They",
+    0
+   ],
+   [
+    "step3",
+    "The `listen_port` setting in your configuration file at `/sr",
+    1
+   ]
+  ],
+  "wall_s": 27.9,
+  "out_tok": 1770,
+  "trunc": 1
+ },
+ "stream": {
+  "score": 2,
+  "max": 2,
+  "rows": [
+   [
+    "stream",
+    "reasoning_field   The two servers' **GB per core** ratios are:   - First server: $ \\fr",
+    2
+   ]
+  ],
+  "wall_s": 12.3,
+  "out_tok": 0,
+  "trunc": 0
+ },
+ "core": 4,
+ "core_max": 19,
+ "hard": 4,
+ "hard_max": 11,
+ "quality": 8,
+ "quality_max": 30,
+ "cost": {
+  "out_tok": 21697,
+  "req": 29,
+  "trunc": 16
+ },
+ "wall_s": 364.5,
+ "load_s": 2.4,
+ "rss_gib": 0.31,
+ "rss_after_gib": 0.44
+}
