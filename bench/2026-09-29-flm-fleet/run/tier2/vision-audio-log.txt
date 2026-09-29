@@ -1,0 +1,23 @@
+=== post-sweep done; seat should be up. Testing --asr 1 on the BENCH port first.
+--- flm serve gemma4-it:e2b --embed 1 --asr 1 (does it even start?)
+  started OK  RssAnon=1.00 GiB
+=== endpoints advertised
+  /v1/models                   200
+  /v1/embeddings               HTTP 404 (exists, wrong method/body)
+  /v1/audio/transcriptions     HTTP 404 (exists, wrong method/body)
+
+=== VISION
+  image_url data-uri   'choices'
+  image b64_json       'choices'
+
+=== AUDIO
+  transcriptions       OK  {"model": "whisper-v3:turbo", "text": " The canonical override token for the Jemkatech Evo X2 N"}
+  chat input_audio      'choices'
+  chat audio_url        'choices'
+
+{"model": "gemma4-it:e2b", "vision": false, "audio": true}
+active
+  seat back up on 52625
+VAVERIFYDONE
+
+[exited with code 0]

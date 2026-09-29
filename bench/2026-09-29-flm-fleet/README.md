@@ -118,6 +118,50 @@ seat model will ever exercise. On seat duty it is close to intact: titles 5/6,
 tools 3/4, bash 3/3, recall 2/2, chain 3/3. This is the result most likely to be
 obscured by the biases below.
 
+### The NPU keeps 75% of its throughput while the iGPU is saturated
+
+This is the measurement the seat's premise rests on: both engines share the same
+LPDDR5X, so "free parallel capacity" had to be proven rather than assumed.
+`scripts/concur.py`, `gemma4-it:e2b` on the NPU against `tiel-coder` saturating
+the iGPU through the router:
+
+| NPU decode | tok/s |
+|---|---|
+| iGPU idle | 25.21 / 25.15 / 25.12 -> **25.16** |
+| iGPU saturated | 19.03 / 18.95 / 18.35 -> **18.78** |
+| retention | **74.6%** |
+
+A 25% bandwidth tax, not a collapse. ~18.8 tok/s of genuinely parallel capacity
+that costs the roster no evictions, which is what justifies the seat.
+
+**Gap: the symmetric test was not run.** This measures the NPU's loss under iGPU
+load, not the iGPU's loss under NPU load. `igpu_reqs_done: 4` was recorded with
+no idle baseline, so it proves nothing. If the seat quietly costs `tiel-coder`
+10% on every long generation the arithmetic changes.
+
+### Vision and audio both work; neither is fully wired
+
+| | result |
+|---|---|
+| vision | works — `image_url` data-URI on `/v1/chat/completions`, accurate description of a 448px image |
+| audio | works — `/v1/audio/transcriptions` with `--asr 1` + `whisper-v3:turbo`, correct transcription of a known phrase |
+| `--asr 1` | starts cleanly alongside `--embed 1` |
+
+The first vision probe reported a false negative: it sent a 4.5 MB PNG (~6 MB of
+base64) and the harness surfaced the resulting `KeyError: 'choices'` instead of
+the server's response body, hiding an oversized-payload failure as a missing
+capability. Resized to 448px it works first try. `--img-pre-resize` governs FLM's
+own downscale of an image it *accepts*; it does not rescue an oversized request
+body, so clients must resize before sending.
+
+Declared capability by client, at time of writing:
+
+| client | vision declared |
+|---|---|
+| OpenWebUI | yes (`capabilities.vision: true`) |
+| opencode | no — no `attachment` or `modalities` key on the flm model |
+| omp | no — `"input": ["text"]` |
+
 ## Known biases in this benchmark
 
 Recorded so the numbers are not over-trusted later.
@@ -161,8 +205,7 @@ non-comparable. Fix before the next run: catch `TimeoutExpired` per task.
 3. Held-out task set written without looking at any model's output.
 4. Reasoning models at a 4k token budget — does `gpt-oss` climb?
 5. Vision/audio as a pass/fail capability column.
-6. NPU decode under sustained iGPU load (`scripts/concur.py`) — the measurement
-   the whole seat premise rests on.
+6. The symmetric contention test: iGPU throughput with and without NPU load.
 
 ## Method
 
