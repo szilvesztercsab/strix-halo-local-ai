@@ -399,6 +399,71 @@ table**, and only the old tag had it; the default is not the gate. The fallback 
 held at `is_active=0` deliberately, so a stray selection cannot trigger a hot-swap that never
 frees.
 
+---
+
+### 2026-09-29 — the 12B agentic candidate, and the sampling preset that faked a broken model
+
+`gemma-4-12B-it-agentic-v2` was evaluated for the agentic seat at both `Q4_K_M` and `Q8_0`
+(12.67 GB — no quant below Q4 was considered). It looked like a broken checkpoint for most
+of a day, and it was not.
+
+The early evidence was damning and consistent. Q4 on the 28-point seven-machine gate ran
+**one turn of 14,871 tokens and was still going at 46 minutes**; killed and retried at
+`thinking=low` it died at the 600 s cap. Q8 converged at 747 s but scored **0/28** with
+**14 of 18 tool calls returning shell syntax errors**. The 122k depth cell produced word
+salad. The emitted bash decayed identically in all three runs — the first two calls clean,
+then `mkdir -p /tmp/sys;$for h`, `. /tmp/p.sch`, `doecho`, `uptime —cmd`,
+`sed nr_cores=>cores`, `awk '$4===7 {print $6}` — ending with a hostname list that reads
+`mbpmbp mbp anski rMB`. Characters merging and dropping, worsening with length, present in
+**Q8 as well as Q4**: that is the signature of a bad GGUF conversion, and quantisation
+damage was ruled out by the Q8 showing it too.
+
+**The control took two minutes and inverted the conclusion.** Same model, same prompt, one
+variable. At the roster preset `temp 1.0 / top_p 0.95 / top_k 64` the generated script
+failed `bash -n` **0/3**. At `temp 0.3 / top_k 20` it passed **3/3**; greedy **3/3**;
+`temp 0.6 / top_k 20` **2/3**. Greedy produced a clean, competent script in 328 tokens;
+temperature 1.0 produced `getconf fewerp` and `uname nproc`. The model's mode is fine and
+its distribution tail is garbage, so per-token error probability compounds and the damage
+grows with generation length — which is exactly why it presented as depth-dependent
+corruption. Gemma's official 1.0/0.95/64 runs `gemma4-dense-mtp` and `gemma4-moe-mtp`
+without this, so it is the fine-tune, not the family.
+
+**The rescue was real and insufficient.** Re-run at `temp 0.3 / top_k 20`, Q8 went from
+747 s to **209 s**, from 18 tool calls to 6, from 14 hard failures to 1, and produced a
+report where before there was none. Q4 did not recover — it stopped corrupting and started
+**looping**, emitting the same command byte-for-byte 39 times before the 1200 s cap. Low
+temperature removed the diversity it needed to escape a failing command. The candidate fails
+at both ends of the sampling range at Q4, and at Q8 it finishes without doing the work.
+
+**And the 8/28 it scored was the second checker to lie in one session.** The model never
+gathered a byte: all six `bash` calls put `$(…)` inside single quotes, so every substitution
+ran on the local host and no remote output ever returned — after which it wrote the table
+anyway, giving an i7-4870HQ an `Apple M1 Pro`, this box a `Threadripper PRO 7995WX` instead
+of its Ryzen AI Max+ 395, and all seven rows the same kernel string. The points came from
+`bench/agentic.py`: `re.findall(r'\d+', row)` pooled every number in the row, so the kernel
+`6.12.107+deb13-amd64` fed 6, 12, 107, 13 and 64 into a RAM check with a ±1 tolerance, and
+`osver in row` was a substring test that `deb13` satisfied for both "debian" and "13".
+Numbers now come only from cells that are a bare count, and the OS version is matched
+`\b…\b` inside the cell that names the OS. Rescoring is the point of the fix: `qwen3.6`
+**28/28** and `tiel-coder` **28/28** unchanged, the 12B down to **5/28** — and that 5 is
+still coincidence, because it wrote the same digit into the cores and RAM columns and
+collected wherever it landed.
+
+**Two depth probes closed the last threads.** At 121,275 tokens the 12B still degenerates at
+`temp 0.3` — *"the Gatenberg conclusion"*, `qweN3.7`, and a bare `<channel|>` leaking into
+the content — so depth-dependent decay is **not** only the preset. The control matters more:
+`qwen3.8` at 118,022 tokens on the **same repeated-corpus filler** came back fully lucid and
+context-aware, which clears `speedprobe3`'s deep cells of manufacturing the degeneracy they
+report. One metric did not survive: `uniq_lines = 4` was cited as evidence of word salad and
+means nothing at `gen_n = 128` — both models score it, including the coherent one. The word
+salad was real, but the sample text showed it and the metric did not.
+
+**Verdict: rejected.** `tiel-coder` holds the seat — 28/28, 6 tool calls, 73 s, against a
+candidate whose best configuration needs 209 s to produce a fabricated table. What the
+candidate bought was three lessons ([20 and 21](BENCHMARKING.md), plus a correction to 19):
+sweep temperature before declaring a checkpoint broken; give a benchmark's scorer its own
+regression suite; and a backstop named for one channel guards one channel.
+
 Two side notes. `flm serve` cannot share the NPU with `flm.service`: a second process gets
 `DRM_IOCTL_AMDXDNA_CREATE_HWCTX IOCTL failed (err=-22)` — the first three-quarters of a
 bake-off run silently produced `'choices'` errors for exactly this reason before the
