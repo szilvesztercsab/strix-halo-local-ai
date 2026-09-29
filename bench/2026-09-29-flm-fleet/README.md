@@ -145,7 +145,7 @@ no idle baseline, so it proves nothing. If the seat quietly costs `tiel-coder`
 |---|---|
 | vision | works — `image_url` data-URI on `/v1/chat/completions`, accurate description of a 448px image |
 | audio | works — `/v1/audio/transcriptions` with `--asr 1` + `whisper-v3:turbo`, correct transcription of a known phrase |
-| `--asr 1` | starts cleanly alongside `--embed 1` |
+| `--asr 1` | **breaks the chat model** — see below |
 
 The first vision probe reported a false negative: it sent a 4.5 MB PNG (~6 MB of
 base64) and the harness surfaced the resulting `KeyError: 'choices'` instead of
@@ -153,6 +153,22 @@ the server's response body, hiding an oversized-payload failure as a missing
 capability. Resized to 448px it works first try. `--img-pre-resize` governs FLM's
 own downscale of an image it *accepts*; it does not rescue an oversized request
 body, so clients must resize before sending.
+
+**`--asr 1` is mutually exclusive with the chat model on this box.** A/B on the
+bench port, same model, one flag apart:
+
+| serve flags | text chat | vision | asr |
+|---|---|---|---|
+| `--embed 1 --asr 1` | `{"error":"Failed to load gemma4-it:e2b model!"}` | same error | works |
+| `--embed 1` | OK | OK | correctly absent |
+
+With `--asr 1` the process starts, `/v1/models` returns 200 and systemd reports
+the unit `active`, but every chat request fails to load the model. A readiness
+check that only polls `/v1/models` will call this healthy. **Assert a real chat
+completion, not just a listening socket.** Whisper and the chat model cannot
+co-reside, and the NPU's exclusivity forbids a second `flm serve` for audio, so
+NPU transcription is an either/or with the seat. `--asr 1` is deliberately NOT
+in `flm.service`.
 
 Declared capability by client, at time of writing:
 
