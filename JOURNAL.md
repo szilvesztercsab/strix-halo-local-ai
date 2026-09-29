@@ -91,6 +91,10 @@ timeline
            : FLM trimmed 7 models -> 1 : configs/ tracked in git, 14 .bak files purged
            : flash-next retired + weights deleted (+90 GB) : tiel-coder arrives, wins head-to-head, default -> tiel-coder
            : opencode mothballed - pi is the sole harness again : 2 harness-side KV-cache killers found by wire capture : ~120 GB reclaimed
+    Sep 28 : qwen-code dropped : opencode brought back with the full 9-model roster
+    Sep 29 : FLM 1.0.4 -> 1.0.6 : 20-model NPU fleet sweep - gemma4-it:e2b keeps the seat : embeddings co-resident on the NPU (--embed 1)
+           : omp reinstalled and mirrored to opencode - two secondary harnesses : pi drops the flm provider : vision wired, --asr 1 rejected
+           : omp configs tracked in configs/ (12 files) : bias audit written into the sweep's own README
 ```
 
 ### Jul 16–17 — Arrival & the backend bake-off (2 days)
@@ -693,10 +697,31 @@ caps contributed, so the honest claim is about fitness for *this* seat, not mode
 pointed OpenWebUI's RAG engine at it — free timing, since its `knowledge`/`document` tables
 were empty, so no 384→768 dimension re-index was needed.
 
-**Client wiring, per request:** omp now mirrors opencode (same 9-model llama roster, same
-sampling, `smol = flm/gemma4-it:e2b`, plus `openrouter/free`) via a new
-`~/.omp/agent/models.json` and `modelRoles`/`enabledModels` in its `config.yml`; pi dropped the
-`flm` provider entirely; OpenWebUI already had `gemma4-it:e2b` as its only `is_active` model.
+**omp earned a seat back — next to opencode, not next to pi.** It was uninstalled without
+traces on 2026-09-25; it came back on 09-29 with a broken provider config and was rebuilt to
+**mirror opencode exactly** — same nine router models, same sampling, same `openrouter/free`,
+`smol = flm/gemma4-it:e2b` against opencode's `small_model`. The pecking order is now **one
+driver (pi) and two slower secondary harnesses (opencode, omp)** with identical provider
+surfaces, which is the point: a fallback you have to re-learn is not a fallback. pi dropped the
+`flm` provider entirely (11 → 10 enabled models) — the driver should not be able to reach a
+bounded-job model by accident, while the two harnesses whose small-model seat *is* that bounded
+job keep it. OpenWebUI already had `gemma4-it:e2b` as its only `is_active` model.
+
+⚠️ **One hour lost to a silent config format: `omp` reads `models.yml`, not `models.json`.**
+The JSON is an authoring format that omp normalises into YAML on first read, then ignores.
+Edits to the JSON alone do nothing — no warning, no error, no reload. Found by tracing which
+files the process actually opened. Both files are now tracked in `configs/` so they cannot
+drift apart, and all three omp configs joined `sync.sh` (MAP is 12 files now).
+
+**Two field notes from omp's first day, both about attribution.** A session titled *"Review
+Diataxis Commit Diff"* looked like a mis-title from a small model; it was not. `/ponytail-review`'s
+first instruction is literally *"Review diffs for unnecessary complexity"* — the repo-wide skill
+is `ponytail-audit`, and with a clean tree the model reached for `HEAD`. The control run
+confirmed it: `/ponytail-audit`, same harness and model, audited the whole tree, accepted a
+correction about a vendored skill and returned a clean verdict, titled by the NPU in 10 s.
+Separately, a title that took **four minutes** through two flm attempts and two `tiel-coder`
+fallbacks was an outage, not a slow model — the NPU was down for this very sweep. **Read the
+skill before blaming the model; check the endpoint before blaming the latency.**
 
 **Diagnosed in passing:** three `MessageAbortedError` aborts in a live opencode session were
 caused by **omarchy theme switching**. `omarchy-theme-set` calls `omarchy-restart-opencode`,

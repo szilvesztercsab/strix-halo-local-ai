@@ -4,7 +4,7 @@ A self-hosted local-AI workstation on a **GMKtec EVO-X2** (AMD Ryzen AI Max+ 395
 
 This doc is two things: a **feasibility study** — what runs, how fast, and how reliably it does real agentic work on this hardware — and a **field guide** to making Arch Linux, AMD Strix Halo (`gfx1151` iGPU + XDNA NPU), and local AI cooperate. Its **primary purpose is evaluating local *agentic* coding assistance**; chat/RAG, image generation, and the NPU sidekick were explored second. It is **not a model-intelligence ranking** — for that, use [Artificial Analysis](https://artificialanalysis.ai/).
 
-**Reference stack (current):** **`llama.cpp` in router mode** (Vulkan/RADV — the AUR `llama.cpp-vulkan-bin` prebuilt since 2026-09-03; one unit on `:8100` serving nine models) feeding **`pi`** (terminal, web-search via **SearXNG**) and **`pi-web`** (web UI) · **OpenWebUI** on all-local backends (SearXNG search · whisper STT · FLUX image · NPU chat) · **FastFlowLM** on the NPU · **stable-diffusion.cpp** on Vulkan for images · **whisper.cpp** on Vulkan for STT. *(ollama was removed 2026-09-02 once nothing consumed it — earlier iterations used it for OpenWebUI and an OpenClaw WhatsApp agent; both retired. **`opencode` is the slower, more robust alternative harness** — mothballed 2026-09-25, brought back **2026-09-28** with the full nine-model roster — §3.6.)*
+**Reference stack (current):** **`llama.cpp` in router mode** (Vulkan/RADV — the AUR `llama.cpp-vulkan-bin` prebuilt since 2026-09-03; one unit on `:8100` serving nine models) feeding **`pi`** (terminal, web-search via **SearXNG**) and **`pi-web`** (web UI) · **OpenWebUI** on all-local backends (SearXNG search · whisper STT · FLUX image · NPU chat) · **FastFlowLM** on the NPU · **stable-diffusion.cpp** on Vulkan for images · **whisper.cpp** on Vulkan for STT. *(ollama was removed 2026-09-02 once nothing consumed it — earlier iterations used it for OpenWebUI and an OpenClaw WhatsApp agent; both retired. **`opencode` (§3.6) and `omp` (§3.7) are the slower secondary harnesses** — both carry the full nine-model roster and both delegate small-model duty to the NPU.)*
 
 > ⚠️ **A moving target — read the date first.** This is a snapshot of a fast-moving stack (verified 2026-09-25, see footer). Several load-bearing choices are workarounds for *today's* gaps — above all **avoiding ROCm on gfx1151**, done only because of specific unresolved bugs (rocWMMA flash-attention deadlocks, slower generation, no official support). ROCm may since have closed those gaps and could **simplify or replace** this whole Vulkan approach. The same caution applies to model choices and llama.cpp/Mesa defaults (this doc already had to self-correct on flash attention and KV cache as versions moved). Re-verify the *time-sensitive* assumptions — start with **§1.2** (Vulkan vs ROCm) and **§7** — before replicating.
 
@@ -22,7 +22,7 @@ The canonical topology. **This supersedes every per-model port (`:8091` / `:8090
 | `:8080` | whisper-server (STT, OpenAI route) | systemd user | `ggml-large-v3-turbo-q5_0` hot, ~300 ms/note (§3.5) |
 | `:7860` | sd-server (FLUX.1-dev, AUTOMATIC1111 sdapi) | systemd user | `sd-reclaim.timer` reclaims its ~22 GB post-gen bloat (§5, §6) |
 | `:8888` | SearXNG (Docker) | docker | **pi's `web_search` tool** (local extension) + OpenWebUI web-search |
-| `:52625` | FastFlowLM (XDNA NPU) | `flm.service` (user) | **`gemma4-it:e2b` — served; `e4b` also installed as fallback** · OpenWebUI chat · *(also opencode's `small_model` — session titles, §3.6)* (§4) |
+| `:52625` | FastFlowLM (XDNA NPU) | `flm.service` (user) | **`gemma4-it:e2b` — served; `e4b` also installed as fallback** · `--embed 1` co-resident (`embed-gemma:300m`) · OpenWebUI chat + RAG embeddings · opencode `small_model` and omp `smol` — session titles (§3.6, §3.7) · **not reachable from pi** (§4) |
 | `:8181` | OpenWebUI (Docker, host-net) | docker | Tailscale-only: `http://100.x.x.x:8181` (§3.2) |
 | ~~`:8091` `:8090` `:8081`~~ | ~~three per-model `llama-qwen3.*` units~~ | **consolidated into `:8100` 2026-09-25** | historical → [JOURNAL.md](JOURNAL.md) |
 | ~~`:11434`~~ | ~~ollama~~ | **removed 2026-09-02** | historical → [JOURNAL.md](JOURNAL.md) |
@@ -53,14 +53,18 @@ flowchart LR
     F["FastFlowLM :52625<br/>gemma4-it:e2b (e4b installed, unserved)"]
   end
   X["SearXNG :8888 (Docker)"]
-  PI["pi / pi-web"]
-  OC["opencode (alternative harness)"]
+  PI["pi / pi-web (daily driver)"]
+  OC["opencode (secondary harness)"]
+  OM["omp (secondary harness)"]
   OW["OpenWebUI :8181 (Tailscale-only)"]
   PI -->|"provider llama-router, model tiel-coder (default)"| R
   PI -->|"web_search"| X
   OC -->|"provider llama-router, all 9 models"| R
   OC -.->|"small_model — session titles only"| F
+  OM -->|"provider llama-router, all 9 models"| R
+  OM -.->|"smol — session titles only"| F
   OW -->|"chat (OpenAI /v1)"| F
+  OW -.->|"RAG embeddings (embed-gemma:300m)"| F
   OW -->|"STT"| W
   OW -->|"images"| S
   OW -->|"web-search"| X
@@ -75,7 +79,7 @@ flowchart LR
 - **🥇 The default seat, settled (2026-09-25):** `tiel-coder` vs `qwen3.6`, same box, same day, incumbent re-run alongside the challenger. **Tiel takes the agentic axis** — **6 tool calls vs 17, 0 hard failures vs 2, 1m13s vs 1m37s, 24.4 vs 27.8 GiB** — while **qwen3.6 keeps the probes, 30/32 vs 28/32**. One number explains both columns: **mean output per hard probe 646 vs 2,186 tokens (3.4×)**. The extra deliberation buys two probe points and costs eleven tool calls. Since pi is now the only harness and pi's job is agentic, **`tiel-coder` took the default seat**. Full tables: [BENCHMARKING.md](BENCHMARKING.md).
 - **🧪 …and it reproduced outside the benchmark.** The same LAN-discovery prompt run through a real harness on three models: **tiel-coder 122 s / 5 tool calls · qwen3.6 269 s / 18 · gemma4-26b 311 s / 14.** Tiel put all eight hosts in one `ssh` loop where qwen3.6 went host-by-host. Every hardware claim in its report checked out against the raw tool output — **zero confabulation across 10 hosts**.
 - **🔎 Web-search (fixed 2026-09-03):** the flaky/geo-skewed search was **our own config** — `keep_only:` excluded **`google cse`**, the one engine this IP can reach. `use_default_settings: true` restored it (~0.5 s, geo-skew gone). The *scrapers* remain IP-blocked, so google cse is a **single working leg**.
-- **🔄 Harness state — two, with a clear pecking order.** **`pi`** (terminal, + `pi-web`) is the daily agentic driver. **`opencode` is the slower, more robust alternative** — mothballed 2026-09-25, **brought back 2026-09-28** with the full nine-model roster (mise 1.18.32, §3.6). **`qwen-code` was dropped as an alternative on 2026-09-28** (§3.3). **`omp` (oh-my-pi) was uninstalled entirely on 2026-09-25**, no traces left. OpenClaw was retired 2026-08-31 (POC) and seeded `OpsBit`. Full arc: [JOURNAL.md](JOURNAL.md).
+- **🔄 Harness state — three, with a clear pecking order.** **`pi`** (terminal, + `pi-web`) is the daily agentic driver. Behind it sit **two slower secondary harnesses with identical provider surfaces**: **`opencode`** — mothballed 2026-09-25, **brought back 2026-09-28** (mise 1.18.32, §3.6) — and **`omp` (oh-my-pi)**, uninstalled 2026-09-25 and **reinstalled 2026-09-29** at 18.4.3, its broken provider config rebuilt to mirror opencode's exactly (§3.7). Both carry all nine router models plus `openrouter/free`, and both delegate small-model duty to the NPU. **`qwen-code` was dropped as an alternative on 2026-09-28** (§3.3). OpenClaw was retired 2026-08-31 (POC) and seeded `OpsBit`. Full arc: [JOURNAL.md](JOURNAL.md).
 - **🧊 Two harness-side cache killers, found by capturing the wire (2026-09-25).** A local model's KV prefix cache is worth more than any tuning flag, and a harness can destroy it without the model being involved. Both were proven by proxying the harness's own HTTP bodies and diffing consecutive requests. **(a) Plan-mode reminder migration:** the harness attaches a ~1,570-char `<system-reminder>` to the *current* user message, then strips it from that message next turn — mutating the middle of the conversation, so everything downstream re-prefills. Measured: **45–50% of cache lost at every plan-mode turn boundary; build mode held 100.0%**. **(b) Skill-path nondeterminism:** `~/.claude/skills/*` are symlinks into `~/.agents/skills/*`, so both roots get scanned, each skill is found twice, and which path is written into the system prompt **flips per process** — and because `.claude` and `.agents` are both exactly 7 characters, **the prompt's length never changes while its bytes do**. Result: `cache_read = 0`, whole conversation re-prefilled. Cost in one live session: **39,586 tokens ≈ 12% of model time**. *(See §6.)*
 
 ---
@@ -122,7 +126,7 @@ Why this box:
 | Low-power parallel chat | FastFlowLM (gemma4-it:e2b) | **XDNA NPU** | 🟢 in use (open-webui) |
 | Agent harness (terminal + web) | **`pi`** + **`pi-web`** | llama.cpp `/v1` | 🟢 in use |
 | ~~Always-on WhatsApp agent~~ | ~~OpenClaw / SkaBot~~ | ~~ollama `/api`~~ | ⚪ retired (POC, §3.4) |
-| Terminal coding agent | pi (default) · **opencode** (slower, more robust alternative) | llama.cpp `/v1` | 🟢 in use |
+| Terminal coding agent | pi (default) · **opencode** · **omp** (slower secondary harnesses) | llama.cpp `/v1` | 🟢 in use |
 | Voice-to-text (STT) | whisper.cpp `large-v3-turbo` (hot server) | Vulkan/RADV, iGPU | 🟢 in use — WhatsApp notes (§3.5) |
 | Web UI (chat, RAG / web-search) | open-webui (Docker, host-net) | all-local backends | 🟢 Tailscale-only |
 | Image generation | stable-diffusion.cpp / FLUX.1-dev | Vulkan/RADV, iGPU | 🟢 in use (open-webui) |
@@ -175,7 +179,7 @@ Accuracy is out of 28, **after** fixing six scorer faults that mis-scored 26% of
 
 **The two warnings are the point of the whole sweep.** `gpt-oss` is the fastest model on the box at every depth *and* fabricated a complete hardware inventory in 1 run of 5 — inventing every core count and six of seven CPUs while printing "UNKNOWN used when data missing". `mistral-small4` costs 61% of GTT and returns **HTTP 500** on `--thinking low|medium` (its own chat template rejects the value) and **0/28** at `off`. Speed and trustworthiness are anti-correlated here; the default seat is 5th on raw speed and 1st on trust.
 
-Plus **`gemma4-it:e2b` on the NPU** (§4) — separate silicon, in parallel, **~3.2 GiB** of ordinary RAM and ~0 GTT. Two models are installed for FLM (`e2b` served, `e4b` held as fallback). Its job is bounded: OpenWebUI chat, plus opencode's `small_model` seat — session titles only (§3.6).
+Plus **`gemma4-it:e2b` on the NPU** (§4) — separate silicon, in parallel, **~3.7 GiB** of ordinary RAM and ~0 GTT, with `embed-gemma:300m` co-resident for free. It kept that seat against **19 challengers** on 2026-09-29 ([full sweep](bench/2026-09-29-flm-fleet/README.md)). Its jobs are bounded: OpenWebUI chat and RAG embeddings, plus the `small_model`/`smol` seat in opencode and omp — session titles only (§3.6, §3.7).
 
 **Routing:** `tiel-coder` for anything agentic — i.e. almost everything pi does · `laguna-xs` as its equal-accuracy alternate, and the faster choice below ~46k · `gemma4-moe-mtp` when you want raw tokens/sec and the prompt is shallow (119 t/s at 1.4k, but its prefill advantage is gone by 167k) · `qwen3.6` when the task is reasoning-shaped rather than tool-shaped · `qwen3.8` for the leanest footprint at 262k · `gemma4-dense-mtp` when you want dense behaviour and can accept ~23 t/s · `muse-glimmer` for prose · `gpt-oss` **only sandboxed**, never behind `exec` · `mistral-small4` only with `--thinking high|max`. Switching is just a different `model` in the request — but it is still **not free**: eviction plus a cold KV, so pick before the session, not during it ([the cold re-prefill budget](BENCHMARKING.md)).
 
@@ -358,9 +362,9 @@ Two inference **engines** run side by side — llama.cpp on the iGPU, FastFlowLM
 | "what's loaded?" | `curl :8100/v1/models` lists the *declared* roster; `cat /sys/class/drm/card1/device/mem_info_gtt_used` shows what's actually resident | no `ps` — observe with `xrt-smi examine` |
 | Memory | GTT, 105.47 GiB hard cap | ordinary RAM (~3.9 GiB), **~0 GTT** |
 
-⚠️ **Both engines' `/v1/models` lie, in opposite directions.** The router lists every **declared** section whether or not it is loaded. FLM lists its entire **downloadable catalog** — 36 entries — regardless of what is installed, and *requesting an uninstalled tag silently downloads it*. Neither answers "what is loaded right now". The real gate for a client is its own allow-list (open-webui's connection shortlist; opencode's `provider.flm.models`, which holds exactly one entry).
+⚠️ **Both engines' `/v1/models` lie, in opposite directions.** The router lists every **declared** section whether or not it is loaded. FLM lists its entire **downloadable catalog** — 36 entries — regardless of what is installed, and *requesting an uninstalled tag silently downloads it*. Neither answers "what is loaded right now". The real gate for a client is its own allow-list (open-webui's `is_active` flag; opencode's `provider.flm.models` and omp's `enabledModels`, which each hold exactly one flm entry; pi, which now declares no flm provider at all). ⚠️ **That gate got more load-bearing on 2026-09-29:** the fleet sweep left **22 tags installed, 93 GB on disk** — any typo'd tag is now a real model that will load.
 
-**Mental model:** pick the **engine by silicon** (iGPU/llama.cpp for smart/fast/agentic; NPU/flm for low-power parallel work with a *bounded* job) and the **client by task** (**pi for everything agentic**, open-webui for chat/RAG/images). *(**opencode** holds the alternative seat — slower, more robust — §3.6.)*
+**Mental model:** pick the **engine by silicon** (iGPU/llama.cpp for smart/fast/agentic; NPU/flm for low-power parallel work with a *bounded* job) and the **client by task** (**pi for everything agentic**, open-webui for chat/RAG/images). *(**opencode** (§3.6) and **omp** (§3.7) hold the secondary seats — slower, more ceremonious, identical provider surfaces.)*
 
 ### 3.1 pi — the daily agentic harness (canonical config)
 
@@ -369,15 +373,15 @@ Two inference **engines** run side by side — llama.cpp on the iGPU, FastFlowLM
 - **🔓 Local-first and open.** A terminal-native, open agent fitting the no-cloud premise. The mainstream alternatives — Claude Code, GitHub Copilot CLI, OpenAI Codex CLI — are cloud-assistant tools that only *tolerate* a local backend, built around cloud models, accounts, and telemetry.
 - **🪶 Minimal by design.** A lean system prompt and little per-turn ceremony. This is about *fixed per-turn overhead*, not total spend — pi trades tokens for depth, a knob you turn down with the thinking level.
 - **🔎 Depth on real work.** In the four-harness comparison ([BENCHMARKING.md](BENCHMARKING.md)) pi went furthest past a literal reading of the task; its one weakness — thrashiness at `thinking=high` — is a tunable knob, not a design flaw.
-- **🧪 The alternatives, and the one that stuck.** Claude Code on a local backend API-errored and was unusable; `codex` won the one-off benchmark but didn't hold up as a daily driver; `copilot` was competent but cloud-oriented. **`qwen-code`** held up in a full benchmark but showed no edge outside Qwen weights, was never adopted or configured against the current roster, and was **dropped as an alternative on 2026-09-28** (§3.3). The seat that survives is **`opencode`** — **the slower, more robust alternative**: heavier per turn (larger system prompt, more ceremony, a duplicated skill scan that costs real prefill) and correspondingly harder to knock over. **pi stays the daily driver; reach for opencode when pi misbehaves** (§3.6).
+- **🧪 The alternatives, and the one that stuck.** Claude Code on a local backend API-errored and was unusable; `codex` won the one-off benchmark but didn't hold up as a daily driver; `copilot` was competent but cloud-oriented. **`qwen-code`** held up in a full benchmark but showed no edge outside Qwen weights, was never adopted or configured against the current roster, and was **dropped as an alternative on 2026-09-28** (§3.3). The seats that survive are **`opencode`** (§3.6) and **`omp`** (§3.7) — **the slower secondary harnesses**: heavier per turn (larger system prompt, more ceremony, a duplicated skill scan that costs real prefill) and correspondingly harder to knock over. **pi stays the daily driver; reach for opencode or omp when pi misbehaves.**
 
 **Mechanics (current — the live files are in [`configs/pi/`](configs/README.md)):**
-- **`~/.pi/agent/models.json`** declares **three** providers: **`llama-router`** (`http://127.0.0.1:8100/v1`, **all nine** router models, names normalised to `<Name> · <architecture> · <quant> · <context>`), **`openrouter`** (`openrouter/free`, key by indirection: `!cat ~/.config/openrouter/key`) and **`flm`** (the NPU, one model — see the warning below). *(Historical: it was once a **disposable cache** regenerated by `ollama launch pi`; that era is over — the file is maintained by hand.)*
+- **`~/.pi/agent/models.json`** declares **two** providers: **`llama-router`** (`http://127.0.0.1:8100/v1`, **all nine** router models, names normalised to `<Name> · <architecture> · <quant> · <context>`) and **`openrouter`** (`openrouter/free`, key by indirection: `!cat ~/.config/openrouter/key`). The **`flm`** provider was **removed again on 2026-09-29** — see the note below. *(Historical: it was once a **disposable cache** regenerated by `ollama launch pi`; that era is over — the file is maintained by hand.)*
 - **🔎 Web search is local too — pi's `web_search` is a hand-written extension, not a built-in.** `~/.pi/agent/extensions/searxng-web-search.ts` (59 lines, dependency-free) registers the tool against the same **SearXNG** container OpenWebUI uses, `http://127.0.0.1:8888/search?format=json` (override with `SEARXNG_URL`). It deliberately **does not** register `web_fetch` — the `pi-smart-fetch` package owns page extraction (browser-like TLS + Defuddle readability), so search stays on the robust local metasearch and fetching stays with the better extractor. ⚠️ It inherits SearXNG's **single working leg**: every scraping engine is blocked from this residential IP and only the keyless `google cse` endpoint answers, so an API-key engine remains the durable fix ([JOURNAL.md](JOURNAL.md)). Tracked at [`configs/pi/extensions/`](configs/README.md).
 - **`settings.json` is the only maintained config.** Note pi **persists the last-used model/thinking level** back into it, so it drifts with use — expect `configs/sync.sh --check` to report that.
-- **2026-09-28 settings:** `defaultProvider`/`defaultModel` = **`llama-router` / `tiel-coder`** (promoted from `qwen3.6` on 2026-09-25 after the head-to-head — [BENCHMARKING.md](BENCHMARKING.md)) · `defaultThinkingLevel` **`medium`** · `enabledModels` lists **11** entries (nine router + openrouter + flm) — note `--model <id>` and `--list-models` both **bypass** that gate, so neither is a check that the picker is right · `modelThinkingLevels` tiel-coder `minimal` / qwen3.6 `minimal` / laguna-xs `low` / qwen3.8 `medium` / gpt-oss `medium` / muse-glimmer `high` / **mistral-small4 `high` (mandatory — it returns HTTP 500 below it)** · `retry.provider.timeoutMs 3600000` · `httpIdleTimeoutMs 0`. Valid pi levels: `off` · `minimal` · `low` · `medium` · `high` · `none`.
+- **2026-09-28 settings:** `defaultProvider`/`defaultModel` = **`llama-router` / `tiel-coder`** (promoted from `qwen3.6` on 2026-09-25 after the head-to-head — [BENCHMARKING.md](BENCHMARKING.md)) · `defaultThinkingLevel` **`medium`** · `enabledModels` lists **10** entries (nine router + openrouter; flm removed 2026-09-29) — note `--model <id>` and `--list-models` both **bypass** that gate, so neither is a check that the picker is right · `modelThinkingLevels` tiel-coder `minimal` / qwen3.6 `minimal` / laguna-xs `low` / qwen3.8 `medium` / gpt-oss `medium` / muse-glimmer `high` / **mistral-small4 `high` (mandatory — it returns HTTP 500 below it)** · `retry.provider.timeoutMs 3600000` · `httpIdleTimeoutMs 0`. Valid pi levels: `off` · `minimal` · `low` · `medium` · `high` · `none`.
 - ✅ **Switching model is no longer switching unit.** Under the router a `Ctrl+P` hop just changes the `model` field. It is still not free — `--models-max 1` evicts the old model and the new one starts with a cold KV — so pick before the session, not during it.
-- ⚠️ **`flm` is reachable in pi again — and it is still not a driver.** It was removed 2026-09-25 after both NPU models were handed pi's full tool catalogue and **neither emitted a single tool call**: `llama3.2:1b` narrated a web search it never ran and fabricated six citations, three spellings of "omarchy" and a subreddit; `gemma4-it:e4b` stated the correct plan then asked the operator which command to run. A model that cannot emit a tool call must not be reachable as a driver. **That finding did not survive re-testing on 2026-09-29** — `gemma4-it:e2b` emitted a well-formed tool call in a live pi session and `e4b` did so in direct probes, and a FastFlowLM *streaming* parser bug (§4) turns out to render reasoning as visible prose, which is what abdication looked like. The bounded-jobs convention stands on its own merits; the tool-call claim does not. The 2026-09-28 wiring pass put the flm tag back into both `models.json` and `enabledModels` (`flm/gemma4-it:e2b` since the 2026-09-29 swap), so it now appears in the `Ctrl+P` picker — the guarantee is a convention again, not a hard gate. Drop it from `enabledModels` to restore the gate. flm's proper jobs are OpenWebUI chat (§4) and opencode's session titles (§3.6).
+- ⚠️ **`flm` is out of pi again (2026-09-29) — by request, and it is the right shape.** It was removed 2026-09-25 after both NPU models were handed pi's full tool catalogue and **neither emitted a single tool call**: `llama3.2:1b` narrated a web search it never ran and fabricated six citations, three spellings of "omarchy" and a subreddit; `gemma4-it:e4b` stated the correct plan then asked the operator which command to run. A model that cannot emit a tool call must not be reachable as a driver. **That finding did not survive re-testing on 2026-09-29** — `gemma4-it:e2b` emitted a well-formed tool call in a live pi session and `e4b` did so in direct probes, and a FastFlowLM *streaming* parser bug (§4) turns out to render reasoning as visible prose, which is what abdication looked like. The bounded-jobs convention stands on its own merits; the tool-call claim does not. The 2026-09-28 wiring pass put the flm tag back into both `models.json` and `enabledModels`, making the guarantee a convention rather than a gate. **On 2026-09-29 the whole provider block was deleted from `models.json` and its entry from `enabledModels`** (11 → 10), on the reasoning that the box's *driver* harness should not be able to reach a bounded-job model by accident — while the two secondary harnesses, whose small-model seat is exactly that bounded job, keep it. `pi --list-models` now returns **zero** flm entries. flm's proper jobs are OpenWebUI chat and RAG embeddings (§4) and the `small_model`/`smol` seat in opencode and omp (§3.6, §3.7).
 - ⚠️ **`maxTokens` is the cap, not `--n-predict`.** Measured: a client asking for `max_tokens: 8000` is honoured against a server started with `--n-predict 4096`. Server-side `n-predict` is a *default*, not a ceiling — put the real bound in pi's `maxTokens`.
 - **Endurance for slow (dense) models — the corrected story.** Long dense sessions *were* dying with `Stream ended without finish_reason`, and this doc once blamed pi's stream-idle timeout. That was **wrong**: the real cause is a **GPU driver crash** — RADV Vulkan `ErrorDeviceLost`, from the amdgpu compute-queue watchdog (§2.5) — reproducible with raw `curl` below any harness. Raising `httpIdleTimeoutMs` does **not** prevent it. The fix lives *below* the engine, in the **kernel cmdline** (`amdgpu.lockup_timeout`), with a `ubatch 512` pin as partial mitigation. It was briefly recorded as fixed by upstream PR #24872; that is **falsified** — it still reproduces on b11103 (§2.5).
 - ⚖️ **Speculative decoding is a lever — on dense models with a standalone head.** This section once claimed it was "the only tg-increase lever"; that was withdrawn on 2026-09-25 as "all three variants lose." **Both statements were too absolute.** Measured 2026-09-27 on real prose: `gemma4-dense-mtp` **1.67×, flat with depth**, `gemma4-moe-mtp` 1.44× shallow → 1.07× by 37k. Two MTP sections now ship in the roster. qwen3 draft/n-gram still lose, and gpt-oss's EAGLE3 loses badly (§7).
@@ -449,9 +453,9 @@ WhatsApp voice notes transcribe **locally** (they used to go to OpenAI's cloud).
 
 ---
 
-### 3.6 opencode — the alternative harness (canonical)
+### 3.6 opencode — a secondary harness (canonical)
 
-> 🔁 **Status: live, as the *slower, more robust* alternative (2026-09-28).** `opencode` held a second-harness seat for two days (2026-09-23 → 09-25), was mothballed in favour of pi alone, and was **brought back on 2026-09-28** — its provider block resynced to the full nine-model roster — when `qwen-code` was dropped as the alternative (§3.3). It is mise-managed at **1.18.32**, [`configs/opencode/opencode.json`](configs/README.md) is tracked, and the NPU `small_model` wiring is live. **pi remains the daily driver:** opencode is heavier per turn — larger system prompt, more ceremony, a duplicated skill scan — and that weight is exactly what makes it the sturdier fallback. The two KV-cache findings below are the most portable results on this page.
+> 🔁 **Status: live, as a *slower, more robust* secondary harness (2026-09-28).** *(It shares that tier with `omp` since 2026-09-29 — §3.7, same roster, same sampling, same NPU small-model seat.)* `opencode` held a second-harness seat for two days (2026-09-23 → 09-25), was mothballed in favour of pi alone, and was **brought back on 2026-09-28** — its provider block resynced to the full nine-model roster — when `qwen-code` was dropped as the alternative (§3.3). It is mise-managed at **1.18.32**, [`configs/opencode/opencode.json`](configs/README.md) is tracked, and the NPU `small_model` wiring is live. **pi remains the daily driver:** opencode is heavier per turn — larger system prompt, more ceremony, a duplicated skill scan — and that weight is exactly what makes it the sturdier fallback. The two KV-cache findings below are the most portable results on this page.
 
 ```json
 { "model": "llama-router/tiel-coder", "small_model": "flm/gemma4-it:e2b" }
@@ -504,13 +508,57 @@ Build mode holds **100.0%** at every turn boundary; plan mode loses **45–50%**
 
 **The portable lessons:** ⚠️ *anything* injected into a prompt must be **append-only and position-stable**, or it is not a prompt addition, it is a cache invalidation; ⚠️ a prefix cache can be destroyed by a change that alters **zero** bytes of length; and ⚠️ when a local model looks slow, capture the wire before blaming the model — the assumption this investigation started from ("the assistant turn is replayed differently") was **wrong**, and the request bodies said so in one diff.
 
+### 3.7 omp (oh-my-pi) — the second secondary harness (canonical)
+
+> 🔁 **Status: live since 2026-09-29, at `omp/18.4.3`.** `omp` was **uninstalled without traces on 2026-09-25** (363 MB, sessions archived) during the same consolidation that mothballed opencode. It came back on 2026-09-29 by request, with a broken provider config, and was rebuilt to **mirror opencode exactly** — same nine router models, same sampling parameters, same `openrouter/free`, same NPU model in the small-model seat. It sits in the **same tier as opencode**: slower and more ceremonious than pi, which is the point of a fallback. Configs tracked at [`configs/omp/`](configs/README.md).
+
+```yaml
+modelRoles:
+  default: llama-router/tiel-coder    # same seat as pi and opencode
+  smol:    flm/gemma4-it:e2b          # the NPU, same as opencode's small_model
+```
+
+> ⚠️ **The one gotcha that will cost you an hour: `omp` reads `models.yml`, not `models.json`.**
+> The JSON is an *authoring* format — omp normalises it into `~/.omp/agent/models.yml` on
+> first read and reads the YAML from then on. Edit only the JSON and **nothing happens**,
+> silently, with no warning and no error. Diagnosed on 2026-09-29 by tracing which files the
+> process actually opened. Both files are tracked in `configs/` so the pair cannot drift apart.
+
+**What it carries** (mirroring §3.6, so the two fallbacks behave the same):
+
+| | |
+|---|---|
+| `default` | `llama-router/tiel-coder` — the box's agentic seat |
+| `smol` | `flm/gemma4-it:e2b` — NPU, session titles (same reasoning as opencode's `small_model`: titles carry a different system prompt, so running them on the main model is a **100% prefix-cache miss on the `--parallel 1` slot the real session is using**) |
+| `enabledModels` | 11 — nine router models + `flm/gemma4-it:e2b` + `openrouter/openrouter/free` |
+| vision | `input: [text, image]` on the flm entry — the NPU model is multimodal (§4) |
+| embeddings | `mnemopi.embeddingApiUrl` → `http://127.0.0.1:52625/v1`, model `embed-gemma:300m` — wired, **but `memory.backend` is still `off`**, so nothing calls it yet. Flipping it is a behaviour change, left to the operator |
+
+**Two field notes from the first day of use, both worth more than they look:**
+
+- 📝 **A session titled "Review Diataxis Commit Diff" was not a mis-title.** The complaint was that `/ponytail-review` reviewed a commit instead of the repository. It did — and the title was accurate. The **skill** is the thing that is narrow: `ponytail-review`'s first instruction is literally *"Review diffs for unnecessary complexity."* The repo-wide skill is a different one, `ponytail-audit`. Compounding it, the working tree was clean, so with no diff to review the model reached for `HEAD`. ⚠️ **The lesson is about attribution:** the obvious suspect (the model mis-reading a prompt) was innocent — it read its instructions correctly and followed them. Read the skill before blaming the model. **Confirmed by the control run the same afternoon:** the user invoked `/ponytail-audit` instead, and omp on `tiel-coder` at `thinking=high` audited the whole tree, accepted a correction about a vendored skill, dropped the five findings that depended on it and returned a clean verdict — titled **"Perform ponytail audit now"** by the NPU in **10 seconds**. Same harness, same model, same operator; only the skill changed.
+- ⏱️ **A title that took four minutes was an outage, not a slow model.** One session's title took `16:51:20 → 16:55:20` through two flm attempts and two fallbacks to `tiel-coder`. The NPU was down for the fleet sweep at the time (`flm.service` did not come back until `16:58:49`). ⚠️ **The fallback chain works but is expensive and silent** — it retried flm, fell back, got `no title returned`, retried flm again, fell back again. Titles on a live NPU take **1–2 s**. If small-model duty looks slow, check the endpoint before the model.
+
+---
+
 ---
 
 ## 4. ⚡ The NPU — FastFlowLM (canonical)
 
 The Ryzen AI Max+ 395 carries an **XDNA NPU** (`/dev/accel/accel0`, `RyzenAI-npu5`) — a separate low-power accelerator running **in parallel** with the iGPU, driven by **[FastFlowLM (FLM)](https://github.com/FastFlowLM/FastFlowLM)**, a C++ engine exposing dual APIs (OpenAI `/v1` + Ollama `/api`) on `:52625` as a systemd user service. Observe it with `xrt-smi examine` — amdgpu tooling can't see the NPU. It allocates from **ordinary RAM, not GTT** (measured ~0 GTT contribution) and locks the NPU exclusively.
 
-**Role — a low-power sidekick with *bounded* jobs, never an agent.** It serves **`gemma4-it:e2b`** (2B) for open-webui web-search chat, alongside the GPU models without competing for GPU memory (**3.18 GiB** of system RAM). *(It is also opencode's `small_model` for session titles — live again since 2026-09-28, §3.6.)* It replaced `gemma4-it:e4b` on **2026-09-29** — same 6/6 title score, **1.79× the throughput**, 0.78 GiB less RAM (§4 *Which model serves*).
+**Role — a low-power sidekick with *bounded* jobs, never an agent.** It serves **`gemma4-it:e2b`** (2B) alongside the GPU models without competing for GPU memory (**3.67 GiB** of system RAM with embeddings co-resident). It replaced `gemma4-it:e4b` on **2026-09-29** — same 6/6 title score, **1.79× the throughput**, 0.78 GiB less RAM — and then **defended the seat against 19 challengers** the same day (*The fleet sweep*, below).
+
+**Its four live jobs**, all bounded, all text-in/text-out or embed-in/vector-out:
+
+| consumer | job | why the NPU |
+|---|---|---|
+| OpenWebUI | chat | separate silicon, ~0 GTT, parallel to the iGPU |
+| OpenWebUI | **RAG embeddings** (`embed-gemma:300m`, since 2026-09-29) | co-resides with the chat model for free — no swap, no eviction |
+| `opencode` | `small_model` → session titles (§3.6) | a title on the main model is a **100% prefix-cache miss** on the `--parallel 1` slot |
+| `omp` | `smol` → session titles (§3.7) | same reasoning, same model |
+
+⚠️ **`pi` is deliberately *not* on that list** — its flm provider was deleted on 2026-09-29 (§3.1). The driver harness should not be able to reach a bounded-job model by accident; the two fallbacks, whose small-model seat *is* that bounded job, keep it.
 
 > 🚫 **Not an agent — demonstrated twice, 2026-09-25.** Handed pi's full tool catalogue on a real task, **neither NPU model emitted a single tool call**, failing in mirror-image ways. `llama3.2:1b` *confabulated*: it narrated running `fastfetch -machine -news` and `fastfetch http://www.google.com/papers/ ...` (an invented CLI), then fabricated six citations to TechCrunch, The Verge, Wirecutter and a non-existent subreddit, concluding the machine was a smart speaker — and contradicted itself inside one answer. `gemma4-it:e4b` *abdicated*: it correctly stated it needed `fastfetch` first, then asked **"Which command should I run first?"** — the question it had just answered — with `bash` available and 38 output tokens spent. An earlier data point said the same thing more quietly: a gemma-e4b pi run made **1** tool call where a 26B GPU model made **88**. (NPU *embeddings* were also tried and failed — 4-bit quant collapses vector geometry — so the NPU stays generation-only.)
 
@@ -536,11 +584,121 @@ The Ryzen AI Max+ 395 carries an **XDNA NPU** (`/dev/accel/accel0`, `RyzenAI-npu
 
 So the answer is **the fastest one that passes**, not the fastest: `gemma4-it:e2b` at **1.79× e4b's throughput** and 0.78 GiB less RAM, for identical output quality. The two qwen candidates were uninstalled after the run.
 
+#### 🏁 The fleet sweep — 20 models for one seat (2026-09-29)
+
+The bake-off above compared four models on two axes. The sweep that followed the same day
+compared **20 under one harness** — 17 full-protocol candidates plus 3 "flash" builds on a
+restricted protocol — after upgrading FastFlowLM **1.0.4 → 1.0.6**. Each model was scored
+out of 30 across ten gates (instruction-following, extraction, code, tool-calling, refusal
+handling) with engine counters captured alongside. Full data, harness and bias audit:
+[`bench/2026-09-29-flm-fleet/`](bench/2026-09-29-flm-fleet/README.md).
+
+| model | footprint | decode | prefill @6k | TTFT | score |
+|---|---:|---:|---:|---:|---:|
+| `qwen3.6-moe:35b-a3b` | 22.1 GB | 17.12 t/s | 230 | 3.35 s | **30/30** |
+| `gemma4-it:e4b` | 9.1 GB | 13.77 | 609 | 1.17 s | **30/30** |
+| **`gemma4-it:e2b`** ✅ | **6.0 GB** | **25.35** | **966** | **0.82 s** | 29/30 |
+| `gemma4-it:12b` | 9.4 GB | 6.83 | 328 | 1.53 s | 28/30 |
+| `qwen3.5:4b` | 5.0 GB | 15.56 | 623 | 0.79 s | 27/30 |
+| `qwen3vl-it:4b` | 3.9 GB | 20.47 | 580 | 0.94 s | 26/30 |
+| `llama3.2:1b` | 1.3 GB | 67.14 | 1948 | 0.38 s | 18/30 |
+| `nanbeige4.1:3b` | 3.1 GB | 19.00 | 658 | 1.16 s | 6/30 |
+
+*(Eight of twenty shown — the full seventeen-row matrix is in the bench directory.)*
+
+**`gemma4-it:e2b` keeps the seat.** It is *not* the highest scorer. Two models beat it —
+by **one point**, which cannot be defended at n=1 — and buying that point costs **1.8× the
+decode latency and 3 GB** (`e4b`) or **1.5× the latency and 16 GB** (`qwen3.6-moe`). For a
+seat whose entire job is short, fast, bounded turns, that is the wrong trade.
+
+Four results worth more than the verdict:
+
+- **🐘 The bigger gemma is dominated on every axis.** `gemma4-it:12b` is the slowest, the
+  largest **and** the lowest-scoring of the three gemma4 sizes. It also failed the tool
+  round-trip — handed a tool result of `32`, it answered *"This machine has 8 CPU cores"* —
+  where `e2b`, `e4b` and `qwen3.6-moe` each passed 5/5 on repeat.
+- **🧠 Reasoning-tuned models are the wrong *shape* for this seat**, not merely worse at it.
+  All of them finished in the bottom five, sorted by output cost: `nanbeige4.1:3b` burned
+  **24,108 output tokens over 21 minutes to score 6/30**; `deepseek-r1-0528:8b` spent 26
+  minutes and 15,126 tokens for 13/30. `e2b` scored 29/30 on **2,393 tokens in 2.7 minutes**.
+  ⚠️ Honest caveat, recorded in the run's README: the 600–1800 token caps contributed, so the
+  defensible claim is about fitness for *this* seat, not about model quality.
+- **⚡ A 30/30 model can still be unusable.** `qwen3.6-moe:35b-a3b` tied for top score and
+  took **7.7 seconds to answer "hey"** — its short-prompt prefill is 19.0 t/s at 147 tokens,
+  climbing to 82.4 by 871. A seat that exists to title sessions cannot pay 7.7 s of TTFT.
+- **📉 The "flash" builds optimise prefill only, and only at very short prompts.** Same
+  weights, faster ingest kernel. Advertised figures reproduce **exactly** — and are prefill:
+
+  | prompt tokens | `gemma4-it:e2b` | `gemma4e-flash:e2b` | advantage |
+  |---:|---:|---:|---|
+  | 146 | 174.7 | 421.3 | **2.4×** |
+  | 524 | 450.5 | 594.6 | 1.32× |
+  | 882 | 656.9 | 674.8 | **1.03× — gone** |
+
+  Decode is unchanged (25.35 vs 25.12), the gain has evaporated by ~900 tokens (where a real
+  title prompt sits), and flash drops the `tool-calling` label, is single-turn only and caps
+  at 1k context. All three flash builds scored **0/4 on tools**.
+
+> ⚖️ **The sweep audits itself — read the bias section before citing it.** The harness was
+> smoke-tested **against the incumbent, twice, before any challenger ran**, and difficulty
+> was tuned until the incumbent sat at 29/30. That is exactly how you crown an incumbent.
+> The run's README carries an **eight-point bias audit** naming six de-bias runs that were
+> *not* done, and the honest reading of the result is narrow: *"the cheapest thing that is
+> good enough"* survived the audit; *"the best"* did not. ([BENCHMARKING.md](BENCHMARKING.md)
+> lesson 22.) ⚠️ One harness defect is also recorded rather than silently patched:
+> `gate_pyfunc` lets a `TimeoutExpired` escape the per-task loop and zero the whole gate,
+> which cost `qwen3.5:0.8b` up to 2 points. It was **not** fixed mid-sweep — changing the
+> scorer between models would have made the 20 runs non-comparable.
+
+#### 🧮 Embeddings ride along for free (2026-09-29)
+
+`flm serve <chat> --embed 1` loads **`embed-gemma:300m`** alongside the seat model. This is
+the one FLM co-residency that does **not** trigger the never-frees-a-swapped-model problem —
+measured across an interleaved chat → embed → batch-8 → chat sequence:
+
+| | chat decode | chat latency | RssAnon |
+|---|---:|---:|---:|
+| before embeddings | 25.62 t/s | 1.443 s | 3.64 GiB |
+| after single embed | 25.68 | 1.450 | 3.67 |
+| after batch of 8 | 25.62 | 1.462 | 3.67 |
+
+**No swap, no eviction, +0.03 GiB.** A single embedding takes **0.177 s** at **768 dims**;
+a batch of 8 averages 0.174 s/item, which means FLM processes them **sequentially** — batching
+saves the round-trips, not the compute. Wired into OpenWebUI's RAG engine (`rag.embedding_engine`
+`openai` → `:52625/v1`) and into omp's `mnemopi.embeddingApiUrl`. ⚠️ **OpenWebUI's config had to
+be edited with the container stopped** — it holds config in memory and writes it back on exit,
+so a live `webui.db` edit is silently reverted. The 384 → 768 dimension change cost nothing here
+only because `knowledge`, `knowledge_file` and `document` were all **0 rows**; on a populated
+instance that is a full re-index.
+
+> 🪦 **This overturns the 2026-08-30 "NPU embeddings failed" result** (4-bit quant collapsing
+> vector geometry). That was a different model on a different engine. `embed-gemma:300m` on FLM
+> 1.0.6 returns well-formed 768-dim vectors at 0.177 s.
+
+#### 👁️ Vision works. 🎙️ ASR breaks the seat — do not wire it.
+
+`gemma4-it:e2b` **is multimodal**, and it is wired where that is useful: `attachment: true` +
+`modalities.input: [text, image]` in opencode, `input: [text, image]` in omp. Verified end to
+end — a 448 px image through `image_url` as a data-URI returns a correct answer, and payload
+size is **not** a constraint (448 px through 2000 px / 6.3 MB base64 all work, identical
+`prompt_n=276`).
+
+⚠️ **`--asr 1` is a trap, and it cost a wrong conclusion before it was caught.** FLM will start
+with `--asr 1`, `/v1/models` returns **200**, and `/v1/audio/transcriptions` genuinely works
+(`whisper-v3:turbo`, transcribed correctly). But **every chat and vision request then returns
+`{"error":"Failed to load gemma4-it:e2b model!"}`** — the flag does not add a capability, it
+replaces the seat. The first pass through this reported vision as *broken by payload size*,
+because the readiness check polled `/v1/models` and got a 200 from a server that could no
+longer serve its own model. ⚠️ **A liveness probe that does not exercise the actual path is not
+a liveness probe.** The unit deliberately carries `--embed 1` and **not** `--asr 1`; STT already
+has a working home on whisper-server `:8080` (§3.5).
+
+
 **Configuration** — [`configs/systemd-user/flm.service`](configs/README.md):
 ```
-ExecStart=/usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode turbo --prefill-chunk-len 32768
+ExecStart=/usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode turbo --prefill-chunk-len 32768 --embed 1
 ```
-- **Installed models: two.** Trimmed 2026-09-25 from seven to `gemma4-it:e4b` alone — `llama3.2:1b`, `lfm2.5-it:1.2b`, `qwen2.5-it:3b`, `qwen3:1.7b`, `qwen3.5:2b` and `embed-gemma:300m` removed, **8,850 MiB reclaimed** (17.5 GB → 8.7 GB). Nothing referenced them; the unit passes no `--embed`. On **2026-09-29** `gemma4-it:e2b` was added and took the served seat; `e4b` (8.5 GB on disk) is retained unserved as the fallback. `qwen3:0.6b` and `qwen3.5:0.8b` were installed for the same bake-off and removed after failing it, so the count is two, not four.
+- ⚠️ **Installed models: 22 tags, 93 GB on disk** — and that is the fleet sweep's residue, not a design. The count was trimmed to **two** on 2026-09-25 (seven → `e4b` alone, 8,850 MiB reclaimed) and held at two through the 09-29 bake-off; then the 20-model sweep pulled every candidate. Only three tags are referenced by anything: `gemma4-it:e2b` (served), `embed-gemma:300m` (co-resident), `gemma4-it:e4b` (unserved fallback), plus `whisper-v3:turbo` which the ASR probe pulled. **The other 18 are dead weight** — a trim back to four would return ~84 GB. Left in place deliberately for now: re-running the sweep costs more download time than the disk is worth at 693 GB free.
 - ⚠️ **`flm list` is the trap.** It answers *"what could I run?"* (the whole catalog), not *"what do I have?"* — use `flm list --filter installed`. Same for `/v1/models`, which advertises all 36 catalog entries; **requesting an uninstalled tag silently re-downloads it.** The real gate is each client's own allow-list — and they are in three different places: pi's `enabledModels` (`settings.json`), opencode's `provider.flm.models` map, and **OpenWebUI's per-model `is_active` flag in the `model` table of `webui.db`**. ⚠️ That last one is not `ui.default_models`: setting the default alone leaves the new model **invisible in the picker**, because OpenWebUI lists only rows with `is_active=1` (hit on 2026-09-29). Keep the unserved fallback tag `is_active=0` so a stray selection cannot trigger a hot-swap that never frees.
 - **Hotswap:** the `serve` arg is only the boot default — any *installed* model loads on demand (one resident at a time). With one model installed, that path is now dormant by design, which is what keeps RAM flat.
 - **Prerequisite:** `RLIMIT_MEMLOCK` unlimited (via `/etc/security/limits.d` + systemd `conf.d` drop-ins) — FLM won't load otherwise.
@@ -651,7 +809,7 @@ sd-insert in.png "<instruction>" out.png [cap]   # SURGICAL: only the changed re
 - [BENCHMARKING.md](BENCHMARKING.md) — every measured table + operator lessons + method
 - [MIGRATION.md](MIGRATION.md) — the ollama → llama.cpp / llama-swap decision record
 - [OPENCLAW_SDLC.md](OPENCLAW_SDLC.md) — the portable SDLC playbook (retired-gateway pattern doc) · [principles.md](principles.md) · [hybrid_sdlc_system_prompt.md](hybrid_sdlc_system_prompt.md)
-- [`configs/`](configs/README.md) — **the live configs, tracked** (`models.ini`, the systemd units, pi, opencode) + `sync.sh`
+- [`configs/`](configs/README.md) — **the live configs, tracked** (`models.ini`, the systemd units, pi, opencode, omp, the kernel cmdline) + `sync.sh`
 - [`bench/`](bench/README.md) — **the benchmark harness** (`runmodel.sh`, `probes.py`, `hardprobes.py`, `agentic.py`) + `ggufcheck.py`, which reads a GGUF's tensor dtypes over an HTTP **Range** request so a model can be vetted *before* downloading it
 - [is-4b-for-me.md](is-4b-for-me.md) — the small-model analysis · [rocm-experiment/](rocm-experiment/README.md) · [gemma4-swa/](gemma4-swa/README.md)
 - [`modelfiles/qwen3.8.Modelfile`](modelfiles/qwen3.8.Modelfile) — the (historical) `num_batch=128` crash pin · [`dropped-modelfiles/`](dropped-modelfiles/) — retired model recipes
@@ -664,4 +822,4 @@ sd-insert in.png "<instruction>" out.png [cap]   # SURGICAL: only the changed re
 
 ---
 
-*Verified on this box, 2026-09-28, on `linux-omarchy 7.2.5-3` (§1.6): llama.cpp AUR prebuilt (`llama.cpp-vulkan-bin` b11103, Vulkan/RADV) in **router mode** on `:8100` — one unit, nine models (`tiel-coder` default · `laguna-xs` · `gemma4-moe-mtp` · `qwen3.6` · `qwen3.8` · `gemma4-dense-mtp` · `muse-glimmer` · `gpt-oss` · `mistral-small4`; 205 GiB of GGUF), `--models-max 1`, never co-resident, every model carrying a `reasoning-budget` backstop; kernel cmdline pinned `amdgpu.lockup_timeout=2000,20000,2000,2000` — serving **pi/pi-web** (web-search via the local SearXNG `:8888`) · FastFlowLM (XDNA NPU, `gemma4-it:e2b`) on OpenWebUI chat · stable-diffusion.cpp Vulkan (FLUX) · whisper.cpp Vulkan (STT) · OpenWebUI 100% local (SearXNG · whisper · FLUX · browser TTS · NPU chat) · **no ollama, no OpenClaw, no omp; opencode live as the alternative harness; `qwen-code` dropped; `qwen3.8-flash-next` retired and its weights deleted**. Live configs tracked in [`configs/`](configs/README.md). See [JOURNAL.md](JOURNAL.md) for build history + postmortem and [BENCHMARKING.md](BENCHMARKING.md) for measured results.*
+*Verified on this box, 2026-09-29, on `linux-omarchy 7.2.5-3` (§1.6): llama.cpp AUR prebuilt (`llama.cpp-vulkan-bin` b11103, Vulkan/RADV) in **router mode** on `:8100` — one unit, nine models (`tiel-coder` default · `laguna-xs` · `gemma4-moe-mtp` · `qwen3.6` · `qwen3.8` · `gemma4-dense-mtp` · `muse-glimmer` · `gpt-oss` · `mistral-small4`; 205 GiB of GGUF), `--models-max 1`, never co-resident, every model carrying a `reasoning-budget` backstop; kernel cmdline pinned `amdgpu.lockup_timeout=2000,20000,2000,2000` — serving **pi/pi-web** (web-search via the local SearXNG `:8888`) · FastFlowLM **1.0.6** (XDNA NPU, `gemma4-it:e2b` + `embed-gemma:300m` co-resident) on OpenWebUI chat and RAG embeddings · stable-diffusion.cpp Vulkan (FLUX) · whisper.cpp Vulkan (STT) · OpenWebUI 100% local (SearXNG · whisper · FLUX · browser TTS · NPU chat + embeddings) · **no ollama, no OpenClaw; `opencode` and `omp` live as the two secondary harnesses; `qwen-code` dropped; `qwen3.8-flash-next` retired and its weights deleted**. Live configs tracked in [`configs/`](configs/README.md). See [JOURNAL.md](JOURNAL.md) for build history + postmortem and [BENCHMARKING.md](BENCHMARKING.md) for measured results.*

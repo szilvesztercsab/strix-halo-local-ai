@@ -591,8 +591,82 @@ Sample of the winner: `"llama-router HTTP 500 after MTP draft model addition"` �
 |---|---|
 | Memory after a swap round-trip | 3.77 GiB (gemma4 alone) → **7.00 GiB** (gemma4→llama3.2→gemma4), all `RssAnon`, restart-only recovery |
 | Tokenizer cost, identical 14,193-char system prompt | llama3.2 **4,948** tok · gemma4 **7,882** tok — **+59%** for the same bytes |
-| Prefix cache | `cacheRead: 0` on **every** request — FLM hot-swaps per request, so every turn is a cold prefill |
+| Prefix cache | ~~`cacheRead: 0` on every request — FLM hot-swaps per request~~ ⚠️ **Both halves wrong, corrected 2026-09-29.** FLM *does* reuse the prefix; it reports only the **uncached delta** as `prompt_tokens` and leaves `prompt_tokens_details` `null`, so nothing populates `cacheRead`. Measured 2722 → **18** → 2719 across same-prefix / longer-prefix / changed-prefix requests (README §4) |
 | GTT contribution | ~0 — FLM allocates from ordinary RAM |
+
+
+## 🏁 The FLM fleet sweep — 20 models, one NPU seat (2026-09-29) — **current reference for the NPU**
+
+Supersedes the 09-25 A/B above and the four-way bake-off in README §4. **FastFlowLM 1.0.6**
+(upgraded from 1.0.4 mid-run, which invalidated and forced a re-run of everything — 1.0.4
+reported truncated tool calls as `finish_reason: "tool_calls"` instead of `"length"`, making
+its tool scores incomparable). 17 full-protocol models + 3 flash builds, scored /30 over ten
+gates, engine counters captured alongside.
+
+| model | GB | decode | @6k prefill | TTFT | out tok | score |
+|---|---:|---:|---:|---:|---:|---:|
+| `qwen3.6-moe:35b-a3b` | 22.1 | 17.12 | 230 | 3.35 | 3,286 | **30** |
+| `gemma4-it:e4b` | 9.1 | 13.77 | 609 | 1.17 | 2,631 | **30** |
+| **`gemma4-it:e2b`** ✅ | 6.0 | **25.35** | **966** | **0.82** | 2,393 | 29 |
+| `gemma4-it:12b` | 9.4 | 6.83 | 328 | 1.53 | 2,555 | 28 |
+| `qwen3.5:4b` | 5.0 | 15.56 | 623 | 0.79 | — | 27 |
+| `qwen3.5:9b` | 8.7 | 9.37 | 424 | 1.16 | — | 27 |
+| `qwen3vl-it:4b` | 3.9 | 20.47 | 580 | 0.94 | — | 26 |
+| `qwen3.5:2b` | 3.1 | 28.83 | 1410 | 0.44 | — | 24 |
+| `qwen3.5:0.8b` | 1.3 | 47.43 | 2075 | 0.33 | — | 19* |
+| `llama3.2:1b` | 1.3 | 67.14 | 1948 | 0.38 | — | 18 |
+| `llama3.2:3b` | 2.7 | 26.05 | 849 | 0.78 | — | 18 |
+| `phi4-mini-it:4b` | 3.4 | 21.75 | 749 | 0.82 | — | 17 |
+| `gpt-oss:20b` | 14.0 | 19.76 | 376 | 3.38 | 11,355 | 15 |
+| `lfm2.5-it:1.2b` | 1.0 | 69.28 | 2218 | 0.33 | — | 13 |
+| `deepseek-r1-0528:8b` | 5.6 | 11.21 | 418 | 1.19 | 15,126 | 13 |
+| `lfm2.5-tk:1.2b` | 1.0 | 66.86 | 2207 | 0.33 | 21,697 | 8 |
+| `nanbeige4.1:3b` | 3.1 | 19.00 | 658 | 1.16 | 24,108 | 6 |
+
+\* under-scored by up to 2 — see the harness defect below. Flash builds on the restricted
+protocol: `gemma4e-flash:e2b` 19/23, `:e4b` 17/23, `qwen3vl-flash:4b` 15/23, **all 0/4 on tools**.
+
+**Verdict: `gemma4-it:e2b` keeps the seat** — not the top scorer, but the only model that is
+fast, small and good enough at once. The two 30/30 models buy **one point** for 1.8×/1.5× the
+decode latency and +3 GB/+16 GB. And a 30/30 model can still be unusable: `qwen3.6-moe` needs
+**7.7 s of TTFT to answer "hey"** (short-prompt prefill 19.0 t/s at 147 tokens).
+
+**Which columns are which.** *Instrument readings* — `GB` (catalog footprint), `decode`,
+`prefill`, `TTFT`, `out tok`, truncations: engine counters, reproducible. *My judgment* — the
+`/30` score: ten hand-written gates with hand-written pass conditions.
+
+### The decisive test was contention, not score
+
+The seat exists to run **while the iGPU is busy**, so the number that justifies it is retention
+under load, measured three runs each way:
+
+| iGPU state | NPU decode (3 runs) | mean |
+|---|---|---:|
+| idle | 25.21 / 25.15 / 25.12 | 25.16 |
+| saturated (`llama-server` generating) | 19.03 / 18.95 / 18.35 | **18.78** |
+
+**74.6% retained.** ⚠️ **Gap: the symmetric test was not run** — how much the *iGPU* loses while
+the NPU works is unmeasured, and that is the half a sceptic would ask for.
+
+### ⚖️ The bias audit — read this before citing the table
+
+This harness was **smoke-tested against the incumbent, twice, before any challenger ran**, and
+difficulty was added until the incumbent sat at 29/30. That is the exact procedure for crowning
+an incumbent (**lesson 22**). The run's README carries an eight-point audit and names six
+de-bias runs that were **not** done — the load-bearing one being `e2b` vs `qwen3.5:2b` vs `e4b`
+×3 with different seeds, which is what would turn a 1–5 point gap into an error bar. Until then
+the defensible claim is narrow:
+
+> ✅ *"`gemma4-it:e2b` is the cheapest thing that is good enough for this seat"* — survives the audit.
+> ❌ *"`gemma4-it:e2b` is the best FLM model"* — does not.
+
+⚠️ **A harness defect is recorded rather than silently patched.** `gate_pyfunc` lets a
+`TimeoutExpired` escape the per-task loop and zero the entire gate; it fired once, on
+`qwen3.5:0.8b` (an infinite-loop `dedupe_keep_order`), costing up to 2 points. It was **not**
+fixed mid-sweep — changing the scorer between models would have made the 20 runs
+non-comparable. Fix it before the next run, then re-run everything.
+
+Full data, per-model JSON and the reproduction command: [`bench/2026-09-29-flm-fleet/`](bench/2026-09-29-flm-fleet/README.md).
 
 
 ## 🔗 See also
@@ -602,7 +676,8 @@ Sample of the winner: `"llama-router HTTP 500 after MTP draft model addition"` �
 | [README.md](README.md) | the **one rule** (212 GB/s ÷ active bytes), **current state** (ports, topology, AUR prebuilt), **the roster**, DeviceLost fix (§2.5), sampling history (§2.6), NPU (§4) |
 | [JOURNAL.md](JOURNAL.md) | harness pivot (2026-08-31), ollama decommission (2026-09-02), AUR prebuilt migration (2026-09-03), postmortem, timeline |
 | [bench/](bench/README.md) | the **re-runnable harness** behind the 2026-09-23 roster benchmark — throughput, two probe rounds, the agentic runner + scorer, and the raw result JSON |
-| [`configs/`](configs/README.md) | the **live configs** these numbers were measured against — `models.ini`, the systemd units, pi, opencode — tracked in git with `sync.sh` |
+| [`configs/`](configs/README.md) | the **live configs** these numbers were measured against — `models.ini`, the systemd units, pi, opencode, omp — tracked in git with `sync.sh` |
+| [bench/2026-09-29-flm-fleet/](bench/2026-09-29-flm-fleet/README.md) | the **20-model NPU sweep** — per-model JSON, the harness, and an **eight-point bias audit** of the harness that produced it |
 | [gemma4-swa/README.md](gemma4-swa/README.md) | SWA mechanism, the disproven premise, the 28× `--swa-full` numbers, fresh-penalty experiment |
 | [rocm-experiment/README.md](rocm-experiment/README.md) | the Vulkan-vs-ROCm backend A/B verdict (2026-08-29) |
 | [Artificial Analysis](https://artificialanalysis.ai/) | the intelligence spine for the ranked table |
