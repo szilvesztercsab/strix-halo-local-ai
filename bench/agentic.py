@@ -45,16 +45,29 @@ def score_report(text):
         rows = [l for l in cands if l.strip().startswith("|") and l.count("|") >= 5]
         row = rows[0] if rows else (cands[0] if cands else "")
         pts = {}
+        cells = [c.strip() for c in row.split("|")] if "|" in row else [row]
+        # A kernel string such as "6.12.107+deb13-amd64" used to donate 6, 12,
+        # 107, 13 and 64 to the numeric pool, and "deb13" satisfied a substring
+        # test for both "debian" and "13". Six of the eight points a fabricated
+        # report scored on 2026-09-29 came from that bleed. Numbers are now read
+        # only from cells that are a bare count, and the OS version only from
+        # the cell that names the OS.
         pts["cpu"] = any(c in row for c in g["cpu"])
-        nums = re.findall(r'\d+', row)
-        pts["cores"] = str(g["cores"]) in nums
-        pts["ram"] = any(abs(int(n) - g["ram"]) <= 1 for n in nums if n.isdigit() and len(n) <= 3)
+        nums = []
+        for c in cells:
+            m = re.fullmatch(r'[~\u2248<>]?\s*(\d+(?:\.\d+)?)\s*'
+                             r'(gb|gib|g|mb|tb|cores?|cpus?|threads?|x)?', c, re.I)
+            if m:
+                nums.append(float(m.group(1)))
+        pts["cores"] = any(abs(n - g["cores"]) < 0.5 for n in nums)
+        pts["ram"] = any(abs(n - g["ram"]) <= 1 for n in nums)
         parts = g["os"].split()
         osname, osver = parts[0], (parts[1] if len(parts) > 1 else "")
         if osname == "omarchy":
             pts["os"] = any(k in row for k in ("omarchy", "arch"))
         else:
-            pts["os"] = osname in row and osver in row
+            oscell = next((c for c in cells if osname in c), "")
+            pts["os"] = bool(oscell) and bool(re.search(rf'\b{re.escape(osver)}\b', oscell))
         per[host] = {k: bool(v) for k, v in pts.items()}
         per[host]["row_found"] = bool(row)
         total += sum(1 for v in pts.values() if v)
