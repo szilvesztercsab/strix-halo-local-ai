@@ -71,3 +71,38 @@
 {"model": "qwen3.6-moe:35b-a3b", "target": 512, "prompt_n": 521, "pp_tok_s": 60.9, "tg_tok_s": 12.85, "ttft_s": 8.552}
 {"model": "qwen3.6-moe:35b-a3b", "target": 900, "prompt_n": 871, "pp_tok_s": 82.4, "tg_tok_s": 16.73, "ttft_s": 10.574}
 --- tool-call repeatability (roundtrip x5: does it use the tool result or invent one?)
+    OK  This machine has **32 CPU cores**.
+    OK  This machine has **32 CPU cores**.
+    OK  This machine has **32 CPU cores**.
+    OK  This machine has **32 CPU cores**.
+    OK  This machine has **32 CPU cores**.
+{"model": "qwen3.6-moe:35b-a3b", "roundtrip_pass": 5, "n": 5}
+--- preset t1.0/k64 (the live pi + opencode preset)
+### qwen3.6-moe:35b-a3b
+  title     6/6  (62s, 39 out-tok)
+  instruct  4/4  (17s, 57 out-tok)
+  tools     4/4  (36s, 107 out-tok)
+  code      3/3  (36s, 343 out-tok)
+  xform     1/1  (11s, 86 out-tok)
+  pyfunc    3/3  (92s, 955 out-tok)
+  chain     3/3  (37s, 119 out-tok)
+  cost      1706 out-tok over 24 req, 0 truncated, 292.6s wall
+  CORE 17/17   HARD 7/7   TOTAL 24/24
+--- deep context
+{"model": "qwen3.6-moe:35b-a3b", "target": 12000, "prompt_n": 11413, "pp_tok_s": 245.4, "tg_tok_s": 12.37, "ttft_s": 46.5, "needle": true, "sample": "QUILLFROST-7731"}
+{"model": "qwen3.6-moe:35b-a3b", "target": 28000, "prompt_n": 26313, "pp_tok_s": 205.0, "tg_tok_s": 10.08, "ttft_s": 128.4, "needle": true, "sample": "QUILLFROST-7731"}
+TIER2DONE
+
+########## CONTENTION: NPU decode while iGPU is saturated
+warming npu...
+idle  tg: [25.21, 25.15, 25.12]
+warming router (tiel-coder) ...
+busy  tg: [19.03, 18.95, 18.35]
+{"flm_model": "gemma4-it:e2b", "router_model": "tiel-coder", "idle_tg": 25.16, "busy_tg": 18.78, "retention_pct": 74.6, "igpu_reqs_done": 4}
+
+########## RESTORING THE SEAT
+active
+  52625 UP — seat restored
+POSTSWEEPDONE
+
+[exited with code 0]
