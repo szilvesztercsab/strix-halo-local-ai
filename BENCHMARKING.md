@@ -746,6 +746,69 @@ regression check only. All six models retrieved the needle; five scored 12/13 or
 It did not discriminate, and the one model that did poorly was the one with the
 misconfigured reasoning budget.
 
+## ⚡ qwen3.8's MTP head was in the GGUF all along (2026-09-30)
+
+`Qwen3.8-27B-UD-Q4_K_M.gguf` ships `blk.N.nextn.*` tensors — an MTP draft head — and
+`models.ini` never enabled it. `--spec-type` defaults to `none`, so it sat unused with
+nothing in any log to say so. No other Qwen-family model on the roster has one
+(qwen3.8 **4** MTP tensors of 866; qwen3.6, tiel-coder, laguna-xs: **0**).
+
+| config | shallow | vs base | deep ~16k | vs base |
+|---|---:|---:|---:|---:|
+| baseline | 11.98 | — | 10.77 | — |
+| **mtp-n2** | **18.56** | **1.55×** | **20.32** | **1.89×** |
+| mtp-n3 | 17.83 | 1.49× | 18.40 | 1.71× |
+| mtp-n4 | 16.83 | 1.40× | 19.14 | 1.78× |
+
+Production acceptance **52.9%**, mean accepted length **2.05**. Full method and caveats:
+[`bench/2026-09-30-qwen38-mtp/`](bench/2026-09-30-qwen38-mtp/README.md) — note the deep
+column is n=1 and deep n3 < n4 is the noise floor showing.
+
+**Sweep n-max, do not assume it.** Accepted tokens per draft *rises* with n-max while
+throughput *falls* — longer drafts are accepted more often but each verification pass
+costs more, and on a bandwidth-bound APU verification dominates. n2 beat n4 by 10–15%.
+
+**The gain is larger at depth than shallow**, the opposite of the usual decay: the draft
+head's cost is fixed while the target's per-token cost grows with KV.
+
+### ↪ Amends lesson 12 — "speculation is a net loss" was an MoE result
+
+Lesson 12 stands **for MoE**: verifying N draft tokens touches up to N×10 distinct
+experts and cancels exactly the bandwidth amortisation speculation exists to buy. It
+does **not** generalise to dense models, which have no expert scatter —
+`gemma4-dense-mtp` 1.67× flat across depth, and now `qwen3.8` 1.55–1.89×. Both of the
+roster's MTP-capable dense models win; every MoE speculation variant tested has lost.
+The rule is **dense yes, MoE no**, not "speculation no".
+
+Its two traps are unchanged and both were load-bearing here: `--spec-type` defaults to
+`none` so the flag alone is a silent no-op (checked `spec_decode_num_drafts_total` — 0
+for baseline, non-zero for every MTP config), and a draft that fails to load is *fatal*,
+not slow, so this was measured on a spare port with the router stopped.
+
+## 💾 The prompt cache limit, not the model, is what makes depth hurt (2026-09-30)
+
+`llama-server --cache-ram` defaults to **8192 MiB** and we never set it. Caught live in
+an omp session at ~143k tokens:
+
+```
+W srv alloc: - prompt state size 11978.125 MiB exceeds cache size limit 8192.000 MiB, skipping
+```
+
+Up to that point the slot reused the prefix almost perfectly — `f_sim_best` 0.997–0.999,
+turns landing in seconds. Once the state crossed 8 GiB the router refused to cache it and
+every turn re-prefilled the whole conversation: **128,910 of ~143,000 tokens in 3,009 s
+at 42.8 tok/s**, still climbing. Two states were rejected, 11,978 and 13,427 MiB.
+
+Now `--cache-ram 24576` in the unit file — ~1.8× headroom over the largest observed
+state. It is a cap, not an allocation. `-1` (unlimited) was rejected: the resident model
+already holds 40–60 GiB of a 121 GiB pool.
+
+**This dwarfs every decode optimisation on this box.** MTP is worth 1.55–1.89×; restoring
+prefix reuse turns a ~50-minute turn back into a ~1–3 second one. When someone reports a
+model "getting slow at depth", check the cache-skip line in the router journal *before*
+reaching for a model explanation — several of this file's depth observations may have
+been measuring this instead.
+
 ## 🔗 See also
 
 | Doc | What's there |
