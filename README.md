@@ -31,12 +31,12 @@ The canonical topology. **This supersedes every per-model port (`:8091` / `:8090
 
 | Model id | Role | GGUF | Notes |
 |---|---|---:|---|
-| `tiel-coder` | fast agentic alternate | 22 GB | MoE 35B-A3B, 256 experts / 8 used · `UD-Q4_K_XL` · agentic-coding finetune of `Ornith-1.5-35B-A3B` · **28/28 at every thinking level** · 262k |
-| `laguna-xs` | agentic alternate | 18 GB | MoE 33B-A3B, 256 experts / top-8 · `Q4_K_M` · **28/28 at every thinking level**, joint-best on the box · fastest shallow generator (73.6 t/s) · steep prefill decay past ~46k · 262k |
-| `qwen3.6` | reasoning / probes | 21 GB | MoE 35B-A3B · 28/28 rescored (was recorded 24/28 — scorer fault, BENCHMARKING lesson 15) · 262k |
-| `qwen3.8` | deep-context, small footprint | 16 GB | dense 27B · 262k in ~31 GiB · most *consistent* scorer (28/27) but ~4× slower |
-| `gemma4-moe-mtp` | fastest generator | 15 GB | MoE 26B-A4B (128 experts / top-8) + standalone MTP draft · `Q4 QAT` · **119 t/s at 1.4k**, 1.44× speculation decaying to 1.07× by 37k · 262k |
-| `gemma4-dense-mtp` | dense + speculation | 18 GB | dense 31B + standalone MTP draft · **1.67× speculation, flat across depth** — the best speculation result measured · 262k |
+| `tiel-coder` | fast agentic alternate | 22 GB | MoE 35B-A3B, 256 experts / 8 used · `UD-Q4_K_XL` · agentic-coding finetune of `Ornith-1.5-35B-A3B` · **28/28 at every thinking level** · **152k (capped)** |
+| `laguna-xs` | agentic alternate | 18 GB | MoE 33B-A3B, 256 experts / top-8 · `Q4_K_M` · **28/28 at every thinking level**, joint-best on the box · fastest shallow generator (73.6 t/s) · steep prefill decay past ~46k · **152k (capped)** |
+| `qwen3.6` | reasoning / probes | 21 GB | MoE 35B-A3B · 28/28 rescored (was recorded 24/28 — scorer fault, BENCHMARKING lesson 15) · **152k (capped)** |
+| `qwen3.8` | deep-context, small footprint | 16 GB | dense 27B · 28.1 GiB at 262k, 24.8 GiB at the 152k cap (measured) · most *consistent* scorer (28/27) but ~4× slower · **152k (capped)** |
+| `gemma4-moe-mtp` | fastest generator | 15 GB | MoE 26B-A4B (128 experts / top-8) + standalone MTP draft · `Q4 QAT` · **119 t/s at 1.4k**, 1.44× speculation decaying to 1.07× by 37k · **152k (capped)** |
+| `gemma4-dense-mtp` | dense + speculation | 18 GB | dense 31B + standalone MTP draft · **1.67× speculation, flat across depth** — the best speculation result measured · **152k (capped)** |
 | `muse-glimmer` | creative / long-form | 18 GB | temp 1.0 / top-k 64 · flattest depth decay measured (91% retained at 108k) · 131k |
 | `gpt-oss` | fast, **sandboxed only** | 11 GB | MoE 20B-A3.6B, `MXFP4` native · fastest at every depth · ⚠️ **fabricated a full hardware inventory in 1 run of 5** — barred from an exec-capable seat (§7) · 131k |
 | `mistral-small4` | large MoE | 66 GB | 119B MoE (128 experts / top-4) · `Q4_K_S` · 61% of GTT alone · ⚠️ **use `--thinking high` or `max` only** — its chat template raises HTTP 500 on `low`/`medium`, and `off` scores 0/28 · 131k |
@@ -157,6 +157,49 @@ Every workload runs on the single 128 GB unified pool shared by CPU, iGPU, and N
 - **⚡ Amendment 3 — speculation is a real escape hatch, but only where weights are read densely.** The denominator is bytes per *forward pass*; speculative decoding divides it by accepted tokens per pass. Measured on real prose: `gemma4-dense-mtp` **1.67×, flat across depth**; `gemma4-moe-mtp` 1.44× shallow → **1.07× by 37k**, because verifying N tokens touches up to N×10 distinct experts and cancels the very amortisation speculation exists to buy. *(§7.)*
 
 **The speed/intelligence frontier:** *fast* needs few active params; *smart* needs many total params. MoE reconciles them (many total, few active) — the sweet spot here. Cloud models are smart *and* fast only because datacenter GPUs have 15–40× this bandwidth; at ~212 GB/s you pick a point on the curve.
+
+## 🚧 The context ceiling — a global cap, and why it is not 262k
+
+**Every model on the roster is capped at `ctx-size = 151552`.** Nothing is allowed
+above it. This is the single most consequential setting on the box and it is *not*
+a capability limit — the models handle more. It is a **prompt-cache** limit.
+
+**The measurement that forces it (2026-10-01).** Two costs are involved and they
+are wildly different:
+
+| | per token | at 151,552 | at 262,144 |
+|---|---:|---:|---:|
+| live KV in the slot | **30.8 KiB** | 4.5 GiB | 7.7 GiB |
+| **parked prompt-cache state** | **164 KiB** | **23.7 GiB** | **41.0 GiB** |
+
+`--cache-ram 28672` (28 GiB) is what lets a conversation survive another request
+taking the slot. A 262k session needs **41 GiB** to park and gets refused:
+
+```
+W srv alloc: - prompt state size 34725.000 MiB exceeds cache size limit 28672.000 MiB, skipping
+```
+
+Once that fires, nothing is cached, and the next turn re-prefills the **entire**
+conversation. Measured cost: **31-34 minutes at 185k tokens, on every single turn.**
+Observed live on 2026-09-30 at 216,413 tokens.
+
+At 151,552 the full-context state is **23.7 GiB** and always fits, with 4.3 GiB to
+spare. The failure mode stops existing rather than moving further out.
+
+**⚠️ What the cap does *not* buy.** Trimming `ctx-size` frees very little resident
+memory — 262k → 151k is **3.3 GiB**, measured, not the ~13 GiB estimated earlier.
+Live KV is cheap. The cap is about cacheability, nothing else.
+
+**⚠️ Only `qwen3.8` is measured.** The 164 KiB/token figure is its own. Per-model
+parked cost is unverified for the rest of the roster, and raw KV geometry proved a
+poor predictor (~30% high on the one model that could be checked). A heavier model
+may still overflow at 151k — `gemma4-dense-mtp` is the likeliest candidate.
+
+**🧩 Open puzzle.** The parked state is **5.3× the live KV** and nothing explains it.
+Context checkpoints are ruled out (`--ctx-checkpoints` is aliased `--swa-checkpoints`;
+qwen3.8 has no sliding-window attention). Serialization losing the `q8_0`
+quantization would account for ~117 KiB/token, not 164. Until that gap is
+understood, the cap is a workaround, not a fix.
 
 ## 🧠 The model roster at a glance
 
