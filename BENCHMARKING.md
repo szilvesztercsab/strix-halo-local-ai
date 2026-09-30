@@ -764,9 +764,28 @@ Production acceptance **52.9%**, mean accepted length **2.05**. Full method and 
 [`bench/2026-09-30-qwen38-mtp/`](bench/2026-09-30-qwen38-mtp/README.md) — note the deep
 column is n=1 and deep n3 < n4 is the noise floor showing.
 
-**Sweep n-max, do not assume it.** Accepted tokens per draft *rises* with n-max while
-throughput *falls* — longer drafts are accepted more often but each verification pass
-costs more, and on a bandwidth-bound APU verification dominates. n2 beat n4 by 10–15%.
+**Sweep n-max per model — it is not transferable.** Swept across all three MTP-capable
+models on 2026-09-30, the optimum lands in a different place each time:
+
+| model | draft head | best n-max | n2 vs best |
+|---|---|---|---|
+| qwen3.8 | fused in GGUF | **2** | — |
+| gemma4-dense-mtp | separate 470M model | **4** (3 tied) | **−20%** |
+| gemma4-moe-mtp | separate MoE MTP file | **2** (ties on speed, 10× steadier) | — |
+
+Applying qwen3.8's n2 to `gemma4-dense-mtp` would have cost it a fifth of its
+speculation gain (1.98× against 2.52× at 16k). The cause is structural: a fused head
+drafts almost free, a standalone draft pays a real forward pass per token, so the point
+where verification cost overtakes the amortisation moves.
+
+**Acceptance is not the objective.** It falls monotonically with n-max in every model
+(gemma4-dense shallow 72.7 → 60.3 → 53.3%) while throughput on that model *rises* over
+the same range, because each accepted token amortises more of the target's weight read.
+Tune on throughput; read acceptance only to explain the shape.
+
+**Watch the variance, not just the mean.** On `gemma4-moe-mtp` all three n values give
+the same speed at 16k (1.31–1.32×) but standard deviation climbs 0.45 → 1.52 → **4.91**.
+n2 was chosen there for predictability, not for a higher mean.
 
 **The gain is larger at depth than shallow**, the opposite of the usual decay: the draft
 head's cost is fixed while the target's per-token cost grows with KV.
@@ -776,9 +795,13 @@ head's cost is fixed while the target's per-token cost grows with KV.
 Lesson 12 stands **for MoE**: verifying N draft tokens touches up to N×10 distinct
 experts and cancels exactly the bandwidth amortisation speculation exists to buy. It
 does **not** generalise to dense models, which have no expert scatter —
-`gemma4-dense-mtp` 1.67× flat across depth, and now `qwen3.8` 1.55–1.89×. Both of the
-roster's MTP-capable dense models win; every MoE speculation variant tested has lost.
-The rule is **dense yes, MoE no**, not "speculation no".
+`gemma4-dense-mtp` **2.52× at 16k**, and `qwen3.8` 1.55–1.89×.
+
+⚠️ **Refined 2026-09-30:** "MoE no" is too strong. `gemma4-moe-mtp` measured **1.31× at
+16k**, a real gain. The earlier 1.07× collapse was measured at **37k**, so the two do not
+conflict — the MoE penalty appears somewhere past 16k. The rule is **dense holds at
+depth, MoE fades**, and the depth where it fades is worth knowing per model before
+switching speculation off.
 
 Its two traps are unchanged and both were load-bearing here: `--spec-type` defaults to
 `none` so the flag alone is a silent no-op (checked `spec_decode_num_drafts_total` — 0
