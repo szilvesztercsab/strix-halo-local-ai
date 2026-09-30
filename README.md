@@ -31,15 +31,15 @@ The canonical topology. **This supersedes every per-model port (`:8091` / `:8090
 
 | Model id | Role | GGUF | Notes |
 |---|---|---:|---|
-| `tiel-coder` | fast agentic alternate | 22 GB | MoE 35B-A3B, 256 experts / 8 used · `UD-Q4_K_XL` · agentic-coding finetune of `Ornith-1.5-35B-A3B` · **28/28 at every thinking level** · **152k (capped)** |
-| `laguna-xs` | agentic alternate | 18 GB | MoE 33B-A3B, 256 experts / top-8 · `Q4_K_M` · **28/28 at every thinking level**, joint-best on the box · fastest shallow generator (73.6 t/s) · steep prefill decay past ~46k · **152k (capped)** |
-| `qwen3.6` | reasoning / probes | 21 GB | MoE 35B-A3B · 28/28 rescored (was recorded 24/28 — scorer fault, BENCHMARKING lesson 15) · **152k (capped)** |
-| `qwen3.8` | deep-context, small footprint | 16 GB | dense 27B · 28.1 GiB at 262k, 24.8 GiB at the 152k cap (measured) · most *consistent* scorer (28/27) but ~4× slower · **152k (capped)** |
-| `gemma4-moe-mtp` | fastest generator | 15 GB | MoE 26B-A4B (128 experts / top-8) + standalone MTP draft · `Q4 QAT` · **119 t/s at 1.4k**, 1.44× speculation decaying to 1.07× by 37k · **152k (capped)** |
-| `gemma4-dense-mtp` | dense + speculation | 18 GB | dense 31B + standalone MTP draft · **1.67× speculation, flat across depth** — the best speculation result measured · **152k (capped)** |
+| `tiel-coder` | fast agentic alternate | 22 GB | MoE 35B-A3B, 256 experts / 8 used · `UD-Q4_K_XL` · agentic-coding finetune of `Ornith-1.5-35B-A3B` · **28/28 at every thinking level** · **262k** |
+| `laguna-xs` | agentic alternate | 18 GB | MoE 33B-A3B, 256 experts / top-8 · `Q4_K_M` · **28/28 at every thinking level**, joint-best on the box · fastest shallow generator (73.6 t/s) · steep prefill decay past ~46k · **262k** |
+| `qwen3.6` | reasoning / probes | 21 GB | MoE 35B-A3B · 28/28 rescored (was recorded 24/28 — scorer fault, BENCHMARKING lesson 15) · **262k** |
+| `qwen3.8` | deep-context, small footprint | 16 GB | **hybrid** 27B — 16 full-attention + 48 gated-DeltaNet layers + 1 MTP (`qwen35`, *not* dense) · 24.5 GiB at 262k (measured) · most *consistent* scorer (28/27) but ~4× slower · **262k** |
+| `gemma4-moe-mtp` | fastest generator | 15 GB | MoE 26B-A4B (128 experts / top-8) + standalone MTP draft · `Q4 QAT` · **119 t/s at 1.4k**, 1.44× speculation decaying to 1.07× by 37k · **262k** |
+| `gemma4-dense-mtp` | dense + speculation | 18 GB | dense 31B + standalone MTP draft · **1.67× speculation, flat across depth** — the best speculation result measured · **262k** |
 | `muse-glimmer` | creative / long-form | 18 GB | temp 1.0 / top-k 64 · flattest depth decay measured (91% retained at 108k) · 131k |
 | `gpt-oss` | fast, **sandboxed only** | 11 GB | MoE 20B-A3.6B, `MXFP4` native · fastest at every depth · ⚠️ **fabricated a full hardware inventory in 1 run of 5** — barred from an exec-capable seat (§7) · 131k |
-| `mistral-small4` | large MoE | 66 GB | 119B MoE (128 experts / top-4) · `Q4_K_S` · 61% of GTT alone · ⚠️ **use `--thinking high` or `max` only** — its chat template raises HTTP 500 on `low`/`medium`, and `off` scores 0/28 · 131k |
+| `mistral-small4` | large MoE | 66 GB | 119B MoE (128 experts / top-4) · `Q4_K_S` · 61% of GTT alone · ⚠️ **use `--thinking high` or `max` only** — its chat template raises HTTP 500 on `low`/`medium`, and `off` scores 0/28 · **262k** (declared native is 1M — YaRN ×128 over a trained 8,192; see below) |
 | ~~`qwen3.8-flash-next`~~ | ~~agentic heavyweight~~ | ~~91 GB~~ | **Retired 2026-09-25, weights deleted (+90 GB).** Best agent *per turn* on 2026-09-23, but 26.8 GiB of it had no Vulkan kernel, it never fit cleanly, and its clean-box speed (26.3 t/s) equalled its fixed speed (26.5) — the slowness was never the memory problem. Kept here as a lesson, not a roster member (§6, §7) |
 
 ```mermaid
@@ -93,7 +93,7 @@ flowchart LR
 - **The box:** GMKtec EVO-X2 — AMD Ryzen AI Max+ 395 "Strix Halo", 128 GB unified LPDDR5X (~212 GB/s), Arch/Omarchy. **One memory pool shared by CPU + iGPU + NPU** — the feature that lets a cheap integrated GPU hold models bigger than any consumer discrete card can.
 - **The point:** run local **agentic coding** (and more) entirely on-device, on **Vulkan — no ROCm, no cloud**.
 - **The one rule:** generation speed ≈ 212 GB/s ÷ active-bytes-per-token → favour **low-active MoE** models (fast) over dense (slow). RAM headroom ≠ speed.
-- **The roster (nine, one resident at a time, behind one router on `:8100`, 205 GiB of GGUF total):** `tiel-coder` (MoE 35B-A3B) — the fast agentic alternate, 28/28 at every thinking level; `laguna-xs` (MoE 33B-A3B) — equal accuracy, fastest shallow generator (73.6 t/s); `gemma4-moe-mtp` — **119 t/s at 1.4k**, the fastest generator measured; `qwen3.6` (MoE 35B-A3B) — the reasoner; `qwen3.8` (dense 27B) — **the default seat since 2026-09-30**, 262k in 31 GiB; `gemma4-dense-mtp` — dense with **1.67× speculation, flat across depth**; `muse-glimmer` — creative/long-form; `gpt-oss` — fastest at every depth but **it fabricates, sandboxed only**; `mistral-small4` (119B MoE) — 66 GB, `--thinking high|max` only. Plus `gemma4-it:e2b` on the **NPU** in parallel. *(`qwen3.8-flash-next` was the 2026-09-23 agentic winner and is now retired with its weights deleted; `gemma4:26b` went with the ollama decommission 2026-09-02 and left the router 2026-09-25; OpenClaw/SkaBot on WhatsApp was the earlier harness — a POC, retired 2026-08-31.)*
+- **The roster (nine, one resident at a time, behind one router on `:8100`, 205 GiB of GGUF total):** `tiel-coder` (MoE 35B-A3B) — the fast agentic alternate, 28/28 at every thinking level; `laguna-xs` (MoE 33B-A3B) — equal accuracy, fastest shallow generator (73.6 t/s); `gemma4-moe-mtp` — **119 t/s at 1.4k**, the fastest generator measured; `qwen3.6` (MoE 35B-A3B) — the reasoner; `qwen3.8` (**hybrid** 27B — 16 attention + 48 DeltaNet layers, not dense) — **the default seat since 2026-09-30**, 262k in 24.5 GiB; `gemma4-dense-mtp` — dense with **1.67× speculation, flat across depth**; `muse-glimmer` — creative/long-form; `gpt-oss` — fastest at every depth but **it fabricates, sandboxed only**; `mistral-small4` (119B MoE) — 66 GB, `--thinking high|max` only. Plus `gemma4-it:e2b` on the **NPU** in parallel. *(`qwen3.8-flash-next` was the 2026-09-23 agentic winner and is now retired with its weights deleted; `gemma4:26b` went with the ollama decommission 2026-09-02 and left the router 2026-09-25; OpenClaw/SkaBot on WhatsApp was the earlier harness — a POC, retired 2026-08-31.)*
 - **🟢 Working today:** coding/agentic LLMs · web UI with RAG + web-search · image generation & editing (FLUX on Vulkan) · local STT · Tailscale access from anywhere.
 - **🔑 Headline findings:** tokens/sec ≠ tasks/sec (**the harness matters as much as the model**) — and *verbosity* is the hinge: the model that thinks 3.4× longer per probe scores two points higher and makes three times the tool calls; flash-attention is auto-on and KV-quant buys nothing here; a single benchmark run *can* lie (we caught one — and later caught the *scorer* lying too); a harness can silently destroy the KV cache the whole box depends on; local agentic is **"good with scaffolding"** — ~90% of tasks local, the hard ~10% still cloud.
 - **Verdict:** a 128 GB unified-memory mini-PC is a genuinely capable, private, always-on local-AI workstation for the money — with caveats that are mostly AMD-on-Linux growing pains.
@@ -158,48 +158,85 @@ Every workload runs on the single 128 GB unified pool shared by CPU, iGPU, and N
 
 **The speed/intelligence frontier:** *fast* needs few active params; *smart* needs many total params. MoE reconciles them (many total, few active) — the sweet spot here. Cloud models are smart *and* fast only because datacenter GPUs have 15–40× this bandwidth; at ~212 GB/s you pick a point on the curve.
 
-## 🚧 The context ceiling — a global cap, and why it is not 262k
+## 🧩 The prompt-cache tax — accounted for, and the cap lifted
 
-**Every model on the roster is capped at `ctx-size = 151552`.** Nothing is allowed
-above it. This is the single most consequential setting on the box and it is *not*
-a capability limit — the models handle more. It is a **prompt-cache** limit.
+**Every model runs at its native context again.** The roster-wide
+`ctx-size = 151552` cap that stood from 2026-10-01 is **gone** (`e0e5ee9` capped,
+this commit lifts it). It was a workaround for a cost we could not explain, and
+the explanation removes the need for it.
 
-**The measurement that forces it (2026-10-01).** Two costs are involved and they
-are wildly different:
+**What the cap was hiding.** The parked prompt-cache state measured **164 KiB per
+token** against **30.8 KiB** of live KV — 5.3× — and `cache-type q8_0` cut it by
+only 18%. Both readings were right; the inference drawn from them was not.
 
-| | per token | at 151,552 | at 262,144 |
-|---|---:|---:|---:|
-| live KV in the slot | **30.8 KiB** | 4.5 GiB | 7.7 GiB |
-| **parked prompt-cache state** | **164 KiB** | **23.7 GiB** | **41.0 GiB** |
+**Root cause.** `qwen3.8` is not a dense attention model. Its GGUF says
+`general.architecture = qwen35`, `full_attention_interval = 4`, plus a full set of
+`ssm.*` keys: **16 full-attention layers, 48 gated-DeltaNet layers, 1 MTP layer.**
+A recurrent state cannot be rewound, so llama.cpp takes *context checkpoints* — and
+each checkpoint asks for only the non-rewindable part via
+`LLAMA_STATE_SEQ_FLAGS_PARTIAL_ONLY`. Every composite cache honours that flag
+(`hybrid`, `iswa`, `hybrid-idx`, `dsa-iswa`, `dsv4`). The plain one does not:
 
-`--cache-ram 28672` (28 GiB) is what lets a conversation survive another request
-taking the slot. A 262k session needs **41 GiB** to park and gets refused:
-
+```c
+// src/llama-kv-cache.cpp:2061  — llama_kv_cache::state_write
+GGML_UNUSED(flags);
 ```
-W srv alloc: - prompt state size 34725.000 MiB exceeds cache size limit 28672.000 MiB, skipping
-```
 
-Once that fires, nothing is cached, and the next turn re-prefills the **entire**
-conversation. Measured cost: **31-34 minutes at 185k tokens, on every single turn.**
-Observed live on 2026-09-30 at 216,413 tokens.
+`qwen3.8`'s MTP draft context is routed to exactly that plain, non-SWA cache
+(`mtp_on_hybrid_qwen`, `llama-model.cpp:2537`), so **every checkpoint stored a
+complete copy of the draft KV cache** instead of a small slice.
 
-At 151,552 the full-context state is **23.7 GiB** and always fits, with 4.3 GiB to
-spare. The failure mode stops existing rather than moving further out.
+With that, the books balance — the same two readings, decomposed (MiB):
 
-**⚠️ What the cap does *not* buy.** Trimming `ctx-size` frees very little resident
-memory — 262k → 151k is **3.3 GiB**, measured, not the ~13 GiB estimated earlier.
-Live KV is cheap. The cap is about cacheability, nothing else.
+| reading | tokens | observed | target attn | recurrent | draft | **checkpoints** |
+|---|---:|---:|---:|---:|---:|---:|
+| f16 | 185,020 | 36,189 | 11,564 | 150 | 723 | **23,753 (66%)** |
+| q8_0 | 216,413 | 34,725 | 7,186 | 150 | 845 | **26,544 (76%)** |
 
-**⚠️ Only `qwen3.8` is measured.** The 164 KiB/token figure is its own. Per-model
-parked cost is unverified for the rest of the roster, and raw KV geometry proved a
-poor predictor (~30% high on the one model that could be checked). A heavier model
-may still overflow at 151k — `gemma4-dense-mtp` is the likeliest candidate.
+Three independent routes agree the live checkpoint count sat in the high 20s: the
+arithmetic bound (**≥27**, since a checkpoint cannot exceed recurrent + full draft
+KV), `216,413 ÷ 8192 = 26.4` from the `--checkpoint-min-step` default, and the
+**absence of any `erasing old context checkpoint` warning in 14 days of journal** —
+the `--ctx-checkpoints 32` cap was never reached.
 
-**🧩 Open puzzle.** The parked state is **5.3× the live KV** and nothing explains it.
-Context checkpoints are ruled out (`--ctx-checkpoints` is aliased `--swa-checkpoints`;
-qwen3.8 has no sliding-window attention). Serialization losing the `q8_0`
-quantization would account for ~117 KiB/token, not 164. Until that gap is
-understood, the cap is a workaround, not a fix.
+**Why `q8_0` only bought 18%:** it reaches one term of four. The recurrent state is
+hardcoded `GGML_TYPE_F32`, and the draft carries its own `cache_type_k`/`_v` that
+`--cache-type-k` never touches.
+
+**The two settings that replace the cap:**
+
+| | setting | applies to | why |
+|---|---|---|---|
+| bound the checkpoints | `ctx-checkpoints = 8` | all nine | 32 → 8 copies |
+| stop the draft dumping at f16 | `spec-draft-type-k/v = q8_0` | `qwen3.8` only | 4.0 → 2.1 KiB/token |
+
+`gemma4-*-mtp` deliberately do **not** get the draft setting: their draft is a
+`gemma4-assistant` whose KV cache is *shared* with the target's, and a shared cache
+returns early from `state_write` (`if (other) return;`) — it contributes nothing to
+park, and declaring a different type against aliased buffers only invites a
+mismatch. `qwen3.8` is the one model whose draft is a separate, unshared plain cache.
+
+Projected parked state at the full native window, against `--cache-ram 28672`:
+
+| model | ctx | parked | |
+|---|---:|---:|---|
+| `qwen3.8` | 262,144 | **~14.1 GiB** | was ~34.7 GiB and refused |
+| `gemma4-dense-mtp` | 262,144 | **~14.5 GiB** | 32 checkpoints alone were 14.2 GiB |
+
+**⚠️ One model is not at its declared native window.** `mistral-small4` declares
+`context_length = 1048576`, which is YaRN ×128 over a **trained 8,192**
+(`rope.scaling.original_context_length`). At 22.5 KiB/token (MLA, K only, no V)
+that window is **22.5 GiB of live KV on top of 65 GB of weights** — 87.5 GiB
+resident before `--cache-ram`, on a 121 GiB box. It runs at **262,144**, doubled
+from its old 131,072.
+
+**⚠️ Still only `qwen3.8` is measured end-to-end.** Every other row above is
+computed from GGUF geometry plus the source paths traced here, not observed. Raw KV
+geometry has been a poor predictor on this box before (~30% high), so treat them as
+predictions until a long session confirms them.
+
+**What lifting the cap costs in resident memory:** almost nothing on the read side —
+262k → 151k was only **3.3 GiB** measured. Live KV was never the expensive part.
 
 ## 🧠 The model roster at a glance
 
@@ -213,7 +250,7 @@ All nine live behind **`llama-router.service`** with **`--models-max 1`** — th
 | **Agentic alternate** | `laguna-xs` · `Q4_K_M` | MoE 33B-A3B (256 exp / 8) | **73.6** → 44.3 @46k | 18 GB | **28 / 28** |
 | **Fastest generator** | `gemma4-moe-mtp` · `Q4 QAT` +MTP | MoE 26B-A4B (128 exp / 8) | **119.5** → 47.8 @44k | 15 GB | 28 / 28 ᵃ |
 | **Reasoning / probes** | `qwen3.6` · `UD-Q4_K_M` | MoE 35B-A3B | 60.8 → 36.3 @167k | 21 GB | 28 / 21 |
-| **Deep-context, lean** | `qwen3.8` · `UD-Q4_K_M` | dense 27B | 12.6 → 9.1 @167k | 16 GB | 28 / **27** |
+| **Deep-context, lean** | `qwen3.8` · `UD-Q4_K_M` | hybrid 27B | 12.6 → 9.1 @167k | 16 GB | 28 / **27** |
 | **Dense + speculation** | `gemma4-dense-mtp` · `Q4 QAT` +MTP | dense 31B | 34.0 → 23.4 @44k | 18 GB | not measured |
 | **Creative / long-form** | `muse-glimmer` · `UD-Q4_K_XL` | 30B | 13.8 → 12.6 @108k | 18 GB | not measured |
 | **Sandboxed only** ⚠️ | `gpt-oss` · `MXFP4` | MoE 20B-A3.6B (32 exp / 4) | 73.4 → 37.7 @111k | 11 GB | 28 / **14** |
