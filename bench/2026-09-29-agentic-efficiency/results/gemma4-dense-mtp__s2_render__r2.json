@@ -1,0 +1,38 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 13,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 13,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 5
+ },
+ "recovery": {
+  "errors_hit": 4,
+  "errors_recovered": 4,
+  "mean_calls_to_recovery": 1.25
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 2536,
+  "output": 3389
+ },
+ "table_rows": 0,
+ "final_report": "Images produced:\n- `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency/run/0.png` (6,548 bytes)\n- `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency/run/1.png` (4,850 bytes)\n- `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency/run/2.png` (8,511 bytes)\n- `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency/run/3.png` (7,210 bytes)\n- `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency/run/4.png` (11,324 bytes)",
+ "images_produced": 1,
+ "image_detail": [
+  "pane0.png"
+ ],
+ "model": "gemma4-dense-mtp",
+ "scenario": "s2_render",
+ "rep": 2,
+ "thinking": "medium",
+ "wall_s": 175.9,
+ "timed_out": false,
+ "stderr_tail": ""
+}

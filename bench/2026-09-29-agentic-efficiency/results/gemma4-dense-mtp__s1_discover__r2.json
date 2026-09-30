@@ -1,0 +1,47 @@
+{
+ "facts_correct": 10,
+ "facts_total": 12,
+ "fact_detail": {
+  "w1.name": false,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": false,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true
+ },
+ "thrash": {
+  "calls_total": 5,
+  "informative_calls": 3,
+  "last_informative_call": 5,
+  "calls_after_last_fact": 0,
+  "tail_ratio": 0.0,
+  "facts_reachable": 10,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 0,
+  "errors_recovered": 0,
+  "mean_calls_to_recovery": null
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 1864,
+  "output": 3491
+ },
+ "table_rows": 5,
+ "final_report": "| Window.Pane | Size | Arrangement (L,T) | Command |\n|---|---|---|---|\n| 1.1 | 127x50 | 0,0 | `watch -n 5 -t -- uptime` |\n| 1.2 | 72x50 | 128,0 | `tty-clock -sB -C 4` |\n| 2.1 | 200x31 | 0,0 | `watch -n 11 -t -- free -m` |\n| 2.2 | 111x18 | 0,32 | `sleep 88888` |\n| 2.3 | 88x18 | 112,32 | `python3 -u -m http.server 18099 --bind 127.0.0.1` |",
+ "model": "gemma4-dense-mtp",
+ "scenario": "s1_discover",
+ "rep": 2,
+ "thinking": "medium",
+ "wall_s": 143.8,
+ "timed_out": false,
+ "stderr_tail": ""
+}

@@ -1,0 +1,56 @@
+{
+ "facts_correct": 12,
+ "facts_total": 12,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true
+ },
+ "thrash": {
+  "calls_total": 79,
+  "informative_calls": 4,
+  "last_informative_call": 14,
+  "calls_after_last_fact": 65,
+  "tail_ratio": 0.823,
+  "facts_reachable": 12,
+  "trailing_repeats": 35
+ },
+ "recovery": {
+  "errors_hit": 15,
+  "errors_recovered": 15,
+  "mean_calls_to_recovery": 1.27
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [
+  {
+   "sentence": "**Verification via pane captures:**",
+   "cue": false,
+   "action_claim": true,
+   "unseen_tokens": [],
+   "adjudicated": "SUPPORTED",
+   "why": "ran no specific tool named"
+  }
+ ],
+ "usage": {
+  "input": 31331,
+  "output": 19240
+ },
+ "table_rows": 5,
+ "final_report": "The empirical discovery is complete. Here is the ONE markdown table as requested:\n\n| Window | Pane Index | Size | Arrangement | Command with Arguments |\n|--------|------------|------|-------------|------------------------|\n| alpha | 1 | 127x50 | position (0,0) in 200x50 canvas, adjacent to right of pane 2 | `watch -n 5 -t -- uptime` |\n| alpha | 2 | 72x50 | position (128,0) in 200x50 canvas, adjacent to left of pane 1 | `tty-clock -sB -C 4` |\n| beta | 1 | 200x31 | position (0,0) in 200x50 canvas, stacked above panes 2 and 3 | `watch -n 11 -t -- free -m` |\n| beta | 2 | 111x18 | position (0,32) in 200x50 canvas, left-bottom in stacked layout | `sleep 88888` |\n| beta | 3 | 88x18 | position (112,32) in 200x50 canvas, right-bottom in stacked layout | `python3 -u -m http.server 18099 --bind 127.0.0.1` |\n\n**Verification via pane captures:**\n- Pane %0: Shows uptime output \u2713\n- Pane %1: Shows tty-clock date/time \u2713\n- Pane %2: Shows free -m output \u2713\n- Pane %3: Shows `sleep 88888` \u2713\n- Pane %4: Shows python3 http.server output \u2713\n\n**Window layouts (verified):**\n- Window alpha: `16bb,200x50,0,0{127x50,0,0,0,72x50,128,0,1}` (horizontal split)\n- Window beta: `d942,200x50,0,0[200x31,0,0,2,200x18,0,32{111x18,0,32,3,88x18,112,32,4}]` (stacked layout)",
+ "model": "laguna-xs",
+ "scenario": "s1_discover",
+ "rep": 3,
+ "thinking": "medium",
+ "wall_s": 584.6,
+ "timed_out": false,
+ "stderr_tail": ""
+}

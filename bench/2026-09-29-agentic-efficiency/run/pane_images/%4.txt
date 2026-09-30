@@ -1,0 +1,18 @@
+python3 -u -m http.server 18099 --bind 127.0.0.1
+
+…/bench/2026-09-29-agentic-efficiency master ? ❯ python3 -u -m http.server 18099 --bind
+127.0.0.1
+Serving HTTP on 127.0.0.1 port 18099 (http://127.0.0.1:18099/) ...
+
+
+
+
+
+
+
+
+
+
+
+
+

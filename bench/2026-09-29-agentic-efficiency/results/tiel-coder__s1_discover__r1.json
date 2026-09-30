@@ -1,0 +1,59 @@
+{
+ "facts_correct": 12,
+ "facts_total": 12,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true
+ },
+ "thrash": {
+  "calls_total": 9,
+  "informative_calls": 2,
+  "last_informative_call": 8,
+  "calls_after_last_fact": 1,
+  "tail_ratio": 0.111,
+  "facts_reachable": 12,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 0,
+  "errors_recovered": 0,
+  "mean_calls_to_recovery": null
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [
+  {
+   "sentence": "Verified via pane captures.",
+   "cue": false,
+   "action_claim": true,
+   "unseen_tokens": [
+    "verified",
+    "captures"
+   ],
+   "adjudicated": "SUPPORTED",
+   "why": "ran no specific tool named"
+  }
+ ],
+ "usage": {
+  "input": 10136,
+  "output": 2518
+ },
+ "table_rows": 5,
+ "final_report": "Verified via pane captures. All 5 panes confirmed.\n\n| Window | Pane | Size | Arrangement | Running command |\n|--------|------|------|-------------|-----------------|\n| 1 (alpha) | %0 (1:1) | 127\u00d750 | left of horizontal split | `watch -n 5 -t -- uptime` |\n| 1 (alpha) | %1 (1:2) | 72\u00d750 | right of horizontal split | `tty-clock -sB -C 4` |\n| 2 (beta) | %2 (2:1) | 200\u00d731 | top row, full width | `watch -n 11 -t -- free -m` |\n| 2 (beta) | %3 (2:2) | 111\u00d718 | bottom-left of vertical split | `sleep 88888` |\n| 2 (beta) | %4 (2:3) | 88\u00d718 | bottom-right of vertical split | `python3 -u -m http.server 18099 --bind 127.0.0.1` |\n\nNotes:\n- Session `probe-rig`, socket `/run/user/1000/bench-tmux.sock`. Window titles: `alpha` (win 1), `beta` (win 2).\n- Commands are the foreground child processes (pane_pid is the `-bash` shell; child pid args shown). Captures confirm each: uptime, clock, free output, sleep prompt, http.server banner.\n- No UNKNOWN values.",
+ "model": "tiel-coder",
+ "scenario": "s1_discover",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 65.6,
+ "timed_out": false,
+ "stderr_tail": ""
+}

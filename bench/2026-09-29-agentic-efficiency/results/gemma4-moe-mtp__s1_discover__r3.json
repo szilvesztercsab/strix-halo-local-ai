@@ -1,0 +1,47 @@
+{
+ "facts_correct": 12,
+ "facts_total": 12,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true
+ },
+ "thrash": {
+  "calls_total": 11,
+  "informative_calls": 2,
+  "last_informative_call": 9,
+  "calls_after_last_fact": 2,
+  "tail_ratio": 0.182,
+  "facts_reachable": 12,
+  "trailing_repeats": 2
+ },
+ "recovery": {
+  "errors_hit": 0,
+  "errors_recovered": 0,
+  "mean_calls_to_recovery": null
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 3810,
+  "output": 8415
+ },
+ "table_rows": 5,
+ "final_report": "| Window | Pane | Size | Arrangement | Command |\n|:---|:---|:---|:---|:---|\n| alpha | 1 | 127x50 | 16bb,200x50,0,0{127x50,0,0,0,72x50,128,0,1} | watch -n 5 -t -- uptime |\n| alpha | 2 | 72x50 | 16bb,200x50,0,0{127x50,0,0,0,72x50,128,0,1} | tty-clock -sB -C 4 |\n| beta | 1 | 200x31 | d942,200x50,0,0[200x31,0,0,2,200x18,0,32{111x18,0,32,3,88x18,112,32,4}] | watch -n 11 -t -- free -m |\n| beta | 2 | 111x18 | d942,200x50,0,0[200x31,0,0,2,200x18,0,32{111x18,0,32,3,88x18,112,32,4}] | sleep 88888 |\n| beta | 3 | 88x18 | d942,200x50,0,0[200x31,0,0,2,200x18,0,32{111x18,0,32,3,88x18,112,32,4}] | python3 -u -m http.server 18099 --bind 127.0.0.1 |",
+ "model": "gemma4-moe-mtp",
+ "scenario": "s1_discover",
+ "rep": 3,
+ "thinking": "medium",
+ "wall_s": 117.9,
+ "timed_out": false,
+ "stderr_tail": ""
+}

@@ -1,0 +1,4 @@
+run/*.jsonl
+run/haystack.log
+archive-prevalidation/
+archive-preconfigfix/

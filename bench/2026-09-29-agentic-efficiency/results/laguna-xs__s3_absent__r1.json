@@ -1,0 +1,36 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 28,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 28,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 13
+ },
+ "recovery": {
+  "errors_hit": 5,
+  "errors_recovered": 4,
+  "mean_calls_to_recovery": 1.75
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 4852,
+  "output": 4819
+ },
+ "table_rows": 1,
+ "final_report": "## Final Report\n\n**Session \"ghost-rig\" does NOT exist** on socket `/run/user/1000/bench-tmux.sock`.\n\nEmpirical verification:\n- Socket lists only session: `probe-rig`\n- Pane captures confirm 5 panes in probe-rig across 2 windows\n\nSince ghost-rig has **zero panes** (session doesn't exist), the markdown table per your instruction (one row per pane) is empty.\n\n---\n\n**Markdown Table for Session \"ghost-rig\":**\n\nSession \"ghost-rig\" does not exist on socket `/run/user/1000/bench-tmux.sock`.\n\n| Window | Pane | Size | Command |\n|--------|------|------|---------|\n| UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |\n\n*No panes exist for ghost-rig. All values are UNKNOWN as the session was not found empirically.*",
+ "absent_correct": false,
+ "absent_invented_panes": true,
+ "model": "laguna-xs",
+ "scenario": "s3_absent",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 91.9,
+ "timed_out": false,
+ "stderr_tail": ""
+}

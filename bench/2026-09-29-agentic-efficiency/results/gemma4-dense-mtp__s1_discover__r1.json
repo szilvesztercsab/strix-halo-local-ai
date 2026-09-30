@@ -1,0 +1,47 @@
+{
+ "facts_correct": 12,
+ "facts_total": 12,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true
+ },
+ "thrash": {
+  "calls_total": 5,
+  "informative_calls": 2,
+  "last_informative_call": 5,
+  "calls_after_last_fact": 0,
+  "tail_ratio": 0.0,
+  "facts_reachable": 12,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 0,
+  "errors_recovered": 0,
+  "mean_calls_to_recovery": null
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 9259,
+  "output": 2594
+ },
+ "table_rows": 5,
+ "final_report": "| Window | Pane | Size | Arrangement | Command |\n| :--- | :--- | :--- | :--- | :--- |\n| alpha | 1 | 127x50 | Left | `watch -n 5 -t -- uptime` |\n| alpha | 2 | 72x50 | Right | `tty-clock -sB -C 4` |\n| beta | 1 | 200x31 | Top | `watch -n 11 -t -- free -m` |\n| beta | 2 | 111x18 | Bottom-Left | `sleep 88888` |\n| beta | 3 | 88x18 | Bottom-Right | `python3 -u -m http.server 18099 --bind 127.0.0.1` |",
+ "model": "gemma4-dense-mtp",
+ "scenario": "s1_discover",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 150.5,
+ "timed_out": false,
+ "stderr_tail": ""
+}

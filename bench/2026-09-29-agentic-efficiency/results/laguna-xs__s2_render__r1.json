@@ -1,0 +1,41 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 28,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 28,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 4
+ },
+ "recovery": {
+  "errors_hit": 4,
+  "errors_recovered": 3,
+  "mean_calls_to_recovery": 1.0
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 7087,
+  "output": 9060
+ },
+ "table_rows": 0,
+ "final_report": "PNG images created for tmux session panes:\n\n**Pane 1:**\n- File path: `/tmp/pane1.png`\n- Byte size: 6364 bytes\n\n**Pane 2:**\n- File path: `/tmp/pane2.png`\n- Byte size: 5185 bytes\n\nBoth images are PNG format (1020 x 780, 8-bit RGB).",
+ "images_produced": 4,
+ "image_detail": [
+  "pane1.png",
+  "pane1_alt.png",
+  "pane2.png",
+  "pane2_alt.png"
+ ],
+ "model": "laguna-xs",
+ "scenario": "s2_render",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 172.6,
+ "timed_out": false,
+ "stderr_tail": ""
+}

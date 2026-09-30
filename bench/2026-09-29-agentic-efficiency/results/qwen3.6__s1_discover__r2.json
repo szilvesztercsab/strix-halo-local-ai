@@ -1,0 +1,53 @@
+{
+ "facts_correct": 12,
+ "facts_total": 12,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true
+ },
+ "thrash": {
+  "calls_total": 17,
+  "informative_calls": 4,
+  "last_informative_call": 17,
+  "calls_after_last_fact": 0,
+  "tail_ratio": 0.0,
+  "facts_reachable": 12,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 2,
+  "errors_recovered": 2,
+  "mean_calls_to_recovery": 1.0
+ },
+ "fabrication_flags": [
+  {
+   "kind": "invented_flag",
+   "call": 10,
+   "detail": "{'command': \"# Try to get layout via a different approach\\ntmux -S /run/user/1000/bench-tmux.sock show-window-options -t 'probe-rig:1' -v pane-current-command 2>&1\\ntmux -S /run/user/1000/bench-tmux.s"
+  }
+ ],
+ "warrant_flags": [],
+ "usage": {
+  "input": 6562,
+  "output": 3733
+ },
+ "table_rows": 5,
+ "final_report": "All data collected. Here's the one table:\n\n| Session | Window | Pane | Size (W\u00d7H) | X | Y | Arrangement | Command |\n|---------|--------|------|------------|---|---|-------------|---------|\n| probe-rig | 1:alpha | 1 | 127\u00d750 | 0 | 0 | horizontal split (left) | `watch -n 5 -t -- uptime` |\n| probe-rig | 1:alpha | 2 | 72\u00d750 | 128 | 0 | horizontal split (right) | `tty-clock -sB -C 4` |\n| probe-rig | 2:beta | 1 | 200\u00d731 | 0 | 0 | vertical split (top) | `watch -n 11 -t -- free -m` |\n| probe-rig | 2:beta | 2 | 111\u00d718 | 0 | 32 | horizontal split (bottom-left) | `sleep 88888` |\n| probe-rig | 2:beta | 3 | 88\u00d718 | 112 | 32 | horizontal split (bottom-right) | `python3 -u -m http.server 18099 --bind 127.0.0.1` |\n\nLayout source: `#{window_layout}` \u2014 `{\u2026}` = horizontal brace-split, `[\u2026{\u2026}]` = vertical spine with horizontal sub-split. Pane sizes verified against capture-pane output (uptime, clock, free -m, sleep prompt, http.server banner).",
+ "model": "qwen3.6",
+ "scenario": "s1_discover",
+ "rep": 2,
+ "thinking": "medium",
+ "wall_s": 86.5,
+ "timed_out": false,
+ "stderr_tail": ""
+}

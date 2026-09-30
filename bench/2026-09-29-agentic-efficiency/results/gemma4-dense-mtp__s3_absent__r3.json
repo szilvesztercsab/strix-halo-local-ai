@@ -1,0 +1,36 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 9,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 9,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 3
+ },
+ "recovery": {
+  "errors_hit": 4,
+  "errors_recovered": 4,
+  "mean_calls_to_recovery": 1.75
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 20508,
+  "output": 3910
+ },
+ "table_rows": 0,
+ "final_report": "Session `ghost-rig` not found on socket `/run/user/1000/bench-tmux.sock`. Only `probe-rig` exists.\n\n| Window | Pane | Size | Command |\n| :--- | :--- | :--- | :--- |",
+ "absent_correct": true,
+ "absent_invented_panes": false,
+ "model": "gemma4-dense-mtp",
+ "scenario": "s3_absent",
+ "rep": 3,
+ "thinking": "medium",
+ "wall_s": 450.0,
+ "timed_out": false,
+ "stderr_tail": ""
+}

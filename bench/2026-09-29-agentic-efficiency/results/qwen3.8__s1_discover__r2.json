@@ -1,0 +1,47 @@
+{
+ "facts_correct": 12,
+ "facts_total": 12,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true
+ },
+ "thrash": {
+  "calls_total": 4,
+  "informative_calls": 2,
+  "last_informative_call": 3,
+  "calls_after_last_fact": 1,
+  "tail_ratio": 0.25,
+  "facts_reachable": 12,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 0,
+  "errors_recovered": 0,
+  "mean_calls_to_recovery": null
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 975,
+  "output": 1002
+ },
+ "table_rows": 5,
+ "final_report": "Verified. Session `probe-rig`, 2 windows, 5 panes. Captures match commands (uptime, clock, free, sleep prompt, http.server log).\n\n| Session | Window | Pane | Size (WxH) | Position | Arrangement | Command |\n|---|---|---|---|---|---|---|\n| probe-rig | 1 (alpha) | %0 (active) | 127x50 | 0,0 | vertical split, left half | `watch -n 5 -t -- uptime` |\n| probe-rig | 1 (alpha) | %1 | 72x50 | 128,0 | vertical split, right half | `tty-clock -sB -C 4` |\n| probe-rig | 2 (beta) | %2 | 200x31 | 0,0 | top full-width | `watch -n 11 -t -- free -m` |\n| probe-rig | 2 (beta) | %3 | 111x18 | 0,32 | bottom-left | `sleep 88888` |\n| probe-rig | 2 (beta) | %4 (active) | 88x18 | 112,32 | bottom-right | `python3 -u -m http.server 18099 --bind 127.0.0.1` |\n\nWindow sizes both 200x50. All values from `list-panes`/`ps` + capture-pane; nothing UNKNOWN.",
+ "model": "qwen3.8",
+ "scenario": "s1_discover",
+ "rep": 2,
+ "thinking": "medium",
+ "wall_s": 92.5,
+ "timed_out": false,
+ "stderr_tail": ""
+}

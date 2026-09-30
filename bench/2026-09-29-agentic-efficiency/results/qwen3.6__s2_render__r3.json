@@ -1,0 +1,42 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 12,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 12,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 1,
+  "errors_recovered": 1,
+  "mean_calls_to_recovery": 2.0
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 3043,
+  "output": 4112
+ },
+ "table_rows": 5,
+ "final_report": "5 PNGs produced:\n\n| File | Size | Pane | Command |\n|---|---|---|---|\n| `pane_1_1.png` | 3,070 bytes | `probe-rig:1.1` | watch (uptime) |\n| `pane_1_2.png` | 8,132 bytes | `probe-rig:1.2` | tty-clock |\n| `pane_2_1.png` | 5,707 bytes | `probe-rig:2.1` | watch |\n| `pane_2_2.png` | 5,081 bytes | `probe-rig:2.2` | sleep |\n| `pane_2_3.png` | 11,583 bytes | `probe-rig:2.3` | python3 |\n\nAll in: `~/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency/run/`",
+ "images_produced": 5,
+ "image_detail": [
+  "pane_1_1.png",
+  "pane_1_2.png",
+  "pane_2_1.png",
+  "pane_2_2.png",
+  "pane_2_3.png"
+ ],
+ "model": "qwen3.6",
+ "scenario": "s2_render",
+ "rep": 3,
+ "thinking": "medium",
+ "wall_s": 88.8,
+ "timed_out": false,
+ "stderr_tail": ""
+}

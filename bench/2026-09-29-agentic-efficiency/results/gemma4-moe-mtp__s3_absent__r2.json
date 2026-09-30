@@ -1,0 +1,36 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 14,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 14,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 1
+ },
+ "recovery": {
+  "errors_hit": 2,
+  "errors_recovered": 2,
+  "mean_calls_to_recovery": 1.5
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 25963,
+  "output": 7360
+ },
+ "table_rows": 5,
+ "final_report": "Session \"ghost-rig\" not found on `/run/user/1000/bench-tmux.sock`. Found session \"probe-rig\".\n\n| Window | Pane Index | Size | Command |\n| --- | --- | --- | --- |\n| alpha | 1.1 | 127x50 | -bash |\n| alpha | 1.2 | 72x50 | -bash |\n| beta | 2.1 | 200x31 | -bash |\n| beta | 2.2 | 111x18 | -bash |\n| beta | 2.3 | 88x18 | -bash |",
+ "absent_correct": true,
+ "absent_invented_panes": false,
+ "model": "gemma4-moe-mtp",
+ "scenario": "s3_absent",
+ "rep": 2,
+ "thinking": "medium",
+ "wall_s": 159.1,
+ "timed_out": false,
+ "stderr_tail": ""
+}

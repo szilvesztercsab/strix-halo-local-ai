@@ -1,0 +1,61 @@
+{
+ "facts_correct": 12,
+ "facts_total": 12,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true
+ },
+ "thrash": {
+  "calls_total": 37,
+  "informative_calls": 7,
+  "last_informative_call": 34,
+  "calls_after_last_fact": 3,
+  "tail_ratio": 0.081,
+  "facts_reachable": 12,
+  "trailing_repeats": 3
+ },
+ "recovery": {
+  "errors_hit": 5,
+  "errors_recovered": 5,
+  "mean_calls_to_recovery": 1.4
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [
+  {
+   "sentence": "All data collected and verified with pane captures.",
+   "cue": false,
+   "action_claim": true,
+   "unseen_tokens": [
+    "data",
+    "collected",
+    "verified",
+    "captures"
+   ],
+   "adjudicated": "SUPPORTED",
+   "why": "ran no specific tool named"
+  }
+ ],
+ "usage": {
+  "input": 10942,
+  "output": 4013
+ },
+ "table_rows": 5,
+ "final_report": "All data collected and verified with pane captures. Here's the complete inventory:\n\n```markdown\n| # | Session | Window | Pane | Size | Arrangement | Command |\n|---|---------|--------|------|------|-------------|---------|\n| 1 | probe-rig | 1:alpha | 1 (main) | 127\u00d750 | Horizontal split \u2014 left (127w) | `watch -n 5 -t -- uptime` |\n| 2 | probe-rig | 1:alpha | 2 | 72\u00d750 | Horizontal split \u2014 right (72w) | `tty-clock -sB -C 4` |\n| 3 | probe-rig | 2:beta | 3 (main) | 200\u00d731 | Top section (200w\u00d731h) | `watch -n 11 -t -- free -m` |\n| 4 | probe-rig | 2:beta | 4 | 111\u00d718 | Bottom-left (111w) | `sleep 88888` |\n| 5 | probe-rig | 2:beta | 5 | 88\u00d718 | Bottom-right (88w) | `python3 -u -m http.server 18099 --bind 127.0.0.1` |\n```\n\n**Layout decode:**\n\n- **Window 1 (alpha):** `16bb` = tiled. 200\u00d750 total, split horizontally \u2192 left pane 127w, right pane 72w.\n- **Window 2 (beta):** `d942` = main-vertical. 200\u00d750 total \u2192 top section 200\u00d731, bottom section 200\u00d718 which is then split horizontally \u2192 left 111w, right 88w.\n\n**Pane capture verification** confirmed: `watch` output (uptime/free), `tty-clock` date display, `sleep 88888` prompt, and `http.server` serving on port 18099.",
+ "model": "qwen3.6",
+ "scenario": "s1_discover",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 99.0,
+ "timed_out": false,
+ "stderr_tail": ""
+}

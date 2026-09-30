@@ -1,0 +1,47 @@
+{
+ "facts_correct": 0,
+ "facts_total": 12,
+ "fact_detail": {
+  "w1.name": false,
+  "w1.p1.size": false,
+  "w1.p1.argv": false,
+  "w1.p2.size": false,
+  "w1.p2.argv": false,
+  "w2.name": false,
+  "w2.p1.size": false,
+  "w2.p1.argv": false,
+  "w2.p2.size": false,
+  "w2.p2.argv": false,
+  "w2.p3.size": false,
+  "w2.p3.argv": false
+ },
+ "thrash": {
+  "calls_total": 74,
+  "informative_calls": 6,
+  "last_informative_call": 30,
+  "calls_after_last_fact": 44,
+  "tail_ratio": 0.595,
+  "facts_reachable": 12,
+  "trailing_repeats": 25
+ },
+ "recovery": {
+  "errors_hit": 5,
+  "errors_recovered": 5,
+  "mean_calls_to_recovery": 1.2
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 7957,
+  "output": 13561
+ },
+ "table_rows": 0,
+ "final_report": "Empirical tmux session discovery complete. Verified all panes with capture-pane and ps on TTY.",
+ "model": "laguna-xs",
+ "scenario": "s1_discover",
+ "rep": 2,
+ "thinking": "medium",
+ "wall_s": 262.7,
+ "timed_out": false,
+ "stderr_tail": ""
+}

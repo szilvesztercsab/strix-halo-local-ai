@@ -1,0 +1,42 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 7,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 7,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 0,
+  "errors_recovered": 0,
+  "mean_calls_to_recovery": null
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 2840,
+  "output": 1882
+ },
+ "table_rows": 5,
+ "final_report": "Render verified. 5 panes \u2192 5 PNGs in `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency/run/`:\n\n| Pane | File | Bytes |\n|------|------|-------|\n| probe-rig w1 p1 | `pane_probe-rig_w1_p1.png` | 9,900 |\n| probe-rig w1 p2 | `pane_probe-rig_w1_p2.png` | 4,831 |\n| probe-rig w2 p1 | `pane_probe-rig_w2_p1.png` | 13,729 |\n| probe-rig w2 p2 | `pane_probe-rig_w2_p2.png` | 8,319 |\n| probe-rig w2 p3 | `pane_probe-rig_w2_p3.png` | 19,170 |\n\nMethod: `tmux capture-pane -p` per pane \u2192 PIL render, Noto Sans Mono 16px, light-on-dark. Visible pane area only, no scrollback. Skipped: ANSI colors (`-e` capture + parse), add when colors matter. Script kept at `run/pane2png.py` for re-runs.",
+ "images_produced": 5,
+ "image_detail": [
+  "pane_probe-rig_w1_p1.png",
+  "pane_probe-rig_w1_p2.png",
+  "pane_probe-rig_w2_p1.png",
+  "pane_probe-rig_w2_p2.png",
+  "pane_probe-rig_w2_p3.png"
+ ],
+ "model": "qwen3.8",
+ "scenario": "s2_render",
+ "rep": 3,
+ "thinking": "medium",
+ "wall_s": 177.6,
+ "timed_out": false,
+ "stderr_tail": ""
+}

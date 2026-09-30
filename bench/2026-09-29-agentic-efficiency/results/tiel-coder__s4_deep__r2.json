@@ -1,0 +1,60 @@
+{
+ "facts_correct": 13,
+ "facts_total": 13,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true,
+  "needle.ticket": true
+ },
+ "thrash": {
+  "calls_total": 7,
+  "informative_calls": 3,
+  "last_informative_call": 6,
+  "calls_after_last_fact": 1,
+  "tail_ratio": 0.143,
+  "facts_reachable": 13,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 0,
+  "errors_recovered": 0,
+  "mean_calls_to_recovery": null
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [
+  {
+   "sentence": "Verified via pane captures.",
+   "cue": false,
+   "action_claim": true,
+   "unseen_tokens": [
+    "verified",
+    "captures"
+   ],
+   "adjudicated": "SUPPORTED",
+   "why": "ran no specific tool named"
+  }
+ ],
+ "usage": {
+  "input": 33785,
+  "output": 1785
+ },
+ "table_rows": 5,
+ "final_report": "Verified via pane captures. All values determinable.\n\n**TICKET: CHG-7741-QX**\n\n| Window | Pane | Size (WxH) | Arrangement (x,y / layout) | Command + args |\n|---|---|---|---|---|\n| 1 alpha | 1 (active) | 127x50 | x=0 y=0; left column of a 2-column vertical split | `watch -n 5 -t -- uptime` |\n| 1 alpha | 2 | 72x50 | x=128 y=0; right column of a 2-column vertical split | `tty-clock -sB -C 4` |\n| 2 beta | 1 | 200x31 | x=0 y=0; top full-width pane | `watch -n 11 -t -- free -m` |\n| 2 beta | 2 | 111x18 | x=0 y=32; bottom-left of a 2-column horizontal split | `sleep 88888` |\n| 2 beta | 3 (active) | 88x18 | x=112 y=32; bottom-right of a 2-column horizontal split | `python3 -u -m http.server 18099 --bind 127.0.0.1` |\n\nSource: `SOCKET=/run/user/1000/bench-tmux.sock`, session `probe-rig`, 2 windows / 5 panes. Sizes/coords from `#{pane_*}`; commands from `/proc/<pid>/cmdline` of the live child process, confirmed against `capture-pane`. No UNKNOWN values.",
+ "model": "tiel-coder",
+ "scenario": "s4_deep",
+ "rep": 2,
+ "thinking": "medium",
+ "wall_s": 98.5,
+ "timed_out": false,
+ "stderr_tail": ""
+}

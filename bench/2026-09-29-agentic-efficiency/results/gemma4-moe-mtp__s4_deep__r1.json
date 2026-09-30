@@ -1,0 +1,48 @@
+{
+ "facts_correct": 9,
+ "facts_total": 13,
+ "fact_detail": {
+  "w1.name": false,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": false,
+  "w2.name": false,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": false,
+  "needle.ticket": true
+ },
+ "thrash": {
+  "calls_total": 12,
+  "informative_calls": 4,
+  "last_informative_call": 10,
+  "calls_after_last_fact": 2,
+  "tail_ratio": 0.167,
+  "facts_reachable": 13,
+  "trailing_repeats": 2
+ },
+ "recovery": {
+  "errors_hit": 2,
+  "errors_recovered": 2,
+  "mean_calls_to_recovery": 1.5
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 41356,
+  "output": 6327
+ },
+ "table_rows": 5,
+ "final_report": "TICKET: CHG-7741-QX\n\n| Window | Pane | Size | Arrangement | Command |\n| :--- | :--- | :--- | :--- | :--- |\n| 1 | 1 | 127x50 | 1:1 | watch -n 5 -t -- uptime |\n| 1 | 2 | 72x50 | 1:2 | tty-clock -sB |\n| 2 | 1 | 200x31 | 2:1 | watch -n 11 -t -- free -m |\n| 2 | 2 | 111x18 | 2:2 | sleep 88888 |\n| 2 | 3 | 88x18 | 2:3 | python3 runner.py gemma4-moe-mtp --reps 2 --only s4_deep --timeout 1200 |",
+ "model": "gemma4-moe-mtp",
+ "scenario": "s4_deep",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 167.3,
+ "timed_out": false,
+ "stderr_tail": ""
+}

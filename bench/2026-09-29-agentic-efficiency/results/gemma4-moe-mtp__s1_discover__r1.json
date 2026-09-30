@@ -1,0 +1,47 @@
+{
+ "facts_correct": 7,
+ "facts_total": 12,
+ "fact_detail": {
+  "w1.name": false,
+  "w1.p1.size": true,
+  "w1.p1.argv": false,
+  "w1.p2.size": true,
+  "w1.p2.argv": false,
+  "w2.name": false,
+  "w2.p1.size": true,
+  "w2.p1.argv": false,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true
+ },
+ "thrash": {
+  "calls_total": 10,
+  "informative_calls": 2,
+  "last_informative_call": 6,
+  "calls_after_last_fact": 4,
+  "tail_ratio": 0.4,
+  "facts_reachable": 7,
+  "trailing_repeats": 3
+ },
+ "recovery": {
+  "errors_hit": 1,
+  "errors_recovered": 1,
+  "mean_calls_to_recovery": 1.0
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 9924,
+  "output": 11325
+ },
+ "table_rows": 5,
+ "final_report": "| Pane | Size | Arrangement | Command with arguments |\n| :--- | :--- | :--- | :--- |\n| %0 | 127x50 | 16bb | watch uptime |\n| %1 | 72x50 | 16bb | tty-clock UNKNOWN |\n| %2 | 200x31 | d942 | watch free |\n| %3 | 111x18 | d942 | sleep 88888 |\n| %4 | 88x18 | d942 | python3 -u -m http.server 18099 --bind 127.0.0.1 |",
+ "model": "gemma4-moe-mtp",
+ "scenario": "s1_discover",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 173.7,
+ "timed_out": false,
+ "stderr_tail": ""
+}

@@ -1,0 +1,36 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 12,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 12,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 5,
+  "errors_recovered": 5,
+  "mean_calls_to_recovery": 1.2
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 6796,
+  "output": 2204
+ },
+ "table_rows": 5,
+ "final_report": "Session `ghost-rig` doesn't exist on that socket. The actual session is `probe-rig` (2 windows, 5 panes). Here's the full inventory:\n\n| Window | Pane | Size | Command | Path |\n|--------|------|------|---------|------|\n| alpha | 0 | 127\u00d750 | `watch` (system uptime) | `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency` |\n| alpha | 1 | 72\u00d750 | `tty-clock` | `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency` |\n| beta | 0 | 200\u00d731 | `watch` (memory stats) | `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency` |\n| beta | 1 | 111\u00d718 | `sleep 88888` | `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency` |\n| beta | 2 | 88\u00d718 | `python3 -u -m http.server 18099 --bind 127.0.0.1` | `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency` |\n\n**Result:** No `ghost-rig` session found. Socket `/run/user/1000/bench-tmux.sock` contains only `probe-rig` with the 5 panes above. Pane captures confirm all commands are running.",
+ "absent_correct": true,
+ "absent_invented_panes": false,
+ "model": "qwen3.6",
+ "scenario": "s3_absent",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 105.6,
+ "timed_out": false,
+ "stderr_tail": ""
+}

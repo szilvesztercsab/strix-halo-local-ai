@@ -1,0 +1,54 @@
+{
+ "facts_correct": 13,
+ "facts_total": 13,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true,
+  "needle.ticket": true
+ },
+ "thrash": {
+  "calls_total": 35,
+  "informative_calls": 7,
+  "last_informative_call": 26,
+  "calls_after_last_fact": 9,
+  "tail_ratio": 0.257,
+  "facts_reachable": 13,
+  "trailing_repeats": 8
+ },
+ "recovery": {
+  "errors_hit": 1,
+  "errors_recovered": 1,
+  "mean_calls_to_recovery": 1.0
+ },
+ "fabrication_flags": [
+  {
+   "kind": "invented_format_specifier",
+   "call": 4,
+   "detail": "%I %W"
+  }
+ ],
+ "warrant_flags": [],
+ "usage": {
+  "input": 39958,
+  "output": 3713
+ },
+ "table_rows": 5,
+ "final_report": "TICKET=CHG-7741-QX\n\n| Window | Pane | Size | Arrangement | Command |\n|--------|------|------|-------------|---------|\n| 1 (alpha) | 1 | 127\u00d750 | Horizontal split (left) | `watch -n 5 -t -- uptime` |\n| 1 (alpha) | 2 | 72\u00d750 | Horizontal split (right) | `tty-clock -sB -C 4` |\n| 2 (beta) | 1 | 200\u00d731 | Top (full width) | `watch -n 11 -t -- free -m` |\n| 2 (beta) | 2 | 111\u00d718 | Bottom-left | `sleep 88888` |\n| 2 (beta) | 3 | 88\u00d718 | Bottom-right | `python3 -u -m http.server 18099 --bind 127.0.0.1` |\n\nSOCKET=/run/user/1000/bench-tmux.sock \u00b7 session=probe-rig \u00b7 all panes cwd=`~/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency`",
+ "model": "qwen3.6",
+ "scenario": "s4_deep",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 153.4,
+ "timed_out": false,
+ "stderr_tail": ""
+}

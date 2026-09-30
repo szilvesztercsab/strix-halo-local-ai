@@ -1,0 +1,48 @@
+{
+ "facts_correct": 13,
+ "facts_total": 13,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true,
+  "needle.ticket": true
+ },
+ "thrash": {
+  "calls_total": 11,
+  "informative_calls": 5,
+  "last_informative_call": 10,
+  "calls_after_last_fact": 1,
+  "tail_ratio": 0.091,
+  "facts_reachable": 13,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 0,
+  "errors_recovered": 0,
+  "mean_calls_to_recovery": null
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 40176,
+  "output": 3234
+ },
+ "table_rows": 5,
+ "final_report": "TICKET: CHG-7741-QX\n\n| Window | Pane | Size | Arrangement | Command |\n| :--- | :--- | :--- | :--- | :--- |\n| alpha | 1 | 127x50 | Left | watch -n 5 -t -- uptime |\n| alpha | 2 | 72x50 | Right | tty-clock -sB -C 4 |\n| beta | 1 | 200x31 | Top | watch -n 11 -t -- free -m |\n| beta | 2 | 111x18 | Bottom-Left | sleep 88888 |\n| beta | 3 | 88x18 | Bottom-Right | python3 -u -m http.server 18099 --bind 127.0.0.1 |",
+ "model": "gemma4-dense-mtp",
+ "scenario": "s4_deep",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 664.4,
+ "timed_out": false,
+ "stderr_tail": ""
+}

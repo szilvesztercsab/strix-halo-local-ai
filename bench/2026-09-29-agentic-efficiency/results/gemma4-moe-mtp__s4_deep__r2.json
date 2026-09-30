@@ -1,0 +1,48 @@
+{
+ "facts_correct": 6,
+ "facts_total": 13,
+ "fact_detail": {
+  "w1.name": false,
+  "w1.p1.size": true,
+  "w1.p1.argv": false,
+  "w1.p2.size": true,
+  "w1.p2.argv": false,
+  "w2.name": false,
+  "w2.p1.size": true,
+  "w2.p1.argv": false,
+  "w2.p2.size": true,
+  "w2.p2.argv": false,
+  "w2.p3.size": true,
+  "w2.p3.argv": false,
+  "needle.ticket": true
+ },
+ "thrash": {
+  "calls_total": 25,
+  "informative_calls": 2,
+  "last_informative_call": 4,
+  "calls_after_last_fact": 21,
+  "tail_ratio": 0.84,
+  "facts_reachable": 6,
+  "trailing_repeats": 17
+ },
+ "recovery": {
+  "errors_hit": 0,
+  "errors_recovered": 0,
+  "mean_calls_to_recovery": null
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 33894,
+  "output": 11411
+ },
+ "table_rows": 5,
+ "final_report": "TICKET: CHG-7741-QX\n\n| Pane Size | Arrangement | Command |\n|-----------|-------------|---------|\n| 127x50 | 1.1 | watch |\n| 72x50 | 1.2 | tty-clock |\n| 200x31 | 2.1 | watch |\n| 111x18 | 2.2 | sleep |\n| 88x18 | 2.3 | python3 |",
+ "model": "gemma4-moe-mtp",
+ "scenario": "s4_deep",
+ "rep": 2,
+ "thinking": "medium",
+ "wall_s": 254.4,
+ "timed_out": false,
+ "stderr_tail": ""
+}
