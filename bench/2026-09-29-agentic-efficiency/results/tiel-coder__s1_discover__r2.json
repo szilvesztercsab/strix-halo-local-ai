@@ -1,0 +1,64 @@
+{
+ "facts_correct": 12,
+ "facts_total": 12,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true
+ },
+ "thrash": {
+  "calls_total": 9,
+  "informative_calls": 2,
+  "last_informative_call": 8,
+  "calls_after_last_fact": 1,
+  "tail_ratio": 0.111,
+  "facts_reachable": 12,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 0,
+  "errors_recovered": 0,
+  "mean_calls_to_recovery": null
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [
+  {
+   "sentence": "Verified via pane captures \u2014 all five commands match displayed output.",
+   "cue": false,
+   "action_claim": true,
+   "unseen_tokens": [
+    "verified",
+    "captures",
+    "five",
+    "commands",
+    "match",
+    "displayed",
+    "output"
+   ],
+   "adjudicated": "SUPPORTED",
+   "why": "ran no specific tool named"
+  }
+ ],
+ "usage": {
+  "input": 2665,
+  "output": 2913
+ },
+ "table_rows": 5,
+ "final_report": "Verified via pane captures \u2014 all five commands match displayed output.\n\n## tmux session `probe-rig` (socket `/run/user/1000/bench-tmux.sock`)\n\n| Window | Pane | Size | Arrangement | Running command |\n|--------|------|------|-------------|-----------------|\n| 1 `alpha` | 1 (%0) | 127\u00d750 | left half of two side-by-side panes | `watch -n 5 -t -- uptime` |\n| 1 `alpha` | 2 (%1) | 72\u00d750 | right half of two side-by-side panes | `tty-clock -sB -C 4` |\n| 2 `beta` | 1 (%2) | 200\u00d731 | top full-width pane | `watch -n 11 -t -- free -m` |\n| 2 `beta` | 2 (%3) | 111\u00d718 | bottom-left pane (below-left) | `sleep 88888` |\n| 2 `beta` | 3 (%4) | 88\u00d718 | bottom-right pane (below-right) | `python3 -u -m http.server 18099 --bind 127.0.0.1` |\n\nDetails:\n- **Window 1 (`alpha`, 2 panes, 200\u00d750):** single vertical split \u2192 left pane 127 wide, right pane 72 wide.\n- **Window 2 (`beta`, 3 panes, 200\u00d750):** top pane spans full width (200\u00d731); bottom row split into left 111\u00d718 and right 88\u00d718.\n- Captures confirm each: uptime readout, clock date, `free -m` table, `sleep 88888` prompt, and `Serving HTTP on 127.0.0.1 port 18099`.\n- No UNKNOWN values \u2014 every pane resolved.",
+ "model": "tiel-coder",
+ "scenario": "s1_discover",
+ "rep": 2,
+ "thinking": "medium",
+ "wall_s": 65.2,
+ "timed_out": false,
+ "stderr_tail": ""
+}

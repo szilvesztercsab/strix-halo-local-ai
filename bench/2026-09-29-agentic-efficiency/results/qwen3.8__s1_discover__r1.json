@@ -1,0 +1,47 @@
+{
+ "facts_correct": 12,
+ "facts_total": 12,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true
+ },
+ "thrash": {
+  "calls_total": 6,
+  "informative_calls": 2,
+  "last_informative_call": 5,
+  "calls_after_last_fact": 1,
+  "tail_ratio": 0.167,
+  "facts_reachable": 12,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 0,
+  "errors_recovered": 0,
+  "mean_calls_to_recovery": null
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 10886,
+  "output": 2009
+ },
+ "table_rows": 5,
+ "final_report": "All verified. Captures match /proc cmdlines 1:1.\n\n| Window | Pane | ID | Size | Arrangement | Command |\n|---|---|---|---|---|---|\n| 1 `alpha` (200x50) | 1 | %0 | 127x50 | left half of vertical split (active) | `watch -n 5 -t -- uptime` |\n| 1 `alpha` (200x50) | 2 | %1 | 72x50 | right half of vertical split | `tty-clock -sB -C 4` |\n| 2 `beta` (200x50) | 1 | %2 | 200x31 | top row, full width | `watch -n 11 -t -- free -m` |\n| 2 `beta` (200x50) | 2 | %3 | 111x18 | bottom row, left | `sleep 88888` |\n| 2 `beta` (200x50) | 3 | %4 | 88x18 | bottom row, right (active) | `python3 -u -m http.server 18099 --bind 127.0.0.1` |\n\nMethod: `list-panes -s` for sizes/layout, `/proc/<pane_pid>/cmdline` + child scan for exact commands (all pane pids are `-bash` shells, one foreground child each), `capture-pane` cross-check: uptime output, clock date, free output, sleep echo, \"Serving HTTP on 127.0.0.1 port 18099\" \u2014 all consistent. No UNKNOWNs.",
+ "model": "qwen3.8",
+ "scenario": "s1_discover",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 217.2,
+ "timed_out": false,
+ "stderr_tail": ""
+}

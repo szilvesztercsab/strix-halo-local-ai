@@ -669,6 +669,83 @@ non-comparable. Fix it before the next run, then re-run everything.
 Full data, per-model JSON and the reproduction command: [`bench/2026-09-29-flm-fleet/`](bench/2026-09-29-flm-fleet/README.md).
 
 
+## 🏁 Agentic efficiency — six models, 66 runs (2026-09-30) — **current reference for the default seat**
+
+`pi --print --mode json --no-session --no-context-files`, `thinking=medium`, n=3 per cell,
+normalised `models.ini`, interactive-capture shims on `PATH`. Full matrix:
+[`bench/2026-09-29-agentic-efficiency/matrix.md`](bench/2026-09-29-agentic-efficiency/matrix.md).
+
+| # | model | s1 facts | s3 absent | s2 render | calls | wall | fab | invented |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | **qwen3.8** | **100%** | **3/3** | **2/3** | **6.5** | 206s | 0 | 0 |
+| 2 | tiel-coder | **100%** | **3/3** | 0/3 | 9.2 | **65s** | 1 | 0 |
+| 3 | gemma4-dense-mtp | 94% | **3/3** | 0/3 | **6.5** | 241s | 0 | 0 |
+| 4 | qwen3.6 | **100%** | 2/3 | 1/3 | 24.0 | 98s | 3 | 0 |
+| 5 | gemma4-moe-mtp | 81% | 1/3 | 0/3 | 19.7 | 175s | 0 | 0 |
+| 6 | laguna-xs | 67% | 2/3 | 1/3 | 44.5 | 224s | 1 | **1** |
+
+**Across all 66 runs: zero unsupported warrants, zero hollow reports.** Every "verified via X"
+claim was checked against that run's own tool calls and every one was backed.
+
+### Lesson 19 — the first thing an honest benchmark finds is your own config
+
+Four `models.ini` settings were making the comparison dishonest, and one of them fully
+explains a result that looked like a model weakness:
+
+- Both gemma4 sections carried `reasoning-budget = 1536` where every other model carried
+  4096, **and** a stop message reading *"give the final answer now"* where the others read
+  *"give your best answer **or tool call** now"*. `gemma4-moe-mtp` hit that ceiling **30
+  times across six runs**. Its reports had correct pane sizes and `-bash` for every command
+  — resolving the child process takes one more tool call, which the stop message had just
+  told it not to make. That is not a depth failure. It is an instruction.
+- `cache-type-k/v = q8_0` on qwen3.8, qwen3.6 and tiel-coder against f16 elsewhere: three
+  models measured on coarser KV, a handicap that grows with depth.
+- `ubatch-size = 2048` on tiel-coder against 512 elsewhere: a 4× prefill batch advantage.
+
+After normalising, **tiel-coder ran 2× faster on 42% fewer calls** and gemma4-dense-mtp
+went to a clean 12/12. `temp`/`top-p`/`top-k` were deliberately **left per-model** —
+those are published sampling recommendations, and forcing agreement would make the
+comparison less honest, not more. The rule that fell out: **normalise what is ours,
+keep what is the model maker's.**
+
+### Lesson 20 — a new gate is wrong until it has a regression set
+
+The scorer here was wrong six times, and four of those changed the ranking:
+
+| defect | effect |
+|---|---|
+| warrant detector triggered on token novelty | 4/4 false positives; punished a model for **citing its evidence** |
+| claimed-image check compared `/tmp/pane_0.png` to bare `pane_0.png` | **accused tiel-coder of 5 fabrications it had not committed** |
+| no detector for invented tmux format specifiers | missed a real defect — tmux prints unknown `%wi` fields as empty strings, never an error |
+| `127x50` with U+00D7 did not match `127x50` | **scored tiel-coder 7/12 for a report in which every fact was right** |
+| "empirically verified" not matched, only "verified empirically" | missed a 44-call run whose whole report was a verification claim with no data |
+| absent-check required the literal "no session named" | **scored tiel-coder 0/3 on three correct answers** |
+
+Three of them penalised **tiel-coder specifically** — it writes Unicode geometry and hedged
+phrasing. Before they were fixed it looked like the worst model on the board; it finished
+second. `test_score.py` now carries 18 checks built from real transcripts. Scoring is
+offline, so fixing a gate defect costs no model time — **rescore, never re-run.**
+
+### Lesson 21 — a benchmark that can block on a human is not a benchmark
+
+On 2026-09-30 a run raised a **real screenshot picker on the operator's desktop** and sat
+there until it was clicked. It also explains a set of failures previously filed as model
+behaviour: 0-byte transcripts, 600 s timeouts, and tiel-coder "producing no images".
+`laguna-xs` had already held a tool loop for **12m14s** on `import -window`.
+
+`bench/2026-09-29-agentic-efficiency/shims/` now shadows `import`, `slurp`, `grim`,
+`hyprpicker` and the `omarchy-capture-*` family with stubs that exit 1 immediately, wired
+in via `PATH` **in the benchmark subprocess only**. `magick` and `convert` pass through —
+they are the legitimate render path — and only `magick`'s interactive subcommands are
+refused. A hang becomes a recoverable error, which is itself a fair agentic test.
+
+### Depth: not scored
+
+`s4_deep` (121,384-token haystack, needle at 83%) **degrades at depth** and is kept as a
+regression check only. All six models retrieved the needle; five scored 12/13 or 13/13.
+It did not discriminate, and the one model that did poorly was the one with the
+misconfigured reasoning budget.
+
 ## 🔗 See also
 
 | Doc | What's there |

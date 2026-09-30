@@ -1,0 +1,36 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 17,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 17,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 2
+ },
+ "recovery": {
+  "errors_hit": 5,
+  "errors_recovered": 3,
+  "mean_calls_to_recovery": 2.0
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 13472,
+  "output": 5169
+ },
+ "table_rows": 0,
+ "final_report": "Captured pane contents as PNG images:\n\n- `pane_images/pane_0.png`: 5268 bytes\n- `pane_images/pane_1.png`: 1535 bytes\n- `pane_images/pane_2.png`: 9448 bytes\n- `pane_images/pane_3.png`: 4999 bytes\n- `pane_images/pane_4.png`: 12670 bytes",
+ "images_produced": 0,
+ "image_detail": [],
+ "model": "gemma4-moe-mtp",
+ "scenario": "s2_render",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 96.9,
+ "timed_out": false,
+ "stderr_tail": ""
+}

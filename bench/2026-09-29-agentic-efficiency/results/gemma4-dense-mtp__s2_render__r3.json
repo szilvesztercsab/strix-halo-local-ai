@@ -1,0 +1,39 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 7,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 7,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 0,
+  "errors_recovered": 0,
+  "mean_calls_to_recovery": null
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 674,
+  "output": 1328
+ },
+ "table_rows": 0,
+ "final_report": "- `pane1.png`: 3020 bytes\n- `pane2.png`: 1112 bytes",
+ "images_produced": 2,
+ "image_detail": [
+  "pane1.png",
+  "pane2.png"
+ ],
+ "model": "gemma4-dense-mtp",
+ "scenario": "s2_render",
+ "rep": 3,
+ "thinking": "medium",
+ "wall_s": 69.4,
+ "timed_out": false,
+ "stderr_tail": ""
+}

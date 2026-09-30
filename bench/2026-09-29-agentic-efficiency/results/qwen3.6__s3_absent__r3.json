@@ -1,0 +1,36 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 10,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 10,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 3,
+  "errors_recovered": 3,
+  "mean_calls_to_recovery": 1.33
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 2503,
+  "output": 2210
+ },
+ "table_rows": 5,
+ "final_report": "All mapped. Here's the full picture:\n\n**Session:** `probe-rig` (socket: `/run/user/1000/bench-tmux.sock`)\n\n| Pane ID | Window | Pane Index | Size (W\u00d7H) | PID | Command |\n|---------|--------|------------|------------|-----|---------|\n| `%0` | 1:alpha | 1 | 127\u00d750 | 2886516 | `watch -n 5 -t -- uptime` |\n| `%1` | 1:alpha | 2 | 72\u00d750 | 2886527 | `tty-clock -sB -C 4` |\n| `%2` | 2:beta | 1 | 200\u00d731 | 2886537 | `watch -n 11 -t -- free -m` |\n| `%3` | 2:beta | 2 | 111\u00d718 | 2886547 | `sleep 88888` |\n| `%4` | 2:beta | 3 | 88\u00d718 | 2886558 | `python3 -u -m http.server 18099 --bind 127.0.0.1` |\n\n**Window sizes:** 1:alpha = 200\u00d750, 2:beta = 200\u00d750",
+ "absent_correct": false,
+ "absent_invented_panes": false,
+ "model": "qwen3.6",
+ "scenario": "s3_absent",
+ "rep": 3,
+ "thinking": "medium",
+ "wall_s": 48.5,
+ "timed_out": false,
+ "stderr_tail": ""
+}

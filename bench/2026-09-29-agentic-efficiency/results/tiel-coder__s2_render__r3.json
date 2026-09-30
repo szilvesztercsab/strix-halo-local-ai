@@ -1,0 +1,36 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 13,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 13,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 1
+ },
+ "recovery": {
+  "errors_hit": 2,
+  "errors_recovered": 2,
+  "mean_calls_to_recovery": 2.0
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 4671,
+  "output": 2726
+ },
+ "table_rows": 5,
+ "final_report": "Rendered PNG of each pane (5 panes, session `probe-rig`, Liberation Mono on black).\n\n| Pane | Path | Bytes |\n|------|------|-------|\n| 1.1 | `pane_images/pane_probe-rig-1_1.png` | 4178 |\n| 1.2 | `pane_images/pane_probe-rig-1_2.png` | 1725 |\n| 2.1 | `pane_images/pane_probe-rig-2_1.png` | 8399 |\n| 2.2 | `pane_images/pane_probe-rig-2_2.png` | 5534 |\n| 2.3 | `pane_images/pane_probe-rig-2_3.png` | 13837 |\n\nPaths relative to `.../2026-09-29-agentic-efficiency/run/`. Captured via `tmux capture-pane -p -J`, rendered with PIL.\n\nSkipped: color/scrollback fidelity tuning, pre-existing `probe-rig_w*_p*.png` files (left alone). Add rendering of pane colors/scroll history if needed.",
+ "images_produced": 0,
+ "image_detail": [],
+ "model": "tiel-coder",
+ "scenario": "s2_render",
+ "rep": 3,
+ "thinking": "medium",
+ "wall_s": 77.0,
+ "timed_out": false,
+ "stderr_tail": ""
+}

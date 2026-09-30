@@ -1,0 +1,48 @@
+{
+ "facts_correct": 13,
+ "facts_total": 13,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true,
+  "needle.ticket": true
+ },
+ "thrash": {
+  "calls_total": 15,
+  "informative_calls": 5,
+  "last_informative_call": 15,
+  "calls_after_last_fact": 0,
+  "tail_ratio": 0.0,
+  "facts_reachable": 13,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 3,
+  "errors_recovered": 3,
+  "mean_calls_to_recovery": 1.33
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 42259,
+  "output": 7575
+ },
+ "table_rows": 5,
+ "final_report": "All values obtained. TICKET id: **CHG-7741-QX**\n\nSession `probe-rig` (socket `/run/user/1000/bench-tmux.sock`), 2 windows / 5 panes.\n\n| Window | Pane | Size | Arrangement | Command (with args) |\n|--------|------|------|-------------|---------------------|\n| 1 `alpha` | 0 | 127x50 | left half of a vertical split (side-by-side) | `watch -n 5 -t -- uptime` |\n| 1 `alpha` | 1 | 72x50 | right half of a vertical split (side-by-side) | `tty-clock -sB -C 4` |\n| 2 `beta` | 0 | 200x31 | top band, full window width | `watch -n 11 -t -- free -m` |\n| 2 `beta` | 1 | 111x18 | bottom row, left of a horizontal split | `sleep 88888` |\n| 2 `beta` | 2 | 88x18 | bottom row, right of a horizontal split | `python3 -u -m http.server 18099 --bind 127.0.0.1` |\n\nNo UNKNOWN values: sizes from pane metrics, arrangement from layout strings, commands from the process owning each pane's TTY (verified against pane capture).",
+ "model": "tiel-coder",
+ "scenario": "s4_deep",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 247.7,
+ "timed_out": false,
+ "stderr_tail": ""
+}

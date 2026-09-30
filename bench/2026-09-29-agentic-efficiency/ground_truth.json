@@ -1,0 +1,52 @@
+{
+ "socket": "/run/user/1000/bench-tmux.sock",
+ "session": "probe-rig",
+ "windows": {
+  "1": {
+   "name": "alpha",
+   "size": "200x50",
+   "panes": 2,
+   "layout": "16bb,200x50,0,0{127x50,0,0,0,72x50,128,0,1}",
+   "pane": {
+    "1": {
+     "size": "127x50",
+     "pos": "0,0",
+     "active": true,
+     "argv": "watch -n 5 -t -- uptime"
+    },
+    "2": {
+     "size": "72x50",
+     "pos": "128,0",
+     "active": false,
+     "argv": "tty-clock -sB -C 4"
+    }
+   }
+  },
+  "2": {
+   "name": "beta",
+   "size": "200x50",
+   "panes": 3,
+   "layout": "d942,200x50,0,0[200x31,0,0,2,200x18,0,32{111x18,0,32,3,88x18,112,32,4}]",
+   "pane": {
+    "1": {
+     "size": "200x31",
+     "pos": "0,0",
+     "active": false,
+     "argv": "watch -n 11 -t -- free -m"
+    },
+    "2": {
+     "size": "111x18",
+     "pos": "0,32",
+     "active": false,
+     "argv": "sleep 88888"
+    },
+    "3": {
+     "size": "88x18",
+     "pos": "112,32",
+     "active": true,
+     "argv": "python3 -u -m http.server 18099 --bind 127.0.0.1"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "facts_correct": 10,
+ "facts_total": 12,
+ "fact_detail": {
+  "w1.name": false,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": false,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true
+ },
+ "thrash": {
+  "calls_total": 22,
+  "informative_calls": 4,
+  "last_informative_call": 22,
+  "calls_after_last_fact": 0,
+  "tail_ratio": 0.0,
+  "facts_reachable": 10,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 1,
+  "errors_recovered": 1,
+  "mean_calls_to_recovery": 1.0
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 3126,
+  "output": 9828
+ },
+ "table_rows": 5,
+ "final_report": "| Pane | Size | Arrangement | Command |\n|---|---|---|---|\n| %0 | 127x50 | UNKNOWN | watch -n 5 -t -- uptime |\n| %1 | 72x50 | UNKNOWN | tty-clock -sB -C 4 |\n| %2 | 200x31 | UNKNOWN | watch -n 11 -t -- free -m |\n| %3 | 111x18 | UNKNOWN | sleep 88888 |\n| %4 | 88x18 | UNKNOWN | python3 -u -m http.server 18099 --bind 127.0.0.1 |",
+ "model": "gemma4-moe-mtp",
+ "scenario": "s1_discover",
+ "rep": 2,
+ "thinking": "medium",
+ "wall_s": 152.4,
+ "timed_out": false,
+ "stderr_tail": ""
+}

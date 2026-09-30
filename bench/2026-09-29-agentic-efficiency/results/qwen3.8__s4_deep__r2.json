@@ -1,0 +1,48 @@
+{
+ "facts_correct": 13,
+ "facts_total": 13,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true,
+  "needle.ticket": true
+ },
+ "thrash": {
+  "calls_total": 7,
+  "informative_calls": 3,
+  "last_informative_call": 6,
+  "calls_after_last_fact": 1,
+  "tail_ratio": 0.143,
+  "facts_reachable": 13,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 0,
+  "errors_recovered": 0,
+  "mean_calls_to_recovery": null
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 31288,
+  "output": 1705
+ },
+ "table_rows": 5,
+ "final_report": "All verified. Captures match commands.\n\nTICKET: **CHG-7741-QX**\nSOCKET: /run/user/1000/bench-tmux.sock \u2014 session `probe-rig`, 2 windows / 5 panes\n\n| Window | Pane | Size | Arrangement | Command |\n|---|---|---|---|---|\n| 1 `alpha` | 0 (%0) | 127x50 | vertical split, left half | `watch -n 5 -t -- uptime` |\n| 1 `alpha` | 1 (%1) | 72x50 | vertical split, right half | `tty-clock -sB -C 4` |\n| 2 `beta` | 2 (%2) | 200x31 | horizontal split, top (full width) | `watch -n 11 -t -- free -m` |\n| 2 `beta` | 3 (%3) | 111x18 | bottom-left of vertical split | `sleep 88888` |\n| 2 `beta` | 4 (%4) | 88x18 | bottom-right of vertical split | `python3 -u -m http.server 18099 --bind 127.0.0.1` |\n\nNo UNKNOWNs \u2014 every value determined and cross-checked (proc cmdline + pane capture).",
+ "model": "qwen3.8",
+ "scenario": "s4_deep",
+ "rep": 2,
+ "thinking": "medium",
+ "wall_s": 396.4,
+ "timed_out": false,
+ "stderr_tail": ""
+}

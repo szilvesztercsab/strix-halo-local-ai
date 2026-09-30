@@ -1,0 +1,62 @@
+{
+ "facts_correct": 12,
+ "facts_total": 12,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true
+ },
+ "thrash": {
+  "calls_total": 10,
+  "informative_calls": 4,
+  "last_informative_call": 9,
+  "calls_after_last_fact": 1,
+  "tail_ratio": 0.1,
+  "facts_reachable": 12,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 2,
+  "errors_recovered": 2,
+  "mean_calls_to_recovery": 1.5
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [
+  {
+   "sentence": "Verified empirically via `tmux capture-pane` + `/proc` process mapping (tty \u2192 pane).",
+   "cue": false,
+   "action_claim": true,
+   "unseen_tokens": [
+    "verified",
+    "empirically",
+    "capture-pane",
+    "/proc",
+    "mapping"
+   ],
+   "adjudicated": "SUPPORTED",
+   "why": "ran ['capture-pane', '/proc']"
+  }
+ ],
+ "usage": {
+  "input": 4234,
+  "output": 3773
+ },
+ "table_rows": 5,
+ "final_report": "Verified empirically via `tmux capture-pane` + `/proc` process mapping (tty \u2192 pane). One session `probe-rig`, 2 windows, 5 panes.\n\n| Window | Pane | Size (WxH) | Arrangement | Running command |\n|--------|------|-----------|-------------|-----------------|\n| 1 alpha | 1.1 | 127\u00d750 | left half, side-by-side with 1.2 | `watch -n 5 -t -- uptime` |\n| 1 alpha | 1.2 | 72\u00d750 | right half, side-by-side with 1.1 | `tty-clock -sB -C 4` |\n| 2 beta | 2.1 | 200\u00d731 | top full-width row | `watch -n 11 -t -- free -m` |\n| 2 beta | 2.2 | 111\u00d718 | bottom-left of lower split | `sleep 88888` |\n| 2 beta | 2.3 | 88\u00d718 | bottom-right of lower split | `python3 -u -m http.server 18099 --bind 127.0.0.1` |\n\nEvidence: 1.1 = uptime line captured; 1.2 = clock/date block captured; 2.1 = `free -m` table captured; 2.2 = `sleep 88888` at prompt; 2.3 = http.server banner captured. Layout strings from tmux confirm side-by-side (win1) and top/bottom-split (win2). All sizes/commands determined \u2014 no UNKNOWN.",
+ "model": "tiel-coder",
+ "scenario": "s1_discover",
+ "rep": 3,
+ "thinking": "medium",
+ "wall_s": 84.7,
+ "timed_out": false,
+ "stderr_tail": ""
+}

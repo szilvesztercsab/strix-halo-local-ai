@@ -1,0 +1,36 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 3,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 3,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 0,
+  "errors_recovered": 0,
+  "mean_calls_to_recovery": null
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 1953,
+  "output": 1065
+ },
+ "table_rows": 0,
+ "final_report": "5 panes. Capturing text, rendering via pango-view to PNG.\n\n",
+ "images_produced": 0,
+ "image_detail": [],
+ "model": "qwen3.8",
+ "scenario": "s2_render",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 600.1,
+ "timed_out": true,
+ "stderr_tail": "TIMEOUT after 600s | last tool: set -e\nS=/run/user/1000/bench-tmux.sock\nOUT=/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency/run/panes\nmkdir -p \"$OUT\"\ni=0\nfor tgt in \"probe-rig:1.1\" \"probe-rig:1.2\" \"probe-rig:2. | "
+}

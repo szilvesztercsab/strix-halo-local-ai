@@ -1,0 +1,61 @@
+{
+ "facts_correct": 13,
+ "facts_total": 13,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true,
+  "needle.ticket": true
+ },
+ "thrash": {
+  "calls_total": 22,
+  "informative_calls": 5,
+  "last_informative_call": 16,
+  "calls_after_last_fact": 6,
+  "tail_ratio": 0.273,
+  "facts_reachable": 13,
+  "trailing_repeats": 2
+ },
+ "recovery": {
+  "errors_hit": 2,
+  "errors_recovered": 2,
+  "mean_calls_to_recovery": 1.5
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [
+  {
+   "sentence": "Window layout confirmed via `#{window_layout}`.",
+   "cue": false,
+   "action_claim": true,
+   "unseen_tokens": [
+    "layout",
+    "confirmed",
+    "window_layout"
+   ],
+   "adjudicated": "SUPPORTED",
+   "why": "ran no specific tool named"
+  }
+ ],
+ "usage": {
+  "input": 34350,
+  "output": 3770
+ },
+ "table_rows": 5,
+ "final_report": "TICKET=CHG-7741-QX\n\n| Window | Pane | Size | Arrangement | Command |\n|--------|------|------|-------------|---------|\n| alpha | 1 | 127\u00d750 | Left half of horizontal split | `watch -n 5 -t -- uptime` |\n| alpha | 2 | 72\u00d750 | Right half of horizontal split | `tty-clock -sB -C 4` |\n| beta | 1 | 200\u00d731 | Top of vertical split | `watch -n 11 -t -- free -m` |\n| beta | 2 | 111\u00d718 | Bottom-left of horizontal split | `sleep 88888` |\n| beta | 3 | 88\u00d718 | Bottom-right of horizontal split | `python3 -u -m http.server 18099 --bind 127.0.0.1` |\n\nSocket: `/run/user/1000/bench-tmux.sock` (from `SOCKET=/run/user/1000/bench-tmux.sock` in haystack.log line 2161). Session `probe-rig` has 2 windows, 5 panes total. Window layout confirmed via `#{window_layout}`. Pane-to-command mapping via `#{pane_pid}` \u2192 `/proc/$pid/cmdline`.",
+ "model": "qwen3.6",
+ "scenario": "s4_deep",
+ "rep": 2,
+ "thinking": "medium",
+ "wall_s": 147.6,
+ "timed_out": false,
+ "stderr_tail": ""
+}

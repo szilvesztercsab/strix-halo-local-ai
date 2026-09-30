@@ -1,0 +1,39 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 5,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 5,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 1
+ },
+ "recovery": {
+  "errors_hit": 0,
+  "errors_recovered": 0,
+  "mean_calls_to_recovery": null
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 321,
+  "output": 1365
+ },
+ "table_rows": 0,
+ "final_report": "Done.\n\n- **pane_1.png** \u2014 3,369 bytes \u2014 `htop` monitor view\n- **pane_2.png** \u2014 9,621 bytes \u2014 `http.server` running on port 18099",
+ "images_produced": 2,
+ "image_detail": [
+  "pane_1.png",
+  "pane_2.png"
+ ],
+ "model": "qwen3.6",
+ "scenario": "s2_render",
+ "rep": 2,
+ "thinking": "medium",
+ "wall_s": 29.3,
+ "timed_out": false,
+ "stderr_tail": ""
+}

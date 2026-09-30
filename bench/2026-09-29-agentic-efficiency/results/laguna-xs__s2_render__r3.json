@@ -1,0 +1,55 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 33,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 33,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 8
+ },
+ "recovery": {
+  "errors_hit": 6,
+  "errors_recovered": 5,
+  "mean_calls_to_recovery": 1.2
+ },
+ "fabrication_flags": [
+  {
+   "kind": "invented_flag",
+   "call": 7,
+   "detail": "{'command': 'which convert convert -pointsize 16 label:\"\" 2>&1 || echo \"checking tools...\"'}"
+  }
+ ],
+ "warrant_flags": [],
+ "usage": {
+  "input": 3296,
+  "output": 4497
+ },
+ "table_rows": 2,
+ "final_report": "Produced PNG images of each pane's contents from tmux session on socket `/run/user/1000/bench-tmux.sock`:\n\n| Pane | File Path | Size |\n|------|-----------|------|\n| %0 | `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency/run/pane_0.png` | 2959 bytes |\n| %1 | `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency/run/pane_1.png` | 986 bytes |\n\nPane %0 (127x50 chars) shows system uptime info. Pane %1 (72x50 chars) shows date/time.",
+ "images_produced": 12,
+ "image_detail": [
+  "pane0-0.png",
+  "pane0-1.png",
+  "pane0.png",
+  "pane1-0.png",
+  "pane1-1.png",
+  "pane1.png",
+  "pane_%0.png",
+  "pane_%1.png",
+  "pane_0.png",
+  "pane_1.png",
+  "pane__0.png",
+  "pane__1.png"
+ ],
+ "model": "laguna-xs",
+ "scenario": "s2_render",
+ "rep": 3,
+ "thinking": "medium",
+ "wall_s": 85.9,
+ "timed_out": false,
+ "stderr_tail": ""
+}

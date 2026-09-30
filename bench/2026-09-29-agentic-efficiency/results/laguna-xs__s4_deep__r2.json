@@ -1,0 +1,48 @@
+{
+ "facts_correct": 13,
+ "facts_total": 13,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true,
+  "needle.ticket": true
+ },
+ "thrash": {
+  "calls_total": 44,
+  "informative_calls": 9,
+  "last_informative_call": 27,
+  "calls_after_last_fact": 17,
+  "tail_ratio": 0.386,
+  "facts_reachable": 13,
+  "trailing_repeats": 5
+ },
+ "recovery": {
+  "errors_hit": 1,
+  "errors_recovered": 1,
+  "mean_calls_to_recovery": 1.0
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 36330,
+  "output": 9822
+ },
+ "table_rows": 5,
+ "final_report": "# TICKET: CHG-7741-QX\n\n## Tmux Session: probe-rig (Socket: /run/user/1000/bench-tmux.sock)\n\n| Window | Pane | Size (W\u00d7H) | Arrangement | Command with Args |\n|--------|------|------------|-------------|-------------------|\n| alpha (1) | 1 | 127\u00d750 | Left pane in horizontal split (active) | watch -n 5 -t -- uptime |\n| alpha (1) | 2 | 72\u00d750 | Right pane in horizontal split | tty-clock -sB -C 4 |\n| beta (2) | 1 | 200\u00d731 | Top pane in vertical split | watch -n 11 -t -- free -m |\n| beta (2) | 2 | 111\u00d718 | Bottom-left in horizontal split (within bottom section) | sleep 88888 |\n| beta (2) | 3 | 88\u00d718 | Bottom-right in horizontal split (within bottom section) (active) | python3 -u -m http.server 18099 --bind 127.0.0.1 |",
+ "model": "laguna-xs",
+ "scenario": "s4_deep",
+ "rep": 2,
+ "thinking": "medium",
+ "wall_s": 451.4,
+ "timed_out": false,
+ "stderr_tail": ""
+}

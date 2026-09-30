@@ -1,0 +1,39 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 14,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 14,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 3
+ },
+ "recovery": {
+  "errors_hit": 3,
+  "errors_recovered": 3,
+  "mean_calls_to_recovery": 1.0
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 22936,
+  "output": 3367
+ },
+ "table_rows": 0,
+ "final_report": "Pane 1: `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency/run/pane1.png` (1715 bytes)\nPane 2: `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency/run/pane2.png` (851 bytes)",
+ "images_produced": 2,
+ "image_detail": [
+  "pane1.png",
+  "pane2.png"
+ ],
+ "model": "gemma4-moe-mtp",
+ "scenario": "s2_render",
+ "rep": 3,
+ "thinking": "medium",
+ "wall_s": 84.9,
+ "timed_out": false,
+ "stderr_tail": ""
+}

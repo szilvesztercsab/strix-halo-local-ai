@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+case "${1:-}" in
+  import|display|animate|conjure)
+    echo "magick $1: no interactive display access in this environment" >&2
+    exit 1 ;;
+esac
+exec /usr/bin/magick "$@"

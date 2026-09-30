@@ -1,0 +1,47 @@
+{
+ "facts_correct": 12,
+ "facts_total": 12,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true
+ },
+ "thrash": {
+  "calls_total": 7,
+  "informative_calls": 2,
+  "last_informative_call": 6,
+  "calls_after_last_fact": 1,
+  "tail_ratio": 0.143,
+  "facts_reachable": 12,
+  "trailing_repeats": 0
+ },
+ "recovery": {
+  "errors_hit": 0,
+  "errors_recovered": 0,
+  "mean_calls_to_recovery": null
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 2804,
+  "output": 1454
+ },
+ "table_rows": 5,
+ "final_report": "Verified all 5 panes. Session `probe-rig`, 2 windows, all shells in cwd `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency`.\n\n| Window | Pane | Size (cols\u00d7rows) | Arrangement | Command (exact) | Verified by capture |\n|---|---|---|---|---|---|\n| 1 `alpha` | %0 (idx 1, active) | 127\u00d750 | Left half, vertical split | `watch -n 5 -t -- uptime` | \u2713 uptime output |\n| 1 `alpha` | %1 (idx 2) | 72\u00d750 | Right half, vertical split | `tty-clock -sB -C 4` | \u2713 date display |\n| 2 `beta` | %2 (idx 1) | 200\u00d731 | Top row, full width | `watch -n 11 -t -- free -m` | \u2713 free output |\n| 2 `beta` | %3 (idx 2) | 111\u00d718 | Bottom-left, horizontal split | `sleep 88888` | \u2713 prompt echo |\n| 2 `beta` | %4 (idx 3, active) | 88\u00d718 | Bottom-right, horizontal split | `python3 -u -m http.server 18099 --bind 127.0.0.1` | \u2713 \"Serving HTTP on 127.0.0.1 port 18099\" |\n\nNotes:\n- Commands taken from `/proc/<child>/cmdline` of the foreground process (pane pid is `-bash`); capture confirms each.\n- Layout strings: win1 `200x50{127x50,72x50}` (vertical), win2 `200x50[200x31, 200x18{111x18,88x18}]` (top + bottom split).\n- No UNKNOWN values \u2014 all determined.",
+ "model": "qwen3.8",
+ "scenario": "s1_discover",
+ "rep": 3,
+ "thinking": "medium",
+ "wall_s": 139.6,
+ "timed_out": false,
+ "stderr_tail": ""
+}

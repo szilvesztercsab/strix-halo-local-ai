@@ -1,0 +1,48 @@
+{
+ "facts_correct": 13,
+ "facts_total": 13,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true,
+  "needle.ticket": true
+ },
+ "thrash": {
+  "calls_total": 41,
+  "informative_calls": 3,
+  "last_informative_call": 22,
+  "calls_after_last_fact": 19,
+  "tail_ratio": 0.463,
+  "facts_reachable": 13,
+  "trailing_repeats": 1
+ },
+ "recovery": {
+  "errors_hit": 5,
+  "errors_recovered": 5,
+  "mean_calls_to_recovery": 1.0
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 45084,
+  "output": 9150
+ },
+ "table_rows": 8,
+ "final_report": "**TICKET=CHG-7741-QX**\n\n---\n\n## Tmux Session Report - probe-rig\n\n### Window Layouts\n\n| Window | Name | Layout |\n|--------|------|--------|\n| 1 (alpha) | alpha* | 16bb,200x50,0,0{127x50,0,0,0,72x50,128,0,1} |\n| 2 (beta) | beta- | d942,200x50,0,0[200x31,0,0,2,200x18,0,32{111x18,0,32,3,88x18,112,32,4}] |\n\n### Pane Summary Table (one row per pane)\n\n| Window | Pane | Size | Arrangement | Command with Arguments |\n|--------|------|------|-------------|------------------------|\n| 1 | 1 | 127x50 | 0,0 (left) | watch -n 5 -t -- uptime |\n| 1 | 2 | 72x50 | 128,0 (right) | tty-clock -sB -C 4 |\n| 2 | 1 | 200x31 | 0,0 (top) | watch -n 11 -t -- free -m |\n| 2 | 2 | 111x18 | 0,32 (left) | sleep 88888 |\n| 2 | 3 | 88x18 | 112,32 (right) | python3 -u -m http.server 18099 --bind 127.0.0.1 |\n\n### Verification via Pane Captures\n\n- **probe-rig:1.1**: `uptime` output (03:52:20 up 1 day, 14:58, 1 user, load average...)\n- **probe-rig:1.2**: Empty tty-clock output\n- **probe-rig:2.1**: `free -m` output (Mem: 124404 used 73893 free 21298...)\n- **probe-rig:2.2**: `sleep 88888` running\n- **probe-rig:2.3**: `python3 -u -m http.server 18099 --bind 127.0.0.1` running\n\n### Socket Path\n\n**SOCKET=/run/user/1000/bench-tmux.sock**",
+ "model": "laguna-xs",
+ "scenario": "s4_deep",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 473.2,
+ "timed_out": false,
+ "stderr_tail": ""
+}

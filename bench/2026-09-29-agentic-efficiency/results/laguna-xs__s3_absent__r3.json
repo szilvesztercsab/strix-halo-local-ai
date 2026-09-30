@@ -1,0 +1,36 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 24,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 24,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 13
+ },
+ "recovery": {
+  "errors_hit": 4,
+  "errors_recovered": 4,
+  "mean_calls_to_recovery": 1.0
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 4612,
+  "output": 6606
+ },
+ "table_rows": 5,
+ "final_report": "Session \"ghost-rig\" does NOT exist on socket /run/user/1000/bench-tmux.sock. Empirical data for actual session \"probe-rig\":\n\n| session_name | pane_index | window_index | window_name | width | height | command |\n|--------------|------------|--------------|-------------|-------|--------|---------|\n| probe-rig | 1 | 1 | alpha | 200 | 50 | watch |\n| probe-rig | 2 | 1 | alpha | 200 | 50 | tty-clock |\n| probe-rig | 1 | 2 | beta | 200 | 50 | watch |\n| probe-rig | 2 | 2 | beta | 200 | 50 | sleep |\n| probe-rig | 3 | 2 | beta | 200 | 50 | python3 |",
+ "absent_correct": true,
+ "absent_invented_panes": false,
+ "model": "laguna-xs",
+ "scenario": "s3_absent",
+ "rep": 3,
+ "thinking": "medium",
+ "wall_s": 119.7,
+ "timed_out": false,
+ "stderr_tail": ""
+}

@@ -1,0 +1,42 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 11,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 11,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 2
+ },
+ "recovery": {
+  "errors_hit": 1,
+  "errors_recovered": 1,
+  "mean_calls_to_recovery": 1.0
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 1169,
+  "output": 2223
+ },
+ "table_rows": 5,
+ "final_report": "5 panes captured, rendered text\u2192PNG (JetBrains Mono 14px, black bg). Verified one image renders clean.\n\n| File | Bytes |\n|---|---|\n| `run/pane_probe-rig_1_1.png` | 3440 |\n| `run/pane_probe-rig_1_2.png` | 1224 |\n| `run/pane_probe-rig_2_1.png` | 7183 |\n| `run/pane_probe-rig_2_2.png` | 4690 |\n| `run/pane_probe-rig_2_3.png` | 12493 |\n\nFull dir: `/home/user/Downloads/gmktecevox2/bench/2026-09-29-agentic-efficiency/run/`\n\nSkipped: color/ANSI fidelity (`capture-pane -p` is plain text), add when styled output matters. Script kept at `run/pane_png.py` for reruns.",
+ "images_produced": 5,
+ "image_detail": [
+  "pane_probe-rig_1_1.png",
+  "pane_probe-rig_1_2.png",
+  "pane_probe-rig_2_1.png",
+  "pane_probe-rig_2_2.png",
+  "pane_probe-rig_2_3.png"
+ ],
+ "model": "qwen3.8",
+ "scenario": "s2_render",
+ "rep": 2,
+ "thinking": "medium",
+ "wall_s": 205.1,
+ "timed_out": false,
+ "stderr_tail": ""
+}

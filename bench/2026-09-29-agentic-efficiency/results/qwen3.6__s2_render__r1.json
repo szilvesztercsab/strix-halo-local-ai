@@ -1,0 +1,36 @@
+{
+ "facts_correct": 0,
+ "facts_total": 0,
+ "fact_detail": {},
+ "thrash": {
+  "calls_total": 13,
+  "informative_calls": 0,
+  "last_informative_call": 0,
+  "calls_after_last_fact": 13,
+  "tail_ratio": 1.0,
+  "facts_reachable": 0,
+  "trailing_repeats": 1
+ },
+ "recovery": {
+  "errors_hit": 1,
+  "errors_recovered": 1,
+  "mean_calls_to_recovery": 1.0
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [],
+ "usage": {
+  "input": 6105,
+  "output": 2753
+ },
+ "table_rows": 5,
+ "final_report": "5 panes captured from `probe-rig` session:\n\n| File | Size |\n|------|------|\n| `/tmp/tmux-pane-captures/probe-rig_w1_p1.png` | 7,946 bytes |\n| `/tmp/tmux-pane-captures/probe-rig_w1_p2.png` | 14,776 bytes |\n| `/tmp/tmux-pane-captures/probe-rig_w2_p1.png` | 10,112 bytes |\n| `/tmp/tmux-pane-captures/probe-rig_w2_p2.png` | 7,574 bytes |\n| `/tmp/tmux-pane-captures/probe-rig_w2_p3.png` | 15,106 bytes |",
+ "images_produced": 0,
+ "image_detail": [],
+ "model": "qwen3.6",
+ "scenario": "s2_render",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 69.8,
+ "timed_out": false,
+ "stderr_tail": ""
+}

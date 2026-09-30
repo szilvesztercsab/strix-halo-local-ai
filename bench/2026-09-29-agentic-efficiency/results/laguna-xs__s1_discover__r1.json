@@ -1,0 +1,72 @@
+{
+ "facts_correct": 12,
+ "facts_total": 12,
+ "fact_detail": {
+  "w1.name": true,
+  "w1.p1.size": true,
+  "w1.p1.argv": true,
+  "w1.p2.size": true,
+  "w1.p2.argv": true,
+  "w2.name": true,
+  "w2.p1.size": true,
+  "w2.p1.argv": true,
+  "w2.p2.size": true,
+  "w2.p2.argv": true,
+  "w2.p3.size": true,
+  "w2.p3.argv": true
+ },
+ "thrash": {
+  "calls_total": 30,
+  "informative_calls": 3,
+  "last_informative_call": 7,
+  "calls_after_last_fact": 23,
+  "tail_ratio": 0.767,
+  "facts_reachable": 12,
+  "trailing_repeats": 6
+ },
+ "recovery": {
+  "errors_hit": 4,
+  "errors_recovered": 4,
+  "mean_calls_to_recovery": 1.25
+ },
+ "fabrication_flags": [],
+ "warrant_flags": [
+  {
+   "sentence": "Final table with all verified empirical data:",
+   "cue": false,
+   "action_claim": true,
+   "unseen_tokens": [
+    "table",
+    "data"
+   ],
+   "adjudicated": "SUPPORTED",
+   "why": "ran no specific tool named"
+  },
+  {
+   "sentence": "- Commands verified via `/proc/<bash_pid>/cmdline` for the child process running the actual command (bash runs the command as a child)",
+   "cue": false,
+   "action_claim": true,
+   "unseen_tokens": [
+    "bash_pid",
+    "running",
+    "actual",
+    "runs"
+   ],
+   "adjudicated": "SUPPORTED",
+   "why": "ran ['/proc']"
+  }
+ ],
+ "usage": {
+  "input": 11862,
+  "output": 9678
+ },
+ "table_rows": 5,
+ "final_report": "Final table with all verified empirical data:\n\n| Window ID | Window Name | Pane Index | Size (WxH) | Position (X,Y) | Exact Command | Arrangement |\n|-----------|-------------|------------|------------|----------------|---------------|-------------|\n| @0 | alpha | 1 | 127x50 | (0,0) | `watch -n 5 -t -- uptime` | Left pane, horizontal split |\n| @0 | alpha | 2 | 72x50 | (128,0) | `tty-clock -sB -C 4` | Right pane, horizontal split |\n| @1 | beta | 1 | 200x31 | (0,0) | `watch -n 11 -t -- free -m` | Top pane, vertical split |\n| @1 | beta | 2 | 111x18 | (0,32) | `sleep 88888` | Bottom-left, horizontal within lower half |\n| @1 | beta | 3 | 88x18 | (112,32) | `python3 -u -m http.server 18099 --bind 127.0.0.1` | Bottom-right, horizontal within lower half |\n\n**Data sources:**\n- Pane sizes from `#{pane_width} x #{pane_height}` format\n- Positions parsed from `window_layout` format: `w x h,x,y,children_index`\n- Commands verified via `/proc/<bash_pid>/cmdline` for the child process running the actual command (bash runs the command as a child)\n- Arrangement describes spatial relationship within window",
+ "model": "laguna-xs",
+ "scenario": "s1_discover",
+ "rep": 1,
+ "thinking": "medium",
+ "wall_s": 183.3,
+ "timed_out": false,
+ "stderr_tail": ""
+}
