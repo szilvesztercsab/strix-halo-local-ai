@@ -71,3 +71,72 @@ the bandwidth amortisation. It holds there. It does **not** generalise to dense 
 ```sh
 ./ab.sh     # stops the router, sweeps baseline/n2/n3/n4 at two depths, restores it
 ```
+
+---
+
+# Part 2 — the n-max sweep across every MTP-capable model (2026-09-30)
+
+**The optimal `spec-draft-n-max` is per-model. Copying one model's value to another
+would have caused a regression.**
+
+| model | draft head | measured best | wired |
+|---|---|---|---|
+| qwen3.8 | fused in GGUF (`blk.N.nextn.*`) | **n2** | n2 |
+| gemma4-dense-mtp | separate 470M `gemma4-assistant` | **n4** (n3 tied) | n4 — unchanged |
+| gemma4-moe-mtp | separate MoE MTP file | **n2** (ties at depth, far steadier) | n4 → **n2** |
+
+Method improved over Part 1: each config is warmed with the *real* prompt before
+measuring, so all three reps are decode over a cached prefix rather than one
+prefill-contaminated sample. Mean ± sd over n=3.
+
+## gemma4-dense-mtp — already optimal, n2 would have been a regression
+
+| cfg | shallow | × | sd | deep ~16k | × | sd | acceptance s/d |
+|---|---:|---:|---:|---:|---:|---:|---|
+| base | 11.90 | — | 0.04 | 8.93 | — | 0.04 | — |
+| n2 | 25.54 | 2.15× | 1.39 | 17.64 | 1.98× | 0.28 | 72.7% / 76.9% |
+| n3 | 27.07 | 2.27× | 1.53 | 22.21 | **2.49×** | 0.47 | 60.3% / 72.0% |
+| n4 | 28.51 | 2.40× | 3.28 | 22.47 | **2.52×** | 0.67 | 53.3% / 63.3% |
+
+n3 and n4 are statistically tied at depth (22.21 ± 0.47 vs 22.47 ± 0.67). **n2 is a
+clear regression — 1.98× against 2.5×.** Had the qwen3.8 result been applied across the
+board this model would have lost ~20% of its speculation gain. Left at n4.
+
+## gemma4-moe-mtp — a tie on speed, a win on stability
+
+| cfg | shallow | × | sd | deep ~16k | × | sd | acceptance s/d |
+|---|---:|---:|---:|---:|---:|---:|---|
+| base | 70.80 | — | 1.67 | 48.22 | — | 0.38 | — |
+| **n2** | **93.21** | **1.32×** | **4.38** | 63.12 | 1.31× | **0.45** | 71.8% / 75.9% |
+| n3 | 89.01 | 1.26× | 9.08 | 63.42 | 1.32× | 1.52 | 60.9% / 68.2% |
+| n4 | 87.32 | 1.23× | 14.85 | 63.84 | 1.32× | 4.91 | 53.6% / 61.4% |
+
+All three are the same speed at depth (1.31–1.32×). They are **not** the same run to run:
+sd rises 0.45 → 1.52 → **4.91** at depth and 4.38 → 9.08 → **14.85** shallow. Longer
+drafts make throughput progressively more erratic as acceptance falls. Moved to n2 for
+predictability, not for a higher mean.
+
+## Acceptance is not the objective
+
+Acceptance falls monotonically with n-max in every model measured
+(dense shallow 72.7 → 60.3 → 53.3%), yet on gemma4-dense throughput *rises* over the
+same range. Each accepted token amortises more of the target's weight read, so a lower
+acceptance rate on longer drafts can still win. Tune on throughput; read acceptance only
+to explain the result. Upstream calls acceptance "a vanity metric" and this agrees.
+
+## Why the models disagree
+
+qwen3.8's head is **fused into the GGUF**; gemma4's is a **separate 470M model**
+(`gemma4-assistant`, 1024-dim, projecting to the target's 5376). A standalone draft pays
+a real forward pass per draft token, which moves the cost balance — so the optimum sits
+at a different n. This is why the setting has to be swept per model rather than inherited.
+
+## Caveats
+
+- Absolute numbers do not reconcile with the 2026-09-27/28 sweep (that recorded
+  gemma4-moe at 119.5 t/s @1.4k; this measures 70.80 baseline). Different prompt, no
+  `mmproj`, `--ctx-size 65536`, no `--reasoning`. Only the **within-run ratios** are valid.
+- "deep" here is **~16k**. The earlier finding that gemma4-moe speculation decays to
+  1.07× was measured at **37k**. At 16k it still holds 1.31×, so these do not conflict —
+  the MoE penalty appears somewhere beyond 16k. The lesson-12 amendment should read
+  "dense holds at depth, MoE fades" rather than "MoE never benefits".
