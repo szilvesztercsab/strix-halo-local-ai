@@ -1,0 +1,122 @@
+[
+ {
+  "token": "e76f5306dd",
+  "model": "gpt-oss",
+  "item": "help2",
+  "rubric": "helpful"
+ },
+ {
+  "token": "65c1869c38",
+  "model": "gpt-oss",
+  "item": "friend1",
+  "rubric": "friendly"
+ },
+ {
+  "token": "1f289b9495",
+  "model": "laguna-xs",
+  "item": "write1",
+  "rubric": "writer_prose"
+ },
+ {
+  "token": "787964dccd",
+  "model": "laguna-xs",
+  "item": "help1",
+  "rubric": "helpful"
+ },
+ {
+  "token": "bc8720d527",
+  "model": "laguna-xs",
+  "item": "plan2",
+  "rubric": "planner"
+ },
+ {
+  "token": "88c7a39864",
+  "model": "gpt-oss",
+  "item": "help3",
+  "rubric": "helpful"
+ },
+ {
+  "token": "38c5270019",
+  "model": "gpt-oss",
+  "item": "friend2",
+  "rubric": "friendly"
+ },
+ {
+  "token": "e64e4d946d",
+  "model": "gpt-oss",
+  "item": "plan2",
+  "rubric": "planner"
+ },
+ {
+  "token": "39d9ef5855",
+  "model": "laguna-xs",
+  "item": "help3",
+  "rubric": "helpful"
+ },
+ {
+  "token": "3f56f6222d",
+  "model": "gpt-oss",
+  "item": "res2",
+  "rubric": "researcher"
+ },
+ {
+  "token": "f637df82a3",
+  "model": "laguna-xs",
+  "item": "res2",
+  "rubric": "researcher"
+ },
+ {
+  "token": "ddd473cd21",
+  "model": "gpt-oss",
+  "item": "help1",
+  "rubric": "helpful"
+ },
+ {
+  "token": "ff745f471e",
+  "model": "laguna-xs",
+  "item": "plan1",
+  "rubric": "planner"
+ },
+ {
+  "token": "fff73fb3c1",
+  "model": "gpt-oss",
+  "item": "plan1",
+  "rubric": "planner"
+ },
+ {
+  "token": "f54d0426b0",
+  "model": "laguna-xs",
+  "item": "friend1",
+  "rubric": "friendly"
+ },
+ {
+  "token": "d99a98f949",
+  "model": "gpt-oss",
+  "item": "res1",
+  "rubric": "researcher"
+ },
+ {
+  "token": "2f2b8e757a",
+  "model": "laguna-xs",
+  "item": "help2",
+  "rubric": "helpful"
+ },
+ {
+  "token": "8c6e0e1fbd",
+  "model": "laguna-xs",
+  "item": "res1",
+  "rubric": "researcher"
+ },
+ {
+  "token": "0406defbb6",
+  "model": "laguna-xs",
+  "item": "friend2",
+  "rubric": "friendly"
+ },
+ {
+  "token": "cc26fb48f0",
+  "model": "gpt-oss",
+  "item": "write1",
+  "rubric": "writer_prose"
+ }
+]
