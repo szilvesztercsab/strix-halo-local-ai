@@ -104,6 +104,14 @@ def summarise(model, rec):
         s["confabulations"] = len(conf)
 
     sp = ph.get("speed") or {}
+    mon = rec.get("monitor") or []
+    if mon:
+        s["min_mem_avail"] = round(min(m.get("mem_avail_gib", 999) for m in mon), 1)
+        s["peak_resident"] = round(max(m.get("resident_gib", 0) for m in mon), 1)
+        sw = [m.get("swap_used_gib", 0) for m in mon]
+        s["swap_delta"] = round(max(sw) - min(sw), 2)
+        s["max_gpu"] = max(m.get("gpu_busy", 0) for m in mon)
+
     s["prefill_ts_8k"] = rnd((sp.get("d8k") or {}).get("prompt_ts"))
     s["prefill_ts_32k"] = rnd((sp.get("d32k") or {}).get("prompt_ts"))
     s["decode_ts"] = rnd((sp.get("decode") or {}).get("predict_ts"), 1)
@@ -204,7 +212,17 @@ def main():
                                  f(r.get("planner")), f(r.get("writer_prose")),
                                  f(r.get("researcher_synth"))]) + " |")
 
-    print("\n## Monitoring\n")
+    print("\n## System during the run\n")
+    h4 = ["model", "load s", "peak resident", "min MemAvail", "swap moved", "max GPU"]
+    print("| " + " | ".join(h4) + " |")
+    print("|" + "---|" * len(h4))
+    for r in rows:
+        print("| " + " | ".join([
+            r["model"], f(r.get("load_s"), "s"), f(r.get("peak_resident"), " GiB"),
+            f(r.get("min_mem_avail"), " GiB"), f(r.get("swap_delta"), " GiB"),
+            f(r.get("max_gpu"), "%")]) + " |")
+
+    print("\n## Incidents\n")
     for r in rows:
         bits = []
         if r.get("skipped"): bits.append("SKIPPED")
