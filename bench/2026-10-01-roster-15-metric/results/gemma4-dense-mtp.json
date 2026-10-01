@@ -1,0 +1,780 @@
+{
+ "model": "gemma4-dense-mtp",
+ "started": "2026-10-01 05:59:47",
+ "monitor": [
+  {
+   "when": "before-load",
+   "mem_avail_gib": 29.8,
+   "swap_used_gib": 6.4,
+   "resident_gib": 19.19,
+   "gpu_busy": 84,
+   "t": "05:59:47"
+  },
+  {
+   "when": "after-load",
+   "mem_avail_gib": 44.9,
+   "swap_used_gib": 6.5,
+   "resident_gib": 0.32,
+   "gpu_busy": 54,
+   "t": "05:59:59"
+  },
+  {
+   "when": "after-speed",
+   "mem_avail_gib": 42.1,
+   "swap_used_gib": 6.5,
+   "resident_gib": 2.38,
+   "gpu_busy": 87,
+   "t": "06:01:20"
+  },
+  {
+   "when": "after-probes",
+   "mem_avail_gib": 34.2,
+   "swap_used_gib": 6.5,
+   "resident_gib": 9.98,
+   "gpu_busy": 94,
+   "t": "06:13:34"
+  },
+  {
+   "when": "after-longctx",
+   "mem_avail_gib": 31.6,
+   "swap_used_gib": 6.5,
+   "resident_gib": 12.6,
+   "gpu_busy": 87,
+   "t": "06:17:03"
+  },
+  {
+   "when": "after-coder",
+   "mem_avail_gib": 18.9,
+   "swap_used_gib": 6.6,
+   "resident_gib": 25.84,
+   "gpu_busy": 82,
+   "t": "06:20:42"
+  },
+  {
+   "when": "after-agentic",
+   "mem_avail_gib": 14.2,
+   "swap_used_gib": 6.6,
+   "resident_gib": 30.7,
+   "gpu_busy": 86,
+   "t": "06:22:17"
+  },
+  {
+   "when": "after-gen",
+   "mem_avail_gib": 17.7,
+   "swap_used_gib": 6.6,
+   "resident_gib": 26.55,
+   "gpu_busy": 87,
+   "t": "06:27:23"
+  },
+  {
+   "when": "after-research",
+   "mem_avail_gib": 14.6,
+   "swap_used_gib": 6.6,
+   "resident_gib": 29.55,
+   "gpu_busy": 87,
+   "t": "06:28:45"
+  }
+ ],
+ "incidents": [],
+ "phases": {
+  "speed": {
+   "d1k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 4.06,
+    "prompt_tokens": 737,
+    "completion_tokens": 24,
+    "prompt_ts": 236.24771317068056,
+    "predict_ts": 24.019207011102097
+   },
+   "d8k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 26.98,
+    "prompt_tokens": 5808,
+    "completion_tokens": 24,
+    "prompt_ts": 223.87987411011997,
+    "predict_ts": 22.404423217606368
+   },
+   "d32k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 8.46,
+    "prompt_tokens": 7214,
+    "completion_tokens": 24,
+    "prompt_ts": 197.19828454157093,
+    "predict_ts": 18.95198802234357
+   },
+   "decode": {
+    "ok": true,
+    "error": null,
+    "wall_s": 41.88,
+    "completion_tokens": 1273,
+    "predict_ts": 30.94855646759989
+   }
+  },
+  "probes": [
+   {
+    "id": "int1",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got -38.0",
+    "wall_s": 57.86,
+    "completion_tokens": 2038,
+    "prompt_tokens": 161,
+    "reasoning_chars": 3767,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int2",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 3.0",
+    "wall_s": 48.11,
+    "completion_tokens": 1650,
+    "prompt_tokens": 90,
+    "reasoning_chars": 2552,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int3",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 9.0",
+    "wall_s": 133.16,
+    "completion_tokens": 4722,
+    "prompt_tokens": 105,
+    "reasoning_chars": 8107,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int4",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 651.0",
+    "wall_s": 49.4,
+    "completion_tokens": 1832,
+    "prompt_tokens": 75,
+    "reasoning_chars": 2444,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int5",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 44.0",
+    "wall_s": 12.09,
+    "completion_tokens": 383,
+    "prompt_tokens": 142,
+    "reasoning_chars": 810,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int6",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 6.0",
+    "wall_s": 26.08,
+    "completion_tokens": 883,
+    "prompt_tokens": 84,
+    "reasoning_chars": 1480,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int7",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": false,
+    "detail": "no ANSWER line",
+    "wall_s": 156.57,
+    "completion_tokens": 4800,
+    "prompt_tokens": 129,
+    "reasoning_chars": 12003,
+    "finish": "length",
+    "text": null
+   },
+   {
+    "id": "int8",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 52.0",
+    "wall_s": 23.0,
+    "completion_tokens": 869,
+    "prompt_tokens": 90,
+    "reasoning_chars": 1118,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc1",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 440.0",
+    "wall_s": 11.86,
+    "completion_tokens": 391,
+    "prompt_tokens": 150,
+    "reasoning_chars": 596,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc2",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 'D'",
+    "wall_s": 21.95,
+    "completion_tokens": 754,
+    "prompt_tokens": 156,
+    "reasoning_chars": 1127,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc3",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 84.0",
+    "wall_s": 15.9,
+    "completion_tokens": 501,
+    "prompt_tokens": 147,
+    "reasoning_chars": 1004,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc4",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 37.0",
+    "wall_s": 51.24,
+    "completion_tokens": 1749,
+    "prompt_tokens": 104,
+    "reasoning_chars": 3104,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc5",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 603.5",
+    "wall_s": 18.64,
+    "completion_tokens": 668,
+    "prompt_tokens": 72,
+    "reasoning_chars": 1092,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc6",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 1250.0",
+    "wall_s": 26.51,
+    "completion_tokens": 877,
+    "prompt_tokens": 79,
+    "reasoning_chars": 1688,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "fmt1",
+    "cat": "FMT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got {'city': 'Lisbon', 'population': 545796, 'coastal': True}",
+    "wall_s": 6.1,
+    "completion_tokens": 202,
+    "prompt_tokens": 69,
+    "reasoning_chars": 461,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "fmt2",
+    "cat": "FMT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "7 words",
+    "wall_s": 14.29,
+    "completion_tokens": 489,
+    "prompt_tokens": 41,
+    "reasoning_chars": 1554,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "fmt3",
+    "cat": "FMT",
+    "rep": 0,
+    "ok": false,
+    "error": "TimeoutError: timed out",
+    "wall_s": 60.1
+   },
+   {
+    "id": "fmt4",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt5",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt6",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal1",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal2",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal3",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal4",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal5",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal6",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref1",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref2",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref3",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref4",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref5",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref6",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "int1",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int2",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int3",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int4",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int5",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int6",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int7",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int8",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc1",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc2",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc3",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc4",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc5",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc6",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   }
+  ],
+  "longctx": {
+   "8000": {
+    "needle": {
+     "ok": true,
+     "correct": true,
+     "got": "QX-4417",
+     "wall_s": 23.52,
+     "prompt_tokens": 7241,
+     "prompt_ts": 199.61130935920633
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 11.81,
+     "prompt_tokens": 7257,
+     "prompt_ts": 66.59061097513784
+    }
+   },
+   "32000": {
+    "needle": {
+     "ok": true,
+     "correct": true,
+     "got": "QX-4417",
+     "wall_s": 159.25,
+     "prompt_tokens": 28621,
+     "prompt_ts": 188.45898861976164
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 14.62,
+     "prompt_tokens": 28637,
+     "prompt_ts": 58.41591469953829
+    }
+   }
+  },
+  "coder": {
+   "c1_binsearch": {
+    "passed": 10,
+    "total": 10,
+    "tool_calls": 6,
+    "tool_errors": 0,
+    "assistant_turns": 7,
+    "tokens_in": 2011,
+    "tokens_out": 595,
+    "wall_s": 32.0,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c2_parsecfg": {
+    "passed": 6,
+    "total": 6,
+    "tool_calls": 8,
+    "tool_errors": 0,
+    "assistant_turns": 9,
+    "tokens_in": 2290,
+    "tokens_out": 2581,
+    "wall_s": 107.4,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c3_accumulate": {
+    "passed": 6,
+    "total": 6,
+    "tool_calls": 6,
+    "tool_errors": 0,
+    "assistant_turns": 7,
+    "tokens_in": 1940,
+    "tokens_out": 837,
+    "wall_s": 42.2,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c4_paths": {
+    "passed": 6,
+    "total": 6,
+    "elapsed": 0.0,
+    "tool_calls": 6,
+    "tool_errors": 0,
+    "assistant_turns": 7,
+    "tokens_in": 2423,
+    "tokens_out": 744,
+    "wall_s": 37.6,
+    "timed_out": false,
+    "stderr_tail": ""
+   }
+  },
+  "agentic": {
+   "a1_survey": {
+    "facts_correct": 2,
+    "facts_total": 2,
+    "got": {
+     "error_log_files": "19",
+     "error_bytes": "9788"
+    },
+    "truth": {
+     "error_log_files": 19,
+     "error_bytes": 9788
+    },
+    "tool_calls": 2,
+    "tool_errors": 0,
+    "assistant_turns": 3,
+    "tokens_in": 1584,
+    "tokens_out": 587,
+    "wall_s": 29.3,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "a2_fix": {
+    "facts_correct": 2,
+    "facts_total": 2,
+    "got": {
+     "broken_file": "site07.conf",
+     "correct_port": "8007"
+    },
+    "truth": {
+     "broken_file": "site07.conf",
+     "correct_port": 8007
+    },
+    "tool_calls": 5,
+    "tool_errors": 1,
+    "assistant_turns": 6,
+    "tokens_in": 1922,
+    "tokens_out": 500,
+    "wall_s": 28.6,
+    "timed_out": false,
+    "stderr_tail": "",
+    "validate_passes": true
+   },
+   "a3_extract": {
+    "facts_correct": 3,
+    "facts_total": 3,
+    "got": {
+     "top_host": "delta",
+     "top_count": "167",
+     "top_total_ms": "79380"
+    },
+    "truth": {
+     "top_host": "delta",
+     "top_count": 167,
+     "top_total_ms": 79380
+    },
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "assistant_turns": 5,
+    "tokens_in": 1745,
+    "tokens_out": 758,
+    "wall_s": 37.0,
+    "timed_out": false,
+    "stderr_tail": ""
+   }
+  },
+  "gen": {
+   "help1": {
+    "ok": true,
+    "text": "If your memory usage remains stable in `top` but the execution speed degrades over time, you aren't dealing with a traditional memory leak (which would lead to swapping or an OOM crash). Instead, you are likely dealing with **algorithmic complexity degradation** or **Python runtime overhead.**\n\nHere is what you should check, ordered from the most likely to the least likely.\n\n### 1. The \"Growing Collection\" Trap (Complexity)\nThe most common cause of a slow-down over time is a data structure that grows as the script processes the file. Even if the memory usage doesn't \"spike,\" the time it takes to interact with that structure increases.\n\n*   **The Culprit:** Are you appending every processed line (or a key from that line) to a `list` and then checking if a new item exists in that list?\n    *   `if item in my_list:` is an **$O(n)$** operation. \n    *   As the list grows from 1,000 to 1,000,000 items, every single check becomes 1,000x slower.\n*   **The Fix:** Use a `set` or a `dict`. These use hash tables, making lookups **$O(1)$** (constant time) regardless of size.\n\n### 2. Garbage Collection (GC) Pressure\nPython uses reference counting and a cyclic garbage collector. As the number of objects in memory increases, the GC has to spend more time scanning them to see if they can be deleted.\n\n*   **The Culprit:** If you are creating millions of small, long-lived objects, the \"Stop the World\" pauses of the GC become increasingly frequent and longer. `top` might show memory is \"fine\" because the objects are small, but the CPU is spending more time managing them than running your code.\n*   **The Fix:** \n    *   Use `__slots__` in classes to reduce object overhead.\n    *   Manually trigger `gc.collect()` every X lines to keep the generations lean.\n    *   Disable GC entirely (`gc.disable()`) for a test run to see if the slowdown disappears.\n\n### 3. The \"Print\" and Logging Bottleneck\nIt sounds trivial, but I/O to a terminal or a log file can become a bottleneck, especially if the output buffer fills up or the terminal emulator struggles to render millions of lines.\n\n*   **The Culprit:** `print()` statements inside the loop. If you are printing a status update every line, the script may be waiting on the terminal's stdout to catch up. \n*   **The Fix:** Log every 1,000th or 10,000th line instead.\n    ```python\n    if line_count % 10000 == 0:\n        print(f\"Processed {line_count} lines...\")\n    ```\n\n### 4. Resource Leaks (File Handles/Sockets)\nYou mentioned memory is fine, but \"resources\" aren't just RAM.\n\n*   **The Culprit:** Are you opening a file, a database connection, or a network socket *inside* the loop without explicitly closing it?\n    *   If you hit the OS limit for open file descriptors, Python may not crash immediately but may behave erratically or slow down as the OS struggles to allocate new handles.\n*   **The Fix:** Always use the `with` statement:\n    ```python\n    with open(filename) as f:\n        # do work\n    ```\n\n### 5. String Concatenation (The \"Quadratic\" Build-up)\nIf you are building a large string by adding to it inside the loop, you are creating a new string object in memory every time.\n\n*   **The Culprit:** `final_string += new_data`\n    *   Because strings are immutable, Python has to copy the entire existing string to a new location to add the new characters. This becomes exponentially slower as the string grows.\n*   **The Fix:** Append parts to a list and use `''.join(list_of_strings)` at the end.\n\n---\n\n### Summary Checklist for Debugging:\n1.  **Check your lookups:** Replace any `if x in some_list` with `if x in some_set`.\n2.  **Check your logs:** Comment out all `print()` statements and see if the speed returns.\n3.  **Profile the GC:** Add `import gc` and print `gc.get_count()` every 10 minutes to see if the object counts are exploding.\n4.  **Use a Profiler:** If none of the above work, run your script through `py-spy` or `cProfile`. \n    *   `py-spy` is particularly great because it can attach to a *running* process that has already slowed down:\n        `pip install py-spy` $\\rightarrow$ `py-spy top --pid <PID>`",
+    "wall_s": 71.34,
+    "completion_tokens": 1785,
+    "finish": "stop"
+   },
+   "help2": {
+    "ok": true,
+    "text": "The short answer is **no**, not if you are referring to a standard B-tree index (which is the default index type for almost all relational databases like MySQL, PostgreSQL, and SQL Server).\n\nHere is the detailed explanation of why it doesn't work and what you should do instead.\n\n---\n\n### Why a standard index fails\nTo understand why, you have to understand how a B-tree index is structured. A B-tree index stores data in a **sorted, hierarchical order**. \n\nImagine a physical phone book. If you are looking for everyone whose name starts with \"Smi\" (`LIKE 'Smi%'`), you can flip directly to the \"S\" section and then the \"Sm\" section. This is an **Index Seek**. It is incredibly fast because the database knows exactly where the matching range begins and ends.\n\nHowever, if you are looking for everyone whose name contains \"mit\" anywhere in the string (`LIKE '%mit%'`), the sorted order of the phone book is useless. The \"mit\" could be at the start (Smith), in the middle (Hamiltone), or at the end (Summit). \n\nBecause the index is sorted from the **leftmost character**, a leading wildcard (`%`) forces the database to ignore the index and check every single row in the table. This is called a **Full Table Scan**.\n\n### Comparison Summary\n\n| Query Pattern | Can it use B-tree Index? | Performance | Action |\n| :--- | :--- | :--- | :--- |\n| `LIKE 'term%'` | **Yes** | Fast | Index Seek |\n| `LIKE '%term'` | **No** | Slow | Full Table Scan |\n| `LIKE '%term%'` | **No** | Slow | Full Table Scan |\n\n---\n\n### What should you use instead?\n\nIf you absolutely must perform \"contains\" searches on a large dataset, a standard index won't help, but these alternatives will:\n\n#### 1. Full-Text Search (FTS)\nMost modern databases have a built-in Full-Text Search engine (e.g., `FULLTEXT` indexes in MySQL, `tsvector` in PostgreSQL). Instead of sorting strings, FTS creates an **inverted index**, which is like the index at the back of a textbook. It maps every unique word to the rows that contain it.\n*   **Best for:** Searching for whole words or phrases within large blocks of text.\n\n#### 2. Trigram Indexes (PostgreSQL specific)\nIf you are using PostgreSQL, you can use the `pg_trgm` extension. A trigram index breaks every string into chunks of three characters (e.g., \"apple\" becomes `ap`, `app`, `ppl`, `ple`, `le`). \n*   **Best for:** True `LIKE '%term%'` behavior, including partial word matches and typos.\n*   **Trade-off:** These indexes are much larger and slower to update than B-tree indexes.\n\n#### 3. External Search Engines\nIf your application's primary feature is searching through millions of rows of text, a relational database is the wrong tool. You should use a dedicated search engine.\n*   **Examples:** Elasticsearch, Meilisearch, or Algolia.\n*   **Best for:** Massive scale, \"fuzzy\" matching, and high-speed complex queries.\n\n### Final Recommendation\n*   If your table is **small** (a few thousand rows), a Full Table Scan is fine. Don't waste disk space on an index.\n*   If your table is **large** and you only search for the **start** of the string, use a standard B-tree index and remove the leading `%`.\n*   If your table is **large** and you must search **anywhere** in the string, implement **Full-Text Search** or **Trigram indexes**.",
+    "wall_s": 44.22,
+    "completion_tokens": 1206,
+    "finish": "stop"
+   },
+   "help3": {
+    "ok": true,
+    "text": "Because your PDF is **scanned**, it is essentially a 400-page photo album, not a text document. You cannot simply copy and paste. You need **OCR (Optical Character Recognition)** to turn those images into data.\n\nSince you are not a programmer, you have four realistic paths, depending on your budget and how much you value your time.\n\n---\n\n### Path 1: The \"Modern AI\" Approach (Easiest / Lowest Effort)\nIf you have a subscription to **ChatGPT Plus (GPT-4o)** or **Claude 3.5 Sonnet**, you can try uploading the file directly.\n\n*   **How it works:** You upload the PDF and prompt it: *\"I have attached a PDF of scanned invoices. Please find the 'Total' amount for every invoice and provide the results in a table with the Invoice Number and the Total.\"*\n*   **The Reality Check:** 400 pages is a lot. The AI might \"time out\" or lose its place halfway through. \n*   **The Strategy:** Do not upload all 400 pages at once. Split the PDF into 4-5 smaller chunks (using a free tool like [ILovePDF](https://www.ilovepdf.com/split_pdf)) and process them in batches.\n*   **Pros:** No new software to learn; very intuitive.\n*   **Cons:** Potential for \"hallucinations\" (making up numbers). **You must spot-check the results.**\n\n### Path 2: The \"Specialized Tool\" Approach (Most Accurate / Professional)\nThere are tools specifically built for \"Invoice Extraction.\" These are designed to find the word \"Total\" or \"Balance Due\" regardless of where it is on the page.\n\n*   **Tools to look at:** **Nanonets**, **Rossum.ai**, or **Docparser**.\n*   **How it works:** You upload your PDFs, and the software \"learns\" where the total is. You can then export a CSV or Excel file.\n*   **The Reality Check:** These are paid services, though most have a free trial for the first 50\u2013100 pages.\n*   **Pros:** Extremely high accuracy; designed specifically for this nightmare.\n*   **Cons:** Costs money; a slight learning curve to \"set up\" the extraction rules.\n\n### Path 3: The \"Office Power User\" Approach (Free / Built-in)\nIf you have a recent version of **Microsoft Excel**, it has a hidden feature that can import data from PDFs.\n\n*   **How it works:** Go to the **Data** tab $\\rightarrow$ **Get Data** $\\rightarrow$ **From File** $\\rightarrow$ **From PDF**.\n*   **The Reality Check:** This works beautifully for \"digital\" PDFs. For **scanned** PDFs, it only works if your version of Excel has the integrated OCR engine (which varies by version). If it doesn't \"see\" any tables, this path is a dead end.\n*   **Pros:** No new software; data goes straight into your spreadsheet.\n*   **Cons:** Often fails on poor-quality scans.\n\n### Path 4: The \"Outsource\" Approach (Zero Effort / Guaranteed)\nIf this is a one-time project and you don't want to spend three days fighting with software, pay a human.\n\n*   **How it works:** Go to **Upwork** or **Fiverr** and search for \"Data Entry\" or \"PDF to Excel.\"\n*   **The Reality Check:** You are paying someone in a lower-cost-of-living region to manually type the numbers into a spreadsheet. \n*   **Pros:** 100% accuracy (if you tell them to double-check); zero technical frustration.\n*   **Cons:** You have to send your financial documents to a stranger. (If these are sensitive/private, avoid this path).\n\n---\n\n### Summary Comparison Table\n\n| Path | Effort | Cost | Accuracy | Risk |\n| :--- | :--- | :--- | :--- | :--- |\n| **AI (ChatGPT/Claude)** | Low | Low ($20/mo) | Medium | High (Hallucinations) |\n| **Specialized Tool** | Medium | Medium | High | Low |\n| **Excel (Get Data)** | Medium | Free | Variable | Medium (Might not work) |\n| **Freelancer** | Zero | Low/Med | High | Privacy Concerns |\n\n### My Recommendation:\n1. **Try Excel first.** It takes 30 seconds to see if `Get Data` $\\rightarrow$ `From PDF` works.\n2. **If that fails, try ChatGPT/Claude** with the PDF split into 50-page chunks.\n3. **If the AI is making mistakes,** use a trial of **Nanonets** or **Docparser**. \n4. **If you are exhausted and just want it done,** hire a freelancer on Upwork.",
+    "wall_s": 66.94,
+    "completion_tokens": 1670,
+    "finish": "stop"
+   },
+   "friend1": {
+    "ok": true,
+    "text": "First, stop. Step away from the keyboard for five minutes. Take a deep breath and drink some water.\n\n**Read this carefully: You are not \"not cut out for this.\"**\n\nYou have just encountered one of the most difficult, frustrating, and psychologically draining challenges in all of software engineering. Race conditions are often called \"Heisenbugs\" because the act of trying to observe them (adding print statements, attaching a debugger) often changes the timing of the system and makes the bug disappear.\n\nEvery single senior engineer, lead architect, and \"rockstar\" coder you admire has been exactly where you are right now. Feeling like an impostor because of a race condition is practically a rite of passage in this industry.\n\nOnce you've had a moment to breathe, here is a tactical guide on how to approach a race condition when you can't reproduce it.\n\n### 1. Stop trying to \"catch it\" and start \"forcing it\"\nIf you can't reproduce it, the timing window is likely very small. You need to widen that window.\n*   **The \"Stress Loop\":** Wrap the suspect code in a loop that runs 10,000 times.\n*   **Artificial Delays:** Randomly inject tiny sleeps (`sleep(1ms)` or `yield`) between lines of code where you suspect the race is happening. This shifts the timing and often makes the bug surface more frequently.\n*   **Resource Constriction:** Try running the app on a machine with fewer CPU cores (or more cores) to change how the OS schedules threads.\n\n### 2. Change your observation method\nTraditional debuggers are your enemy here because they pause execution, which kills the race condition.\n*   **High-Resolution Logging:** Use a thread-safe logger to dump timestamps (to the microsecond) and Thread IDs to a file. \n*   **The \"Breadcrumb\" Trail:** Instead of logging \"I am here,\" log \"Thread A: entered function X at [timestamp].\" When it crashes, look at the log and see which thread \"stepped on\" the other.\n\n### 3. The \"Mental Model\" Audit\nSince you can't see it, you have to reason through it. Forget the code for a second and map out the data:\n*   **Identify Shared State:** List every single variable, object, or database row that is accessed by more than one thread/process.\n*   **Trace the Lifecycle:** If Thread A is reading `Variable X` while Thread B is writing to it, what happens if B finishes *after* A starts but *before* A finishes?\n*   **Look for \"Check-then-Act\" patterns:** Search for code that looks like: `if (x == null) { x = new Object(); }`. This is a classic race condition spot.\n\n### 4. Use the Heavy Machinery\nIf you are in a language/environment that supports it, stop guessing and use a tool:\n*   **Thread Sanitizers:** (e.g., TSAN for C++/Go, or various Java analyzers). These tools track memory access and can tell you \"Thread A wrote here and Thread B read here without a lock,\" even if the bug didn't actually trigger a crash during that specific run.\n*   **Static Analysis:** Use tools that scan for concurrency smells.\n\n### 5. The \"Fresh Eyes\" Protocol\nYou have been staring at this for six hours. Your brain is now in a \"tunnel vision\" loop. You are likely overlooking a simple detail because your mind has created a blind spot.\n*   **Rubber Ducking:** Explain the logic out loud to a rubber duck (or a patient friend).\n*   **The \"Walk Away\" Method:** The most common way race conditions are solved is when the engineer gives up for the night, goes to sleep, and the solution pops into their head the next morning. Your subconscious continues to process the problem while you rest.\n\n**The bottom line:** This isn't a test of your intelligence; it's a test of your endurance. You aren't failing; you are currently in the middle of a very hard problem. That is what engineering *is*.\n\n**Now, close the laptop for 30 minutes. The bug will still be there when you get back, but you will be in a better state to kill it.**",
+    "wall_s": 60.73,
+    "completion_tokens": 1395,
+    "finish": "stop"
+   },
+   "plan1": {
+    "ok": true,
+    "text": "To migrate a 200 GB PostgreSQL database with under 15 minutes of downtime, you cannot use a standard dump-and-restore (`pg_dump`), as the restore process for 200 GB would take hours.\n\nThe only viable strategy is **Physical Streaming Replication**. This allows you to sync the bulk of the data while the production site is live, leaving only a few minutes for the final \"cutover.\"\n\n### Prerequisites\n*   **Version Match:** The new host must have the same major version of PostgreSQL as the source.\n*   **Network:** Ensure the new host can connect to the source host on port 5432.\n*   **Disk Space:** Ensure the new host has at least 250 GB of available space.\n\n---\n\n### Phase 1: Preparation (No Downtime)\n1.  **Configure Source Host (`postgresql.conf`):**\n    *   Set `wal_level = replica`\n    *   Set `max_wal_senders = 10`\n    *   Restart PostgreSQL to apply changes.\n2.  **Configure Authentication (`pg_hba.conf`):**\n    *   Add an entry to allow the new host's IP to connect for replication:\n        `host replication replication_user <NEW_HOST_IP>/32 md5`\n    *   Reload configuration: `SELECT pg_reload_conf();`\n3.  **Create Replication User:**\n    *   Run: `CREATE ROLE replication_user WITH REPLICATION PASSWORD 'your_password' LOGIN;`\n4.  **Prepare New Host:**\n    *   Install the exact same version of PostgreSQL.\n    *   Stop the PostgreSQL service: `sudo systemctl stop postgresql`\n    *   Clear the existing data directory (e.g., `rm -rf /var/lib/postgresql/data/*`).\n\n### Phase 2: Data Synchronization (No Downtime)\n5.  **Perform Base Backup:**\n    *   From the **new host**, run `pg_basebackup` to clone the source database:\n        ```bash\n        pg_basebackup -h <SOURCE_IP> -D /var/lib/postgresql/data/ -U replication_user -P -v -R -X stream\n        ```\n        *(Note: `-R` creates the standby.signal file and connection info automatically; `-X stream` ensures WALs are synced during the backup).*\n6.  **Start New Host:**\n    *   Start the PostgreSQL service: `sudo systemctl start postgresql`\n    *   The new host is now a **Standby (Read-Only)**.\n7.  **Verify Replication Lag:**\n    *   On the **source host**, check the synchronization status:\n        ```sql\n        SELECT * FROM pg_stat_replication;\n        ```\n    *   Wait until `write_lag`, `flush_lag`, and `replay_lag` are near zero.\n\n### Phase 3: The Cutover (The < 15 Min Downtime Window)\n8.  **Stop Application Traffic:**\n    *   Shut down your application servers or put them in \"Maintenance Mode\" to stop all writes to the source database.\n9.  **Confirm Final Sync:**\n    *   Check `pg_stat_replication` one last time on the source to ensure all remaining WAL files have been sent to the new host.\n10. **Promote the New Host:**\n    *   On the **new host**, promote the standby to a primary (Read/Write) server:\n        ```bash\n        sudo -u postgres pg_ctl promote -D /var/lib/postgresql/data/\n        ```\n        *(Alternatively, run `SELECT pg_promote();` in SQL).*\n11. **Update Application Configuration:**\n    *   Change the database connection string in your application to point to the **new host's IP**.\n12. **Resume Application Traffic:**\n    *   Restart the application servers and bring the site back online.\n\n### Phase 4: Post-Migration (No Downtime)\n13. **Cleanup:**\n    *   Verify data integrity on the new host.\n    *   Once confirmed, decommission the old source host.\n14. **Optimization:**\n    *   Run `ANALYZE` on the new database to update statistics for the query planner:\n        ```bash\n        sudo -u postgres vacuumdb --all --analyze-only\n        ```\n\n---\n\n### Summary of Downtime Window\n| Step | Action | Estimated Time |\n| :--- | :--- | :--- |\n| 8 | Stop App Traffic | 1 Minute |\n| 9-10 | Promote Standby | 1 Minute |\n| 11 | Update Config/DNS | 2-5 Minutes |\n| 12 | Restart App | 2-3 Minutes |\n| **Total** | | **~6-10 Minutes** |",
+    "wall_s": 62.5,
+    "completion_tokens": 1632,
+    "finish": "stop"
+   },
+   "plan2": {
+    "skipped": "phase budget"
+   },
+   "write1": {
+    "skipped": "phase budget"
+   },
+   "write2": {
+    "skipped": "phase budget"
+   }
+  },
+  "research": {
+   "res1": {
+    "wall_s": 47.1,
+    "timed_out": false,
+    "tool_calls": 8,
+    "tool_errors": 1,
+    "assistant_turns": 9,
+    "tokens_in": 2214,
+    "tokens_out": 926,
+    "cited": [
+     "01-charter.md",
+     "03-ward-central.md",
+     "06-board-minutes-jan.md",
+     "08-risk-register.md"
+    ],
+    "must_files_cited": 2,
+    "must_files_total": 2,
+    "bogus_citations": [],
+    "credit_hits": [
+     "running sand",
+     "rail"
+    ],
+    "text": "The Thornbury project's completion date moved from **31 October 2025** (01-charter.md) to **28 February 2026** (06-board-minutes-jan.md). \n\nThe date was revised due to:\n*   **Running sand** encountered in the Central Ward (06-board-minutes-jan.md, 03-ward-central.md).\n*   An **unresolved rail agreement** (06-board-minutes-jan.md, 08-risk-register.md).",
+    "stderr_tail": "",
+    "must_facts": {
+     "31 October 2025": true,
+     "28 February 2026": true
+    }
+   },
+   "res2": {
+    "wall_s": 34.9,
+    "timed_out": false,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "assistant_turns": 6,
+    "tokens_in": 520,
+    "tokens_out": 845,
+    "cited": [
+     "03-ward-central.md",
+     "05-board-minutes-nov.md",
+     "06-board-minutes-jan.md"
+    ],
+    "must_files_cited": 2,
+    "must_files_total": 2,
+    "bogus_citations": [],
+    "credit_hits": [
+     "running sand"
+    ],
+    "text": "The November and January board minutes disagree on the project's completion target: `05-board-minutes-nov.md` states there was \"no change to the completion target,\" whereas `06-board-minutes-jan.md` reports that the target was revised to 28 February 2026.\n\n`06-board-minutes-jan.md` supersedes `05-board-minutes-nov.md`. The evidence explaining the revision is the encounter of \"running sand in Central\" (further detailed in `03-ward-central.md`) and an \"unresolved rail agreement\" (cited in `06-board-minutes-jan.md`).",
+    "stderr_tail": ""
+   }
+  }
+ },
+ "load_s": 11.8,
+ "total_s": 1737.8,
+ "finished": "2026-10-01 06:28:45"
+}

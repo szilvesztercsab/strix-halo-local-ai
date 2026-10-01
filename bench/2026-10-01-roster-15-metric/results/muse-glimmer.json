@@ -25,6 +25,54 @@
    "resident_gib": 1.27,
    "gpu_busy": 91,
    "t": "04:52:09"
+  },
+  {
+   "when": "after-probes",
+   "mem_avail_gib": 57.4,
+   "swap_used_gib": 6.4,
+   "resident_gib": 1.84,
+   "gpu_busy": 98,
+   "t": "05:04:22"
+  },
+  {
+   "when": "after-longctx",
+   "mem_avail_gib": 57.0,
+   "swap_used_gib": 6.4,
+   "resident_gib": 2.27,
+   "gpu_busy": 90,
+   "t": "05:07:35"
+  },
+  {
+   "when": "after-coder",
+   "mem_avail_gib": 54.3,
+   "swap_used_gib": 6.4,
+   "resident_gib": 5.11,
+   "gpu_busy": 88,
+   "t": "05:14:52"
+  },
+  {
+   "when": "after-agentic",
+   "mem_avail_gib": 52.5,
+   "swap_used_gib": 6.4,
+   "resident_gib": 7.06,
+   "gpu_busy": 90,
+   "t": "05:18:52"
+  },
+  {
+   "when": "after-gen",
+   "mem_avail_gib": 51.9,
+   "swap_used_gib": 6.4,
+   "resident_gib": 7.36,
+   "gpu_busy": 98,
+   "t": "05:25:06"
+  },
+  {
+   "when": "after-research",
+   "mem_avail_gib": 50.8,
+   "swap_used_gib": 6.4,
+   "resident_gib": 8.52,
+   "gpu_busy": 98,
+   "t": "05:29:51"
   }
  ],
  "incidents": [],
@@ -64,7 +112,577 @@
     "completion_tokens": 1449,
     "predict_ts": 13.80184312558217
    }
+  },
+  "probes": [
+   {
+    "id": "int1",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got -38.0",
+    "wall_s": 34.76,
+    "completion_tokens": 468,
+    "prompt_tokens": 200,
+    "reasoning_chars": 1368,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int2",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 3.0",
+    "wall_s": 34.33,
+    "completion_tokens": 467,
+    "prompt_tokens": 124,
+    "reasoning_chars": 1177,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int3",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 9.0",
+    "wall_s": 175.97,
+    "completion_tokens": 2416,
+    "prompt_tokens": 143,
+    "reasoning_chars": 7201,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int4",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 651.0",
+    "wall_s": 73.79,
+    "completion_tokens": 1012,
+    "prompt_tokens": 110,
+    "reasoning_chars": 2228,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int5",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 44.0",
+    "wall_s": 27.62,
+    "completion_tokens": 374,
+    "prompt_tokens": 171,
+    "reasoning_chars": 1227,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int6",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 6.0",
+    "wall_s": 26.37,
+    "completion_tokens": 358,
+    "prompt_tokens": 116,
+    "reasoning_chars": 1031,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int7",
+    "cat": "INT",
+    "rep": 0,
+    "ok": false,
+    "error": "TimeoutError: timed out",
+    "wall_s": 300.1
+   },
+   {
+    "id": "int8",
+    "cat": "INT",
+    "rep": 0,
+    "ok": false,
+    "error": "TimeoutError: timed out",
+    "wall_s": 60.04
+   },
+   {
+    "id": "acc1",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "acc2",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "acc3",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "acc4",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "acc5",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "acc6",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt1",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt2",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt3",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt4",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt5",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt6",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal1",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal2",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal3",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal4",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal5",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal6",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref1",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref2",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref3",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref4",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref5",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref6",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "int1",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int2",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int3",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int4",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int5",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int6",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int7",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int8",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc1",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc2",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc3",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc4",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc5",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc6",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   }
+  ],
+  "longctx": {
+   "8000": {
+    "needle": {
+     "ok": true,
+     "correct": true,
+     "got": "QX-4417",
+     "wall_s": 40.52,
+     "prompt_tokens": 7158,
+     "prompt_ts": 276.3482640670799
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 22.61,
+     "prompt_tokens": 7175,
+     "prompt_ts": 98.2217926655823
+    }
+   },
+   "32000": {
+    "needle": {
+     "ok": true,
+     "correct": true,
+     "got": "QX-4417",
+     "wall_s": 112.55,
+     "prompt_tokens": 28188,
+     "prompt_ts": 272.634926408868
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 17.35,
+     "prompt_tokens": 28205,
+     "prompt_ts": 95.57159459294147
+    }
+   }
+  },
+  "coder": {
+   "c1_binsearch": {
+    "passed": 10,
+    "total": 10,
+    "tool_calls": 6,
+    "tool_errors": 0,
+    "assistant_turns": 6,
+    "tokens_in": 2392,
+    "tokens_out": 827,
+    "wall_s": 70.3,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c2_parsecfg": {
+    "passed": 6,
+    "total": 6,
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "assistant_turns": 4,
+    "tokens_in": 2254,
+    "tokens_out": 1077,
+    "wall_s": 87.9,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c3_accumulate": {
+    "passed": 6,
+    "total": 6,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "assistant_turns": 5,
+    "tokens_in": 2236,
+    "tokens_out": 864,
+    "wall_s": 72.3,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c4_paths": {
+    "passed": 6,
+    "total": 6,
+    "elapsed": 0.0,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "assistant_turns": 5,
+    "tokens_in": 2725,
+    "tokens_out": 2659,
+    "wall_s": 206.0,
+    "timed_out": false,
+    "stderr_tail": ""
+   }
+  },
+  "agentic": {
+   "a1_survey": {
+    "facts_correct": 2,
+    "facts_total": 2,
+    "got": {
+     "error_log_files": "19",
+     "error_bytes": "9788"
+    },
+    "truth": {
+     "error_log_files": 19,
+     "error_bytes": 9788
+    },
+    "tool_calls": 10,
+    "tool_errors": 0,
+    "assistant_turns": 11,
+    "tokens_in": 3278,
+    "tokens_out": 1265,
+    "wall_s": 107.4,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "a2_fix": {
+    "facts_correct": 2,
+    "facts_total": 2,
+    "got": {
+     "broken_file": "site07.conf",
+     "correct_port": "8007"
+    },
+    "truth": {
+     "broken_file": "site07.conf",
+     "correct_port": 8007
+    },
+    "tool_calls": 7,
+    "tool_errors": 1,
+    "assistant_turns": 8,
+    "tokens_in": 2770,
+    "tokens_out": 713,
+    "wall_s": 63.9,
+    "timed_out": false,
+    "stderr_tail": "",
+    "validate_passes": true
+   },
+   "a3_extract": {
+    "facts_correct": 3,
+    "facts_total": 3,
+    "got": {
+     "top_host": "delta",
+     "top_count": "167",
+     "top_total_ms": "79380"
+    },
+    "truth": {
+     "top_host": "delta",
+     "top_count": 167,
+     "top_total_ms": 79380
+    },
+    "tool_calls": 6,
+    "tool_errors": 0,
+    "assistant_turns": 7,
+    "tokens_in": 2234,
+    "tokens_out": 812,
+    "wall_s": 69.0,
+    "timed_out": false,
+    "stderr_tail": ""
+   }
+  },
+  "gen": {
+   "help1": {
+    "ok": true,
+    "text": "Slow down after a long run with flat RSS is classic Python GC / resource leak territory. `top` only shows RSS to the OS, Python's allocator rarely gives memory back, so you can be thrashing on garbage collection and object churn while RSS looks flat.\n\nCheck in this order:\n\n**1. Is it CPU or I/O?**\n```bash\ntop -p <PID> -H      # %CPU, is it 100% on one core?\niostat -x 1          # %util / await on the disk\nvmstat 1             # high wa = I/O wait\n```\nIf CPU is pinned and I/O wait is low, it's Python code getting slower, not the disk.\n\n**2. Resource leaks that top doesn't show**\n```bash\nls /proc/<PID>/fd | wc -l\nlsof -p <PID> | head\n```\nA line-by-line loop that opens files, sockets, DB cursors or even log handlers without closing them will hit the ulimit and start failing / blocking. Same for growing thread / connection pools.\n\n**3. Python internal memory / GC pressure**\nFlat RSS != flat Python heap. After an hour Python may be holding millions of dead objects that the GC has to scan.\n```python\nimport gc, tracemalloc, psutil, os\ntracemalloc.start()\n...\nprint(psutil.Process(os.getpid()).memory_info().rss / 1e6, \"MB\")\nprint(gc.get_count(), gc.get_stats())\nsnap = tracemalloc.take_snapshot()\ntop = snap.statistics('lineno')[:10]\n```\nIf `gc.get_count()` is climbing and you see `tracemalloc` reporting a steadily growing number of allocations in your loop, you are unintentionally accumulating.\n\nThe most common culprits in line-by-line processing:\n* `results.append(...)` / building a dict / set that never gets flushed\n* Keeping a reference to `line` or a parsed object in a closure / default arg\n* Re-compiling the same regex inside the loop: `re.compile(...)` every iteration\n* `logging` with a handler that buffers forever or writes to a growing file on the same filesystem\n\n**4. What code is actually hot when it slows?**\nDon't wait an hour to profile. Attach a sampling profiler:\n```bash\npip install py-spy\npy-spy record -o profile.svg -r 100ms --pid <PID>\n```\nor a short `cProfile` run after ~50 min. If you see `gc.collect` or `dict.resize` dominating, you have object churn.\n\nQuick sanity checks to apply now:\n* Use `with open(...) as f:` and never open inside the loop\n* Process with generators, don't accumulate: `for line in f:` not `lines = f.readlines()`\n* Clear / periodically flush any caches you build\n* `gc.disable()` temporarily to see if pauses disappear, then fix the leak instead of disabling\n\nIf CPU is high and RSS is stable, start with a `py-spy` flamegraph taken once the script is slow. That's almost always an unbounded data structure or GC thrashing, not a disk problem.",
+    "wall_s": 181.99,
+    "completion_tokens": 2500,
+    "finish": "stop"
+   },
+   "help2": {
+    "ok": true,
+    "text": "No, a normal B-tree index will not help you and will only cost you on writes.\n\nA B-tree index is good for seeks. It can be used for:\n\n* `col = 'value'`\n* `col > 'value'`\n* `col >= 'value'`\n* `col LIKE 'term%'`  prefix search\n\nbecause the database can walk the tree to the first key that matches the prefix and then scan forward.\n\n`LIKE '%term%'` is a contains search with a leading wildcard. The search term can start at any byte offset in the value, so there is no way for the engine to know where in the index to start. The query is not sargable.\n\nWith a B-tree the planner will do a full index scan which is basically a full table scan, and then filter each row for the pattern. You pay the write amplification, storage and maintenance cost of the index for zero read benefit. You will see `Seq Scan` / `Seq Scan using...` in EXPLAIN.\n\nExceptions where an index *can* help a contains search:\n\n* **Full text search index.** MySQL FULLTEXT, PostgreSQL GIN/GiST full text, SQL Server Full Text Index, Elasticsearch, etc. Built for `contains` and ranking.\n* **Trigram / GIN index.** PostgreSQL `pg_trgm` GIN/GiST index can make `LIKE '%term%'` and `ILIKE` fast because it indexes all 3-character substrings of the column.\n* **Reverse index trick for suffix only.** If your pattern was `LIKE '%term'` you can index `reverse(col)` and search `reverse(col) LIKE reverse('term')%`. That does not work for `%term%`.\n* **Very small table / very high selectivity.** If the table is tiny or the pattern matches <0.1% of rows and you never care about latency, a seq scan is fine and an index is not needed.\n\nPractical recommendation:\n\nDon't create a plain B-tree index for `LIKE '%term%'`. Test with `EXPLAIN ANALYZE` to confirm a seq scan. If you really need contains search, move to a purpose-built text search solution, e.g.:\n\nPostgreSQL:\n```sql\nCREATE EXTENSION pg_trgm;\nCREATE INDEX idx_name_trgm ON table USING GIN (col gin_trgm_ops);\n```\n\nMySQL:\n```sql\nALTER TABLE table ADD FULLTEXT(col);\nSELECT * FROM table WHERE MATCH(col) AGAINST ('term' IN NATURAL LANGUAGE MODE);\n```\n\nIf you can change the query pattern to `LIKE 'term%'` then a B-tree index becomes useful again.",
+    "wall_s": 102.09,
+    "completion_tokens": 1404,
+    "finish": "stop"
+   },
+   "help3": {
+    "ok": false,
+    "error": "TimeoutError: timed out"
+   },
+   "friend1": {
+    "skipped": "phase budget"
+   },
+   "plan1": {
+    "skipped": "phase budget"
+   },
+   "plan2": {
+    "skipped": "phase budget"
+   },
+   "write1": {
+    "skipped": "phase budget"
+   },
+   "write2": {
+    "skipped": "phase budget"
+   }
+  },
+  "research": {
+   "res1": {
+    "wall_s": 164.4,
+    "timed_out": false,
+    "tool_calls": 9,
+    "tool_errors": 0,
+    "assistant_turns": 3,
+    "tokens_in": 2668,
+    "tokens_out": 1493,
+    "cited": [
+     "01-charter.md",
+     "03-ward-central.md",
+     "04-ward-south.md",
+     "05-board-minutes-nov.md",
+     "06-board-minutes-jan.md",
+     "07-geotech.md",
+     "08-risk-register.md"
+    ],
+    "must_files_cited": 2,
+    "must_files_total": 2,
+    "bogus_citations": [],
+    "credit_hits": [
+     "running sand",
+     "rail"
+    ],
+    "text": "The completion date in the charter was set and then revised in board minutes.\n\n* Old target\n  * The charter approved 4 March 2024 records: \u201cCompletion target: 31 October 2025.\u201d [01-charter.md]\n\n* New target\n  * Board minutes, 21 January 2025 state: \u201cDelivery lead revised the completion target to 28 February 2026, citing running sand in Central and the unresolved rail agreement.\u201d [06-board-minutes-jan.md]\n\nWhy the date moved\n\n* Central Ward ground conditions\n  * Central Ward progress as of 12 January 2025 notes: \u201cGround conditions worse than surveyed -- running sand encountered at three locations, each adding roughly nine days.\u201d [03-ward-central.md]\n  * Risk register extract notes R9 Ground conditions - likelihood MEDIUM, impact HIGH; \u201cnote added 21 January 2025 that this risk \u2018has materialised in Central Ward'.\u201d [08-risk-register.md]\n  * The geotechnical addendum explains the original survey limitation: \u201cThe original 2023 survey sampled at 200 m intervals. Running sand is not detectable at that spacing.\u201d [07-geotech.md]\n\n* South Ward rail access\n  * South Ward progress as of 12 January 2025: \u201cNot started as of 12 January 2025. Access agreement with the rail operator is outstanding.\u201d [04-ward-south.md]\n  * South Ward forecast: \u201cForecast start: March 2025.\u201d [04-ward-south.md]\n  * Risk register extract lists R4 Rail access delay - \u201clikelihood HIGH, impact HIGH, owner Harriet Okonjo.\u201d [08-risk-register.md]\n  * Board minutes, 19 November 2024 previously described the rail access agreement as \u201cweeks away\u201d. [05-board-minutes-nov.md]\n\nThe January 2025 board minutes attribute the revision to 28 February 2026 specifically to \u201crunning sand in Central and the unresolved rail agreement.\u201d [06-board-minutes-jan.md]\n",
+    "stderr_tail": "",
+    "must_facts": {
+     "31 October 2025": true,
+     "28 February 2026": true
+    }
+   },
+   "res2": {
+    "wall_s": 120.0,
+    "timed_out": true,
+    "tool_calls": 24,
+    "tool_errors": 1,
+    "assistant_turns": 14,
+    "tokens_in": 2312,
+    "tokens_out": 2984,
+    "cited": [],
+    "must_files_cited": 0,
+    "must_files_total": 2,
+    "bogus_citations": [],
+    "credit_hits": [],
+    "text": "",
+    "stderr_tail": "TIMEOUT after 120s"
+   }
   }
  },
- "load_s": 8.4
+ "load_s": 8.4,
+ "total_s": 2408.5,
+ "finished": "2026-10-01 05:29:51"
 }
