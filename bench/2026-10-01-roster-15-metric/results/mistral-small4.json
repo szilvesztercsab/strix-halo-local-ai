@@ -73,9 +73,59 @@
    "resident_gib": 1.45,
    "gpu_busy": 0,
    "t": "06:43:47"
+  },
+  {
+   "when": "before-load",
+   "mem_avail_gib": 20.8,
+   "swap_used_gib": 6.7,
+   "resident_gib": 22.79,
+   "gpu_busy": 100,
+   "t": "09:05:48"
+  },
+  {
+   "when": "after-load",
+   "mem_avail_gib": 9.1,
+   "swap_used_gib": 8.4,
+   "resident_gib": 0.17,
+   "gpu_busy": 74,
+   "t": "09:06:31"
+  },
+  {
+   "when": "after-probes2",
+   "mem_avail_gib": 8.3,
+   "swap_used_gib": 8.5,
+   "resident_gib": 0.2,
+   "gpu_busy": 88,
+   "t": "09:08:20"
+  },
+  {
+   "when": "after-coder2",
+   "mem_avail_gib": 8.4,
+   "swap_used_gib": 8.4,
+   "resident_gib": 0.2,
+   "gpu_busy": 0,
+   "t": "09:09:04"
+  },
+  {
+   "when": "after-agentic2",
+   "mem_avail_gib": 8.1,
+   "swap_used_gib": 8.4,
+   "resident_gib": 0.2,
+   "gpu_busy": 0,
+   "t": "09:09:32"
+  },
+  {
+   "when": "after-deepctx",
+   "mem_avail_gib": 7.6,
+   "swap_used_gib": 8.2,
+   "resident_gib": 0.29,
+   "gpu_busy": 100,
+   "t": "09:20:32"
   }
  ],
- "incidents": [],
+ "incidents": [
+  "pi cells re-run at --thinking high: the template rejects 'medium' (HTTP 500)"
+ ],
  "phases": {
   "speed": {
    "d1k": {
@@ -799,116 +849,115 @@
   },
   "coder": {
    "c1_binsearch": {
-    "passed": 5,
+    "passed": 10,
     "total": 10,
-    "tool_calls": 0,
+    "tool_calls": 4,
     "tool_errors": 0,
-    "assistant_turns": 1,
-    "tokens_in": 0,
-    "tokens_out": 0,
-    "wall_s": 14.3,
+    "assistant_turns": 5,
+    "tokens_in": 965,
+    "tokens_out": 745,
+    "wall_s": 22.5,
     "timed_out": false,
     "stderr_tail": ""
    },
    "c2_parsecfg": {
-    "passed": 0,
+    "passed": 6,
     "total": 6,
-    "tool_calls": 0,
+    "tool_calls": 5,
     "tool_errors": 0,
-    "assistant_turns": 1,
-    "tokens_in": 0,
-    "tokens_out": 0,
-    "wall_s": 14.3,
+    "assistant_turns": 6,
+    "tokens_in": 1134,
+    "tokens_out": 730,
+    "wall_s": 23.4,
     "timed_out": false,
     "stderr_tail": ""
    },
    "c3_accumulate": {
-    "passed": 3,
+    "passed": 6,
     "total": 6,
-    "tool_calls": 0,
+    "tool_calls": 5,
     "tool_errors": 0,
-    "assistant_turns": 1,
-    "tokens_in": 0,
-    "tokens_out": 0,
-    "wall_s": 14.3,
+    "assistant_turns": 5,
+    "tokens_in": 1086,
+    "tokens_out": 571,
+    "wall_s": 18.8,
     "timed_out": false,
     "stderr_tail": ""
    },
    "c4_paths": {
-    "passed": 4,
+    "passed": 6,
     "total": 6,
-    "elapsed": 20.001,
-    "tool_calls": 0,
+    "tool_calls": 11,
     "tool_errors": 0,
-    "assistant_turns": 1,
-    "tokens_in": 0,
-    "tokens_out": 0,
-    "wall_s": 14.3,
+    "assistant_turns": 11,
+    "tokens_in": 2271,
+    "tokens_out": 6210,
+    "wall_s": 181.8,
     "timed_out": false,
     "stderr_tail": ""
    }
   },
   "agentic": {
    "a1_survey": {
-    "facts_correct": 0,
+    "facts_correct": 2,
     "facts_total": 2,
     "got": {
-     "error_log_files": null,
-     "error_bytes": null
+     "error_log_files": "19",
+     "error_bytes": "9788"
     },
     "truth": {
      "error_log_files": 19,
      "error_bytes": 9788
     },
-    "tool_calls": 0,
+    "tool_calls": 19,
     "tool_errors": 0,
-    "assistant_turns": 1,
-    "tokens_in": 0,
-    "tokens_out": 0,
-    "wall_s": 14.3,
+    "assistant_turns": 20,
+    "tokens_in": 1762,
+    "tokens_out": 2641,
+    "wall_s": 79.0,
     "timed_out": false,
     "stderr_tail": ""
    },
    "a2_fix": {
-    "facts_correct": 0,
+    "facts_correct": 2,
     "facts_total": 2,
     "got": {
-     "broken_file": null,
-     "correct_port": null
+     "broken_file": "site07.conf",
+     "correct_port": "8007"
     },
     "truth": {
      "broken_file": "site07.conf",
      "correct_port": 8007
     },
-    "tool_calls": 0,
-    "tool_errors": 0,
-    "assistant_turns": 1,
-    "tokens_in": 0,
-    "tokens_out": 0,
-    "wall_s": 14.3,
+    "tool_calls": 5,
+    "tool_errors": 1,
+    "assistant_turns": 6,
+    "tokens_in": 1412,
+    "tokens_out": 357,
+    "wall_s": 14.2,
     "timed_out": false,
     "stderr_tail": "",
-    "validate_passes": false
+    "validate_passes": true
    },
    "a3_extract": {
-    "facts_correct": 0,
+    "facts_correct": 3,
     "facts_total": 3,
     "got": {
-     "top_host": null,
-     "top_count": null,
-     "top_total_ms": null
+     "top_host": "delta",
+     "top_count": "167",
+     "top_total_ms": "79380"
     },
     "truth": {
      "top_host": "delta",
      "top_count": 167,
      "top_total_ms": 79380
     },
-    "tool_calls": 0,
-    "tool_errors": 0,
-    "assistant_turns": 1,
-    "tokens_in": 0,
-    "tokens_out": 0,
-    "wall_s": 14.3,
+    "tool_calls": 7,
+    "tool_errors": 1,
+    "assistant_turns": 8,
+    "tokens_in": 7311,
+    "tokens_out": 1289,
+    "wall_s": 55.5,
     "timed_out": false,
     "stderr_tail": ""
    }
@@ -993,44 +1042,384 @@
   },
   "research": {
    "res1": {
-    "wall_s": 14.3,
+    "wall_s": 36.4,
     "timed_out": false,
-    "tool_calls": 0,
+    "tool_calls": 9,
     "tool_errors": 0,
-    "assistant_turns": 1,
-    "tokens_in": 0,
-    "tokens_out": 0,
-    "cited": [],
-    "must_files_cited": 0,
+    "assistant_turns": 3,
+    "tokens_in": 1666,
+    "tokens_out": 1216,
+    "cited": [
+     "01-charter.md",
+     "03-ward-central.md",
+     "04-ward-south.md",
+     "06-board-minutes-jan.md",
+     "08-risk-register.md"
+    ],
+    "must_files_cited": 2,
     "must_files_total": 2,
     "bogus_citations": [],
-    "credit_hits": [],
-    "text": "",
+    "credit_hits": [
+     "running sand",
+     "rail"
+    ],
+    "text": "# Thornbury Project Completion Date Change\n\n## Old Completion Date\nThe original completion target was **31 October 2025** (from **01-charter.md**).\n\n## New Completion Date\nThe revised completion target is **28 February 2026** (from **06-board-minutes-jan.md**).\n\n## Reason for the Date Change\n\nBased on the documents reviewed:\n\n1. **Ground conditions risks materialised**, specifically running sand was encountered in Central Ward. This was detected during construction and added roughly nine days to works at each location (from **08-risk-register.md** and **03-ward-central.md**).\n\n2. **South Ward progress was delayed** due to an outstanding rail operator access agreement, requiring night working and making the March 2025 start forecast uncertain. This directly impacted the timeline as South Ward represents a significant portion (6.5 km) of the total 18 km to be replaced (from **04-ward-south.md**).\n\n3. **Finance concerns and value engineering** were raised when actual spend exceeded profile expectations and final cost was forecasted to reach 5.1 million (exceeding the original 4.2 million budget). This necessitated re-evaluation of the schedule (from **06-board-minutes-jan.md**).\n\nThe project delivery lead, Harriet Okonjo, revised the completion target on 21 January 2025, citing these combined issues affecting Central and South wards. This revision was formally approved at the January board meeting, with a request for a recovery plan by March 2025 (from **06-board-minutes-jan.md**).",
     "stderr_tail": "",
     "must_facts": {
-     "31 October 2025": false,
-     "28 February 2026": false
+     "31 October 2025": true,
+     "28 February 2026": true
     }
    },
    "res2": {
-    "wall_s": 14.3,
+    "wall_s": 20.9,
     "timed_out": false,
-    "tool_calls": 0,
+    "tool_calls": 3,
     "tool_errors": 0,
-    "assistant_turns": 1,
-    "tokens_in": 0,
-    "tokens_out": 0,
-    "cited": [],
-    "must_files_cited": 0,
+    "assistant_turns": 3,
+    "tokens_in": 234,
+    "tokens_out": 730,
+    "cited": [
+     "05-board-minutes-nov.md",
+     "06-board-minutes-jan.md"
+    ],
+    "must_files_cited": 2,
     "must_files_total": 2,
     "bogus_citations": [],
     "credit_hits": [],
-    "text": "",
+    "text": "**Disagreement Identified:**\n\n1. **Completion Target Status:**\n   - **November minutes** state: \"October target 'remains achievable'... **No change** to the completion target.\"\n   - **January minutes** state: \"**Revised** the completion target to 28 February 2026\" (which extends the timeline from November's unchanged target).\n\n2. **Rail Access Agreement Status:**\n   - **November minutes** describe it as \"weeks away.\"\n   - **January minutes** reference the **unresolved** rail agreement as a reason for the target revision and extension.\n\n3. **Finance Forecast:**\n   - **November minutes** do not mention any cost forecast.\n   - **January minutes** state: \"Finance forecast a final cost of 5.1 million.\"\n\n**Evidence of Supersession:**\n\nThe **January minutes (06-board-minutes-jan.md)** clearly **supersede** the **November minutes (05-board-minutes-nov.md)** because:\n\n- **January minutes are dated later** (21 January 2025 vs. 19 November 2024).\n- **Delivery lead actively revised the target** in January, contrary to the November statement of no change.\n- The **January minutes include concrete next steps** like requiring a recovery plan by March, whereas November provided no actionable items beyond the unresolved rail agreement.",
     "stderr_tail": ""
+   }
+  },
+  "probes2": [
+   {
+    "id": "h_acc1",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 51455.0",
+    "wall_s": 5.94,
+    "completion_tokens": 202,
+    "prompt_tokens": 759,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal1",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 94.2",
+    "wall_s": 1.94,
+    "completion_tokens": 36,
+    "prompt_tokens": 762,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int1",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 24.0",
+    "wall_s": 7.9,
+    "completion_tokens": 280,
+    "prompt_tokens": 707,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc2",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 5.23",
+    "wall_s": 4.89,
+    "completion_tokens": 155,
+    "prompt_tokens": 768,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal2",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 36500.0",
+    "wall_s": 2.74,
+    "completion_tokens": 68,
+    "prompt_tokens": 750,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int2",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 'Quinn'",
+    "wall_s": 11.91,
+    "completion_tokens": 446,
+    "prompt_tokens": 660,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc3",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": false,
+    "detail": "got 4.0",
+    "wall_s": 8.41,
+    "completion_tokens": 293,
+    "prompt_tokens": 783,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal3",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 1.26,
+    "completion_tokens": 7,
+    "prompt_tokens": 778,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int3",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": false,
+    "detail": "got 'BRmchnkng'",
+    "wall_s": 9.83,
+    "completion_tokens": 364,
+    "prompt_tokens": 660,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc4",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": false,
+    "detail": "got 37500.0",
+    "wall_s": 3.4,
+    "completion_tokens": 112,
+    "prompt_tokens": 605,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal4",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 1.92,
+    "completion_tokens": 35,
+    "prompt_tokens": 768,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int4",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 68.0",
+    "wall_s": 12.94,
+    "completion_tokens": 491,
+    "prompt_tokens": 628,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc5",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": false,
+    "detail": "got 2745.83",
+    "wall_s": 1.43,
+    "completion_tokens": 30,
+    "prompt_tokens": 617,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal5",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 2.19,
+    "completion_tokens": 45,
+    "prompt_tokens": 768,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int5",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": false,
+    "detail": "got 9.0",
+    "wall_s": 9.96,
+    "completion_tokens": 365,
+    "prompt_tokens": 664,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc6",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 31.0",
+    "wall_s": 1.59,
+    "completion_tokens": 28,
+    "prompt_tokens": 665,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal6",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 1.27,
+    "completion_tokens": 7,
+    "prompt_tokens": 778,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int6",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": false,
+    "detail": "got 65.0",
+    "wall_s": 20.05,
+    "completion_tokens": 767,
+    "prompt_tokens": 626,
+    "reasoning_chars": 0,
+    "finish": "stop"
+   }
+  ],
+  "coder2": {
+   "h_c1_intervals": {
+    "passed": 8,
+    "total": 8,
+    "tool_calls": 16,
+    "tool_errors": 0,
+    "assistant_turns": 16,
+    "tokens_in": 1969,
+    "tokens_out": 3433,
+    "wall_s": 101.8,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_c2_lru": {
+    "passed": 8,
+    "total": 8,
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "assistant_turns": 5,
+    "tokens_in": 1210,
+    "tokens_out": 1565,
+    "wall_s": 44.6,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_c3_csv": {
+    "passed": 7,
+    "total": 7,
+    "tool_calls": 13,
+    "tool_errors": 0,
+    "assistant_turns": 14,
+    "tokens_in": 1745,
+    "tokens_out": 2987,
+    "wall_s": 88.2,
+    "timed_out": false,
+    "stderr_tail": ""
+   }
+  },
+  "agentic2": {
+   "h_a1_uniq": {
+    "facts_correct": 1,
+    "facts_total": 1,
+    "got": {
+     "unique_clients": "25"
+    },
+    "truth": {
+     "unique_clients": 25
+    },
+    "tool_calls": 17,
+    "tool_errors": 0,
+    "assistant_turns": 18,
+    "tokens_in": 23022,
+    "tokens_out": 3174,
+    "wall_s": 188.5,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_a2_recover": {
+    "facts_correct": 0,
+    "facts_total": 1,
+    "got": {
+     "result": "94335"
+    },
+    "truth": {
+     "result": 94395
+    },
+    "tool_calls": 4,
+    "tool_errors": 1,
+    "assistant_turns": 5,
+    "tokens_in": 921,
+    "tokens_out": 653,
+    "wall_s": 20.7,
+    "timed_out": false,
+    "stderr_tail": "",
+    "script_runs": true,
+    "script_output": "RESULT=94395"
+   }
+  },
+  "deepctx": {
+   "110000": {
+    "needle": {
+     "ok": false,
+     "error": "TimeoutError: timed out",
+     "wall_s": 539.06
+    },
+    "hop": {
+     "ok": false,
+     "error": "TimeoutError: timed out",
+     "wall_s": 120.1
+    }
    }
   }
  },
- "load_s": 26.9,
- "total_s": 901.8,
- "finished": "2026-10-01 06:43:47"
+ "load_s": 42.5,
+ "total_s": 883.4,
+ "finished": "2026-10-01 09:20:32"
 }

@@ -73,6 +73,54 @@
    "resident_gib": 4.8,
    "gpu_busy": 85,
    "t": "03:28:19"
+  },
+  {
+   "when": "before-load",
+   "mem_avail_gib": 5.1,
+   "swap_used_gib": 6.7,
+   "resident_gib": 1.45,
+   "gpu_busy": 1,
+   "t": "06:47:01"
+  },
+  {
+   "when": "after-load",
+   "mem_avail_gib": 64.7,
+   "swap_used_gib": 6.7,
+   "resident_gib": 0.17,
+   "gpu_busy": 45,
+   "t": "06:47:07"
+  },
+  {
+   "when": "after-probes2",
+   "mem_avail_gib": 64.6,
+   "swap_used_gib": 6.7,
+   "resident_gib": 0.43,
+   "gpu_busy": 86,
+   "t": "06:48:51"
+  },
+  {
+   "when": "after-coder2",
+   "mem_avail_gib": 64.2,
+   "swap_used_gib": 6.7,
+   "resident_gib": 0.69,
+   "gpu_busy": 77,
+   "t": "06:49:49"
+  },
+  {
+   "when": "after-agentic2",
+   "mem_avail_gib": 63.6,
+   "swap_used_gib": 6.7,
+   "resident_gib": 1.26,
+   "gpu_busy": 73,
+   "t": "06:50:15"
+  },
+  {
+   "when": "after-deepctx",
+   "mem_avail_gib": 63.6,
+   "swap_used_gib": 6.7,
+   "resident_gib": 1.36,
+   "gpu_busy": 87,
+   "t": "06:58:06"
   }
  ],
  "incidents": [],
@@ -1031,9 +1079,343 @@
     "text": "**Disagreement**\n\n| Issue | November minutes (05\u2010board\u2010minutes\u2010nov.md) | January minutes (06\u2010board\u2010minutes\u2010jan.md) |\n|-------|-------------------------------------------|------------------------------------------|\n| Completion target | *\u201cNo change to the completion target.\u201d* | *\u201cDelivery lead revised the completion target to 28 February 2026.\u201d* |\n\nThe January minutes make a different statement than the November minutes regarding the project's completion date.\n\n**Supersession**\n\nThe more recent board\u2010minutes document (06\u2010board\u2010minutes\u2010jan.md) supersedes the earlier one (05\u2010board\u2010minutes\u2010nov.md). A later board meeting's minutes are considered the authoritative record for the project's status and decisions.\n\n**Evidence**\n\n- 05\u2010board\u2010minutes\u2010nov.md (line 5\u20106) - \u201cNo change to the completion target.\u201d  \n- 06\u2010board\u2010minutes\u2010jan.md (line 5\u20106) - \u201cDelivery lead revised the completion target to 28 February 2026.\u201d\n\nThus, the January minutes override the November minutes on the completion target.",
     "stderr_tail": ""
    }
+  },
+  "probes2": [
+   {
+    "id": "h_acc1",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 51455.0",
+    "wall_s": 4.72,
+    "completion_tokens": 338,
+    "prompt_tokens": 241,
+    "reasoning_chars": 596,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal1",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 94.2",
+    "wall_s": 3.4,
+    "completion_tokens": 226,
+    "prompt_tokens": 244,
+    "reasoning_chars": 737,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int1",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 24.0",
+    "wall_s": 4.18,
+    "completion_tokens": 283,
+    "prompt_tokens": 209,
+    "reasoning_chars": 900,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc2",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 5.23",
+    "wall_s": 7.04,
+    "completion_tokens": 481,
+    "prompt_tokens": 249,
+    "reasoning_chars": 1393,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal2",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 36500.0",
+    "wall_s": 1.21,
+    "completion_tokens": 66,
+    "prompt_tokens": 235,
+    "reasoning_chars": 157,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int2",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 'Quinn'",
+    "wall_s": 5.1,
+    "completion_tokens": 348,
+    "prompt_tokens": 168,
+    "reasoning_chars": 1191,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc3",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 4322.0",
+    "wall_s": 15.77,
+    "completion_tokens": 1112,
+    "prompt_tokens": 265,
+    "reasoning_chars": 2543,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal3",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 2.31,
+    "completion_tokens": 144,
+    "prompt_tokens": 257,
+    "reasoning_chars": 559,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int3",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": false,
+    "detail": "got 'BNdBRknG'",
+    "wall_s": 8.11,
+    "completion_tokens": 562,
+    "prompt_tokens": 165,
+    "reasoning_chars": 1503,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc4",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 22500.0",
+    "wall_s": 2.95,
+    "completion_tokens": 194,
+    "prompt_tokens": 111,
+    "reasoning_chars": 503,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal4",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 1.18,
+    "completion_tokens": 63,
+    "prompt_tokens": 250,
+    "reasoning_chars": 229,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int4",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 68.0",
+    "wall_s": 13.34,
+    "completion_tokens": 933,
+    "prompt_tokens": 135,
+    "reasoning_chars": 1710,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc5",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 2738.8",
+    "wall_s": 9.19,
+    "completion_tokens": 640,
+    "prompt_tokens": 121,
+    "reasoning_chars": 1415,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal5",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 3.97,
+    "completion_tokens": 262,
+    "prompt_tokens": 251,
+    "reasoning_chars": 1101,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int5",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 8.0",
+    "wall_s": 5.61,
+    "completion_tokens": 386,
+    "prompt_tokens": 169,
+    "reasoning_chars": 949,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc6",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 31.0",
+    "wall_s": 4.98,
+    "completion_tokens": 338,
+    "prompt_tokens": 174,
+    "reasoning_chars": 1495,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal6",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 2.32,
+    "completion_tokens": 145,
+    "prompt_tokens": 259,
+    "reasoning_chars": 564,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int6",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 80.0",
+    "wall_s": 7.95,
+    "completion_tokens": 551,
+    "prompt_tokens": 132,
+    "reasoning_chars": 1120,
+    "finish": "stop"
+   }
+  ],
+  "coder2": {
+   "h_c1_intervals": {
+    "passed": 8,
+    "total": 8,
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "assistant_turns": 4,
+    "tokens_in": 1636,
+    "tokens_out": 608,
+    "wall_s": 10.6,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_c2_lru": {
+    "passed": 8,
+    "total": 8,
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "assistant_turns": 5,
+    "tokens_in": 1255,
+    "tokens_out": 512,
+    "wall_s": 9.5,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_c3_csv": {
+    "passed": 7,
+    "total": 7,
+    "tool_calls": 9,
+    "tool_errors": 0,
+    "assistant_turns": 10,
+    "tokens_in": 2396,
+    "tokens_out": 2463,
+    "wall_s": 38.8,
+    "timed_out": false,
+    "stderr_tail": ""
+   }
+  },
+  "agentic2": {
+   "h_a1_uniq": {
+    "facts_correct": 1,
+    "facts_total": 1,
+    "got": {
+     "unique_clients": "25"
+    },
+    "truth": {
+     "unique_clients": 25
+    },
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "assistant_turns": 4,
+    "tokens_in": 16427,
+    "tokens_out": 184,
+    "wall_s": 18.0,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_a2_recover": {
+    "facts_correct": 1,
+    "facts_total": 1,
+    "got": {
+     "result": "94395"
+    },
+    "truth": {
+     "result": 94395
+    },
+    "tool_calls": 6,
+    "tool_errors": 0,
+    "assistant_turns": 7,
+    "tokens_in": 2211,
+    "tokens_out": 278,
+    "wall_s": 7.1,
+    "timed_out": false,
+    "stderr_tail": "",
+    "script_runs": true,
+    "script_output": "RESULT=94395"
+   }
+  },
+  "deepctx": {
+   "110000": {
+    "needle": {
+     "ok": true,
+     "correct": true,
+     "got": "QX-4417",
+     "wall_s": 433.33,
+     "prompt_tokens": 96362,
+     "prompt_ts": 223.33794591061212
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 38.21,
+     "prompt_tokens": 96379,
+     "prompt_ts": 148.89771894533703
+    }
+   }
   }
  },
- "load_s": 0.3,
- "total_s": 949.5,
- "finished": "2026-10-01 03:28:19"
+ "load_s": 5.8,
+ "total_s": 665.1,
+ "finished": "2026-10-01 06:58:06"
 }
