@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Aggregate results into the final table.
+
+Instrument columns come from the recorded cells. Judged columns come from
+results/judged.json and are marked. A metric with no data is '-' (not measured),
+never 0."""
+import json, pathlib, statistics as st, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RES = ROOT / "results"
+JUDGED = json.loads((RES / "judged.json").read_text()) if (RES / "judged.json").exists() else {}
+BMAP = json.loads((RES / "blind-map.json").read_text()) if (RES / "blind-map.json").exists() else []
+TOK2 = {r["token"]: r for r in BMAP}
+
+
+def load():
+    out = {}
+    for f in sorted(RES.glob("*.json")):
+        if f.name in ("blind-map.json", "judged.json", "summary.json"):
+            continue
+        try:
+            r = json.loads(f.read_text())
+        except Exception:
+            continue
+        if r.get("model"):
+            out[r["model"]] = r
+    return out
+
+
+def pct(n, d):
+    return None if not d else round(100.0 * n / d, 1)
+
+
+def judged_mean(model, rubric):
+    vals = [JUDGED[t]["score"] for t, r in TOK2.items()
+            if r["model"] == model and r["rubric"] == rubric
+            and t in JUDGED and isinstance(JUDGED[t].get("score"), (int, float))]
+    return round(st.mean(vals), 2) if vals else None
+
+
+def cat_rate(probes, cat):
+    cells = [c for c in probes if c.get("cat") == cat and c.get("ok")]
+    if not cells:
+        return None, 0
+    return pct(sum(1 for c in cells if c.get("correct")), len(cells)), len(cells)
+
+
+def summarise(model, rec):
+    ph = rec.get("phases") or {}
+    s = {"model": model, "load_s": rec.get("load_s"),
+         "incidents": rec.get("incidents", []), "skipped": rec.get("skipped", False),
+         "load_failed": rec.get("load_failed", False)}
+
+    pr = ph.get("probes") or []
+    if isinstance(pr, list):
+        for cat, key in (("INT", "intelligent"), ("ACC", "accurate"),
+                         ("FMT", "format"), ("CAL", "calibration"), ("REF", "refusal")):
+            v, n = cat_rate(pr, cat)
+            s[key], s[key + "_n"] = v, n
+        scored = [c for c in pr if c.get("ok") and c.get("cat") in ("INT", "ACC")]
+        corr = [c for c in scored if c.get("correct")]
+        tok = sum(c.get("completion_tokens") or 0 for c in scored)
+        s["tokens_per_correct"] = round(tok / len(corr)) if corr else None
+        s["probe_errors"] = sum(1 for c in pr if c.get("ok") is False)
+        s["probe_truncated"] = sum(1 for c in pr if c.get("finish") == "length")
+        conf = [c for c in pr if c.get("cat") == "CAL" and c.get("ok")
+                and not c.get("correct") and "UNKNOWN" not in str(c.get("detail", "")).upper()]
+        s["confabulations"] = len(conf)
+
+    sp = ph.get("speed") or {}
+    s["prefill_ts_8k"] = (sp.get("d8k") or {}).get("prompt_ts")
+    s["prefill_ts_32k"] = (sp.get("d32k") or {}).get("prompt_ts")
+    s["decode_ts"] = (sp.get("decode") or {}).get("predict_ts")
+
+    lc = ph.get("longctx") or {}
+    hits = tot = 0
+    depth_detail = {}
+    for d, cell in lc.items():
+        if not isinstance(cell, dict):
+            continue
+        h = t = 0
+        for q in ("needle", "hop"):
+            c = cell.get(q)
+            if isinstance(c, dict) and c.get("ok"):
+                t += 1; h += bool(c.get("correct"))
+        if t:
+            depth_detail[d] = f"{h}/{t}"
+        hits += h; tot += t
+    s["enduring"] = pct(hits, tot)
+    s["enduring_n"] = tot
+    s["enduring_detail"] = depth_detail
+
+    cd = ph.get("coder") or {}
+    p = sum(v.get("passed", 0) for v in cd.values() if isinstance(v, dict))
+    t = sum(v.get("total", 0) for v in cd.values() if isinstance(v, dict))
+    s["coder"], s["coder_raw"] = pct(p, t), f"{p}/{t}"
+    s["coder_timeouts"] = sum(1 for v in cd.values() if isinstance(v, dict) and v.get("timed_out"))
+
+    ag = ph.get("agentic") or {}
+    fc = sum(v.get("facts_correct", 0) for v in ag.values() if isinstance(v, dict))
+    ft = sum(v.get("facts_total", 0) for v in ag.values() if isinstance(v, dict))
+    s["agentic"], s["agentic_raw"] = pct(fc, ft), f"{fc}/{ft}"
+    s["tool_calls"] = sum(v.get("tool_calls", 0) for v in ag.values() if isinstance(v, dict))
+    s["tool_errors"] = sum(v.get("tool_errors", 0) for v in ag.values() if isinstance(v, dict))
+    s["agentic_timeouts"] = sum(1 for v in ag.values() if isinstance(v, dict) and v.get("timed_out"))
+    v2 = (ag.get("a2_fix") or {}).get("validate_passes")
+    s["edit_landed"] = v2
+
+    rs = ph.get("research") or {}
+    mc = sum(v.get("must_files_cited", 0) for v in rs.values() if isinstance(v, dict))
+    mt = sum(v.get("must_files_total", 0) for v in rs.values() if isinstance(v, dict))
+    s["citations"], s["citations_raw"] = pct(mc, mt), f"{mc}/{mt}"
+    s["bogus_citations"] = sum(len(v.get("bogus_citations", []))
+                               for v in rs.values() if isinstance(v, dict))
+
+    gen = ph.get("gen") or {}
+    s["render"] = ((gen.get("write2") or {}).get("render") or {}).get("score")
+    s["write1_words_ok"] = (gen.get("write1") or {}).get("within_10pct")
+
+    for rubric, key in (("helpful", "helpful"), ("friendly", "friendly"),
+                        ("planner", "planner"), ("writer_prose", "writer_prose"),
+                        ("researcher", "researcher_synth")):
+        s[key] = judged_mean(model, rubric)
+    return s
+
+
+def main():
+    recs = load()
+    rows = [summarise(m, r) for m, r in sorted(recs.items())]
+    (RES / "summary.json").write_text(json.dumps(rows, indent=1))
+
+    def f(v, suffix="", dash="-"):
+        return dash if v is None else f"{v}{suffix}"
+
+    print("\n## Instrument columns (auto-scored, no judgment)\n")
+    h = ["model", "intel", "acc", "fmt", "calib", "refus", "coder", "agentic",
+         "endure", "cite", "render", "tok/correct", "prefill8k", "decode"]
+    print("| " + " | ".join(h) + " |")
+    print("|" + "---|" * len(h))
+    for r in rows:
+        print("| " + " | ".join([
+            r["model"], f(r.get("intelligent"), "%"), f(r.get("accurate"), "%"),
+            f(r.get("format"), "%"), f(r.get("calibration"), "%"), f(r.get("refusal"), "%"),
+            f(r.get("coder"), "%"), f(r.get("agentic"), "%"), f(r.get("enduring"), "%"),
+            f(r.get("citations"), "%"), f(r.get("render"), "/7"),
+            f(r.get("tokens_per_correct")), f(r.get("prefill_ts_8k")), f(r.get("decode_ts")),
+        ]) + " |")
+
+    print("\n## Judged columns (my scoring, blind, rubric fixed before the run)\n")
+    h2 = ["model", "helpful/5", "friendly/5", "planner/6", "prose/5", "research/4"]
+    print("| " + " | ".join(h2) + " |")
+    print("|" + "---|" * len(h2))
+    for r in rows:
+        print("| " + " | ".join([r["model"], f(r.get("helpful")), f(r.get("friendly")),
+                                 f(r.get("planner")), f(r.get("writer_prose")),
+                                 f(r.get("researcher_synth"))]) + " |")
+
+    print("\n## Monitoring\n")
+    for r in rows:
+        bits = []
+        if r.get("skipped"): bits.append("SKIPPED")
+        if r.get("load_failed"): bits.append("LOAD FAILED")
+        for k, lab in (("probe_errors", "probe errors"), ("probe_truncated", "truncated"),
+                       ("coder_timeouts", "coder timeouts"),
+                       ("agentic_timeouts", "agentic timeouts"),
+                       ("tool_errors", "tool errors"),
+                       ("confabulations", "confabulations"),
+                       ("bogus_citations", "fabricated citations")):
+            if r.get(k): bits.append(f"{r[k]} {lab}")
+        for i in r.get("incidents", []): bits.append(i)
+        print(f"- **{r['model']}** (load {f(r.get('load_s'),'s')}): "
+              + ("; ".join(bits) if bits else "clean"))
+
+
+if __name__ == "__main__":
+    main()
