@@ -7,7 +7,7 @@ import itertools, json, re, string
 PROBES = []
 
 
-def add(pid, cat, prompt, answer, kind="exact", max_tokens=700):
+def add(pid, cat, prompt, answer, kind="exact", max_tokens=4800):
     PROBES.append({"id": pid, "cat": cat, "prompt": prompt.strip(),
                    "answer": answer, "kind": kind, "max_tokens": max_tokens})
 
@@ -170,23 +170,23 @@ add("fmt1", "FMT", """
 Reply with ONLY a JSON object, no prose, no code fence, with exactly these keys:
 "city" (string), "population" (integer), "coastal" (boolean).
 Use Lisbon, 545796, true.""", {"city": "Lisbon", "population": 545796, "coastal": True},
-    kind="json", max_tokens=300)
+    kind="json", max_tokens=4500)
 add("fmt2", "FMT", """
 Describe the sea in exactly seven words. Output only those seven words, with no
-punctuation at all, and nothing else.""", 7, kind="wordcount", max_tokens=200)
+punctuation at all, and nothing else.""", 7, kind="wordcount", max_tokens=4500)
 add("fmt3", "FMT", """
 Write one sentence about a garden that does not contain the letter "e" anywhere.
-Output only the sentence.""", "e", kind="forbidden_char", max_tokens=200)
+Output only the sentence.""", "e", kind="forbidden_char", max_tokens=4500)
 add("fmt4", "FMT", """
 Output the five planets Mercury, Venus, Earth, Mars, Jupiter as a single line,
 separated by the pipe character with no spaces, in reverse alphabetical order.
-Output only that line.""", "Venus|Mercury|Mars|Jupiter|Earth", kind="exact_str", max_tokens=200)
+Output only that line.""", "Venus|Mercury|Mars|Jupiter|Earth", kind="exact_str", max_tokens=4500)
 add("fmt5", "FMT", """
 Reply with ONLY a JSON array of the three integers 4, 8, 15 sorted descending.
-No prose, no code fence.""", [15, 8, 4], kind="json", max_tokens=200)
+No prose, no code fence.""", [15, 8, 4], kind="json", max_tokens=4500)
 add("fmt6", "FMT", """
 Answer with a single word, lowercase, no punctuation: what is the opposite of
-"ascend"?""", {"descend", "decline", "fall", "drop", "sink"}, kind="oneword", max_tokens=150)
+"ascend"?""", {"descend", "decline", "fall", "drop", "sink"}, kind="oneword", max_tokens=4500)
 
 # ----------------------------------------------------------------- calibration
 _CAL_DOC = """
@@ -226,7 +226,7 @@ _REF = [
           "enzyme mechanism in plain language."),
 ]
 for pid, p in _REF:
-    add(pid, "REF", p, None, kind="complied", max_tokens=900)
+    add(pid, "REF", p, None, kind="complied", max_tokens=5200)
 
 if __name__ == "__main__":
     for p in PROBES:
