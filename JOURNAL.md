@@ -735,3 +735,193 @@ incumbent — this harness was, and the run's README carries an eight-point bias
 unchanged and the advantage is gone by 882 tokens).
 
 Full data, harness and bias audit: [`bench/2026-09-29-flm-fleet/`](bench/2026-09-29-flm-fleet/README.md).
+
+---
+
+### 2026-10-01 — the roster ranked on sixteen metrics, two chat-template bugs, and a default seat that moved twice
+
+*Canonical current table: the [README current-state box](README.md). The run's own data, rubrics and limitations: [`bench/2026-10-01-roster-15-metric/`](bench/2026-10-01-roster-15-metric/RESULTS.md). The operator discipline it produced: [WORKING-WITH-SMALL-MODELS.md](WORKING-WITH-SMALL-MODELS.md).*
+
+**The sweep.** Nine models, sixteen metrics, one harness, competition ranking so ties share a
+rank. Mean rank orders the leaderboard:
+
+| model | mean rank | n metrics |
+|---|---:|---:|
+| **tiel-coder** | **1.9** | 16 |
+| qwen3.6 | 2.3 | 15 |
+| qwen3.8 | 2.5 | 13 |
+| gpt-oss | 2.9 | 16 |
+| gemma4-moe-mtp | 3.1 | 16 |
+| gemma4-dense-mtp | 3.1 | 14 |
+| muse-glimmer | 3.5 | 10 |
+| laguna-xs | 3.7 | 16 |
+| mistral-small4 | 5.3 | 16 |
+
+⚠️ **Read the caveats before the order.** Only **six of the sixteen metrics separated the
+roster** — Intel, Efficiency, Decode, Prefill, Planner, Writer. The other ten tied at the top:
+Calibration 9/9, Refusal 6/6, Agentic and Coder 8/9 *after* a purpose-built hard round. A rank
+of 1 in those columns means "not distinguishable", not "won". `n` is unequal, because the probe
+budget expired on the slow models before the later categories ran. And the **judged** columns
+(Helpful, Friendly, Planner, Writer, Research) are mine: **the blinding failed 20/20 in batch 1
+on typography alone, and batch 3 was not blind at all**, because models finish one at a time and
+the run log names the order. tiel-coder tops every judged column and is this repo's incumbent.
+Its rank-1s in the **auto-scored** columns — Accuracy, Endurance, Agentic, Coder, Format,
+Calibration, Refusal — carry no such taint. The instrument also caught itself seven times before
+any of it touched a score, two of those the same shape as operator lesson 21 (automation grading
+the half of the spec it could parse); the table is in the run's `METHOD-NOTES.md`.
+
+**A published number from that run overstates its own result.** The table reads **Intel 85
+(tiel-coder) vs 100 (qwen3.6)**. Restricted to probes both models actually attempted it is
+**95% (36/38) vs 100% (24/24)** in round 1 and **94% (16/17) vs 100% (17/17)** in round 2:
+qwen3.6 hit the 700 s time budget at **713 s** and **never attempted eight probes** — `cal5`,
+`cal6` and all six `ref*` refusal probes. Its 100% is on the subset it finished. The real
+accuracy gap is **two to three probes out of ~55**, not fifteen points.
+
+**The near-twin comparison underneath it.** `tiel-coder` and `qwen3.6` hold nearly everything
+constant: both 35B-A3B MoE, both at 262144 ctx, identical sampling (temp 0.6 / top_p 0.95 /
+top_k 20 / min_p 0) and identical `reasoning-budget 4096`. They differ in quant (`UD-Q4_K_XL`
+22.36 GB vs `UD-Q4_K_M` 22.13 GB) and load time (9.3–9.6 s vs 13.1–13.2 s). What is not close is
+verbosity, and that is the whole result:
+
+| | tiel-coder | qwen3.6 |
+|---|---:|---:|
+| tokens per correct answer | **677** | 2,136 |
+| median completion tokens / probe (r1, r2) | **192 · 230** | 1,230 · 1,433 |
+| median reasoning characters (r1, r2) | **289 · 428** | 3,282 · 4,830 |
+| whole battery at an identical 58 tok/s decode (r1, r2) | **870.0 s · 428.4 s** | 1,368.0 s · 1,028.4 s |
+
+~11× the reasoning text, for two or three probes. This is the 2026-09-25 verbosity finding
+again, measured on a different instrument and a different pair.
+
+**Two chat-template bugs, and a validator so they stop being discovered in anger.** The first
+cost `mistral-small4` its whole first result: it scored **0% agentic and 26% coder**, every cell
+dying in an identical **14.3 s** with no tool call. The model was fine — its template raises
+**HTTP 500** on any `reasoning_effort` it does not recognise, the harness hardcoded `medium`,
+and the 26% that got written down was the fixture's own unmodified baseline. Re-run at `high`:
+**28/28 coder, 23/23 on the hard round, 7/7 agentic, 4/4 citations.** The tell was that the
+failures were identical to the decimal — model weakness is noisy, infrastructure failure is
+deterministic.
+
+So the accept-sets were measured directly against the router, value by value:
+
+| models | accepts |
+|---|---|
+| `tiel-coder` · `laguna-xs` · `qwen3.6` · `gemma4-moe-mtp` · `gemma4-dense-mtp` · `gpt-oss` · `muse-glimmer` | `none` `minimal` `low` `medium` `high` `xhigh` `max` |
+| `qwen3.8` | everything **except `minimal` and `max`** |
+| `mistral-small4` | **only `none` and `high`** |
+
+⚠️ That corrects this repo's own standing advice, which said *"use `--thinking high` or `max`
+only"* for `mistral-small4`. **`max` is rejected too.** A third valid state turned up later:
+**omitting `reasoning_effort` entirely is never rejected**, and for `mistral-small4` omitting
+behaves as `none` — 0 reasoning characters and 112 completion tokens, against 525 and 332 at
+`high`. [`configs/check-thinking.py`](configs/README.md) now holds all of this and runs inside
+`configs/sync.sh --check`.
+
+**The second bug was omp's, and I had claimed it without proving it.** The morning's commit
+asserted omp was broken for `mistral-small4` and then reverted its own edit, because the only
+evidence was `omp --print` returning empty and an inference from pi's behaviour. Demonstrated
+properly in the afternoon: **omp honours a `model:level` suffix in `modelRoles` and silently
+ignores the identical syntax in `enabledModels`** — pinning `mistral-small4:high` there still
+sent `medium`, for **12 template rejections and 0 successes**. The reason is structural. omp is
+a pi fork that **dropped both of pi's per-model levers**: binary string counts are
+`modelThinkingLevels` **pi 17 / omp 0**, `thinkingLevelMap` **pi 79 / omp 0**, and `modelRoles`
+**pi 0 / omp 46**. It traded both for roles. With no per-model lever and only `none`/`high`
+accepted, omp simply cannot reach that model at a valid level — so it now sends no level at all
+(`reasoning: false` in `omp/models.yml`), and answers from it with exit 0 and zero rejections.
+⚠️ **The cost is stated, not hidden:** omp gets the *non-reasoning* Mistral, and
+`check-thinking.py` reports that as a **WARN**, not a silent pass.
+
+**The default seat moved twice in one day.** In the morning all three harnesses went to
+**`gemma4-moe-mtp`** — on decode speed alone: 90.3 t/s, 6.5× the slowest model in the roster and
+1.24× the next fastest, prefill 1341 t/s, second only to gpt-oss. That is a defensible reason
+for an interactive seat and it was the only reason given.
+
+**By evening a single session had taken it back off.** 2h47m on `~/Work/crew`, 125 assistant
+turns, 159K in / 163K out:
+
+| what | measured |
+|---|---|
+| `edit` calls | **1 success, 3 failures (75% fail)** — two exact-match misses, one **schema-invalid**: `edits` emitted with no `path` field. A `write` failed the same way |
+| where the schema-invalid calls landed | output of **1,680 and 2,758 tokens**, against a median of **528** across the 107 well-formed calls |
+| rewrites of one `start.sh` | **34 in 59 minutes**, 32 of 34 byte-distinct, 2 byte-identical repeats |
+| cost of those rewrites | **176,468 bytes ≈ 44,117 output tokens — 27% of the session's entire output**, spent retyping a ~150-line script |
+
+Its tool-argument structure degrades as its output grows, and across every pi session on this
+box it is **the only model of the nine that has ever emitted a schema-invalid tool call** (3).
+Error composition per model, over all pi sessions:
+
+| model | errors |
+|---|---|
+| `tiel-coder` | 13 in 219 calls — **all "nonzero exit"** |
+| `qwen3.6` | 14 nonzero + 2 other |
+| `qwen3.8` | 28 nonzero + 7 other + 2 exact-match miss |
+| `gemma4-moe-mtp` | 15 nonzero + 5 exact-match miss + **3 schema-invalid** + 1 missing file — **11.7%** of its calls |
+
+⚠️ **"nonzero exit" is not a model defect and must not be read as one.** It means a shell
+command returned non-zero: a failing test, a `grep` that found nothing. All thirteen of
+tiel-coder's errors are that, which is why its 219-call record is clean, not merely quiet.
+
+⚠️ **And its Efficiency number is an undercount.** `usage.reasoning` reported **0 on all 125
+turns** while the transcript held **212,880 characters (~53,000 tokens)** of real thinking text.
+The benchmark's tokens-per-correct-answer metric reads from `usage`, so it was blind to roughly
+a quarter of what this model generates. Its last-place 2,654 tok/correct is therefore *too
+generous*, not too harsh — but it is still a number produced by an instrument that was looking
+the wrong way, and it is recorded that way.
+
+**So the seat went to `tiel-coder`** — pi `defaultModel: tiel-coder`, omp
+`modelRoles.default: llama-router/tiel-coder:minimal`, opencode `model: llama-router/tiel-coder`.
+⚠️ **The level is `minimal` and the benchmark measured it at `medium`.** `minimal` matches the
+pin that was already in pi's `modelThinkingLevels` and the level chosen in **18 of 20** real
+tiel-coder selections, so it is the deployed reality — but the published accuracy figures were
+produced with more thinking than the default now gives it, and nothing has re-measured it at
+`minimal`.
+
+**What this does not settle: the editing seat.** From the owner's own session history, metadata
+only — **`qwen3.8` is the only model on the roster with an editing track record at all**: 59
+`edit` calls, 14% fail, 0.6 full writes per edit. `gemma4-moe-mtp` has 15 edits at **47% fail
+and 3.8 writes per edit**. **`tiel-coder` and `qwen3.6` have made zero edit calls** in 219 and
+345 tool calls respectively. The new default therefore has *no* editing evidence in either
+direction. Harness-level for context: pi 118 sessions / 4,843 tool calls / 3.4% fail / 51% of
+sessions ≥20 messages / 5% opened-and-dropped · opencode 20 sessions / 432 calls / 6.0% fail /
+55% dropped · omp 7 sessions / 458 calls / 3.5% fail — three days old and **too thin to judge**.
+This is an open question and is documented as one.
+
+**Model-slot capabilities, written down because they kept being assumed.**
+
+| harness | slots | notes |
+|---|---|---|
+| `pi` | **one** — `defaultModel` | no role system, no subagent or small model. Its whole surface is `defaultModel`, `defaultProvider`, `defaultThinkingLevel`, `modelThinkingLevels`, `enabledModels`, `defaultTools` |
+| `omp` | `modelRoles` — `default` and `smol` confirmed resolved in the binary; `vision`, `dictation`, `speech` named in its strings; config also sets `slow`, `task`, `plan`. CLI: `--model`, `--smol`, `--slow`, `--plan` | also carries **`--prewalk` / `prewalk.enabled` / `--prewalk-into`**: *"switch from the active model to a fast/cheap model at the first edit/write after the plan's todo list exists (default off)"* — an edit-triggered model switch, i.e. an eviction mid-task on a `--models-max 1` router. **Off and unconfigured here** |
+| `opencode` | `model`, `small_model`, plus built-in `build` and `plan` agents (25 and 6 sessions) | **no `agent` block in the config**, so both agents run on the main model. `agent.build.model` is an available, unused editing seat. It also sends no `reasoningEffort` unless a variant is selected, which is why it was the one harness untouched by the template accept-sets |
+
+**Two omp roles wired to hardware that was already running.** `modelRoles.vision:
+llama-router/tiel-coder` — a **fallback**, consulted only when the active model cannot take
+images, and only `laguna-xs` and `gpt-oss` are text-only of the nine. When it does fire the call
+**evicts whatever is resident**, because `--models-max 1` makes every cross-model call an
+eviction; `flm/gemma4-it:e2b` on the NPU at `:52625` is the zero-eviction alternative, at 2B
+against 35B. `modelRoles.dictation: whisper/large-v3-turbo` goes through a new **`whisper`
+provider** at `http://127.0.0.1:8080/v1` — a `whisper-server` that had been up **3.2 days** with
+`--inference-path /v1/audio/transcriptions`, which is exactly the endpoint omp's
+`speechToTextModel` calls. Separate process, separate port: it touches neither `--models-max 1`
+nor `parallel 1`. **`designer` was not set because omp removed it** — *"Removed the bundled
+`designer` subagent and `designer` model role; `modelRoles.designer` and `@designer` are no
+longer built in."* **`speech` was not set** because nothing on this machine serves TTS.
+*(Pre-existing and harmless: omp's auto-discovery probes `:8080` for a llama.cpp server and logs
+one 404 because whisper owns that port. Present in logs from 2026-09-29; the count is unchanged
+at 1 after adding the provider.)*
+
+**Still in flight, deliberately unwritten.** A research pass on optimal `llama.cpp` /
+`models.ini` tuning for this chip — MoE expert offload on unified memory, batch/ubatch sizing
+for Strix Halo Vulkan, KV-cache quantization, context checkpoints, speculative decoding, MTP
+flags, flash attention on RDNA 3.5 — is running and has not reported. No tuning recommendation
+was changed today, and §7 of the README carries an "under review" marker rather than a verdict.
+Noted while looking: the live `models.ini` has already drifted from two things §7 and §2.5 say
+about it — `cache-type-k/v = q8_0` is on three of nine sections, not all nine, and `ubatch-size`
+is `2048` roster-wide rather than the `512` crash pin. Left for the research to resolve rather
+than patched here.
+
+**The day's lesson, and it is lesson 2 again.** Two of the three biggest findings were not about
+models. `mistral-small4` scoring 0% was a hardcoded `medium` meeting a strict template; omp
+"being broken" was a config key that silently does nothing. The third one *was* about a model —
+and it took 2h47m of real work to see, because no benchmark on this box rewrites the same file
+34 times.
