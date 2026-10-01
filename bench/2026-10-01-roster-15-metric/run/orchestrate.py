@@ -47,11 +47,12 @@ ap.add_argument("--depths", default="8000,32000")
 ap.add_argument("--only-phase", default=None)
 ap.add_argument("--tag", default="")
 ap.add_argument("--round", type=int, default=1)
+ap.add_argument("--log", default=None)
 a = ap.parse_args()
 
 models = [m for m in a.models.split(",") if m]
 GLOBAL_END = time.time() + a.deadline_h * 3600
-LOG = RESULTS / f"run{a.tag}.log"
+LOG = RESULTS / (a.log or f"run{a.tag}.log")
 
 
 def log(msg):
