@@ -370,8 +370,20 @@ import battery2, make_sandbox2
 
 
 def phase_probes2(model, reps=1, budget_s=900):
+    # Interleaved by category. Round 1 ran them grouped, and on the slow models
+    # the budget expired partway through: muse-glimmer got 6 of 46 probes and
+    # lost ACC, FMT, CAL and REF entirely, so its "100% intelligence" rests on a
+    # handful of cells while gpt-oss's rests on sixteen. Round-robin means a
+    # short budget costs every category equally.
     res, t_end = [], time.time() + budget_s
-    plan = [(p, 0) for p in battery2.PROBES]
+    bycat = {}
+    for p in battery2.PROBES:
+        bycat.setdefault(p["cat"], []).append(p)
+    plan = []
+    for i in range(max(len(v) for v in bycat.values())):
+        for cat in sorted(bycat):
+            if i < len(bycat[cat]):
+                plan.append((bycat[cat][i], 0))
     if reps > 1:
         plan += [(p, r) for r in range(1, reps) for p in battery2.PROBES]
     for p, rep in plan:

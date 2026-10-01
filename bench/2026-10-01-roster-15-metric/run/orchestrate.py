@@ -90,16 +90,20 @@ for mi, model in enumerate(models, 1):
         out_path.write_text(json.dumps(rec, indent=1)); log(f"[{model}] SKIP deadline")
         continue
 
-    avail = H.mem_avail_gib()
-    if avail < H.MIN_AVAIL_GIB:
-        rec["incidents"].append(f"memory guard: MemAvailable {avail:.1f} GiB")
+    avail, raw_avail, reclaimable = H.effective_avail_gib()
+    pressure = H.mem_pressure_full_avg60()
+    if avail < H.MIN_AVAIL_GIB or pressure > 10.0:
+        rec["incidents"].append(
+            f"memory guard: effective {avail:.1f} GiB "
+            f"(raw {raw_avail:.1f} + reclaimable {reclaimable:.1f}), pressure {pressure:.1f}")
         rec["skipped"] = True
         out_path.write_text(json.dumps(rec, indent=1))
-        log(f"[{model}] SKIP memory guard ({avail:.1f} GiB)")
+        log(f"[{model}] SKIP memory guard (effective {avail:.1f} GiB, pressure {pressure:.1f})")
         continue
 
     rec["monitor"].append({"when": "before-load", **monitor()})
-    log(f"[{mi}/{len(models)} {model}] loading (evicts resident)  mem={avail:.1f}GiB")
+    log(f"[{mi}/{len(models)} {model}] loading (evicts resident)  "
+    f"effective={avail:.1f}GiB raw={raw_avail:.1f}GiB")
 
     t0 = time.time()
     load_s, wr = H.warm(model, timeout=min(1800, max(120, int(GLOBAL_END - time.time()))))
