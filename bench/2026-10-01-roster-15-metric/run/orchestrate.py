@@ -21,18 +21,21 @@ RESULTS = ROOT / "results"; RESULTS.mkdir(exist_ok=True)
 ORDER = ["gpt-oss", "laguna-xs", "gemma4-moe-mtp", "qwen3.6", "tiel-coder",
          "muse-glimmer", "qwen3.8", "gemma4-dense-mtp", "mistral-small4"]
 
-PHASES = [("speed",    phases.phase_speed,    300),
-          ("probes",   phases.phase_probes,   840),
-          ("coder",    phases.phase_coder,    540),
-          ("agentic",  phases.phase_agentic,  540),
-          ("gen",      phases.phase_gen,      450),
-          ("research", phases.phase_research, 400),
-          ("longctx",  phases.phase_longctx,  470)]
+# Order is priority order: a slot that runs short truncates from the BOTTOM, so
+# anything the user explicitly chose as a metric sits above the optional depth.
+PHASES = [("speed",    phases.phase_speed,    240),
+          ("probes",   phases.phase_probes,   700),
+          ("longctx",  phases.phase_longctx,  420),
+          ("coder",    phases.phase_coder,    480),
+          ("agentic",  phases.phase_agentic,  480),
+          ("gen",      phases.phase_gen,      300),
+          ("research", phases.phase_research, 200)]
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--models", default=",".join(ORDER))
-ap.add_argument("--slot", type=int, default=3840, help="seconds per model incl. load")
-ap.add_argument("--deadline-h", type=float, default=10.0)
+ap.add_argument("--slot", type=int, default=2880, help="seconds of PHASES per model, excluding load")
+ap.add_argument("--deadline-h", type=float, default=8.0)
+ap.add_argument("--depths", default="8000,32000")
 ap.add_argument("--only-phase", default=None)
 ap.add_argument("--tag", default="")
 a = ap.parse_args()
@@ -78,12 +81,11 @@ for mi, model in enumerate(models, 1):
         log(f"[{model}] SKIP memory guard ({avail:.1f} GiB)")
         continue
 
-    slot_end = min(time.time() + a.slot, GLOBAL_END)
     rec["monitor"].append({"when": "before-load", **monitor()})
     log(f"[{mi}/{len(models)} {model}] loading (evicts resident)  mem={avail:.1f}GiB")
 
     t0 = time.time()
-    load_s, wr = H.warm(model, timeout=min(1800, max(120, int(slot_end - time.time()))))
+    load_s, wr = H.warm(model, timeout=min(1800, max(120, int(GLOBAL_END - time.time()))))
     rec["load_s"] = load_s
     if not wr.get("ok"):
         rec["incidents"].append(f"load/warm failed: {wr.get('error')} {wr.get('body','')[:200]}")
@@ -93,7 +95,12 @@ for mi, model in enumerate(models, 1):
         log(f"[{model}] LOAD FAILED after {load_s}s: {wr.get('error')}")
         continue
     rec["monitor"].append({"when": "after-load", **monitor()})
-    log(f"[{model}] resident after {load_s}s  rss={H.resident_rss_gib()}GiB")
+    # the slot clock starts AFTER the weights are in: a 65 GB model that takes
+    # six minutes to load must not thereby be scored on fewer metrics than a
+    # 12 GB one. Load time is reported separately and is itself a result.
+    slot_end = min(time.time() + a.slot, GLOBAL_END)
+    log(f"[{model}] resident after {load_s}s  rss={H.resident_rss_gib()}GiB  "
+        f"slot {int(min(a.slot, GLOBAL_END - time.time()))}s")
 
     for pname, fn, budget in PHASES:
         if a.only_phase and pname != a.only_phase:
@@ -106,7 +113,11 @@ for mi, model in enumerate(models, 1):
         b = int(min(budget, left))
         ts = time.time()
         try:
-            rec["phases"][pname] = fn(model, budget_s=b)
+            if pname == "longctx":
+                d = tuple(int(x) for x in a.depths.split(",") if x)
+                rec["phases"][pname] = fn(model, depths=d, budget_s=b)
+            else:
+                rec["phases"][pname] = fn(model, budget_s=b)
         except Exception as e:
             rec["phases"][pname] = {"phase_error": repr(e)}
             rec["incidents"].append(f"{pname} raised: {repr(e)}")

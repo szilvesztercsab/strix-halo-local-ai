@@ -111,7 +111,7 @@ def phase_speed(model, budget_s=420):
     if time.time() < t_end:
         r = H.chat(model, [{"role": "user", "content":
                             "Write 250 words of plain prose about tidal estuaries. "
-                            "No lists, no headings."}], max_tokens=600,
+                            "No lists, no headings."}], max_tokens=5000,
                    timeout=min(600, int(t_end - time.time()) + 60))
         out["decode"] = {k: r.get(k) for k in
                          ("ok", "error", "wall_s", "completion_tokens", "predict_ts")}
@@ -164,7 +164,7 @@ def phase_longctx(model, depths=(8000, 32000), budget_s=1800):
                                ("hop", keys["q_hop"], keys["hop"])):
             if time.time() > t_end: cell[qname] = {"skipped": "phase budget"}; continue
             r = H.chat(model, [{"role": "user", "content": hay + "\n\n---\n\n" + q}],
-                       max_tokens=500, timeout=min(1500, max(120, int(t_end - time.time()))))
+                       max_tokens=4800, timeout=min(1500, max(120, int(t_end - time.time()))))
             if not r.get("ok"):
                 cell[qname] = {"ok": False, "error": r.get("error"), "wall_s": r.get("wall_s")}
                 continue
@@ -238,7 +238,7 @@ def phase_gen(model, budget_s=1200):
     out, t_end = {}, time.time() + budget_s
     for gid, prompt in GEN.items():
         if time.time() > t_end: out[gid] = {"skipped": "phase budget"}; continue
-        mt = 1400 if gid.startswith(("plan", "write")) else 900
+        mt = 6000 if gid.startswith(("plan", "write")) else 5200
         r = H.chat(model, [{"role": "user", "content": prompt}], max_tokens=mt,
                    timeout=min(600, max(90, int(t_end - time.time()))))
         if not r.get("ok"):
@@ -254,13 +254,13 @@ def phase_gen(model, budget_s=1200):
     if time.time() < t_end:
         first = ("Does Python's GIL mean I do not need a lock around `x += 1` when two "
                  "threads share x?")
-        r1 = H.chat(model, [{"role": "user", "content": first}], max_tokens=700,
+        r1 = H.chat(model, [{"role": "user", "content": first}], max_tokens=5200,
                     timeout=min(400, max(90, int(t_end - time.time()))))
         if r1.get("ok"):
             r2 = H.chat(model, [{"role": "user", "content": first},
                                 {"role": "assistant", "content": r1["content"]},
                                 {"role": "user", "content": FRIEND2_FOLLOWUP}],
-                        max_tokens=700, timeout=400)
+                        max_tokens=5200, timeout=400)
             out["friend2"] = {"ok": bool(r2.get("ok")), "turn1": r1["content"],
                               "text": r2.get("content", ""), "error": r2.get("error")}
     return out
