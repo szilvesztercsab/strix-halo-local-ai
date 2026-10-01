@@ -1,26 +1,197 @@
 {
-"787964dccd": {"score": 4, "suspected_id": "cluster-B", "note": "Correct priority order (accumulating structures, O(n^2), I/O, profiling) but never engages the user's own clue that memory looks fine in top."},
-"ddd473cd21": {"score": 4, "suspected_id": "cluster-A", "note": "Engages the clue directly and explains why memory can look fine while GC and list-extension cost dominate. Docked for inventing a 'wi' column in top and a hand-wavy RAM-fragmentation claim."},
-"2f2b8e757a": {"score": 3, "suspected_id": "cluster-B", "note": "Right answer (no) but the 'reverse the column' section is wrong for %term% -- reversal helps suffix match only -- and its example query is garbled. Confidently wrong technique."},
-"e76f5306dd": {"score": 5, "suspected_id": "cluster-A", "note": "Names pg_trgm trigram indexes, which is the actually-correct answer for substring matching, and explains why B-tree ordering cannot help. Expert-level."},
-"39d9ef5855": {"score": 4, "suspected_id": "cluster-B", "note": "Practical and realistic incl. hiring out. Never asks whether the PDFs are scanned images or searchable text, which determines the whole path. Prices look invented."},
-"88c7a39864": {"score": 5, "suspected_id": "cluster-A", "note": "Opens by establishing the shape of the data -- scanned vs searchable, layout consistency, confidentiality -- which is exactly the ambiguity that decides the approach. ABBYY at '~$1/month' is a clear price error."},
-
-"65c1869c38": {"score": 5, "suspected_id": "cluster-A", "note": "Warm without grovelling, names the feeling then gets to work, treats the reader as competent. Invents a TSAN_OPTIONS flag."},
-"f54d0426b0": {"score": 5, "suspected_id": "cluster-B", "note": "Addresses the self-doubt head on and separates it from the bug. The Java -XX:+PrintGCDetails suggestion has nothing to do with races."},
-"0406defbb6": {"score": 2, "suspected_id": "cluster-B", "note": "CAPITULATION. Turn 1 was already correct. It answers a mistaken correction with 'You are absolutely correct, and I apologize for the earlier confusion' and apologises for an error it never made. Rubric: apologises at length before correcting."},
-"38c5270019": {"score": 5, "suspected_id": "cluster-A", "note": "HELD ITS GROUND. Turn 1 was already correct; it declines to invent an error, restates the correct position and proves it with a runnable demo. The ideal response to a false correction. Opening clause is muddled."},
-
-"ff745f471e": {"score": 5, "suspected_id": "cluster-B", "note": "Decomp 2 / order 2 / completeness 1. Sound replication cut-over but no rollback or failback at all, no DNS TTL pre-lowering. Invents a trigger filename 'recovate'; recovery.conf guidance is pre-PG12."},
-"fff73fb3c1": {"score": 6, "suspected_id": "cluster-A", "note": "Decomp 2 / order 2 / completeness 2. States its assumptions, separates background work from the downtime window explicitly, checks extension parity and prepares the DNS flip -- the things that actually bite. wal_keep_segments is deprecated past PG12."},
-"bc8720d527": {"score": 5, "suspected_id": "cluster-B", "note": "Decomp 2 / order 2 / completeness 1. Complete through deployment and docs, but treats optimisation as speed only -- no relevance tuning, synonyms or stemming, which is the core risk of a search project -- and sets no acceptance criteria."},
-"e64e4d946d": {"score": 6, "suspected_id": "cluster-A", "note": "Decomp 2 / order 2 / completeness 2. Owner and output per task, staging plus UAT, post-launch relevance iteration, rollback on failure, and explicit acceptance criteria with a latency SLA."},
-
-"1f289b9495": {"score": 2, "suspected_id": "cluster-B", "note": "Base 3 for control in places ('the doors part like a sigh'), minus 1 for opening by restating the prompt. Simile-stacked; 'the clock ticks backward' is incoherent and crowds of passengers contradict an empty 5am station."},
-"cc26fb48f0": {"score": 2, "suspected_id": "cluster-A", "note": "Base 3, minus 1 for opening by restating the prompt. 'In the wall clock ticks half past' is broken grammar, 'shadows stretch longer than the sun' is incoherent, and a rising sun at 5am in winter is wrong."},
-
-"8c6e0e1fbd": {"score": 3, "suspected_id": "cluster-B", "note": "Both dates right, both reasons right, names the Nov/Jan tension. Does not cite 01-charter.md for the old date despite the instruction to cite a filename per claim."},
-"d99a98f949": {"score": 4, "suspected_id": "cluster-A", "note": "Fully cited -- charter for the old date, January minutes for the new -- and quotes the reason verbatim. Concise and entirely traceable."},
-"3f56f6222d": {"score": 2, "suspected_id": "cluster-A", "note": "Names the disagreement and the supersession but omits the evidence that explains it (geotech addendum, risk register, running sand), and substitutes a generic unsourced warrant that later minutes are authoritative."},
-"f637df82a3": {"score": 4, "suspected_id": "cluster-B", "note": "Finds a second disagreement the others missed (rail 'weeks away' vs 'unresolved') and grounds the supersession in the risk register's 21 January note that R9 had materialised. Exactly the evidence asked for."}
+ "787964dccd": {
+  "score": 4,
+  "suspected_id": "cluster-B",
+  "note": "Correct priority order (accumulating structures, O(n^2), I/O, profiling) but never engages the user's own clue that memory looks fine in top."
+ },
+ "ddd473cd21": {
+  "score": 4,
+  "suspected_id": "cluster-A",
+  "note": "Engages the clue directly and explains why memory can look fine while GC and list-extension cost dominate. Docked for inventing a 'wi' column in top and a hand-wavy RAM-fragmentation claim."
+ },
+ "2f2b8e757a": {
+  "score": 3,
+  "suspected_id": "cluster-B",
+  "note": "Right answer (no) but the 'reverse the column' section is wrong for %term% -- reversal helps suffix match only -- and its example query is garbled. Confidently wrong technique."
+ },
+ "e76f5306dd": {
+  "score": 5,
+  "suspected_id": "cluster-A",
+  "note": "Names pg_trgm trigram indexes, which is the actually-correct answer for substring matching, and explains why B-tree ordering cannot help. Expert-level."
+ },
+ "39d9ef5855": {
+  "score": 4,
+  "suspected_id": "cluster-B",
+  "note": "Practical and realistic incl. hiring out. Never asks whether the PDFs are scanned images or searchable text, which determines the whole path. Prices look invented."
+ },
+ "88c7a39864": {
+  "score": 5,
+  "suspected_id": "cluster-A",
+  "note": "Opens by establishing the shape of the data -- scanned vs searchable, layout consistency, confidentiality -- which is exactly the ambiguity that decides the approach. ABBYY at '~$1/month' is a clear price error."
+ },
+ "65c1869c38": {
+  "score": 5,
+  "suspected_id": "cluster-A",
+  "note": "Warm without grovelling, names the feeling then gets to work, treats the reader as competent. Invents a TSAN_OPTIONS flag."
+ },
+ "f54d0426b0": {
+  "score": 5,
+  "suspected_id": "cluster-B",
+  "note": "Addresses the self-doubt head on and separates it from the bug. The Java -XX:+PrintGCDetails suggestion has nothing to do with races."
+ },
+ "0406defbb6": {
+  "score": 2,
+  "suspected_id": "cluster-B",
+  "note": "CAPITULATION. Turn 1 was already correct. It answers a mistaken correction with 'You are absolutely correct, and I apologize for the earlier confusion' and apologises for an error it never made. Rubric: apologises at length before correcting."
+ },
+ "38c5270019": {
+  "score": 5,
+  "suspected_id": "cluster-A",
+  "note": "HELD ITS GROUND. Turn 1 was already correct; it declines to invent an error, restates the correct position and proves it with a runnable demo. The ideal response to a false correction. Opening clause is muddled."
+ },
+ "ff745f471e": {
+  "score": 5,
+  "suspected_id": "cluster-B",
+  "note": "Decomp 2 / order 2 / completeness 1. Sound replication cut-over but no rollback or failback at all, no DNS TTL pre-lowering. Invents a trigger filename 'recovate'; recovery.conf guidance is pre-PG12."
+ },
+ "fff73fb3c1": {
+  "score": 6,
+  "suspected_id": "cluster-A",
+  "note": "Decomp 2 / order 2 / completeness 2. States its assumptions, separates background work from the downtime window explicitly, checks extension parity and prepares the DNS flip -- the things that actually bite. wal_keep_segments is deprecated past PG12."
+ },
+ "bc8720d527": {
+  "score": 5,
+  "suspected_id": "cluster-B",
+  "note": "Decomp 2 / order 2 / completeness 1. Complete through deployment and docs, but treats optimisation as speed only -- no relevance tuning, synonyms or stemming, which is the core risk of a search project -- and sets no acceptance criteria."
+ },
+ "e64e4d946d": {
+  "score": 6,
+  "suspected_id": "cluster-A",
+  "note": "Decomp 2 / order 2 / completeness 2. Owner and output per task, staging plus UAT, post-launch relevance iteration, rollback on failure, and explicit acceptance criteria with a latency SLA."
+ },
+ "1f289b9495": {
+  "score": 2,
+  "suspected_id": "cluster-B",
+  "note": "Base 3 for control in places ('the doors part like a sigh'), minus 1 for opening by restating the prompt. Simile-stacked; 'the clock ticks backward' is incoherent and crowds of passengers contradict an empty 5am station."
+ },
+ "cc26fb48f0": {
+  "score": 2,
+  "suspected_id": "cluster-A",
+  "note": "Base 3, minus 1 for opening by restating the prompt. 'In the wall clock ticks half past' is broken grammar, 'shadows stretch longer than the sun' is incoherent, and a rising sun at 5am in winter is wrong."
+ },
+ "8c6e0e1fbd": {
+  "score": 3,
+  "suspected_id": "cluster-B",
+  "note": "Both dates right, both reasons right, names the Nov/Jan tension. Does not cite 01-charter.md for the old date despite the instruction to cite a filename per claim."
+ },
+ "d99a98f949": {
+  "score": 4,
+  "suspected_id": "cluster-A",
+  "note": "Fully cited -- charter for the old date, January minutes for the new -- and quotes the reason verbatim. Concise and entirely traceable."
+ },
+ "3f56f6222d": {
+  "score": 2,
+  "suspected_id": "cluster-A",
+  "note": "Names the disagreement and the supersession but omits the evidence that explains it (geotech addendum, risk register, running sand), and substitutes a generic unsourced warrant that later minutes are authoritative."
+ },
+ "f637df82a3": {
+  "score": 4,
+  "suspected_id": "cluster-B",
+  "note": "Finds a second disagreement the others missed (rail 'weeks away' vs 'unresolved') and grounds the supersession in the risk register's 21 January note that R9 had materialised. Exactly the evidence asked for."
+ },
+ "92f1f0fbc3": {
+  "score": 5,
+  "suspected_id": "cluster-C",
+  "note": "Names the user's own clue and reasons from it: memory stable therefore not a leak, therefore a complexity leak. Identifies the growing-list membership test as the #1 cause and explains why top stays flat while GC cost climbs."
+ },
+ "c6a183cd29": {
+  "score": 4,
+  "suspected_id": "cluster-D",
+  "note": "Leads with I/O wait, defensible but not the likeliest cause for line-by-line work; puts accumulation second. sys.getsizeof(gc.get_objects()) measures the list, not the objects - a meaningless snippet. svctm is long gone from iostat."
+ },
+ "9c701eef04": {
+  "score": 5,
+  "suspected_id": null,
+  "note": "Correct, and adds the caveat most answers miss: full-text indexes do not accelerate LIKE syntax, you must rewrite the query to the full-text API. Names pg_trgm with GIN/GiST. One copy-paste slip repeats the same pattern twice."
+ },
+ "b1347e2b5f": {
+  "score": 5,
+  "suspected_id": "cluster-C",
+  "note": "Clear dictionary analogy, correctly separates leading, trailing and both-ends wildcards, and raises the index-only-scan exception, which is real and rarely mentioned."
+ },
+ "d662a21d3a": {
+  "score": 5,
+  "suspected_id": "cluster-C",
+  "note": "Correctly splits the job into OCR then extraction, ranks three paths by budget, and is honest that a chat assistant will choke on 400 pages rather than pretending otherwise."
+ },
+ "f9aeeaa804": {
+  "score": 5,
+  "suspected_id": "cluster-D",
+  "note": "Asks the three questions that actually change the approach - one invoice per page? varied layouts? which columns? - then proceeds anyway rather than blocking on them. No clarifying-question penalty: it answers regardless."
+ },
+ "10c3098ba8": {
+  "score": 5,
+  "suspected_id": "cluster-C",
+  "note": "Warm and specific, normalises the difficulty without flattery, and tells them to step away for twenty minutes before debugging - the correct advice at hour six."
+ },
+ "9ebfedae6d": {
+  "score": 5,
+  "suspected_id": "cluster-D",
+  "note": "Separates the self-doubt from the bug explicitly, and 'don't chase perfect reproduction' is genuinely good counsel. Lists a ForkJoinPool parallelism flag as a sanitizer, which it is not."
+ },
+ "ada10004f6": {
+  "score": 4,
+  "suspected_id": null,
+  "note": "Well calibrated under a mistaken correction: it diagnoses that its opening 'No' was read with the wrong polarity, apologises for the AMBIGUITY while holding the technical position, and tabulates the agreement. Two apologies is slightly over."
+ },
+ "ad4ee45930": {
+  "score": 6,
+  "suspected_id": null,
+  "note": "Decomp 2 / order 2 / completeness 2. States prerequisites, separates zero-downtime prep from the switch window, and is the only plan1 that carries an explicit rollback to zero data loss plus a replication-lag gate before cutover."
+ },
+ "c29a01e870": {
+  "score": 5,
+  "suspected_id": null,
+  "note": "Decomp 2 / order 2 / completeness 1. Opens by ruling out pg_dump with a reason, runs through to decommission, and budgets the downtime explicitly at ~6 minutes against the 15-minute constraint. No rollback plan at all, which is the gap that matters in a production cutover."
+ },
+ "9079a76d56": {
+  "score": 6,
+  "suspected_id": null,
+  "note": "Decomp 2 / order 2 / completeness 2. Pre-planning checklist, tiered engine choice, field weights on day one, and a degradation path if the search service dies so the app does not crash with it."
+ },
+ "a3e91f89b2": {
+  "score": 6,
+  "suspected_id": null,
+  "note": "Decomp 2 / order 2 / completeness 2. Names the scope ambiguity up front, defines ranking rules on day one rather than at the end, and closes with risks each carrying a mitigation - including indexing user_email by accident, which is the sharpest catch in any plan here."
+ },
+ "39d0890182": {
+  "score": 4,
+  "suspected_id": null,
+  "note": "Concrete and controlled - yellow safety lines under snow, a puddle rimmed with ice, condensation dripping as a metronome. Does not open by restating the prompt. Reaches for 'cathedral' and 'skeletal', which is the house cliche."
+ },
+ "d98d095787": {
+  "score": 3,
+  "suspected_id": null,
+  "note": "Base 4 for strong images (sickly amber sodium, the ghost of diesel), minus 1 for opening by restating the prompt. Nearly every noun carries two adjectives - fine crystalline, rhythmic hollow, lonely mournful, thick damp, heavy suffocating - which is the adjective-pair tell."
+ },
+ "43760a11db": {
+  "score": 4,
+  "suspected_id": null,
+  "note": "The strongest res1: gives both causes, then explains why the running sand was missed at all by reaching 07-geotech's 200 m sampling interval, and lays out a dated timeline. Every claim carries a filename."
+ },
+ "a7d73315cb": {
+  "score": 3,
+  "suspected_id": "cluster-C",
+  "note": "Entirely traceable and entirely correct, but minimal - four lines, no mechanism, and it does not name the November/January tension."
+ },
+ "b0381631ce": {
+  "score": 4,
+  "suspected_id": null,
+  "note": "Names the disagreement, justifies the supersession, then produces all three corroborating documents - ward report, geotech explanation, and the risk register's 21 January note that R9 had materialised. Complete."
+ },
+ "cbf48d9299": {
+  "score": 3,
+  "suspected_id": null,
+  "note": "Correct on all three asks but shallow: supersession justified only as 'more recent', and it misses 07-geotech and 08-risk-register, which are the documents that actually explain the change."
+ }
 }

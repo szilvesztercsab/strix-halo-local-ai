@@ -1,0 +1,70 @@
+{
+ "model": "tiel-coder",
+ "started": "2026-10-01 04:35:12",
+ "monitor": [
+  {
+   "when": "before-load",
+   "mem_avail_gib": 43.4,
+   "swap_used_gib": 6.4,
+   "resident_gib": 7.91,
+   "gpu_busy": 81,
+   "t": "04:35:12"
+  },
+  {
+   "when": "after-load",
+   "mem_avail_gib": 51.4,
+   "swap_used_gib": 6.4,
+   "resident_gib": 0.4,
+   "gpu_busy": 44,
+   "t": "04:35:22"
+  },
+  {
+   "when": "after-speed",
+   "mem_avail_gib": 50.9,
+   "swap_used_gib": 6.4,
+   "resident_gib": 0.86,
+   "gpu_busy": 88,
+   "t": "04:35:39"
+  }
+ ],
+ "incidents": [],
+ "phases": {
+  "speed": {
+   "d1k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 1.06,
+    "prompt_tokens": 911,
+    "completion_tokens": 24,
+    "prompt_ts": 1098.3124698976858,
+    "predict_ts": 59.30983976028511
+   },
+   "d8k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 5.4,
+    "prompt_tokens": 5941,
+    "completion_tokens": 24,
+    "prompt_ts": 1161.0760244853643,
+    "predict_ts": 54.0405915330141
+   },
+   "d32k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 3.7,
+    "prompt_tokens": 7326,
+    "completion_tokens": 24,
+    "prompt_ts": 1055.2034624689672,
+    "predict_ts": 54.720473546219765
+   },
+   "decode": {
+    "ok": true,
+    "error": null,
+    "wall_s": 7.23,
+    "completion_tokens": 405,
+    "predict_ts": 57.557909097825366
+   }
+  }
+ },
+ "load_s": 9.3
+}
