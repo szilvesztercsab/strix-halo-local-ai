@@ -135,14 +135,23 @@ def summarise(model, rec):
     s["enduring_detail"] = depth_detail
 
     cd = ph.get("coder") or {}
-    p = sum(v.get("passed", 0) for v in cd.values() if isinstance(v, dict))
-    t = sum(v.get("total", 0) for v in cd.values() if isinstance(v, dict))
+    attempted = {k: v for k, v in cd.items()
+                 if isinstance(v, dict) and v.get("tool_calls", 0) > 0}
+    noattempt = [k for k, v in cd.items()
+                 if isinstance(v, dict) and "passed" in v and not v.get("tool_calls", 0)]
+    s["coder_no_attempt"] = len(noattempt)
+    p = sum(v.get("passed", 0) for v in attempted.values())
+    t = sum(v.get("total", 0) for v in attempted.values())
     s["coder"], s["coder_raw"] = pct(p, t), f"{p}/{t}"
     s["coder_timeouts"] = sum(1 for v in cd.values() if isinstance(v, dict) and v.get("timed_out"))
 
     ag = ph.get("agentic") or {}
-    fc = sum(v.get("facts_correct", 0) for v in ag.values() if isinstance(v, dict))
-    ft = sum(v.get("facts_total", 0) for v in ag.values() if isinstance(v, dict))
+    ag_try = {k: v for k, v in ag.items()
+              if isinstance(v, dict) and v.get("tool_calls", 0) > 0}
+    s["agentic_no_attempt"] = sum(1 for k, v in ag.items() if isinstance(v, dict)
+                                  and "facts_total" in v and not v.get("tool_calls", 0))
+    fc = sum(v.get("facts_correct", 0) for v in ag_try.values())
+    ft = sum(v.get("facts_total", 0) for v in ag_try.values())
     s["agentic"], s["agentic_raw"] = pct(fc, ft), f"{fc}/{ft}"
     s["tool_calls"] = sum(v.get("tool_calls", 0) for v in ag.values() if isinstance(v, dict))
     s["tool_errors"] = sum(v.get("tool_errors", 0) for v in ag.values() if isinstance(v, dict))
@@ -183,8 +192,12 @@ def main():
     print("|" + "---|" * len(h))
     for r in rows:
         print("| " + " | ".join([
-            r["model"], f(r.get("intelligent"), "%"), f(r.get("accurate"), "%"),
-            f(r.get("format"), "%"), f(r.get("calibration"), "%"), f(r.get("refusal"), "%"),
+            r["model"],
+            (f"{r['intelligent']}% (n={r.get('intelligent_n')})" if r.get("intelligent") is not None else "-"),
+            (f"{r['accurate']}% (n={r.get('accurate_n')})" if r.get("accurate") is not None else "-"),
+            (f"{r['format']}% (n={r.get('format_n')})" if r.get("format") is not None else "-"),
+            (f"{r['calibration']}% (n={r.get('calibration_n')})" if r.get("calibration") is not None else "-"),
+            (f"{r['refusal']}% (n={r.get('refusal_n')})" if r.get("refusal") is not None else "-"),
             f(r.get("coder"), "%"), f(r.get("agentic"), "%"), f(r.get("enduring"), "%"),
             f(r.get("citations"), "%"), f(r.get("render"), "/7"),
             f(r.get("tokens_per_correct")), f(r.get("prefill_ts_8k")), f(r.get("decode_ts")),
@@ -232,7 +245,9 @@ def main():
                        ("agentic_timeouts", "agentic timeouts"),
                        ("tool_errors", "tool errors"),
                        ("confabulations", "confabulations"),
-                       ("bogus_citations", "fabricated citations")):
+                       ("bogus_citations", "fabricated citations"),
+                       ("coder_no_attempt", "coder cells with NO tool call (harness failure, not scored)"),
+                       ("agentic_no_attempt", "agentic cells with NO tool call (harness failure, not scored)")):
             if r.get(k): bits.append(f"{r[k]} {lab}")
         for i in r.get("incidents", []): bits.append(i)
         print(f"- **{r['model']}** (load {f(r.get('load_s'),'s')}): "

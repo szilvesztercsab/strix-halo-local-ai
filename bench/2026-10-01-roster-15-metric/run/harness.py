@@ -100,3 +100,52 @@ def resident_rss_gib():
         return round(tot / 1048576, 2)
     except Exception:
         return -1.0
+
+
+GTT_DESKTOP_BASELINE = 6.0        # compositor, browsers, etc.
+
+
+def gtt_used_gib():
+    import glob
+    best = 0.0
+    for f in glob.glob("/sys/class/drm/card*/device/mem_info_gtt_used"):
+        try:
+            with open(f) as fh:
+                best = max(best, int(fh.read().strip()) / 1073741824)
+        except Exception:
+            pass
+    return round(best, 2)
+
+
+def mem_pressure_full_avg60():
+    try:
+        with open("/proc/pressure/memory") as fh:
+            for line in fh:
+                if line.startswith("full"):
+                    for tok in line.split():
+                        if tok.startswith("avg60="):
+                            return float(tok.split("=")[1])
+    except Exception:
+        pass
+    return 0.0
+
+
+def effective_avail_gib():
+    """What the NEXT model will actually get.
+
+    The router runs --models-max 1, so loading evicts whatever is resident and
+    returns its GTT. Measuring raw MemAvailable while the outgoing model still
+    holds 88 GiB of GTT reports the memory the incoming model is about to be
+    given as unavailable -- which skipped all nine models in one second on the
+    first attempt at round 2."""
+    avail = mem_avail_gib()
+    try:
+        par = subprocess.run(["pgrep", "-f", "models-preset.*models.ini"],
+                             capture_output=True, text=True, timeout=5).stdout.split()
+        resident = bool(par and subprocess.run(["pgrep", "-P", par[0]],
+                                               capture_output=True, text=True,
+                                               timeout=5).stdout.split())
+    except Exception:
+        resident = False
+    reclaimable = max(0.0, gtt_used_gib() - GTT_DESKTOP_BASELINE) if resident else 0.0
+    return round(avail + reclaimable, 1), round(avail, 1), round(reclaimable, 1)
