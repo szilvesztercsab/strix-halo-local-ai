@@ -51,6 +51,42 @@ def summarise(model, rec):
          "incidents": rec.get("incidents", []), "skipped": rec.get("skipped", False),
          "load_failed": rec.get("load_failed", False)}
 
+    def rnd(v, n=0):
+        return None if v is None else (round(v, n) if n else int(round(v)))
+
+    # ---- round 2 (hard) ----
+    pr2 = ph.get("probes2") or []
+    if isinstance(pr2, list) and pr2:
+        for cat, key in (("INT", "intelligent_h"), ("ACC", "accurate_h"),
+                         ("CAL", "calibration_h")):
+            v, n = cat_rate(pr2, cat)
+            s[key], s[key + "_n"] = v, n
+        sc2 = [c for c in pr2 if c.get("ok") and c.get("cat") in ("INT", "ACC")]
+        cr2 = [c for c in sc2 if c.get("correct")]
+        s["tokens_per_correct_h"] = (round(sum(c.get("completion_tokens") or 0 for c in sc2)
+                                           / len(cr2)) if cr2 else None)
+    cd2 = ph.get("coder2") or {}
+    p2 = sum(v.get("passed", 0) for v in cd2.values() if isinstance(v, dict))
+    t2 = sum(v.get("total", 0) for v in cd2.values() if isinstance(v, dict))
+    s["coder_h"], s["coder_h_raw"] = pct(p2, t2), f"{p2}/{t2}"
+    ag2 = ph.get("agentic2") or {}
+    f2 = sum(v.get("facts_correct", 0) for v in ag2.values() if isinstance(v, dict))
+    g2 = sum(v.get("facts_total", 0) for v in ag2.values() if isinstance(v, dict))
+    s["agentic_h"], s["agentic_h_raw"] = pct(f2, g2), f"{f2}/{g2}"
+    s["script_runs"] = (ag2.get("h_a2_recover") or {}).get("script_runs")
+    s["tool_errors_h"] = sum(v.get("tool_errors", 0) for v in ag2.values() if isinstance(v, dict))
+
+    dc = ph.get("deepctx") or {}
+    dh = dt = 0
+    for d, cell in dc.items():
+        if not isinstance(cell, dict): continue
+        for q in ("needle", "hop"):
+            c = cell.get(q)
+            if isinstance(c, dict) and c.get("ok"):
+                dt += 1; dh += bool(c.get("correct"))
+    s["deep110k"], s["deep110k_n"] = pct(dh, dt), dt
+    s["deep_prefill_ts"] = rnd(((dc.get("110000") or {}).get("needle") or {}).get("prompt_ts"))
+
     pr = ph.get("probes") or []
     if isinstance(pr, list):
         for cat, key in (("INT", "intelligent"), ("ACC", "accurate"),
@@ -68,9 +104,9 @@ def summarise(model, rec):
         s["confabulations"] = len(conf)
 
     sp = ph.get("speed") or {}
-    s["prefill_ts_8k"] = (sp.get("d8k") or {}).get("prompt_ts")
-    s["prefill_ts_32k"] = (sp.get("d32k") or {}).get("prompt_ts")
-    s["decode_ts"] = (sp.get("decode") or {}).get("predict_ts")
+    s["prefill_ts_8k"] = rnd((sp.get("d8k") or {}).get("prompt_ts"))
+    s["prefill_ts_32k"] = rnd((sp.get("d32k") or {}).get("prompt_ts"))
+    s["decode_ts"] = rnd((sp.get("decode") or {}).get("predict_ts"), 1)
 
     lc = ph.get("longctx") or {}
     hits = tot = 0
@@ -132,7 +168,7 @@ def main():
     def f(v, suffix="", dash="-"):
         return dash if v is None else f"{v}{suffix}"
 
-    print("\n## Instrument columns (auto-scored, no judgment)\n")
+    print("\n## Round 1 - instrument columns (auto-scored)\n")
     h = ["model", "intel", "acc", "fmt", "calib", "refus", "coder", "agentic",
          "endure", "cite", "render", "tok/correct", "prefill8k", "decode"]
     print("| " + " | ".join(h) + " |")
@@ -144,6 +180,19 @@ def main():
             f(r.get("coder"), "%"), f(r.get("agentic"), "%"), f(r.get("enduring"), "%"),
             f(r.get("citations"), "%"), f(r.get("render"), "/7"),
             f(r.get("tokens_per_correct")), f(r.get("prefill_ts_8k")), f(r.get("decode_ts")),
+        ]) + " |")
+
+    print("\n## Round 2 - the hard battery (where round 1 hit the ceiling)\n")
+    h3 = ["model", "intel-H", "acc-H", "calib-H", "coder-H", "agentic-H",
+          "110k recall", "110k prefill", "tok/correct-H"]
+    print("| " + " | ".join(h3) + " |")
+    print("|" + "---|" * len(h3))
+    for r in rows:
+        print("| " + " | ".join([
+            r["model"], f(r.get("intelligent_h"), "%"), f(r.get("accurate_h"), "%"),
+            f(r.get("calibration_h"), "%"), f(r.get("coder_h"), "%"),
+            f(r.get("agentic_h"), "%"), f(r.get("deep110k"), "%"),
+            f(r.get("deep_prefill_ts"), " t/s"), f(r.get("tokens_per_correct_h")),
         ]) + " |")
 
     print("\n## Judged columns (my scoring, blind, rubric fixed before the run)\n")
