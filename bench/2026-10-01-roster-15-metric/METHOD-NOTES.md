@@ -68,3 +68,44 @@ everyone answering them is the result, not a ceiling to be broken.
   measures the roster as it is actually configured, which is the point, but a
   model whose preset is wrong for it (operator lesson 20) is penalised here in
   a way that is a config fault, not a model fault.
+
+## The memory guard is measured in the wrong place (found mid-run, not changed)
+
+The orchestrator checks `MemAvailable` before loading each model and skips the
+model if it is under 14 GiB. But the router runs `--models-max 1`, so the
+*previous* model is still resident at that moment and is only evicted when the
+new one loads. The guard therefore measures the memory available **while the
+outgoing model still holds it**, which systematically under-reports what the
+incoming model will actually have.
+
+It came within 0.6 GiB of mattering. `mistral-small4`, the largest model in the
+roster at 119B, recorded `before-load: 14.6 GiB` against a 14.0 GiB threshold.
+Had the preceding model been slightly larger, the guard would have skipped the
+single most interesting model in the sweep for no real reason, and the skip
+would have looked like a legitimate safety trip rather than a measurement
+error.
+
+Not changed mid-run: altering the guard between models would make the
+first eight and the last incomparable. The correct form is to compare against
+`MemAvailable + currently-resident`, or to evict first and then measure.
+
+## The 6 GiB floor is not what it looks like
+
+At the tightest point of the run `MemAvailable` read 6.0 GiB on a 121 GiB box.
+Nothing was wrong:
+
+| | |
+|---|---|
+| memory pressure | `some`/`full` **0.00** at avg10, avg60 and avg300 |
+| swap | 177.24 GiB free, **unchanged** from the start of the run |
+| OOM kills | none |
+| dirty / writeback | 0.00 GiB |
+| GTT used | **88.69 GiB** |
+
+The weights live in GTT, which counts against system RAM but appears in no
+process's `VmRSS` - which is also why the `peak resident` column reads a
+misleadingly small 4.8-25.2 GiB. This is operator lesson 10 behaving exactly as
+documented. The number to watch on this box is pressure, not `MemAvailable`.
+
+The router did not restart at any point (`NRestarts 0`, active since 02:50:19).
+A low PID observed mid-run was PID wraparound, not a respawn.
