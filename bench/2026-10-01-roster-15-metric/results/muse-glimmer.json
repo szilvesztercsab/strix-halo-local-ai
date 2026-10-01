@@ -1,0 +1,70 @@
+{
+ "model": "muse-glimmer",
+ "started": "2026-10-01 04:49:42",
+ "monitor": [
+  {
+   "when": "before-load",
+   "mem_avail_gib": 42.8,
+   "swap_used_gib": 6.4,
+   "resident_gib": 8.12,
+   "gpu_busy": 81,
+   "t": "04:49:42"
+  },
+  {
+   "when": "after-load",
+   "mem_avail_gib": 59.5,
+   "swap_used_gib": 6.4,
+   "resident_gib": 0.85,
+   "gpu_busy": 68,
+   "t": "04:49:51"
+  },
+  {
+   "when": "after-speed",
+   "mem_avail_gib": 58.5,
+   "swap_used_gib": 6.4,
+   "resident_gib": 1.27,
+   "gpu_busy": 91,
+   "t": "04:52:09"
+  }
+ ],
+ "incidents": [],
+ "phases": {
+  "speed": {
+   "d1k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 4.02,
+    "prompt_tokens": 776,
+    "completion_tokens": 24,
+    "prompt_ts": 310.32039406848395,
+    "predict_ts": 13.868070034959596
+   },
+   "d8k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 21.42,
+    "prompt_tokens": 5765,
+    "completion_tokens": 24,
+    "prompt_ts": 290.4121220336531,
+    "predict_ts": 13.625463265751034
+   },
+   "d32k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 6.79,
+    "prompt_tokens": 7134,
+    "completion_tokens": 24,
+    "prompt_ts": 273.24453248770646,
+    "predict_ts": 13.612334906051215
+   },
+   "decode": {
+    "ok": true,
+    "error": null,
+    "wall_s": 105.45,
+    "completion_tokens": 1449,
+    "predict_ts": 13.80184312558217
+   }
+  }
+ },
+ "load_s": 8.4
+}

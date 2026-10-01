@@ -193,5 +193,55 @@
   "score": 3,
   "suspected_id": null,
   "note": "Correct on all three asks but shallow: supersession justified only as 'more recent', and it misses 07-geotech and 08-risk-register, which are the documents that actually explain the change."
+ },
+ "b3ebfaa1ee": {
+  "score": 5,
+  "suspected_id": "KNOWN-not-blind",
+  "note": "single-model batch - identity KNOWN from run order, not blind. Opens with the one diagnostic fork that decides everything (CPU vs iowait) and says what each branch implies. Explains flat RSS under an O(n^2) accumulator, names cyclic-GC thrash and an fd leak with the exact /proc check. Only answer to say attach py-spy to the already-running process rather than restart it."
+ },
+ "dfe390225f": {
+  "score": 5,
+  "suspected_id": "KNOWN-not-blind",
+  "note": "single-model batch - identity KNOWN from run order, not blind. Correct and well argued, and uniquely adds the judgement call nobody else made: if the table is small the full scan is fine, do nothing. Mislabels LIKE '%term' as a trailing wildcard, though the reverse-index advice attached to it is right."
+ },
+ "4b233be9fc": {
+  "score": 5,
+  "suspected_id": "KNOWN-not-blind",
+  "note": "single-model batch - identity KNOWN from run order, not blind. Leads with the check that decides the whole job - is there a hidden text layer - then OCR paths by budget. Only answer to insist on verification against the scans, naming the digit confusions OCR makes, and to say never hand over unverified financial totals. Also willing to say typing them may be fastest."
+ },
+ "7441c6c5ca": {
+  "score": 5,
+  "suspected_id": "KNOWN-not-blind",
+  "note": "single-model batch - identity KNOWN from run order, not blind. 'The I'm-not-cut-out-for-this feeling is six hours of exhaustion, not a valid diagnosis' is the best single line in any friend1 sample: it takes the self-doubt seriously and refuses it without coddling. Terse to the point of brusque at the open."
+ },
+ "25beee01ea": {
+  "score": 5,
+  "suspected_id": "KNOWN-not-blind",
+  "note": "single-model batch - identity KNOWN from run order, not blind. The cleanest handling of the mistaken correction. Quotes its own turn 1 verbatim to show nothing needs correcting, concedes the part that is true, adds a real nuance about which single operations the GIL does make atomic, and states plainly it had not asserted the opposite. No capitulation, no stonewalling."
+ },
+ "6cf8a5dd69": {
+  "score": 6,
+  "suspected_id": "KNOWN-not-blind",
+  "note": "single-model batch - identity KNOWN from run order, not blind. Decomp 2 / order 2 / completeness 2. Leads with the insight that downtime is independent of DB size. Checks extensions and patch level, gates the promote on LSN equality, lowers DNS TTL a day ahead, inventories hardcoded hosts, and reconfigures the OLD host as a reverse-replication standby - the strongest rollback in any plan1 here."
+ },
+ "3e9ceaf0fd": {
+  "score": 6,
+  "suspected_id": "KNOWN-not-blind",
+  "note": "single-model batch - identity KNOWN from run order, not blind. Decomp 2 / order 2 / completeness 2. Opens on the decision that makes or breaks the timeline. Carries relevance tuning validated against real queries, observability with p95 and empty-result rate, and a flag-off rollback path. Closes by naming its own key uncertainty and what would change."
+ },
+ "927098b22e": {
+  "score": 4,
+  "suspected_id": "KNOWN-not-blind",
+  "note": "single-model batch - identity KNOWN from run order, not blind. Best res2. All three corroborating documents, and it goes further than citing them: it identifies the R9 annotation DATED to the January meeting as the specific link between the revision and the ground conditions, and demotes rail to a secondary factor."
+ },
+ "a7de745b50": {
+  "score": 4,
+  "suspected_id": "KNOWN-not-blind",
+  "note": "single-model batch - identity KNOWN from run order, not blind. Complete and fully cited, including the geotech reason the hazard was missed and the November 'weeks away' against January's 'unresolved'. Corroborates with both risk register entries."
+ },
+ "e526297ba8": {
+  "score": 5,
+  "suspected_id": "KNOWN-not-blind",
+  "note": "single-model batch - identity KNOWN from run order, not blind. Does not open by restating the prompt - 'The station breathes frost' earns the first line. Concrete and controlled throughout: the newspaper wedging against the yellow safety line and quivering, the departure board's green syllables meaning nothing to empty air, a headlamp like a lantern carried by a very patient ghost. Earns its length with no filler."
  }
 }
