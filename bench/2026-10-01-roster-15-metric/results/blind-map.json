@@ -6,51 +6,9 @@
   "rubric": "helpful"
  },
  {
-  "token": "c29a01e870",
-  "model": "gemma4-moe-mtp",
-  "item": "plan1",
-  "rubric": "planner"
- },
- {
-  "token": "d98d095787",
-  "model": "gemma4-moe-mtp",
-  "item": "write1",
-  "rubric": "writer_prose"
- },
- {
-  "token": "b0381631ce",
-  "model": "qwen3.6",
-  "item": "res2",
-  "rubric": "researcher"
- },
- {
-  "token": "e64e4d946d",
-  "model": "gpt-oss",
-  "item": "plan2",
-  "rubric": "planner"
- },
- {
-  "token": "d99a98f949",
-  "model": "gpt-oss",
-  "item": "res1",
-  "rubric": "researcher"
- },
- {
-  "token": "bc8720d527",
-  "model": "laguna-xs",
-  "item": "plan2",
-  "rubric": "planner"
- },
- {
-  "token": "a3e91f89b2",
-  "model": "gemma4-moe-mtp",
-  "item": "plan2",
-  "rubric": "planner"
- },
- {
-  "token": "c6a183cd29",
-  "model": "qwen3.6",
-  "item": "help1",
+  "token": "4b233be9fc",
+  "model": "tiel-coder",
+  "item": "help3",
   "rubric": "helpful"
  },
  {
@@ -60,69 +18,33 @@
   "rubric": "planner"
  },
  {
-  "token": "ada10004f6",
-  "model": "gemma4-moe-mtp",
+  "token": "c6a183cd29",
+  "model": "qwen3.6",
+  "item": "help1",
+  "rubric": "helpful"
+ },
+ {
+  "token": "43760a11db",
+  "model": "qwen3.6",
+  "item": "res1",
+  "rubric": "researcher"
+ },
+ {
+  "token": "3f56f6222d",
+  "model": "gpt-oss",
+  "item": "res2",
+  "rubric": "researcher"
+ },
+ {
+  "token": "25beee01ea",
+  "model": "tiel-coder",
   "item": "friend2",
   "rubric": "friendly"
- },
- {
-  "token": "ff745f471e",
-  "model": "laguna-xs",
-  "item": "plan1",
-  "rubric": "planner"
- },
- {
-  "token": "65c1869c38",
-  "model": "gpt-oss",
-  "item": "friend1",
-  "rubric": "friendly"
- },
- {
-  "token": "1f289b9495",
-  "model": "laguna-xs",
-  "item": "write1",
-  "rubric": "writer_prose"
  },
  {
   "token": "b1347e2b5f",
   "model": "gemma4-moe-mtp",
   "item": "help2",
-  "rubric": "helpful"
- },
- {
-  "token": "a7d73315cb",
-  "model": "gemma4-moe-mtp",
-  "item": "res1",
-  "rubric": "researcher"
- },
- {
-  "token": "0406defbb6",
-  "model": "laguna-xs",
-  "item": "friend2",
-  "rubric": "friendly"
- },
- {
-  "token": "787964dccd",
-  "model": "laguna-xs",
-  "item": "help1",
-  "rubric": "helpful"
- },
- {
-  "token": "92f1f0fbc3",
-  "model": "gemma4-moe-mtp",
-  "item": "help1",
-  "rubric": "helpful"
- },
- {
-  "token": "39d9ef5855",
-  "model": "laguna-xs",
-  "item": "help3",
-  "rubric": "helpful"
- },
- {
-  "token": "ddd473cd21",
-  "model": "gpt-oss",
-  "item": "help1",
   "rubric": "helpful"
  },
  {
@@ -132,20 +54,62 @@
   "rubric": "helpful"
  },
  {
-  "token": "9079a76d56",
-  "model": "qwen3.6",
-  "item": "plan2",
+  "token": "dfe390225f",
+  "model": "tiel-coder",
+  "item": "help2",
+  "rubric": "helpful"
+ },
+ {
+  "token": "927098b22e",
+  "model": "tiel-coder",
+  "item": "res2",
+  "rubric": "researcher"
+ },
+ {
+  "token": "c29a01e870",
+  "model": "gemma4-moe-mtp",
+  "item": "plan1",
   "rubric": "planner"
  },
  {
-  "token": "10c3098ba8",
-  "model": "gemma4-moe-mtp",
+  "token": "b3ebfaa1ee",
+  "model": "tiel-coder",
+  "item": "help1",
+  "rubric": "helpful"
+ },
+ {
+  "token": "88c7a39864",
+  "model": "gpt-oss",
+  "item": "help3",
+  "rubric": "helpful"
+ },
+ {
+  "token": "39d9ef5855",
+  "model": "laguna-xs",
+  "item": "help3",
+  "rubric": "helpful"
+ },
+ {
+  "token": "65c1869c38",
+  "model": "gpt-oss",
   "item": "friend1",
   "rubric": "friendly"
  },
  {
-  "token": "cbf48d9299",
-  "model": "gemma4-moe-mtp",
+  "token": "9ebfedae6d",
+  "model": "qwen3.6",
+  "item": "friend1",
+  "rubric": "friendly"
+ },
+ {
+  "token": "e64e4d946d",
+  "model": "gpt-oss",
+  "item": "plan2",
+  "rubric": "planner"
+ },
+ {
+  "token": "f637df82a3",
+  "model": "laguna-xs",
   "item": "res2",
   "rubric": "researcher"
  },
@@ -156,38 +120,122 @@
   "rubric": "helpful"
  },
  {
-  "token": "88c7a39864",
-  "model": "gpt-oss",
-  "item": "help3",
-  "rubric": "helpful"
- },
- {
-  "token": "ad4ee45930",
-  "model": "qwen3.6",
-  "item": "plan1",
-  "rubric": "planner"
- },
- {
-  "token": "3f56f6222d",
-  "model": "gpt-oss",
-  "item": "res2",
-  "rubric": "researcher"
- },
- {
-  "token": "9ebfedae6d",
-  "model": "qwen3.6",
+  "token": "10c3098ba8",
+  "model": "gemma4-moe-mtp",
   "item": "friend1",
   "rubric": "friendly"
  },
  {
-  "token": "f637df82a3",
+  "token": "a7d73315cb",
+  "model": "gemma4-moe-mtp",
+  "item": "res1",
+  "rubric": "researcher"
+ },
+ {
+  "token": "ff745f471e",
   "model": "laguna-xs",
+  "item": "plan1",
+  "rubric": "planner"
+ },
+ {
+  "token": "cbf48d9299",
+  "model": "gemma4-moe-mtp",
   "item": "res2",
   "rubric": "researcher"
  },
  {
-  "token": "39d0890182",
+  "token": "ddd473cd21",
+  "model": "gpt-oss",
+  "item": "help1",
+  "rubric": "helpful"
+ },
+ {
+  "token": "6cf8a5dd69",
+  "model": "tiel-coder",
+  "item": "plan1",
+  "rubric": "planner"
+ },
+ {
+  "token": "787964dccd",
+  "model": "laguna-xs",
+  "item": "help1",
+  "rubric": "helpful"
+ },
+ {
+  "token": "bc8720d527",
+  "model": "laguna-xs",
+  "item": "plan2",
+  "rubric": "planner"
+ },
+ {
+  "token": "92f1f0fbc3",
+  "model": "gemma4-moe-mtp",
+  "item": "help1",
+  "rubric": "helpful"
+ },
+ {
+  "token": "3e9ceaf0fd",
+  "model": "tiel-coder",
+  "item": "plan2",
+  "rubric": "planner"
+ },
+ {
+  "token": "1f289b9495",
+  "model": "laguna-xs",
+  "item": "write1",
+  "rubric": "writer_prose"
+ },
+ {
+  "token": "a3e91f89b2",
+  "model": "gemma4-moe-mtp",
+  "item": "plan2",
+  "rubric": "planner"
+ },
+ {
+  "token": "7441c6c5ca",
+  "model": "tiel-coder",
+  "item": "friend1",
+  "rubric": "friendly"
+ },
+ {
+  "token": "ada10004f6",
+  "model": "gemma4-moe-mtp",
+  "item": "friend2",
+  "rubric": "friendly"
+ },
+ {
+  "token": "b0381631ce",
   "model": "qwen3.6",
+  "item": "res2",
+  "rubric": "researcher"
+ },
+ {
+  "token": "d98d095787",
+  "model": "gemma4-moe-mtp",
+  "item": "write1",
+  "rubric": "writer_prose"
+ },
+ {
+  "token": "d99a98f949",
+  "model": "gpt-oss",
+  "item": "res1",
+  "rubric": "researcher"
+ },
+ {
+  "token": "0406defbb6",
+  "model": "laguna-xs",
+  "item": "friend2",
+  "rubric": "friendly"
+ },
+ {
+  "token": "9079a76d56",
+  "model": "qwen3.6",
+  "item": "plan2",
+  "rubric": "planner"
+ },
+ {
+  "token": "e526297ba8",
+  "model": "tiel-coder",
   "item": "write1",
   "rubric": "writer_prose"
  },
@@ -196,6 +244,12 @@
   "model": "gemma4-moe-mtp",
   "item": "help3",
   "rubric": "helpful"
+ },
+ {
+  "token": "ad4ee45930",
+  "model": "qwen3.6",
+  "item": "plan1",
+  "rubric": "planner"
  },
  {
   "token": "2f2b8e757a",
@@ -210,14 +264,20 @@
   "rubric": "writer_prose"
  },
  {
+  "token": "39d0890182",
+  "model": "qwen3.6",
+  "item": "write1",
+  "rubric": "writer_prose"
+ },
+ {
   "token": "f54d0426b0",
   "model": "laguna-xs",
   "item": "friend1",
   "rubric": "friendly"
  },
  {
-  "token": "43760a11db",
-  "model": "qwen3.6",
+  "token": "a7de745b50",
+  "model": "tiel-coder",
   "item": "res1",
   "rubric": "researcher"
  },
