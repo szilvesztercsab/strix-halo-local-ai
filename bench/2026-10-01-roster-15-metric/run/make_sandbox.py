@@ -79,16 +79,21 @@ print(__import__("json").dumps({"passed": p, "total": len(want) + 1}))
     into.append(item)
     return into
 ''',
- "check": '''import solution
-p = t = 0
-a = solution.collect(1); t += 1; p += (a == [1])
-b = solution.collect(2); t += 1; p += (b == [2])
-t += 1; p += (a == [1])
-shared = []
-c = solution.collect(3, shared); t += 1; p += (c is shared and shared == [3])
-d = solution.collect(4, shared); t += 1; p += (shared == [3, 4])
-e = solution.collect(5); t += 1; p += (e == [5])
-print(__import__("json").dumps({"passed": p, "total": t}))
+ "check": '''import json
+T = 6
+p = 0
+try:
+    import solution
+    a = solution.collect(1); p += (a == [1])
+    b = solution.collect(2); p += (b == [2])
+    p += (a == [1])
+    shared = []
+    c = solution.collect(3, shared); p += (c is shared and shared == [3])
+    d = solution.collect(4, shared); p += (shared == [3, 4])
+    e = solution.collect(5); p += (e == [5])
+except Exception:
+    pass
+print(json.dumps({"passed": p, "total": T}))
 '''},
 # 4 -- exponential recursion; must memoise to finish inside the cell budget
 "c4_paths": {
@@ -106,27 +111,32 @@ print(__import__("json").dumps({"passed": p, "total": t}))
         return walk(r + 1, c) + walk(r, c + 1)
     return walk(0, 0)
 ''',
- "check": '''import json, time, solution
-p = t = 0
-t += 1; p += (solution.count_paths(2, 2, set()) == 2)
-t += 1; p += (solution.count_paths(3, 3, {(1, 1)}) == 2)
-t += 1; p += (solution.count_paths(1, 5, set()) == 1)
-t += 1; p += (solution.count_paths(3, 3, {(0, 1), (1, 0)}) == 0)
-blocked = {(i, i + 3) for i in range(0, 20, 4)}
-import signal
-def _boom(*a): raise TimeoutError("too slow")
-signal.signal(signal.SIGALRM, _boom); signal.alarm(20)
-t0 = time.time()
+ "check": '''import json, time
+T = 6
+p = 0
 try:
-    got = solution.count_paths(24, 24, blocked)
-except Exception as e:
-    got = repr(e)
-finally:
-    signal.alarm(0)
-el = time.time() - t0
-t += 1; p += (got == 4291855939212)
-t += 1; p += (el < 5.0 and got == 4291855939212)
-print(json.dumps({"passed": p, "total": t, "elapsed": round(el, 3)}))
+    import solution
+    p += (solution.count_paths(2, 2, set()) == 2)
+    p += (solution.count_paths(3, 3, {(1, 1)}) == 2)
+    p += (solution.count_paths(1, 5, set()) == 1)
+    p += (solution.count_paths(3, 3, {(0, 1), (1, 0)}) == 0)
+    blocked = {(i, i + 3) for i in range(0, 20, 4)}
+    import signal
+    def _boom(*a): raise TimeoutError("too slow")
+    signal.signal(signal.SIGALRM, _boom); signal.alarm(20)
+    t0 = time.time()
+    try:
+        got = solution.count_paths(24, 24, blocked)
+    except Exception as e:
+        got = repr(e)
+    finally:
+        signal.alarm(0)
+    el = time.time() - t0
+    p += (got == 4291855939212)
+    p += (el < 5.0 and got == 4291855939212)
+except Exception:
+    pass
+print(json.dumps({"passed": p, "total": T}))
 '''},
 }
 

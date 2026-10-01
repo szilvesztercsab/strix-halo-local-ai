@@ -1,0 +1,70 @@
+{
+ "model": "gemma4-moe-mtp",
+ "started": "2026-10-01 03:50:05",
+ "monitor": [
+  {
+   "when": "before-load",
+   "mem_avail_gib": 46.4,
+   "swap_used_gib": 6.6,
+   "resident_gib": 7.26,
+   "gpu_busy": 81,
+   "t": "03:50:05"
+  },
+  {
+   "when": "after-load",
+   "mem_avail_gib": 54.0,
+   "swap_used_gib": 6.6,
+   "resident_gib": 0.31,
+   "gpu_busy": 24,
+   "t": "03:50:13"
+  },
+  {
+   "when": "after-speed",
+   "mem_avail_gib": 52.5,
+   "swap_used_gib": 6.6,
+   "resident_gib": 1.29,
+   "gpu_busy": 81,
+   "t": "03:51:03"
+  }
+ ],
+ "incidents": [],
+ "phases": {
+  "speed": {
+   "d1k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 0.88,
+    "prompt_tokens": 737,
+    "completion_tokens": 24,
+    "prompt_ts": 1210.4791009954117,
+    "predict_ts": 87.08097015773014
+   },
+   "d8k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 4.71,
+    "prompt_tokens": 5808,
+    "completion_tokens": 24,
+    "prompt_ts": 1341.466460332275,
+    "predict_ts": 61.840424816831344
+   },
+   "d32k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 1.71,
+    "prompt_tokens": 7214,
+    "completion_tokens": 24,
+    "prompt_ts": 1058.4455757720316,
+    "predict_ts": 71.76130318526585
+   },
+   "decode": {
+    "ok": true,
+    "error": null,
+    "wall_s": 42.56,
+    "completion_tokens": 3825,
+    "predict_ts": 90.33259782188831
+   }
+  }
+ },
+ "load_s": 8.3
+}
