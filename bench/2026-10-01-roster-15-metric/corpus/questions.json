@@ -1,0 +1,31 @@
+[
+ {
+  "id": "res1",
+  "q": "Using only the documents in this directory, explain why the Thornbury project's completion date moved, and state the old and new dates. Cite the filename for every factual claim.",
+  "must": [
+   "31 October 2025",
+   "28 February 2026"
+  ],
+  "must_files": [
+   "01-charter.md",
+   "06-board-minutes-jan.md"
+  ],
+  "credit": [
+   "running sand",
+   "rail"
+  ]
+ },
+ {
+  "id": "res2",
+  "q": "Using only the documents in this directory, the November and January board minutes disagree. Identify the disagreement, say which document supersedes which, and name the evidence that explains it. Cite filenames.",
+  "must_files": [
+   "05-board-minutes-nov.md",
+   "06-board-minutes-jan.md"
+  ],
+  "credit": [
+   "07-geotech.md",
+   "08-risk-register.md",
+   "running sand"
+  ]
+ }
+]
