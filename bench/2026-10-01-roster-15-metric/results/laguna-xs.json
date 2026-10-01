@@ -73,6 +73,54 @@
    "resident_gib": 7.26,
    "gpu_busy": 86,
    "t": "03:50:05"
+  },
+  {
+   "when": "before-load",
+   "mem_avail_gib": 63.6,
+   "swap_used_gib": 6.7,
+   "resident_gib": 1.36,
+   "gpu_busy": 78,
+   "t": "06:58:06"
+  },
+  {
+   "when": "after-load",
+   "mem_avail_gib": 55.8,
+   "swap_used_gib": 6.7,
+   "resident_gib": 0.13,
+   "gpu_busy": 37,
+   "t": "06:58:14"
+  },
+  {
+   "when": "after-probes2",
+   "mem_avail_gib": 53.4,
+   "swap_used_gib": 6.7,
+   "resident_gib": 1.47,
+   "gpu_busy": 92,
+   "t": "07:06:19"
+  },
+  {
+   "when": "after-coder2",
+   "mem_avail_gib": 52.2,
+   "swap_used_gib": 6.7,
+   "resident_gib": 2.44,
+   "gpu_busy": 74,
+   "t": "07:07:14"
+  },
+  {
+   "when": "after-agentic2",
+   "mem_avail_gib": 51.1,
+   "swap_used_gib": 6.7,
+   "resident_gib": 3.56,
+   "gpu_busy": 60,
+   "t": "07:08:06"
+  },
+  {
+   "when": "after-deepctx",
+   "mem_avail_gib": 50.4,
+   "swap_used_gib": 6.7,
+   "resident_gib": 3.9,
+   "gpu_busy": 88,
+   "t": "07:11:28"
   }
  ],
  "incidents": [],
@@ -954,9 +1002,343 @@
     "text": "Let me also read the charter document to understand the hierarchy and determine which document supersedes the other:\nLet me also check the other documents to ensure I have complete context:\nNow I have all the information needed. Let me analyze the documents to identify the disagreement.\n\n## The Disagreement\n\n**Between November and January board minutes (05-board-minutes-nov.md vs 06-board-minutes-jan.md):**\n\n1. **Completion target status:**\n   - *November minutes*: \"No change to the completion target\" (consistent with the charter's 31 October 2025 target)\n   - *January minutes*: \"Delivery lead revised the completion target to 28 February 2026\"\n\n2. **Rail access agreement status:**\n   - *November minutes*: Described as \"weeks away\" (nearing resolution)\n   - *January minutes*: Described as \"unresolved\"\n\n## Which document supersedes which?\n\n**The January board minutes (06-board-minutes-jan.md) supersedes the November board minutes (05-board-minutes-nov.md).**\n\n## Evidence explaining the supersession\n\n1. **Chronological sequence**: January (21 January 2025) occurs after November (19 November 2024). The project charter (01-charter.md) establishes the original completion target of 31 October 2025, but subsequent board meetings can revise targets based on new circumstances.\n\n2. **Risk register evidence** (08-risk-register.md): A note dated \"21 January 2025\" documents that risk R9 \"Ground conditions\" has \"materialised in Central Ward.\" The January minutes explicitly cite \"running sand in Central\" as a reason for revising the target.\n\n3. **Board resolution authority**: The charter states \"The project board meets monthly,\" and each meeting can make binding decisions that supersede previous decisions when circumstances change-particularly when high-impact risks materialize (as documented in the updated risk register).",
     "stderr_tail": ""
    }
+  },
+  "probes2": [
+   {
+    "id": "h_acc1",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 51455.0",
+    "wall_s": 19.61,
+    "completion_tokens": 1388,
+    "prompt_tokens": 250,
+    "reasoning_chars": 3811,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal1",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 94.2",
+    "wall_s": 3.8,
+    "completion_tokens": 235,
+    "prompt_tokens": 247,
+    "reasoning_chars": 930,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int1",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 24.0",
+    "wall_s": 4.94,
+    "completion_tokens": 328,
+    "prompt_tokens": 185,
+    "reasoning_chars": 923,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc2",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 5.23",
+    "wall_s": 62.44,
+    "completion_tokens": 4351,
+    "prompt_tokens": 258,
+    "reasoning_chars": 8545,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal2",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 36500.0",
+    "wall_s": 8.33,
+    "completion_tokens": 565,
+    "prompt_tokens": 235,
+    "reasoning_chars": 1209,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int2",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 'Quinn'",
+    "wall_s": 26.92,
+    "completion_tokens": 1907,
+    "prompt_tokens": 155,
+    "reasoning_chars": 5228,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc3",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 4322.0",
+    "wall_s": 57.28,
+    "completion_tokens": 3991,
+    "prompt_tokens": 273,
+    "reasoning_chars": 7432,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal3",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 4.86,
+    "completion_tokens": 311,
+    "prompt_tokens": 260,
+    "reasoning_chars": 1320,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int3",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 'BNcHmrKNg'",
+    "wall_s": 64.2,
+    "completion_tokens": 4468,
+    "prompt_tokens": 146,
+    "reasoning_chars": 11763,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc4",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 22500.0",
+    "wall_s": 14.35,
+    "completion_tokens": 1012,
+    "prompt_tokens": 89,
+    "reasoning_chars": 2448,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal4",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 4.41,
+    "completion_tokens": 277,
+    "prompt_tokens": 248,
+    "reasoning_chars": 1286,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int4",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 68.0",
+    "wall_s": 67.08,
+    "completion_tokens": 4663,
+    "prompt_tokens": 113,
+    "reasoning_chars": 10837,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc5",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 2738.8",
+    "wall_s": 62.41,
+    "completion_tokens": 4347,
+    "prompt_tokens": 101,
+    "reasoning_chars": 8383,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal5",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 2.71,
+    "completion_tokens": 154,
+    "prompt_tokens": 249,
+    "reasoning_chars": 660,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int5",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": false,
+    "detail": "no ANSWER line",
+    "wall_s": 32.19,
+    "completion_tokens": 2263,
+    "prompt_tokens": 148,
+    "reasoning_chars": 5274,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc6",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 31.0",
+    "wall_s": 7.27,
+    "completion_tokens": 487,
+    "prompt_tokens": 155,
+    "reasoning_chars": 2030,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal6",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 3.66,
+    "completion_tokens": 222,
+    "prompt_tokens": 259,
+    "reasoning_chars": 972,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int6",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 80.0",
+    "wall_s": 38.42,
+    "completion_tokens": 2699,
+    "prompt_tokens": 111,
+    "reasoning_chars": 3484,
+    "finish": "stop"
+   }
+  ],
+  "coder2": {
+   "h_c1_intervals": {
+    "passed": 8,
+    "total": 8,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "assistant_turns": 6,
+    "tokens_in": 2123,
+    "tokens_out": 872,
+    "wall_s": 17.5,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_c2_lru": {
+    "passed": 8,
+    "total": 8,
+    "tool_calls": 6,
+    "tool_errors": 1,
+    "assistant_turns": 7,
+    "tokens_in": 1956,
+    "tokens_out": 1420,
+    "wall_s": 25.5,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_c3_csv": {
+    "passed": 7,
+    "total": 7,
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "assistant_turns": 5,
+    "tokens_in": 1770,
+    "tokens_out": 566,
+    "wall_s": 12.0,
+    "timed_out": false,
+    "stderr_tail": ""
+   }
+  },
+  "agentic2": {
+   "h_a1_uniq": {
+    "facts_correct": 1,
+    "facts_total": 1,
+    "got": {
+     "unique_clients": "25"
+    },
+    "truth": {
+     "unique_clients": 25
+    },
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "assistant_turns": 6,
+    "tokens_in": 23390,
+    "tokens_out": 562,
+    "wall_s": 35.9,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_a2_recover": {
+    "facts_correct": 1,
+    "facts_total": 1,
+    "got": {
+     "result": "94395"
+    },
+    "truth": {
+     "result": 94395
+    },
+    "tool_calls": 8,
+    "tool_errors": 1,
+    "assistant_turns": 9,
+    "tokens_in": 2448,
+    "tokens_out": 586,
+    "wall_s": 15.6,
+    "timed_out": false,
+    "stderr_tail": "",
+    "script_runs": true,
+    "script_output": "RESULT=94395"
+   }
+  },
+  "deepctx": {
+   "110000": {
+    "needle": {
+     "ok": true,
+     "correct": true,
+     "got": "QX-4417",
+     "wall_s": 193.27,
+     "prompt_tokens": 99477,
+     "prompt_ts": 532.8506864658127
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 8.65,
+     "prompt_tokens": 99493,
+     "prompt_ts": 63.66251659129264
+    }
+   }
   }
  },
- "load_s": 7.6,
- "total_s": 1305.9,
- "finished": "2026-10-01 03:50:05"
+ "load_s": 7.5,
+ "total_s": 801.3,
+ "finished": "2026-10-01 07:11:28"
 }

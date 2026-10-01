@@ -73,6 +73,54 @@
    "resident_gib": 8.52,
    "gpu_busy": 98,
    "t": "05:29:51"
+  },
+  {
+   "when": "before-load",
+   "mem_avail_gib": 48.7,
+   "swap_used_gib": 6.8,
+   "resident_gib": 2.95,
+   "gpu_busy": 77,
+   "t": "07:50:47"
+  },
+  {
+   "when": "after-load",
+   "mem_avail_gib": 59.3,
+   "swap_used_gib": 6.8,
+   "resident_gib": 0.9,
+   "gpu_busy": 68,
+   "t": "07:50:55"
+  },
+  {
+   "when": "after-probes2",
+   "mem_avail_gib": 58.5,
+   "swap_used_gib": 6.8,
+   "resident_gib": 1.16,
+   "gpu_busy": 98,
+   "t": "08:01:56"
+  },
+  {
+   "when": "after-coder2",
+   "mem_avail_gib": 57.0,
+   "swap_used_gib": 6.8,
+   "resident_gib": 2.52,
+   "gpu_busy": 98,
+   "t": "08:09:31"
+  },
+  {
+   "when": "after-agentic2",
+   "mem_avail_gib": 55.9,
+   "swap_used_gib": 6.8,
+   "resident_gib": 3.8,
+   "gpu_busy": 87,
+   "t": "08:11:41"
+  },
+  {
+   "when": "after-deepctx",
+   "mem_avail_gib": 55.5,
+   "swap_used_gib": 6.8,
+   "resident_gib": 4.19,
+   "gpu_busy": 90,
+   "t": "08:20:46"
   }
  ],
  "incidents": [],
@@ -680,9 +728,228 @@
     "text": "",
     "stderr_tail": "TIMEOUT after 120s"
    }
+  },
+  "probes2": [
+   {
+    "id": "h_acc1",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": false,
+    "error": "TimeoutError: timed out",
+    "wall_s": 300.1
+   },
+   {
+    "id": "h_cal1",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 94.2",
+    "wall_s": 121.32,
+    "completion_tokens": 736,
+    "prompt_tokens": 232,
+    "reasoning_chars": 2814,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int1",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 24.0",
+    "wall_s": 46.41,
+    "completion_tokens": 629,
+    "prompt_tokens": 198,
+    "reasoning_chars": 2070,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc2",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": false,
+    "error": "TimeoutError: timed out",
+    "wall_s": 132.1
+   },
+   {
+    "id": "h_cal2",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": false,
+    "error": "TimeoutError: timed out",
+    "wall_s": 60.02
+   },
+   {
+    "id": "h_int2",
+    "cat": "INT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "h_acc3",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "h_cal3",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "h_int3",
+    "cat": "INT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "h_acc4",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "h_cal4",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "h_int4",
+    "cat": "INT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "h_acc5",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "h_cal5",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "h_int5",
+    "cat": "INT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "h_acc6",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "h_cal6",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "h_int6",
+    "cat": "INT",
+    "rep": 0,
+    "skipped": true
+   }
+  ],
+  "coder2": {
+   "h_c1_intervals": {
+    "passed": 8,
+    "total": 8,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "assistant_turns": 5,
+    "tokens_in": 2511,
+    "tokens_out": 1481,
+    "wall_s": 334.9,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_c2_lru": {
+    "passed": 8,
+    "total": 8,
+    "tool_calls": 10,
+    "tool_errors": 0,
+    "assistant_turns": 8,
+    "tokens_in": 4706,
+    "tokens_out": 2708,
+    "wall_s": 120.0,
+    "timed_out": true,
+    "stderr_tail": "TIMEOUT after 120s"
+   },
+   "h_c3_csv": {
+    "skipped": "phase budget"
+   }
+  },
+  "agentic2": {
+   "h_a1_uniq": {
+    "facts_correct": 1,
+    "facts_total": 1,
+    "got": {
+     "unique_clients": "25"
+    },
+    "truth": {
+     "unique_clients": 25
+    },
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "assistant_turns": 5,
+    "tokens_in": 3007,
+    "tokens_out": 534,
+    "wall_s": 50.7,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_a2_recover": {
+    "facts_correct": 1,
+    "facts_total": 1,
+    "got": {
+     "result": "94395"
+    },
+    "truth": {
+     "result": 94395
+    },
+    "tool_calls": 8,
+    "tool_errors": 1,
+    "assistant_turns": 7,
+    "tokens_in": 2988,
+    "tokens_out": 917,
+    "wall_s": 79.5,
+    "timed_out": false,
+    "stderr_tail": "",
+    "script_runs": true,
+    "script_output": "RESULT=94395"
+   }
+  },
+  "deepctx": {
+   "110000": {
+    "needle": {
+     "ok": true,
+     "correct": true,
+     "got": "QX-4417",
+     "wall_s": 529.47,
+     "prompt_tokens": 96350,
+     "prompt_ts": 185.18878759099582
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 15.73,
+     "prompt_tokens": 96367,
+     "prompt_ts": 71.44173712012642
+    }
+   }
   }
  },
- "load_s": 8.4,
- "total_s": 2408.5,
- "finished": "2026-10-01 05:29:51"
+ "load_s": 8.5,
+ "total_s": 1799.4,
+ "finished": "2026-10-01 08:20:46"
 }

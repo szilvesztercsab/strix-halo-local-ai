@@ -12,9 +12,14 @@ SANDBOX = pathlib.Path("/home/user/.cache/bench-sandbox")
 SHIMS = str(ROOT.parent / "2026-09-29-agentic-efficiency" / "shims")
 ENV = {**os.environ, "PATH": SHIMS + os.pathsep + os.environ["PATH"],
        "NO_COLOR": "1", "PI_OFFLINE": "1"}
+# mistral-small4's chat template raises on any reasoning_effort that is not
+# "none" or "high", so a hardcoded medium returned HTTP 500 for every pi cell:
+# zero tool calls, 14.3s, three retries, and a coder score that was really the
+# fixture's own baseline. Overridable per model.
+PI_THINKING = os.environ.get("BENCH_THINKING", "medium")
 PI_BASE = ["pi", "--provider", "llama-router", "--print", "--mode", "json",
            "--no-session", "--no-context-files", "--no-extensions", "--no-skills",
-           "--thinking", "medium", "--tools", "read,bash,edit,write"]
+           "--thinking", PI_THINKING, "--tools", "read,bash,edit,write"]
 
 
 def pi_run(model, prompt, cwd, timeout):
