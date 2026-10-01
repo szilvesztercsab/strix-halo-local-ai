@@ -92,6 +92,18 @@ changes the axis you are measuring: on seven of this roster's models, raising it
 moved nothing measurable. Set it per model, pin it in config, and don't assume
 higher is better.
 
+**Omitting the field is a third state, and it is never rejected.** On
+`mistral-small4`, omitting behaves as `none`: 0 reasoning characters and 112
+completion tokens, against 525 and 332 at `high`. That is the escape hatch when a
+harness cannot express a valid level — but it buys reachability by giving up
+reasoning, so say which one you took.
+
+**And check that your harness can express what you pinned.** One of the three
+here honours a per-model level only inside `modelRoles`, and silently ignores the
+identical syntax in `enabledModels` — pinning `mistral-small4:high` there still
+sent `medium`, for 12 template rejections and 0 successes. A pin you cannot prove
+reached the wire is not a pin.
+
 ## 9. One knob at a time, and warm up first
 
 A batched config change caused a real regression that took a day to find.
@@ -119,3 +131,53 @@ points to fabricated output because they graded string *shape* rather than
 meaning. A scorer needs its own regression suite — a known-good answer **in the
 format you will really receive**, and a known-fabricated one — or it will grade
 confidence instead of correctness.
+
+**Your token counter can be blind to a quarter of the output.** One model
+reported `usage.reasoning = 0` on **all 125 turns** of a session whose transcript
+held **212,880 characters (~53,000 tokens)** of actual thinking text. Any
+efficiency metric reading from `usage` — tokens per correct answer, cost per
+task — undercounts that model by roughly that much, and there is nothing in the
+response to say so. Count the characters in the transcript at least once before
+you trust the field.
+
+## 12. Three full rewrites of one path means it has stopped converging
+
+Small models fall back to rewriting a whole file when an `edit` fails, and the
+rewrite loop has no natural exit. Measured in one 2h47m session: **34 rewrites
+of the same `start.sh` in 59 minutes**, 32 of the 34 byte-distinct and 2
+byte-identical repeats of an earlier version — **176,468 bytes of file content
+regenerated ≈ 44,117 output tokens, 27% of the entire session's output** spent
+retyping one ~150-line script.
+
+The useful signal is not "it rewrote the file", it is **"it rewrote the file
+again and the test still does not pass."** A three-strike rule — *three full
+rewrites of one path without the gate going green, stop and hand it back* —
+would have fired at **16:27** in that session instead of the 17:14 the operator
+reached it at: **46 minutes saved**.
+
+⚠️ n = 1 session, one model. The threshold of three is a judgement call, not a
+measured optimum; the 46 minutes is arithmetic on a real timeline.
+
+## 13. Tool-argument fidelity degrades as the output gets longer
+
+The same session's two **schema-invalid** calls — `edits` emitted without the
+required `path` field, and a `write` that failed the same way — both landed on
+large outputs: **1,680 and 2,758 output tokens, against a median of 528** across
+the 107 calls that were well-formed. Its `edit` tool went 1 success to 3
+failures overall; the other two failures were ordinary exact-match misses.
+
+This is not a general property of small models — it is a property of *that*
+model. Across every session on this box it is **the only one of the nine that
+has ever emitted a schema-invalid tool call** (3 of them). The others' errors
+are a different kind: per-model, `tiel-coder` 13 errors in 219 calls **all
+"nonzero exit"**, `qwen3.6` 14 nonzero + 2 other, `qwen3.8` 28 nonzero + 7 other
++ 2 exact-match misses.
+
+⚠️ **"nonzero exit" is not a model defect** and must never be reported as one.
+It means a shell command returned non-zero — a failing test, a `grep` that found
+nothing. Counting it as a model error makes every model that actually runs the
+test suite look worse than one that does not.
+
+**The operator move:** when a model has to produce a long edit, make it produce
+a short one. Narrow the range, split the file, or let it `cd` and work in small
+hunks — the same discipline as practice 5, for the same reason.
