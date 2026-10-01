@@ -100,6 +100,15 @@ def check(probe, content):
         a = extract_answer(content) or ""
         return norm(key).lower() in norm(a).lower(), f"got {a[:60]!r}"
 
+    if k == "exact_cs":
+        # case-SENSITIVE string: used where the casing IS the thing being tested,
+        # so the ordinary lowercasing compare would pass an answer that ignored
+        # the rule outright.
+        a = extract_answer(content)
+        if a is None:
+            return False, "no ANSWER line"
+        return norm(a).strip() == norm(str(key)).strip(), f"got {a[:40]!r}"
+
     # exact: numeric or short string
     a = extract_answer(content)
     if a is None:

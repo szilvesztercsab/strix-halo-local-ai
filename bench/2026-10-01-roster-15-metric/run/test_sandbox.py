@@ -73,7 +73,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for name in make_sandbox.CODER:
         d = root / name
         buggy = run_check(d)
-        if buggy["passed"] == buggy["total"]:
+        if buggy["total"] == 0 or buggy["passed"] == buggy["total"]:
             fail.append(f"{name}: shipped BUG passes {buggy} -- task measures nothing")
         (d / "solution.py").write_text(FIXED[name])
         for pyc in (d / "__pycache__",):

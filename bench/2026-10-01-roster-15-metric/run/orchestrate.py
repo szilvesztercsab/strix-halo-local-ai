@@ -21,6 +21,14 @@ RESULTS = ROOT / "results"; RESULTS.mkdir(exist_ok=True)
 ORDER = ["gpt-oss", "laguna-xs", "gemma4-moe-mtp", "qwen3.6", "tiel-coder",
          "muse-glimmer", "qwen3.8", "gemma4-dense-mtp", "mistral-small4"]
 
+# 32 min/model. n=1 on the hard battery: round 1 already gave n=2 on the easy
+# one, and here separation matters more than tight error bars. Said plainly in
+# the report rather than hidden.
+ROUND2 = [("probes2",  phases.phase_probes2,      600),
+          ("coder2",   phases.phase_coder2,       420),
+          ("agentic2", phases.phase_agentic2,     360),
+          ("deepctx",  phases.phase_longctx_deep, 540)]
+
 # Order is priority order: a slot that runs short truncates from the BOTTOM, so
 # anything the user explicitly chose as a metric sits above the optional depth.
 PHASES = [("speed",    phases.phase_speed,    240),
@@ -38,6 +46,7 @@ ap.add_argument("--deadline-h", type=float, default=8.0)
 ap.add_argument("--depths", default="8000,32000")
 ap.add_argument("--only-phase", default=None)
 ap.add_argument("--tag", default="")
+ap.add_argument("--round", type=int, default=1)
 a = ap.parse_args()
 
 models = [m for m in a.models.split(",") if m]
@@ -59,13 +68,20 @@ def monitor():
             "gpu_busy": H.gpu_busy(), "t": time.strftime("%H:%M:%S")}
 
 
-log(f"=== run start: {len(models)} models, slot {a.slot}s, deadline {a.deadline_h}h ===")
+log(f"=== run start (round {a.round}): {len(models)} models, slot {a.slot}s, "
+    f"deadline {a.deadline_h}h ===")
 log(f"guard: skip load below {H.MIN_AVAIL_GIB} GiB MemAvailable")
 
 for mi, model in enumerate(models, 1):
     out_path = RESULTS / f"{model}{a.tag}.json"
-    rec = {"model": model, "started": time.strftime("%Y-%m-%d %H:%M:%S"),
-           "monitor": [], "incidents": [], "phases": {}}
+    if a.round != 1 and out_path.exists():
+        rec = json.loads(out_path.read_text())      # extend round 1, never clobber it
+        rec.setdefault("monitor", []); rec.setdefault("incidents", [])
+        rec.setdefault("phases", {})
+        rec.pop("skipped", None); rec.pop("load_failed", None)
+    else:
+        rec = {"model": model, "started": time.strftime("%Y-%m-%d %H:%M:%S"),
+               "monitor": [], "incidents": [], "phases": {}}
 
     if time.time() > GLOBAL_END:
         rec["incidents"].append("global deadline reached before this model started")
@@ -102,7 +118,7 @@ for mi, model in enumerate(models, 1):
     log(f"[{model}] resident after {load_s}s  rss={H.resident_rss_gib()}GiB  "
         f"slot {int(min(a.slot, GLOBAL_END - time.time()))}s")
 
-    for pname, fn, budget in PHASES:
+    for pname, fn, budget in (PHASES if a.round == 1 else ROUND2):
         if a.only_phase and pname != a.only_phase:
             continue
         left = slot_end - time.time()

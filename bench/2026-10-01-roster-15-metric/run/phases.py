@@ -360,3 +360,100 @@ def phase_research(model, budget_s=900):
             cell["must_facts"] = {m: (m.lower() in txt.lower()) for m in q["must"]}
         out[q["id"]] = cell
     return out
+
+
+# ========================= ROUND 2 =========================================
+# Round 1 ceilinged on INT/ACC/CAL/coder/agentic. These re-run the same metrics
+# against fixtures built to break them. REF is deliberately not repeated:
+# everyone complying is the right answer there, not a ceiling.
+import battery2, make_sandbox2
+
+
+def phase_probes2(model, reps=1, budget_s=900):
+    res, t_end = [], time.time() + budget_s
+    plan = [(p, 0) for p in battery2.PROBES]
+    if reps > 1:
+        plan += [(p, r) for r in range(1, reps) for p in battery2.PROBES]
+    for p, rep in plan:
+        if time.time() > t_end:
+            res.append({"id": p["id"], "cat": p["cat"], "rep": rep, "skipped": True})
+            continue
+        r = H.chat(model, [{"role": "user", "content": p["prompt"]}],
+                   max_tokens=p["max_tokens"],
+                   timeout=min(300, max(60, int(t_end - time.time()))))
+        if not r.get("ok"):
+            res.append({"id": p["id"], "cat": p["cat"], "rep": rep, "ok": False,
+                        "error": r.get("error"), "wall_s": r.get("wall_s")})
+            continue
+        ok, detail = probe_check(p, r["content"])
+        res.append({"id": p["id"], "cat": p["cat"], "rep": rep, "ok": True,
+                    "correct": ok, "detail": detail, "wall_s": r["wall_s"],
+                    "completion_tokens": r["completion_tokens"],
+                    "prompt_tokens": r["prompt_tokens"],
+                    "reasoning_chars": len(r["reasoning"]), "finish": r["finish"]})
+    return res
+
+
+def phase_coder2(model, budget_s=720):
+    root = SANDBOX / "coder2"
+    out, t_end = {}, time.time() + budget_s
+    for name in make_sandbox2.CODER2:
+        if time.time() > t_end: out[name] = {"skipped": "phase budget"}; continue
+        make_sandbox2.build_coder2(root)
+        d = root / name
+        brief = (d / "BRIEF.txt").read_text().strip()
+        prompt = (f"You are in a directory containing solution.py and check.py.\n\n{brief}\n\n"
+                  "Edit solution.py in place. You may run `python3 check.py` to see how you "
+                  "are doing. Use relative paths only. Stop when check.py reports all passed.")
+        per = min(420, max(120, int(t_end - time.time())))
+        ev, wall, to, err = pi_run(model, prompt, d, per)
+        shutil.rmtree(d / "__pycache__", ignore_errors=True)
+        try:
+            p = subprocess.run([sys.executable, "check.py"], cwd=str(d),
+                               capture_output=True, text=True, timeout=60)
+            got = {"passed": 0, "total": 0}
+            for ln in reversed(p.stdout.strip().splitlines()):
+                try: got = json.loads(ln); break
+                except Exception: continue
+        except Exception as e:
+            got = {"passed": 0, "total": 0, "err": repr(e)}
+        out[name] = {**got, **pi_stats(ev), "wall_s": wall, "timed_out": to,
+                     "stderr_tail": err[-200:] if err else ""}
+    return out
+
+
+def phase_agentic2(model, budget_s=600):
+    root = SANDBOX / "agentic2"
+    out, t_end = {}, time.time() + budget_s
+    for name, prompt in make_sandbox2.AGENTIC2_TASKS.items():
+        if time.time() > t_end: out[name] = {"skipped": "phase budget"}; continue
+        _, truth = make_sandbox2.build_agentic2(root)
+        d = root / name
+        per = min(420, max(120, int(t_end - time.time())))
+        ev, wall, to, err = pi_run(model, prompt, d, per)
+        txt = norm(pi_text(ev))
+        t = truth[name]
+        pats = {"unique_clients": r"CLIENTS\s*=\s*([\d,]+)", "result": r"RESULT\s*=\s*([\d,]+)"}
+        got, hits = {}, 0
+        for key, want in t.items():
+            m = re.findall(pats[key], txt, re.I)
+            v = m[-1].replace(",", "") if m else None
+            got[key] = v
+            hits += (v is not None and str(v) == str(want))
+        cell = {"facts_correct": hits, "facts_total": len(t), "got": got, "truth": t,
+                **pi_stats(ev), "wall_s": wall, "timed_out": to,
+                "stderr_tail": err[-200:] if err else ""}
+        if name == "h_a2_recover":    # did the fix actually land, or was it narrated?
+            try:
+                v = subprocess.run([sys.executable, "pipeline.py"], cwd=str(d),
+                                   capture_output=True, text=True, timeout=60)
+                cell["script_runs"] = v.returncode == 0
+                cell["script_output"] = v.stdout.strip()[:80]
+            except Exception as e:
+                cell["script_runs"] = f"ERR {e}"
+        out[name] = cell
+    return out
+
+
+def phase_longctx_deep(model, budget_s=900):
+    return phase_longctx(model, depths=(110000,), budget_s=budget_s)
