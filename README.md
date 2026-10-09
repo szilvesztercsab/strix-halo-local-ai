@@ -833,22 +833,17 @@ ExecStart=/usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode turbo --prefi
 
 ollama can't generate images (its experimental image-gen is macOS/MLX only; the Linux build 404s `/images/generations`). The image stack is the visual twin of the Vulkan decision: **[stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) on RADV Vulkan** — no ROCm, no PyTorch. (ComfyUI would need ROCm-PyTorch on gfx1151 — fragile, GPU-hang history; see §7.)
 
-**Install — official prebuilt.** The AUR `stable-diffusion.cpp-vulkan-git` failed to compile (`ggml_quantize_i8_convrot` undeclared = ggml symbol skew); the prebuilt Ubuntu binary runs on Arch (newer glibc):
+**Install — AUR, upstream prebuilt.** `stable-diffusion.cpp-vulkan-git` builds from source and failed to compile here (`ggml_quantize_i8_convrot` undeclared = ggml symbol skew), so this ran for six weeks as a hand-unpacked zip in `~/.local/opt/sdcpp` — the only engine on the box outside any package manager. `stable-diffusion.cpp-vulkan-bin` (AUR, first submitted 2026-10-06) wraps *that same upstream zip*, so it was a drop-in; migrated 2026-10-09, `de298c2` → `3f8527a`:
 ```bash
-# github.com/leejet/stable-diffusion.cpp releases: sd-*-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip
-mkdir -p ~/.local/opt/sdcpp ~/.local/share/sdcpp/models
-unzip sd-*-vulkan.zip -d ~/.local/opt/sdcpp        # ships sd-cli + sd-server + libggml-vulkan.so
-printf '#!/bin/bash\nexec env LD_LIBRARY_PATH="$HOME/.local/opt/sdcpp" "$HOME/.local/opt/sdcpp/%s" "$@"\n' sd-cli    > ~/.local/bin/sd-cli
-printf '#!/bin/bash\nexec env LD_LIBRARY_PATH="$HOME/.local/opt/sdcpp" "$HOME/.local/opt/sdcpp/%s" "$@"\n' sd-server > ~/.local/bin/sd-server
-chmod +x ~/.local/bin/sd-cli ~/.local/bin/sd-server
+yay -S stable-diffusion.cpp-vulkan-bin   # -> /usr/bin/sd-cli, /usr/bin/sd-server
 sd-cli --list-devices    # shows:  Vulkan0  AMD Radeon 8060S Graphics (RADV STRIX_HALO)
 ```
+Same shape as `llama.cpp-vulkan-bin`: files land in `/usr/lib/<pkgname>/` with `$ORIGIN` RUNPATH and symlinks into `/usr/bin`, so no `LD_LIBRARY_PATH` wrapper is needed. Both pin a release tag + sha256, so a newer upstream build needs two lines bumped in the PKGBUILD (`pkgver`, `sha256sums_x86_64`) — which is how llama.cpp sits at `b11103` while the AUR still says `b10453`.
 
 **Generation — systemd user service.** `sd-server` natively exposes the **AUTOMATIC1111 `sdapi`**, so open-webui needs no shim. `~/.config/systemd/user/sd-server.service` serves **FLUX.1-dev Q8**:
 ```ini
 [Service]
-Environment=LD_LIBRARY_PATH=%h/.local/opt/sdcpp
-ExecStart=%h/.local/opt/sdcpp/sd-server \
+ExecStart=/usr/bin/sd-server \
   --diffusion-model %h/.local/share/sdcpp/models/flux/flux1-dev-q8_0.gguf \
   --vae %h/.local/share/sdcpp/models/flux/ae.safetensors \
   --clip_l %h/.local/share/sdcpp/models/flux/clip_l.safetensors \
