@@ -844,16 +844,16 @@ Same shape as `llama.cpp-vulkan-bin`: files land in `/usr/lib/<pkgname>/` with `
 ```ini
 [Service]
 ExecStart=/usr/bin/sd-server \
-  --diffusion-model %h/.local/share/sdcpp/models/flux/flux1-dev-q8_0.gguf \
-  --vae %h/.local/share/sdcpp/models/flux/ae.safetensors \
-  --clip_l %h/.local/share/sdcpp/models/flux/clip_l.safetensors \
-  --t5xxl %h/.local/share/sdcpp/models/flux/t5xxl_fp16.safetensors \
+  --diffusion-model %h/Models/sdcpp/flux/flux1-dev-q8_0.gguf \
+  --vae %h/Models/sdcpp/flux/ae.safetensors \
+  --clip_l %h/Models/sdcpp/flux/clip_l.safetensors \
+  --t5xxl %h/Models/sdcpp/flux/t5xxl_fp16.safetensors \
   --diffusion-fa --listen-ip 127.0.0.1 --listen-port 7860
 Restart=on-failure
 ```
 `--diffusion-fa` matters — it ~halved sampling time *and* cured a Vulkan pinned-memory `ErrorOutOfDeviceMemory` warning. ~23 GB resident.
 
-**Model files** (GGUF, ungated re-hosts — BFL's repos are gated; ~23 GB): `flux1-dev-q8_0.gguf` 12.8 GB ([leejet/FLUX.1-dev-gguf](https://huggingface.co/leejet/FLUX.1-dev-gguf)) · `t5xxl_fp16` 9.8 GB + `clip_l` ([comfyanonymous/flux_text_encoders](https://huggingface.co/comfyanonymous/flux_text_encoders)) · `ae.safetensors` VAE ([ffxvs/vae-flux](https://huggingface.co/ffxvs/vae-flux)), in `~/.local/share/sdcpp/models/flux/`.
+**Model files** (GGUF, ungated re-hosts — BFL's repos are gated; ~23 GB): `flux1-dev-q8_0.gguf` 12.8 GB ([leejet/FLUX.1-dev-gguf](https://huggingface.co/leejet/FLUX.1-dev-gguf)) · `t5xxl_fp16` 9.8 GB + `clip_l` ([comfyanonymous/flux_text_encoders](https://huggingface.co/comfyanonymous/flux_text_encoders)) · `ae.safetensors` VAE ([ffxvs/vae-flux](https://huggingface.co/ffxvs/vae-flux)), in `~/Models/sdcpp/flux/`.
 
 **open-webui wiring** — built-in AUTOMATIC1111 engine → `localhost:7860`:
 - `image_generation.engine = "automatic1111"` · `…base_url = "http://127.0.0.1:7860"` · `model = "flux1-dev-q8_0"` · `steps = 20` · `768x768`
