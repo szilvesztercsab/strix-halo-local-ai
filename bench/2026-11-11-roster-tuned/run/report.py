@@ -16,7 +16,7 @@ TOK2 = {r["token"]: r for r in BMAP}
 def load():
     out = {}
     for f in sorted(RES.glob("*.json")):
-        if f.name in ("blind-map.json", "judged.json", "summary.json"):
+        if f.name in ("blind-map.json", "judged.json", "summary.json", "seat.json", "decode-topup.json", "depth-sweep.json", "diag-topk.json"):
             continue
         try:
             r = json.loads(f.read_text())

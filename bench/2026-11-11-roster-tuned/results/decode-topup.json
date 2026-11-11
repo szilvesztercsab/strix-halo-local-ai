@@ -1,0 +1,830 @@
+{
+ "lfm2.5": {
+  "load_s": 5.1,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 29.25,
+    "completion_tokens": 3000,
+    "predict_ts": 102.84712671397017,
+    "prompt_ts": 354.3711683617421,
+    "finish": "length",
+    "reasoning_chars": 12974
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 29.94,
+    "completion_tokens": 3000,
+    "predict_ts": 100.32657487716183,
+    "prompt_ts": 148.59392993796203,
+    "finish": "length",
+    "reasoning_chars": 11361
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 28.48,
+    "completion_tokens": 2845,
+    "predict_ts": 100.31448095968366,
+    "prompt_ts": 366.42149196106993,
+    "finish": "stop",
+    "reasoning_chars": 7926
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 29.98,
+    "completion_tokens": 3000,
+    "predict_ts": 100.1807161240946,
+    "prompt_ts": 171.95426016679562,
+    "finish": "length",
+    "reasoning_chars": 10940
+   }
+  },
+  "llmhw": "GTT     32.6 / 105.5 GiB (31%)   VRAM 3.8 / 4.0 GiB\nRAM     72.5 / 121.5 GiB used   avail 49.0   shmem 4.1   psi avg10=0.00\nGPU   busy 82%   82 W   66 C   sclk 2572 MHz\n\nRESIDENT  lfm2.5   ctx 131072   spec off   port 44519   pid 2258767\n  weights files        12.6 GiB   (LFM2.5-24B-A2B-QAD-Q4_0.gguf)\n  GPU memory           16.8 GiB   -> KV + compute buffers ~ 4.1 GiB (derived, not read)\n  context fill       3040 / 131072 tokens (2.3%) in 1 slot(s)\n  host RSS             0.31 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 313 t/s   last decode 100.9 t/s   peak tokens 3040   cached prompt tokens 63\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n1973809 llama-server    gpu     16.72G   0.06G   0.09G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n2258767 llama-server    gpu     14.84G   1.92G   0.31G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.28G   0.30G   0.12G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.23G   0.15G   0.20G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.19G   0.25G   0.79G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.30G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n2187689 code            gpu      0.10G   0.01G   0.19G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.13G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n13486   claude-desktop  gpu      0.09G   0.05G   0.13G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n2037008 electron        gpu      0.08G   0.08G   0.13G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.08G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.35G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.09G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "gpt-oss": {
+  "load_s": 5.1,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 30.87,
+    "completion_tokens": 2220,
+    "predict_ts": 72.15087446924886,
+    "prompt_ts": 250.5106563379196,
+    "finish": "stop",
+    "reasoning_chars": 6704
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 56.58,
+    "completion_tokens": 3000,
+    "predict_ts": 72.15853164437937,
+    "prompt_ts": 476.52821490314284,
+    "finish": "length",
+    "reasoning_chars": 12412
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 21.68,
+    "completion_tokens": 1232,
+    "predict_ts": 72.7531266557468,
+    "prompt_ts": 529.0110765102721,
+    "finish": "stop",
+    "reasoning_chars": 1671
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 14.33,
+    "completion_tokens": 1041,
+    "predict_ts": 72.93975695070296,
+    "prompt_ts": 110.21226882976613,
+    "finish": "stop",
+    "reasoning_chars": 1982
+   }
+  },
+  "llmhw": "GTT     31.5 / 105.5 GiB (30%)   VRAM 3.7 / 4.0 GiB\nRAM     71.7 / 121.5 GiB used   avail 49.8   shmem 4.1   psi avg10=0.00\nGPU   busy 89%   82 W   70 C   sclk 2502 MHz\n\nRESIDENT  gpt-oss   ctx 131072   spec off   port 51295   pid 2589366\n  weights files        11.3 GiB   (gpt-oss-20b-MXFP4.gguf)\n  GPU memory           15.9 GiB   -> KV + compute buffers ~ 4.6 GiB (derived, not read)\n  context fill       1137 / 131072 tokens (0.9%) in 1 slot(s)\n  host RSS             0.63 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 1591 t/s   last decode 72.1 t/s   peak tokens 5658   cached prompt tokens 9088\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n2589366 llama-server    gpu     13.90G   1.96G   0.63G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1377    flm             npu      3.72G   0.00G   3.77G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.25G   0.30G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.24G   0.20G   0.18G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.19G   0.15G   0.72G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.15G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.08G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n2037008 electron        gpu      0.06G   0.04G   0.09G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n13486   claude-desktop  gpu      0.05G   0.08G   0.11G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.39G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2589221 llama-server    -        0.00G   0.00G   0.09G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "laguna-xs": {
+  "load_s": 12.1,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 10.25,
+    "completion_tokens": 655,
+    "predict_ts": 64.80914153751662,
+    "prompt_ts": 192.84915339221658,
+    "finish": "stop",
+    "reasoning_chars": 1597
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 9.56,
+    "completion_tokens": 618,
+    "predict_ts": 64.96815823168677,
+    "prompt_ts": 101.98670093419818,
+    "finish": "stop",
+    "reasoning_chars": 1215
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 47.87,
+    "completion_tokens": 3000,
+    "predict_ts": 62.87053970574365,
+    "prompt_ts": 262.79861293610145,
+    "finish": "length",
+    "reasoning_chars": 9906
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 47.98,
+    "completion_tokens": 3000,
+    "predict_ts": 62.590135064252145,
+    "prompt_ts": 101.12859512155657,
+    "finish": "length",
+    "reasoning_chars": 10789
+   }
+  },
+  "llmhw": "GTT     41.8 / 105.5 GiB (40%)   VRAM 3.9 / 4.0 GiB\nRAM     80.2 / 121.5 GiB used   avail 41.3   shmem 4.0   psi avg10=0.00\nGPU   busy 94%   83 W   68 C   sclk 2837 MHz\n\nRESIDENT  laguna-xs   ctx 262144   spec off   port 53243   pid 2267365\n  weights files        18.2 GiB   (Laguna-XS-2.1-Q4_K_M.gguf)\n  GPU memory           26.1 GiB   -> KV + compute buffers ~ 7.9 GiB (derived, not read)\n  context fill       3073 / 262144 tokens (1.2%) in 1 slot(s)\n  host RSS             0.35 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 221 t/s   last decode 63.1 t/s   peak tokens 3073   cached prompt tokens 193\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2267365 llama-server    gpu     24.02G   2.08G   0.35G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.30G   0.28G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.25G   0.13G   0.19G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.19G   0.25G   0.75G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.30G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n2187689 code            gpu      0.10G   0.01G   0.16G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.12G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n13486   claude-desktop  gpu      0.09G   0.05G   0.12G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n2037008 electron        gpu      0.08G   0.08G   0.10G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.31G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.06G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "gemma4-moe-mtp": {
+  "load_s": 8.6,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 16.88,
+    "completion_tokens": 1545,
+    "predict_ts": 92.08414510815204,
+    "prompt_ts": 264.55026455026456,
+    "finish": "stop",
+    "reasoning_chars": 5550
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 29.53,
+    "completion_tokens": 2641,
+    "predict_ts": 89.69217746616542,
+    "prompt_ts": 112.85407967498026,
+    "finish": "stop",
+    "reasoning_chars": 7388
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 27.52,
+    "completion_tokens": 2435,
+    "predict_ts": 89.00231585195968,
+    "prompt_ts": 341.43051056352687,
+    "finish": "stop",
+    "reasoning_chars": 5534
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 33.8,
+    "completion_tokens": 3000,
+    "predict_ts": 88.98205977475938,
+    "prompt_ts": 111.88435632929803,
+    "finish": "length",
+    "reasoning_chars": 7555
+   }
+  },
+  "llmhw": "GTT     41.7 / 105.5 GiB (40%)   VRAM 3.9 / 4.0 GiB\nRAM     80.7 / 121.5 GiB used   avail 40.8   shmem 4.0   psi avg10=0.00\nGPU   busy 84%   82 W   67 C   sclk 2347 MHz\n\nRESIDENT  gemma4-moe-mtp   ctx 262144   spec draft-mtp   port 40389   pid 2271076\n  weights files        14.8 GiB   (gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf, mmproj-F16.gguf, mtp-gemma-4-26B-A4B-it-Q8_0.gguf)\n  GPU memory           26.0 GiB   -> KV + compute buffers ~ 11.2 GiB (derived, not read)\n  context fill       3047 / 262144 tokens (1.2%) in 1 slot(s)\n  host RSS             1.08 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 228 t/s   last decode 89.7 t/s   peak tokens 3047   cached prompt tokens 87\n  speculation        5932 / 7384 drafted tokens accepted (80%)\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2271076 llama-server    gpu     23.92G   2.11G   1.08G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.30G   0.28G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.26G   0.17G   0.19G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.19G   0.16G   0.75G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.29G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n2187689 code            gpu      0.10G   0.01G   0.16G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.12G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n13486   claude-desktop  gpu      0.08G   0.06G   0.12G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n2037008 electron        gpu      0.08G   0.08G   0.10G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.31G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.06G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "nemotron-lightning-mtp": {
+  "load_s": 8.2,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 50.83,
+    "completion_tokens": 3000,
+    "predict_ts": 59.18550444176456,
+    "prompt_ts": 234.9690980034747,
+    "finish": "length",
+    "reasoning_chars": 11571
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 48.74,
+    "completion_tokens": 3000,
+    "predict_ts": 61.63013959195793,
+    "prompt_ts": 91.21590805436469,
+    "finish": "length",
+    "reasoning_chars": 11770
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 48.98,
+    "completion_tokens": 3000,
+    "predict_ts": 61.48905327750699,
+    "prompt_ts": 252.14177244205038,
+    "finish": "length",
+    "reasoning_chars": 7759
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 49.66,
+    "completion_tokens": 3000,
+    "predict_ts": 60.49152602269205,
+    "prompt_ts": 89.8492778364294,
+    "finish": "length",
+    "reasoning_chars": 7931
+   }
+  },
+  "llmhw": "GTT     45.9 / 105.5 GiB (44%)   VRAM 3.8 / 4.0 GiB\nRAM     84.9 / 121.5 GiB used   avail 36.6   shmem 4.0   psi avg10=0.00\nGPU   busy 73%   82 W   69 C   sclk 2313 MHz\n\nRESIDENT  nemotron-lightning-mtp   ctx 262144   spec draft-mtp   port 50309   pid 2282033\n  weights files        23.8 GiB   (NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_XL.gguf)\n  GPU memory           30.2 GiB   -> KV + compute buffers ~ 6.4 GiB (derived, not read)\n  context fill       3048 / 262144 tokens (1.2%) in 1 slot(s)\n  host RSS             0.88 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 194 t/s   last decode 60.7 t/s   peak tokens 3048   cached prompt tokens 89\n  speculation        5579 / 6422 drafted tokens accepted (87%)\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2282033 llama-server    gpu     28.11G   2.07G   0.88G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --c\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.30G   0.29G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.23G   0.15G   0.19G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.20G   0.16G   0.76G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.29G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n13486   claude-desktop  gpu      0.11G   0.08G   0.12G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n2187689 code            gpu      0.10G   0.01G   0.16G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.12G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n2037008 electron        gpu      0.08G   0.08G   0.10G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.32G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.07G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "north-mini-code": {
+  "load_s": 7.3,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 46.85,
+    "completion_tokens": 3000,
+    "predict_ts": 64.19253771488178,
+    "prompt_ts": 203.9823633710439,
+    "finish": "length",
+    "reasoning_chars": 14126
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 26.21,
+    "completion_tokens": 1726,
+    "predict_ts": 66.08370748523834,
+    "prompt_ts": 107.58703791367218,
+    "finish": "stop",
+    "reasoning_chars": 6367
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 46.98,
+    "completion_tokens": 3000,
+    "predict_ts": 64.09470988253014,
+    "prompt_ts": 263.59234749795365,
+    "finish": "length",
+    "reasoning_chars": 10791
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 46.97,
+    "completion_tokens": 3000,
+    "predict_ts": 63.9869307067413,
+    "prompt_ts": 108.65785813630042,
+    "finish": "length",
+    "reasoning_chars": 11580
+   }
+  },
+  "llmhw": "GTT     43.6 / 105.5 GiB (41%)   VRAM 3.7 / 4.0 GiB\nRAM     84.1 / 121.5 GiB used   avail 37.3   shmem 4.1   psi avg10=0.00\nGPU   busy 89%   81 W   69 C   sclk 2446 MHz\n\nRESIDENT  north-mini-code   ctx 262144   spec off   port 39367   pid 2593612\n  weights files        17.9 GiB   (North-Mini-Code-1.0-UD-Q4_K_XL.gguf)\n  GPU memory           27.9 GiB   -> KV + compute buffers ~ 9.9 GiB (derived, not read)\n  context fill       3144 / 262144 tokens (1.2%) in 1 slot(s)\n  host RSS             1.05 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 324 t/s   last decode 64.4 t/s   peak tokens 3144   cached prompt tokens 482\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2593612 llama-server    gpu     25.96G   1.91G   1.05G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.72G   0.00G   3.77G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.26G   0.30G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.24G   0.20G   0.18G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.19G   0.15G   0.72G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.15G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.08G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n2037008 electron        gpu      0.06G   0.04G   0.09G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n13486   claude-desktop  gpu      0.05G   0.10G   0.11G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.39G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2589221 llama-server    -        0.00G   0.00G   0.09G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "tiel-coder": {
+  "load_s": 9.6,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 6.09,
+    "completion_tokens": 364,
+    "predict_ts": 61.103612031452705,
+    "prompt_ts": 213.31645151523492,
+    "finish": "stop",
+    "reasoning_chars": 235
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 6.74,
+    "completion_tokens": 392,
+    "predict_ts": 58.70567646355804,
+    "prompt_ts": 95.30162965786715,
+    "finish": "stop",
+    "reasoning_chars": 260
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 16.94,
+    "completion_tokens": 1146,
+    "predict_ts": 68.5294384512275,
+    "prompt_ts": 270.4300466649057,
+    "finish": "stop",
+    "reasoning_chars": 1990
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 18.68,
+    "completion_tokens": 1293,
+    "predict_ts": 69.56043083964933,
+    "prompt_ts": 95.27892906483731,
+    "finish": "stop",
+    "reasoning_chars": 2409
+   }
+  },
+  "llmhw": "GTT     48.2 / 105.5 GiB (46%)   VRAM 3.8 / 4.0 GiB\nRAM     87.0 / 121.5 GiB used   avail 34.5   shmem 4.0   psi avg10=0.00\nGPU   busy 85%   82 W   72 C   sclk 2545 MHz\n\nRESIDENT  tiel-coder   ctx 262144   spec draft-mtp   port 36011   pid 2295206\n  weights files        22.0 GiB   (Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf, mmproj-BF16.gguf)\n  GPU memory           32.5 GiB   -> KV + compute buffers ~ 10.5 GiB (derived, not read)\n  context fill       1514 / 262144 tokens (0.6%) in 1 slot(s)\n  host RSS             1.12 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 373 t/s   last decode 66.6 t/s   peak tokens 1514   cached prompt tokens 782\n  speculation        1461 / 1738 drafted tokens accepted (84%)\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2295206 llama-server    gpu     30.44G   2.06G   1.12G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.29G   0.29G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.22G   0.14G   0.19G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.18G   0.16G   0.76G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.29G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n2187689 code            gpu      0.10G   0.01G   0.16G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.12G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n2037008 electron        gpu      0.08G   0.08G   0.10G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n13486   claude-desktop  gpu      0.07G   0.07G   0.12G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.36G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.07G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "qwen3.6": {
+  "load_s": 9.0,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 36.32,
+    "completion_tokens": 3000,
+    "predict_ts": 82.91554157686339,
+    "prompt_ts": 225.67447548884002,
+    "finish": "length",
+    "reasoning_chars": 11982
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 37.24,
+    "completion_tokens": 3000,
+    "predict_ts": 80.71533759358162,
+    "prompt_ts": 90.80796385843038,
+    "finish": "length",
+    "reasoning_chars": 13804
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 38.12,
+    "completion_tokens": 3000,
+    "predict_ts": 79.06881143256446,
+    "prompt_ts": 270.35183462012424,
+    "finish": "length",
+    "reasoning_chars": 9956
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 38.2,
+    "completion_tokens": 3000,
+    "predict_ts": 78.66710280261063,
+    "prompt_ts": 92.40436148586214,
+    "finish": "length",
+    "reasoning_chars": 9262
+   }
+  },
+  "llmhw": "GTT     48.1 / 105.5 GiB (46%)   VRAM 3.8 / 4.0 GiB\nRAM     87.4 / 121.5 GiB used   avail 34.0   shmem 4.0   psi avg10=0.00\nGPU   busy 85%   82 W   70 C   sclk 2455 MHz\n\nRESIDENT  qwen3.6   ctx 262144   spec draft-mtp   port 35087   pid 2296924\n  weights files        21.9 GiB   (Qwen3.6-35B-A3B-UD-Q4_K_M.gguf, mmproj-F16.gguf)\n  GPU memory           32.5 GiB   -> KV + compute buffers ~ 10.5 GiB (derived, not read)\n  context fill       3042 / 262144 tokens (1.2%) in 1 slot(s)\n  host RSS             1.14 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 184 t/s   last decode 80.3 t/s   peak tokens 3042   cached prompt tokens 66\n  speculation        7410 / 9179 drafted tokens accepted (81%)\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2296924 llama-server    gpu     30.37G   2.09G   1.14G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.30G   0.28G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.23G   0.15G   0.19G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.18G   0.16G   0.76G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.29G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n2187689 code            gpu      0.10G   0.01G   0.16G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.12G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n2037008 electron        gpu      0.08G   0.08G   0.10G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n13486   claude-desktop  gpu      0.08G   0.07G   0.12G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.36G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.07G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "holo4": {
+  "load_s": 8.7,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 42.56,
+    "completion_tokens": 3000,
+    "predict_ts": 70.71419235726951,
+    "prompt_ts": 240.42936030278588,
+    "finish": "length",
+    "reasoning_chars": 8382
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 42.63,
+    "completion_tokens": 3000,
+    "predict_ts": 70.4742567339339,
+    "prompt_ts": 107.37390277293103,
+    "finish": "length",
+    "reasoning_chars": 8619
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 42.84,
+    "completion_tokens": 3000,
+    "predict_ts": 70.27913282720954,
+    "prompt_ts": 316.9478657615225,
+    "finish": "length",
+    "reasoning_chars": 7672
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 42.82,
+    "completion_tokens": 3000,
+    "predict_ts": 70.15242913487693,
+    "prompt_ts": 108.24560928747327,
+    "finish": "length",
+    "reasoning_chars": 7719
+   }
+  },
+  "llmhw": "GTT     44.1 / 105.5 GiB (42%)   VRAM 3.8 / 4.0 GiB\nRAM     83.4 / 121.5 GiB used   avail 38.0   shmem 4.0   psi avg10=0.00\nGPU   busy 90%   82 W   71 C   sclk 2730 MHz\n\nRESIDENT  holo4   ctx 262144   spec off   port 54125   pid 2302742\n  weights files        20.7 GiB   (q4_k_m.gguf, mmproj.f16.gguf)\n  GPU memory           28.4 GiB   -> KV + compute buffers ~ 7.7 GiB (derived, not read)\n  context fill       3042 / 262144 tokens (1.2%) in 1 slot(s)\n  host RSS             1.00 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 236 t/s   last decode 70.4 t/s   peak tokens 3042   cached prompt tokens 66\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2302742 llama-server    gpu     26.37G   1.99G   1.00G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.28G   0.30G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.21G   0.14G   0.19G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.20G   0.16G   0.76G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.29G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n2187689 code            gpu      0.10G   0.01G   0.16G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.12G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n2037008 electron        gpu      0.08G   0.08G   0.10G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n13486   claude-desktop  gpu      0.07G   0.07G   0.12G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.36G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.07G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "minicpm-v-4.7": {
+  "load_s": 8.1,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 5.6,
+    "completion_tokens": 348,
+    "predict_ts": 63.65763566001686,
+    "prompt_ts": 254.1804989640219,
+    "finish": "stop",
+    "reasoning_chars": 0
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 5.1,
+    "completion_tokens": 311,
+    "predict_ts": 61.52651653932001,
+    "prompt_ts": 102.36724248240563,
+    "finish": "stop",
+    "reasoning_chars": 0
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 12.44,
+    "completion_tokens": 766,
+    "predict_ts": 62.31342119498571,
+    "prompt_ts": 328.20841963999186,
+    "finish": "stop",
+    "reasoning_chars": 0
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 6.2,
+    "completion_tokens": 381,
+    "predict_ts": 62.067801886763164,
+    "prompt_ts": 109.18520540466767,
+    "finish": "stop",
+    "reasoning_chars": 0
+   }
+  },
+  "llmhw": "GTT     43.9 / 105.5 GiB (42%)   VRAM 3.8 / 4.0 GiB\nRAM     82.9 / 121.5 GiB used   avail 38.6   shmem 4.0   psi avg10=0.00\nGPU   busy 82%   82 W   71 C   sclk 2473 MHz\n\nRESIDENT  minicpm-v-4.7   ctx 262144   spec off   port 58309   pid 2308708\n  weights files        20.8 GiB   (MiniCPM-V-4_7-35B-A3B-Q4_K_M.gguf, mmproj-model-f16.gguf)\n  GPU memory           28.2 GiB   -> KV + compute buffers ~ 7.5 GiB (derived, not read)\n  context fill       425 / 262144 tokens (0.2%) in 1 slot(s)\n  host RSS             0.84 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 256 t/s   last decode 62.4 t/s   peak tokens 810   cached prompt tokens 70\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2308708 llama-server    gpu     26.15G   2.08G   0.84G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.29G   0.29G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.21G   0.14G   0.19G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.20G   0.16G   0.76G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.29G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n2187689 code            gpu      0.10G   0.01G   0.16G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.12G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n2037008 electron        gpu      0.08G   0.08G   0.10G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n13486   claude-desktop  gpu      0.07G   0.07G   0.12G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.36G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.07G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "qwen3.8": {
+  "load_s": 8.2,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 117.44,
+    "completion_tokens": 3000,
+    "predict_ts": 25.612552285711054,
+    "prompt_ts": 91.20705177618377,
+    "finish": "length",
+    "reasoning_chars": 9211
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 115.54,
+    "completion_tokens": 3000,
+    "predict_ts": 25.99912856538733,
+    "prompt_ts": 33.10600542938489,
+    "finish": "length",
+    "reasoning_chars": 8483
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 127.75,
+    "completion_tokens": 3000,
+    "predict_ts": 23.55657129054224,
+    "prompt_ts": 115.08527015598068,
+    "finish": "length",
+    "reasoning_chars": 9535
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 125.78,
+    "completion_tokens": 3000,
+    "predict_ts": 23.880549475597387,
+    "prompt_ts": 32.68320981803623,
+    "finish": "length",
+    "reasoning_chars": 9384
+   }
+  },
+  "llmhw": "GTT     46.7 / 105.5 GiB (44%)   VRAM 3.9 / 4.0 GiB\nRAM     87.8 / 121.5 GiB used   avail 33.7   shmem 4.0   psi avg10=0.00\nGPU   busy 93%   83 W   70 C   sclk 2291 MHz\n\nRESIDENT  qwen3.8   ctx 262144   spec draft-mtp   port 47281   pid 2310387\n  weights files        16.3 GiB   (Qwen3.8-27B-UD-Q4_K_M.gguf, mmproj-F16.gguf)\n  GPU memory           31.2 GiB   -> KV + compute buffers ~ 14.9 GiB (derived, not read)\n  context fill       3084 / 262144 tokens (1.2%) in 1 slot(s)\n  host RSS             2.31 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 96 t/s   last decode 24.7 t/s   peak tokens 3084   cached prompt tokens 234\n  speculation        7276 / 9449 drafted tokens accepted (77%)\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2310387 llama-server    gpu     28.99G   2.20G   2.31G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.29G   0.29G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.22G   0.14G   0.19G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.18G   0.16G   0.76G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.29G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n2187689 code            gpu      0.10G   0.01G   0.16G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.12G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n13486   claude-desktop  gpu      0.09G   0.05G   0.12G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n2037008 electron        gpu      0.08G   0.08G   0.10G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.37G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.07G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "gemma4-dense-mtp": {
+  "load_s": 12.6,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 44.76,
+    "completion_tokens": 1438,
+    "predict_ts": 32.36212210212905,
+    "prompt_ts": 82.25085335260353,
+    "finish": "stop",
+    "reasoning_chars": 5754
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 29.86,
+    "completion_tokens": 889,
+    "predict_ts": 30.086896241882386,
+    "prompt_ts": 26.930949046644407,
+    "finish": "stop",
+    "reasoning_chars": 2851
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 47.17,
+    "completion_tokens": 1542,
+    "predict_ts": 33.01676801878866,
+    "prompt_ts": 96.61198271352427,
+    "finish": "stop",
+    "reasoning_chars": 2720
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 46.08,
+    "completion_tokens": 1631,
+    "predict_ts": 35.585695353874854,
+    "prompt_ts": 26.170337492672303,
+    "finish": "stop",
+    "reasoning_chars": 3241
+   }
+  },
+  "llmhw": "GTT     51.6 / 105.5 GiB (49%)   VRAM 4.0 / 4.0 GiB\nRAM     91.7 / 121.5 GiB used   avail 29.8   shmem 4.0   psi avg10=0.00\nGPU   busy 90%   81 W   70 C   sclk 2243 MHz\n\nRESIDENT  gemma4-dense-mtp   ctx 262144   spec draft-mtp   port 43891   pid 2325138\n  weights files        17.7 GiB   (gemma-4-31B-it-qat-UD-Q4_K_XL.gguf, mmproj-F16.gguf, mtp-gemma-4-31B-it-Q8_0.gguf)\n  GPU memory           36.1 GiB   -> KV + compute buffers ~ 18.4 GiB (derived, not read)\n  context fill       1678 / 262144 tokens (0.6%) in 1 slot(s)\n  host RSS             1.83 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 67 t/s   last decode 33.0 t/s   peak tokens 1682   cached prompt tokens 87\n  speculation        4047 / 5825 drafted tokens accepted (69%)\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2325138 llama-server    gpu     33.87G   2.23G   1.83G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.29G   0.29G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.21G   0.14G   0.18G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.18G   0.16G   0.75G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.18G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n2187689 code            gpu      0.10G   0.01G   0.11G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.10G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n13486   claude-desktop  gpu      0.09G   0.05G   0.11G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n2037008 electron        gpu      0.08G   0.08G   0.09G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.37G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.07G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "muse-glimmer": {
+  "load_s": 10.0,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 131.74,
+    "completion_tokens": 1810,
+    "predict_ts": 13.770113833626105,
+    "prompt_ts": 72.8066982162359,
+    "finish": "stop",
+    "reasoning_chars": 6505
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 218.05,
+    "completion_tokens": 3000,
+    "predict_ts": 13.766176628877801,
+    "prompt_ts": 31.51571688801205,
+    "finish": "length",
+    "reasoning_chars": 12978
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 115.69,
+    "completion_tokens": 1610,
+    "predict_ts": 13.959806169522889,
+    "prompt_ts": 97.6328003989751,
+    "finish": "stop",
+    "reasoning_chars": 4333
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 138.5,
+    "completion_tokens": 1904,
+    "predict_ts": 13.759616122472645,
+    "prompt_ts": 31.386728435748232,
+    "finish": "stop",
+    "reasoning_chars": 4763
+   }
+  },
+  "llmhw": "GTT     37.2 / 105.5 GiB (35%)   VRAM 3.9 / 4.0 GiB\nRAM     76.2 / 121.5 GiB used   avail 45.3   shmem 4.0   psi avg10=0.00\nGPU   busy 94%   82 W   71 C   sclk 2572 MHz\n\nRESIDENT  muse-glimmer   ctx 131072   spec off   port 33619   pid 2329514\n  weights files        18.4 GiB   (Muse-Glimmer-30B-UD-Q4_K_XL.gguf, mmproj-Muse-Glimmer-30B-BF16.gguf)\n  GPU memory           21.6 GiB   -> KV + compute buffers ~ 3.2 GiB (derived, not read)\n  context fill       1989 / 131072 tokens (1.5%) in 1 slot(s)\n  host RSS             1.21 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 88 t/s   last decode 13.8 t/s   peak tokens 3074   cached prompt tokens 249\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2329514 llama-server    gpu     19.43G   2.15G   1.21G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.28G   0.29G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.24G   0.13G   0.18G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.18G   0.16G   0.75G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.18G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n13486   claude-desktop  gpu      0.10G   0.04G   0.11G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n2187689 code            gpu      0.10G   0.01G   0.11G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.10G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n2037008 electron        gpu      0.07G   0.07G   0.09G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.37G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.07G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "nemotron-lightning-nomtp": {
+  "load_s": 8.1,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 59.88,
+    "completion_tokens": 3000,
+    "predict_ts": 50.24286115788234,
+    "prompt_ts": 231.8148291243722,
+    "finish": "length",
+    "reasoning_chars": 10334
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 60.22,
+    "completion_tokens": 3000,
+    "predict_ts": 49.86580627671329,
+    "prompt_ts": 91.15147095686257,
+    "finish": "length",
+    "reasoning_chars": 10585
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 60.47,
+    "completion_tokens": 3000,
+    "predict_ts": 49.7627227427341,
+    "prompt_ts": 261.38665621120043,
+    "finish": "length",
+    "reasoning_chars": 9472
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 60.37,
+    "completion_tokens": 3000,
+    "predict_ts": 49.739954904984,
+    "prompt_ts": 93.26400708806453,
+    "finish": "length",
+    "reasoning_chars": 8905
+   }
+  },
+  "llmhw": "GTT     42.6 / 105.5 GiB (40%)   VRAM 3.8 / 4.0 GiB\nRAM     81.5 / 121.5 GiB used   avail 40.0   shmem 4.0   psi avg10=0.00\nGPU   busy 81%   82 W   68 C   sclk 2316 MHz\n\nRESIDENT  nemotron-lightning   ctx 262144   spec off   port 33195   pid 2274922\n  weights files        23.8 GiB   (NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_XL.gguf)\n  GPU memory           26.8 GiB   -> KV + compute buffers ~ 3.1 GiB (derived, not read)\n  context fill       3048 / 262144 tokens (1.2%) in 1 slot(s)\n  host RSS             0.84 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 225 t/s   last decode 49.9 t/s   peak tokens 3048   cached prompt tokens 89\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2274922 llama-server    gpu     24.78G   2.03G   0.84G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --c\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.29G   0.28G   0.10G  Hyprland --watchdog-fd 4 \n2677    quickshell      gpu      0.28G   0.17G   0.76G  quickshell -n -p /usr/share/omarchy/shell \n8428    chromium        gpu      0.22G   0.14G   0.19G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n1088509 steamwebhelper  gpu      0.14G   0.01G   0.29G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n2187689 code            gpu      0.10G   0.01G   0.16G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.12G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n2037008 electron        gpu      0.08G   0.08G   0.10G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n13486   claude-desktop  gpu      0.08G   0.07G   0.12G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.32G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.06G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "nemotron-lightning": {
+  "load_s": 7.0,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 41.14,
+    "completion_tokens": 3000,
+    "predict_ts": 73.19397824672038,
+    "prompt_ts": 241.21220095169178,
+    "finish": "length",
+    "reasoning_chars": 9705
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 42.49,
+    "completion_tokens": 3000,
+    "predict_ts": 70.70688328325893,
+    "prompt_ts": 90.54895302773062,
+    "finish": "length",
+    "reasoning_chars": 12312
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 41.6,
+    "completion_tokens": 3000,
+    "predict_ts": 72.43905186145778,
+    "prompt_ts": 272.06509775793626,
+    "finish": "length",
+    "reasoning_chars": 8624
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 42.76,
+    "completion_tokens": 3000,
+    "predict_ts": 70.25395692703898,
+    "prompt_ts": 94.47777410364212,
+    "finish": "length",
+    "reasoning_chars": 8281
+   }
+  },
+  "llmhw": "GTT     45.8 / 105.5 GiB (43%)   VRAM 3.9 / 4.0 GiB\nRAM     85.7 / 121.5 GiB used   avail 35.8   shmem 4.2   psi avg10=0.00\nGPU   busy 85%   82 W   70 C   sclk 2479 MHz\n\nRESIDENT  nemotron-lightning   ctx 262144   spec draft-mtp   port 46975   pid 2596394\n  weights files        23.8 GiB   (NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_XL.gguf)\n  GPU memory           30.2 GiB   -> KV + compute buffers ~ 6.4 GiB (derived, not read)\n  context fill       3048 / 262144 tokens (1.2%) in 1 slot(s)\n  host RSS             0.88 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 204 t/s   last decode 71.6 t/s   peak tokens 3048   cached prompt tokens 89\n  speculation        5550 / 6449 drafted tokens accepted (86%)\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2596394 llama-server    gpu     28.01G   2.17G   0.88G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --c\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.72G   0.00G   3.77G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n2677    quickshell      gpu      0.31G   0.15G   0.72G  quickshell -n -p /usr/share/omarchy/shell \n1981    Hyprland        gpu      0.26G   0.28G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.25G   0.15G   0.18G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n1088509 steamwebhelper  gpu      0.14G   0.01G   0.15G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.08G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n2037008 electron        gpu      0.06G   0.04G   0.09G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n13486   claude-desktop  gpu      0.04G   0.09G   0.11G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.39G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2589221 llama-server    -        0.00G   0.00G   0.09G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "gpt-oss-topk0": {
+  "load_s": 5.8,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 31.3,
+    "completion_tokens": 1783,
+    "predict_ts": 57.14359743509263,
+    "prompt_ts": 247.2752173168737,
+    "finish": "stop",
+    "reasoning_chars": 5323
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 34.84,
+    "completion_tokens": 1966,
+    "predict_ts": 56.50265474775993,
+    "prompt_ts": 112.02975510295533,
+    "finish": "stop",
+    "reasoning_chars": 6173
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 47.81,
+    "completion_tokens": 2681,
+    "predict_ts": 56.23044444669179,
+    "prompt_ts": 296.8692331145594,
+    "finish": "stop",
+    "reasoning_chars": 7016
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 22.92,
+    "completion_tokens": 1291,
+    "predict_ts": 56.46674942328408,
+    "prompt_ts": 112.62783258998964,
+    "finish": "stop",
+    "reasoning_chars": 2335
+   }
+  },
+  "llmhw": "GTT     31.6 / 105.5 GiB (30%)   VRAM 3.8 / 4.0 GiB\nRAM     71.0 / 121.5 GiB used   avail 50.5   shmem 4.1   psi avg10=0.00\nGPU   busy 69%   80 W   63 C   sclk 2170 MHz\n\nRESIDENT  gpt-oss   ctx 131072   spec off   port 50325   pid 2263099\n  weights files        11.3 GiB   (gpt-oss-20b-MXFP4.gguf)\n  GPU memory           15.8 GiB   -> KV + compute buffers ~ 4.5 GiB (derived, not read)\n  context fill       1387 / 131072 tokens (1.1%) in 1 slot(s)\n  host RSS             0.35 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 309 t/s   last decode 56.6 t/s   peak tokens 2777   cached prompt tokens 293\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n1973809 llama-server    gpu     16.72G   0.06G   0.09G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n2263099 llama-server    gpu     13.88G   1.93G   0.35G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.28G   0.30G   0.12G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.23G   0.14G   0.20G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.19G   0.25G   0.78G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.30G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n2187689 code            gpu      0.10G   0.01G   0.19G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.13G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n13486   claude-desktop  gpu      0.09G   0.05G   0.13G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n2037008 electron        gpu      0.08G   0.08G   0.13G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.08G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.34G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.08G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "north-mini-code-topk0": {
+  "load_s": 7.6,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 40.58,
+    "completion_tokens": 2000,
+    "predict_ts": 49.441742379435915,
+    "prompt_ts": 187.08131561337487,
+    "finish": "stop",
+    "reasoning_chars": 6240
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 37.3,
+    "completion_tokens": 1877,
+    "predict_ts": 50.42592705486459,
+    "prompt_ts": 100.70290628587541,
+    "finish": "stop",
+    "reasoning_chars": 7082
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 61.2,
+    "completion_tokens": 3000,
+    "predict_ts": 49.16115722380666,
+    "prompt_ts": 243.23113358509892,
+    "finish": "length",
+    "reasoning_chars": 12156
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 61.78,
+    "completion_tokens": 3000,
+    "predict_ts": 48.62392193193429,
+    "prompt_ts": 97.7211429464879,
+    "finish": "length",
+    "reasoning_chars": 10401
+   }
+  },
+  "llmhw": "GTT     43.7 / 105.5 GiB (41%)   VRAM 3.7 / 4.0 GiB\nRAM     82.6 / 121.5 GiB used   avail 38.9   shmem 4.0   psi avg10=0.00\nGPU   busy 72%   83 W   70 C   sclk 2320 MHz\n\nRESIDENT  north-mini-code   ctx 262144   spec off   port 56013   pid 2288342\n  weights files        17.9 GiB   (North-Mini-Code-1.0-UD-Q4_K_XL.gguf)\n  GPU memory           27.9 GiB   -> KV + compute buffers ~ 9.9 GiB (derived, not read)\n  context fill       3144 / 262144 tokens (1.2%) in 1 slot(s)\n  host RSS             0.97 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 310 t/s   last decode 49.3 t/s   peak tokens 3144   cached prompt tokens 482\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2288342 llama-server    gpu     25.96G   1.91G   0.97G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.28G   0.29G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.22G   0.14G   0.19G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.20G   0.16G   0.76G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.29G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n2187689 code            gpu      0.10G   0.01G   0.16G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.12G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n2037008 electron        gpu      0.08G   0.08G   0.10G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n13486   claude-desktop  gpu      0.08G   0.07G   0.12G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.36G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.07G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ },
+ "nemotron-lightning-topk0": {
+  "load_s": 10.2,
+  "runs": {
+   "prose1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 49.64,
+    "completion_tokens": 3000,
+    "predict_ts": 60.61496478986041,
+    "prompt_ts": 233.53242562346082,
+    "finish": "length",
+    "reasoning_chars": 9242
+   },
+   "prose2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 50.1,
+    "completion_tokens": 3000,
+    "predict_ts": 59.955840194635165,
+    "prompt_ts": 91.424392027793,
+    "finish": "length",
+    "reasoning_chars": 10600
+   },
+   "code1": {
+    "ok": true,
+    "error": null,
+    "wall_s": 44.9,
+    "completion_tokens": 2687,
+    "predict_ts": 60.09364092716121,
+    "prompt_ts": 252.700739149662,
+    "finish": "stop",
+    "reasoning_chars": 6456
+   },
+   "code2": {
+    "ok": true,
+    "error": null,
+    "wall_s": 50.09,
+    "completion_tokens": 3000,
+    "predict_ts": 59.97118783365972,
+    "prompt_ts": 80.80971332754197,
+    "finish": "length",
+    "reasoning_chars": 8632
+   }
+  },
+  "llmhw": "GTT     45.9 / 105.5 GiB (44%)   VRAM 3.9 / 4.0 GiB\nRAM     88.8 / 121.5 GiB used   avail 32.7   shmem 4.1   psi avg10=0.00\nGPU   busy 75%   83 W   68 C   sclk 2469 MHz\n\nRESIDENT  nemotron-lightning   ctx 262144   spec draft-mtp   port 37887   pid 2558352\n  weights files        23.8 GiB   (NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_XL.gguf)\n  GPU memory           30.2 GiB   -> KV + compute buffers ~ 6.4 GiB (derived, not read)\n  context fill       3048 / 262144 tokens (1.2%) in 1 slot(s)\n  host RSS             0.88 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 114 t/s   last decode 60.2 t/s   peak tokens 3048   cached prompt tokens 89\n  speculation        5441 / 6247 drafted tokens accepted (87%)\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2558352 llama-server    gpu     28.11G   2.08G   0.88G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --c\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.72G   0.00G   3.77G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.31G   0.27G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.24G   0.19G   0.18G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.19G   0.15G   0.72G  quickshell -n -p /usr/share/omarchy/shell \n2187689 code            gpu      0.14G   0.03G   0.13G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088509 steamwebhelper  gpu      0.14G   0.01G   0.15G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.08G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n13486   claude-desktop  gpu      0.09G   0.07G   0.10G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n2037008 electron        gpu      0.06G   0.04G   0.09G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.39G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2557952 llama-server    -        0.00G   0.00G   0.08G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n"
+ }
+}
