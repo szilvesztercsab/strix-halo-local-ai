@@ -40,12 +40,14 @@ The canonical topology. **This supersedes every per-model port (`:8091` / `:8090
 | `muse-glimmer` | creative / long-form | 18 GB | temp 1.0 / top-k 64 · flattest depth decay measured (91% retained at 108k) · 131k |
 | `gpt-oss` | fast, **sandboxed only** | 11 GB | MoE 20B-A3.6B, `MXFP4` native · fastest at every depth · ⚠️ **fabricated a full hardware inventory in 1 run of 5** — barred from an exec-capable seat (§7) · 131k |
 | `mistral-small4` | large MoE | 66 GB | 119B MoE (128 experts / top-4) · `Q4_K_S` · 61% of GTT alone · ⚠️ **its chat template accepts only `none` and `high`** (measured 2026-10-01 — `minimal`/`low`/`medium`/`xhigh`/`max` are all a hard HTTP 500; `none`, and omitting the field, give a non-reasoning model that scored 0/28) · **262k** (declared native is 1M — YaRN ×128 over a trained 8,192; see below) |
+| `lfm2.5` | fast reasoning generator | 13.6 GB | MoE 24B-A2B (64 experts / top-4), hybrid: 30 gated short-conv + 10 GQA layers · Liquid's own `QAD Q4_0` · **99.8 t/s decode, 2546 t/s prefill** in the roster bench's speed phase — top of both columns · **76 t/s @29k, 50 t/s @99k** · KV is only 2.5 GiB at 131k · ⚠️ **always thinks** — 3–4k tokens before answering a simple task, and `reasoning_effort` / `enable_thinking` are both inert (measured: byte-identical output at every value) · 🔬 **quality not benchmarked yet** · DSpark draft head wired as `lfm2.5-dspark` but **slower** (−28% @29k, −64% @99k), so it is opt-in · 131k |
 | ~~`qwen3.8-flash-next`~~ | ~~agentic heavyweight~~ | ~~91 GB~~ | **Retired 2026-09-25, weights deleted (+90 GB).** Best agent *per turn* on 2026-09-23, but 26.8 GiB of it had no Vulkan kernel, it never fit cleanly, and its clean-box speed (26.3 t/s) equalled its fixed speed (26.5) — the slowness was never the memory problem. Kept here as a lesson, not a roster member (§6, §7) |
 
 ```mermaid
 flowchart LR
   subgraph iGPU["iGPU — Vulkan/RADV, 105.47 GiB GTT cap — ONE model resident at a time"]
-    R["llama-router :8100<br/>--models-max 1 (evict-before-load)<br/>9 models · tiel-coder default"]
+    R["llama-router :8100<br/>--models-max 1 (evict-before-load)<br/>--cache-ram 28672 --cache-reuse 256<br/>9 models · tiel-coder default"]
+    J["openjev :8102 (standalone)<br/>16 GB, outside the router<br/>resident alongside it"]
     W["whisper-server :8080 (STT)"]
     S["sd-server :7860 (FLUX.1-dev)<br/>~22 GB — sd-reclaim.timer returns it after a generation"]
   end
