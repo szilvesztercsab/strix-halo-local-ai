@@ -1,0 +1,63 @@
+{
+  "model": "north-mini-code",
+  "first_request": {
+    "status": 200,
+    "wall_s_incl_load": 8.2,
+    "content": "391",
+    "reasoning_chars": 217,
+    "finish": "stop",
+    "timings_draft_n": null,
+    "draft_accepted": null
+  },
+  "tool_call": {
+    "status": 200,
+    "parsed": [
+      [
+        "get_weather",
+        "{\"city\": \"Paris\"}"
+      ]
+    ],
+    "content": ""
+  },
+  "tool_followup": {
+    "status": 200,
+    "content": "The current weather in Paris is:\n\n- **Temperature**: 14\u00b0C\n- **Conditions**: Rain\n\nIt's currently raining in Paris with a mild temperature of 14 degrees Celsius."
+  },
+  "effort": {
+    "none": {
+      "status": 200,
+      "reasoning_chars": 172,
+      "content": "One prime number greater than 100 is **1"
+    },
+    "minimal": {
+      "status": 200,
+      "reasoning_chars": 172,
+      "content": "One prime number greater than 100 is **1"
+    },
+    "low": {
+      "status": 200,
+      "reasoning_chars": 172,
+      "content": "One prime number greater than 100 is **1"
+    },
+    "medium": {
+      "status": 200,
+      "reasoning_chars": 172,
+      "content": "One prime number greater than 100 is **1"
+    },
+    "high": {
+      "status": 200,
+      "reasoning_chars": 172,
+      "content": "One prime number greater than 100 is **1"
+    },
+    "xhigh": {
+      "status": 200,
+      "reasoning_chars": 172,
+      "content": "One prime number greater than 100 is **1"
+    },
+    "max": {
+      "status": 200,
+      "reasoning_chars": 172,
+      "content": "One prime number greater than 100 is **1"
+    }
+  }
+}

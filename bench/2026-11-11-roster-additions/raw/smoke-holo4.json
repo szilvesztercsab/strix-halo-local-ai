@@ -1,0 +1,67 @@
+{
+  "model": "holo4",
+  "first_request": {
+    "status": 200,
+    "wall_s_incl_load": 11.2,
+    "content": "391",
+    "reasoning_chars": 802,
+    "finish": "stop",
+    "timings_draft_n": null,
+    "draft_accepted": null
+  },
+  "tool_call": {
+    "status": 200,
+    "parsed": [
+      [
+        "get_weather",
+        "{\"city\":\"Paris\"}"
+      ]
+    ],
+    "content": ""
+  },
+  "tool_followup": {
+    "status": 200,
+    "content": "The weather in Paris is currently 14\u00b0C with rain."
+  },
+  "effort": {
+    "none": {
+      "status": 200,
+      "reasoning_chars": 0,
+      "content": "101"
+    },
+    "minimal": {
+      "status": 200,
+      "reasoning_chars": 756,
+      "content": ""
+    },
+    "low": {
+      "status": 200,
+      "reasoning_chars": 770,
+      "content": ""
+    },
+    "medium": {
+      "status": 200,
+      "reasoning_chars": 770,
+      "content": ""
+    },
+    "high": {
+      "status": 200,
+      "reasoning_chars": 756,
+      "content": ""
+    },
+    "xhigh": {
+      "status": 200,
+      "reasoning_chars": 756,
+      "content": ""
+    },
+    "max": {
+      "status": 200,
+      "reasoning_chars": 756,
+      "content": ""
+    }
+  },
+  "vision": {
+    "status": 200,
+    "content": "This is a screenshot of the Steam application, and the last tile in the All Games shelf is Fallout 4."
+  }
+}
