@@ -1,0 +1,68 @@
+{
+ "plain": {
+  "http": 200,
+  "wall_s": 2.2,
+  "content": "\n\n391",
+  "reasoning_chars": 68,
+  "finish": "stop"
+ },
+ "effort_http": {
+  "none": 200,
+  "minimal": 200,
+  "low": 200,
+  "medium": 200,
+  "high": 200,
+  "xhigh": 200,
+  "max": 200
+ },
+ "effort_effect": {
+  "low": {
+   "http": 200,
+   "reasoning_chars": 833,
+   "content": "Let the ball cost\u202f\\(b\\)\u202fcents.  \nBat = \\(b + 100\\)\u202fcents.  \n"
+  },
+  "xhigh": {
+   "http": 200,
+   "reasoning_chars": 1081,
+   "content": "Let the ball cost\u202f\\(b\\) dollars.  \nBat = \\(b + 1.00\\).  \n\nTo"
+  }
+ },
+ "enable_thinking_false": {
+  "http": 200,
+  "reasoning_chars": 154
+ },
+ "tool_turn1": {
+  "http": 200,
+  "n_calls": 1,
+  "call": {
+   "name": "get_weather",
+   "arguments": "{\"city\":\"Oslo\",\"unit\":\"c\"}"
+  },
+  "content": ""
+ },
+ "tool_turn2": {
+  "http": 200,
+  "answer": "The current weather in Oslo is **4\u00b0C** with **overcast** skies."
+ },
+ "stream_tools": {
+  "http": 200,
+  "reasoning_chars": 174,
+  "content_chars": 0,
+  "calls": [
+   {
+    "name": "get_weather",
+    "args": "{\"city\":\"Oslo\",\"unit\":\"c\"}"
+   }
+  ]
+ },
+ "cache": {
+  "turn1": {
+   "prompt_n": 3019,
+   "cache_n": 0
+  },
+  "turn2": {
+   "prompt_n": 23,
+   "cache_n": 3015
+  }
+ }
+}
