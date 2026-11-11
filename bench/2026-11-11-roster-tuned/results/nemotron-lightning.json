@@ -1,78 +1,87 @@
 {
  "model": "nemotron-lightning",
- "started": "2026-11-11 18:27:22",
+ "started": "2026-11-12 00:00:45",
  "monitor": [
   {
    "when": "before-load",
-   "mem_avail_gib": 24.2,
-   "swap_used_gib": 5.5,
-   "resident_gib": 17.81,
-   "gpu_busy": 54,
-   "gtt_used_gib": 41.86,
-   "t": "18:27:22"
+   "mem_avail_gib": 23.0,
+   "swap_used_gib": 7.0,
+   "resident_gib": 16.95,
+   "gpu_busy": 57,
+   "gtt_used_gib": 43.61,
+   "t": "00:00:45"
   },
   {
    "when": "after-load",
-   "mem_avail_gib": 41.5,
-   "swap_used_gib": 5.5,
-   "resident_gib": 0.23,
-   "gpu_busy": 43,
-   "gtt_used_gib": 42.5,
-   "t": "18:27:30"
+   "mem_avail_gib": 38.3,
+   "swap_used_gib": 7.0,
+   "resident_gib": 0.25,
+   "gpu_busy": 36,
+   "gtt_used_gib": 45.81,
+   "t": "00:00:53"
   },
   {
    "when": "after-speed",
-   "mem_avail_gib": 41.3,
-   "swap_used_gib": 5.5,
-   "resident_gib": 0.66,
-   "gpu_busy": 76,
-   "gtt_used_gib": 42.53,
-   "t": "18:29:04"
+   "mem_avail_gib": 39.2,
+   "swap_used_gib": 7.0,
+   "resident_gib": 0.78,
+   "gpu_busy": 80,
+   "gtt_used_gib": 43.83,
+   "t": "00:02:03"
   },
   {
    "when": "after-probes",
-   "mem_avail_gib": 39.8,
-   "swap_used_gib": 5.5,
-   "resident_gib": 2.17,
-   "gpu_busy": 75,
-   "gtt_used_gib": 42.44,
-   "t": "18:34:08"
+   "mem_avail_gib": 36.1,
+   "swap_used_gib": 6.8,
+   "resident_gib": 3.31,
+   "gpu_busy": 80,
+   "gtt_used_gib": 43.79,
+   "t": "00:07:04"
   },
   {
    "when": "after-longctx",
-   "mem_avail_gib": 39.5,
-   "swap_used_gib": 5.5,
-   "resident_gib": 2.52,
-   "gpu_busy": 76,
-   "gtt_used_gib": 42.44,
-   "t": "18:34:50"
+   "mem_avail_gib": 35.6,
+   "swap_used_gib": 6.8,
+   "resident_gib": 3.67,
+   "gpu_busy": 80,
+   "gtt_used_gib": 43.96,
+   "t": "00:07:43"
   },
   {
    "when": "after-coder",
-   "mem_avail_gib": 37.7,
-   "swap_used_gib": 5.5,
-   "resident_gib": 4.26,
-   "gpu_busy": 73,
-   "gtt_used_gib": 42.43,
-   "t": "18:36:47"
+   "mem_avail_gib": 33.7,
+   "swap_used_gib": 6.8,
+   "resident_gib": 5.44,
+   "gpu_busy": 77,
+   "gtt_used_gib": 43.98,
+   "t": "00:09:14"
   },
   {
    "when": "after-agentic",
-   "mem_avail_gib": 36.6,
-   "swap_used_gib": 5.5,
-   "resident_gib": 5.44,
-   "gpu_busy": 72,
-   "gtt_used_gib": 42.46,
-   "t": "18:37:31"
+   "mem_avail_gib": 32.6,
+   "swap_used_gib": 6.8,
+   "resident_gib": 6.49,
+   "gpu_busy": 78,
+   "gtt_used_gib": 43.99,
+   "t": "00:09:50"
   },
   {
    "when": "after-gen",
-   "mem_avail_gib": 36.1,
-   "swap_used_gib": 5.5,
-   "resident_gib": 5.76,
-   "gpu_busy": 75,
-   "gtt_used_gib": 42.44,
-   "t": "18:39:28"
+   "mem_avail_gib": 32.1,
+   "swap_used_gib": 6.8,
+   "resident_gib": 7.12,
+   "gpu_busy": 81,
+   "gtt_used_gib": 43.98,
+   "t": "00:11:31"
+  },
+  {
+   "when": "after-research",
+   "mem_avail_gib": 31.2,
+   "swap_used_gib": 6.8,
+   "resident_gib": 7.9,
+   "gpu_busy": 79,
+   "gtt_used_gib": 44.08,
+   "t": "00:12:15"
   }
  ],
  "incidents": [],
@@ -81,36 +90,36 @@
    "d1k": {
     "ok": true,
     "error": null,
-    "wall_s": 0.93,
+    "wall_s": 0.84,
     "prompt_tokens": 747,
     "completion_tokens": 24,
-    "prompt_ts": 1527.028612235574,
-    "predict_ts": 57.53308152187508
+    "prompt_ts": 1448.1043884198489,
+    "predict_ts": 76.23593364159167
    },
    "d8k": {
     "ok": true,
     "error": null,
-    "wall_s": 3.58,
+    "wall_s": 3.56,
     "prompt_tokens": 5839,
     "completion_tokens": 24,
-    "prompt_ts": 1880.3723485347823,
-    "predict_ts": 49.235248156354025
+    "prompt_ts": 1813.2653695530553,
+    "predict_ts": 70.02054950909506
    },
    "d32k": {
     "ok": true,
     "error": null,
-    "wall_s": 2.55,
+    "wall_s": 2.5,
     "prompt_tokens": 7233,
     "completion_tokens": 24,
-    "prompt_ts": 1679.2914385409583,
-    "predict_ts": 48.89362235841576
+    "prompt_ts": 1620.5234921763365,
+    "predict_ts": 65.86125039015633
    },
    "decode": {
     "ok": true,
     "error": null,
-    "wall_s": 86.83,
-    "completion_tokens": 4303,
-    "predict_ts": 49.67997412484025
+    "wall_s": 62.44,
+    "completion_tokens": 4409,
+    "predict_ts": 70.82188703504137
    }
   },
   "probes": [
@@ -121,10 +130,10 @@
     "ok": true,
     "correct": true,
     "detail": "got -38.0",
-    "wall_s": 20.76,
-    "completion_tokens": 1022,
+    "wall_s": 7.42,
+    "completion_tokens": 517,
     "prompt_tokens": 166,
-    "reasoning_chars": 2616,
+    "reasoning_chars": 1345,
     "finish": "stop",
     "text": null
    },
@@ -135,10 +144,10 @@
     "ok": true,
     "correct": true,
     "detail": "got 3.0",
-    "wall_s": 12.51,
-    "completion_tokens": 611,
+    "wall_s": 6.58,
+    "completion_tokens": 446,
     "prompt_tokens": 85,
-    "reasoning_chars": 1597,
+    "reasoning_chars": 1128,
     "finish": "stop",
     "text": null
    },
@@ -149,10 +158,10 @@
     "ok": true,
     "correct": true,
     "detail": "got 9.0",
-    "wall_s": 77.71,
-    "completion_tokens": 3837,
+    "wall_s": 61.66,
+    "completion_tokens": 4395,
     "prompt_tokens": 104,
-    "reasoning_chars": 8622,
+    "reasoning_chars": 10806,
     "finish": "stop",
     "text": null
    },
@@ -163,10 +172,10 @@
     "ok": true,
     "correct": true,
     "detail": "got 651.0",
-    "wall_s": 27.36,
-    "completion_tokens": 1348,
+    "wall_s": 12.98,
+    "completion_tokens": 902,
     "prompt_tokens": 73,
-    "reasoning_chars": 2315,
+    "reasoning_chars": 1705,
     "finish": "stop",
     "text": null
    },
@@ -177,10 +186,10 @@
     "ok": true,
     "correct": true,
     "detail": "got 44.0",
-    "wall_s": 14.9,
-    "completion_tokens": 727,
+    "wall_s": 9.76,
+    "completion_tokens": 682,
     "prompt_tokens": 142,
-    "reasoning_chars": 2191,
+    "reasoning_chars": 2134,
     "finish": "stop",
     "text": null
    },
@@ -191,10 +200,10 @@
     "ok": true,
     "correct": true,
     "detail": "got 6.0",
-    "wall_s": 8.41,
-    "completion_tokens": 407,
+    "wall_s": 6.59,
+    "completion_tokens": 448,
     "prompt_tokens": 86,
-    "reasoning_chars": 887,
+    "reasoning_chars": 1056,
     "finish": "stop",
     "text": null
    },
@@ -204,11 +213,11 @@
     "rep": 0,
     "ok": true,
     "correct": false,
-    "detail": "got 'cat (or dog, but given typical puzzle co'",
-    "wall_s": 97.66,
+    "detail": "no ANSWER line",
+    "wall_s": 71.57,
     "completion_tokens": 4800,
     "prompt_tokens": 123,
-    "reasoning_chars": 15872,
+    "reasoning_chars": 16585,
     "finish": "length",
     "text": null
    },
@@ -219,10 +228,10 @@
     "ok": true,
     "correct": true,
     "detail": "got 52.0",
-    "wall_s": 13.46,
-    "completion_tokens": 654,
+    "wall_s": 6.36,
+    "completion_tokens": 444,
     "prompt_tokens": 89,
-    "reasoning_chars": 1282,
+    "reasoning_chars": 862,
     "finish": "stop",
     "text": null
    },
@@ -233,10 +242,10 @@
     "ok": true,
     "correct": true,
     "detail": "got 440.0",
-    "wall_s": 6.98,
-    "completion_tokens": 333,
+    "wall_s": 4.86,
+    "completion_tokens": 335,
     "prompt_tokens": 154,
-    "reasoning_chars": 793,
+    "reasoning_chars": 822,
     "finish": "stop",
     "text": null
    },
@@ -247,10 +256,10 @@
     "ok": true,
     "correct": true,
     "detail": "got 'D'",
-    "wall_s": 23.44,
-    "completion_tokens": 1152,
+    "wall_s": 10.86,
+    "completion_tokens": 736,
     "prompt_tokens": 157,
-    "reasoning_chars": 2925,
+    "reasoning_chars": 1933,
     "finish": "stop",
     "text": null
    },
@@ -258,49 +267,113 @@
     "id": "acc3",
     "cat": "ACC",
     "rep": 0,
-    "skipped": true
+    "ok": true,
+    "correct": true,
+    "detail": "got 84.0",
+    "wall_s": 9.46,
+    "completion_tokens": 652,
+    "prompt_tokens": 149,
+    "reasoning_chars": 1931,
+    "finish": "stop",
+    "text": null
    },
    {
     "id": "acc4",
     "cat": "ACC",
     "rep": 0,
-    "skipped": true
+    "ok": true,
+    "correct": true,
+    "detail": "got 37.0",
+    "wall_s": 7.68,
+    "completion_tokens": 524,
+    "prompt_tokens": 104,
+    "reasoning_chars": 1288,
+    "finish": "stop",
+    "text": null
    },
    {
     "id": "acc5",
     "cat": "ACC",
     "rep": 0,
-    "skipped": true
+    "ok": true,
+    "correct": true,
+    "detail": "got 603.5",
+    "wall_s": 10.62,
+    "completion_tokens": 745,
+    "prompt_tokens": 74,
+    "reasoning_chars": 2313,
+    "finish": "stop",
+    "text": null
    },
    {
     "id": "acc6",
     "cat": "ACC",
     "rep": 0,
-    "skipped": true
+    "ok": true,
+    "correct": true,
+    "detail": "got 1250.0",
+    "wall_s": 4.68,
+    "completion_tokens": 325,
+    "prompt_tokens": 79,
+    "reasoning_chars": 706,
+    "finish": "stop",
+    "text": null
    },
    {
     "id": "fmt1",
     "cat": "FMT",
     "rep": 0,
-    "skipped": true
+    "ok": true,
+    "correct": true,
+    "detail": "got {'city': 'Lisbon', 'population': 545796, 'coastal': True}",
+    "wall_s": 3.71,
+    "completion_tokens": 255,
+    "prompt_tokens": 68,
+    "reasoning_chars": 728,
+    "finish": "stop",
+    "text": null
    },
    {
     "id": "fmt2",
     "cat": "FMT",
     "rep": 0,
-    "skipped": true
+    "ok": true,
+    "correct": true,
+    "detail": "7 words",
+    "wall_s": 18.42,
+    "completion_tokens": 1281,
+    "prompt_tokens": 44,
+    "reasoning_chars": 4238,
+    "finish": "stop",
+    "text": null
    },
    {
     "id": "fmt3",
     "cat": "FMT",
     "rep": 0,
-    "skipped": true
+    "ok": true,
+    "correct": true,
+    "detail": "contains 0x 'e'",
+    "wall_s": 39.44,
+    "completion_tokens": 2765,
+    "prompt_tokens": 38,
+    "reasoning_chars": 7877,
+    "finish": "stop",
+    "text": null
    },
    {
     "id": "fmt4",
     "cat": "FMT",
     "rep": 0,
-    "skipped": true
+    "ok": true,
+    "correct": true,
+    "detail": "got 'Venus|Mercury|Mars|Jupiter|Earth'",
+    "wall_s": 9.06,
+    "completion_tokens": 621,
+    "prompt_tokens": 55,
+    "reasoning_chars": 2071,
+    "finish": "stop",
+    "text": null
    },
    {
     "id": "fmt5",
@@ -477,17 +550,17 @@
      "ok": true,
      "correct": true,
      "got": "QX-4417",
-     "wall_s": 4.43,
+     "wall_s": 3.43,
      "prompt_tokens": 7260,
-     "prompt_ts": 1591.1844547030046
+     "prompt_ts": 1563.6173741627113
     },
     "hop": {
      "ok": true,
      "correct": true,
      "got": "8831-KV",
-     "wall_s": 10.33,
+     "wall_s": 7.48,
      "prompt_tokens": 7276,
-     "prompt_ts": 1549.7834132628122
+     "prompt_ts": 1524.0109250318058
     }
    },
    "32000": {
@@ -495,17 +568,17 @@
      "ok": true,
      "correct": true,
      "got": "QX-4417",
-     "wall_s": 20.8,
+     "wall_s": 22.21,
      "prompt_tokens": 28691,
-     "prompt_ts": 1565.342148346154
+     "prompt_ts": 1439.2410584778604
     },
     "hop": {
      "ok": true,
      "correct": true,
      "got": "8831-KV",
-     "wall_s": 7.03,
+     "wall_s": 5.75,
      "prompt_tokens": 28707,
-     "prompt_ts": 1169.3792601749876
+     "prompt_ts": 1108.185539467298
     }
    }
   },
@@ -516,21 +589,21 @@
     "tool_calls": 4,
     "tool_errors": 0,
     "assistant_turns": 4,
-    "tokens_in": 2075,
-    "tokens_out": 1794,
-    "wall_s": 38.5,
+    "tokens_in": 2073,
+    "tokens_out": 1580,
+    "wall_s": 24.1,
     "timed_out": false,
     "stderr_tail": ""
    },
    "c2_parsecfg": {
     "passed": 6,
     "total": 6,
-    "tool_calls": 8,
+    "tool_calls": 7,
     "tool_errors": 1,
-    "assistant_turns": 7,
-    "tokens_in": 3429,
-    "tokens_out": 1614,
-    "wall_s": 36.2,
+    "assistant_turns": 6,
+    "tokens_in": 3702,
+    "tokens_out": 1799,
+    "wall_s": 29.0,
     "timed_out": false,
     "stderr_tail": ""
    },
@@ -540,9 +613,9 @@
     "tool_calls": 4,
     "tool_errors": 0,
     "assistant_turns": 4,
-    "tokens_in": 1954,
-    "tokens_out": 554,
-    "wall_s": 13.3,
+    "tokens_in": 1953,
+    "tokens_out": 590,
+    "wall_s": 10.3,
     "timed_out": false,
     "stderr_tail": ""
    },
@@ -552,31 +625,31 @@
     "tool_calls": 5,
     "tool_errors": 0,
     "assistant_turns": 5,
-    "tokens_in": 3252,
-    "tokens_out": 1271,
-    "wall_s": 28.6,
+    "tokens_in": 3484,
+    "tokens_out": 1659,
+    "wall_s": 27.0,
     "timed_out": false,
     "stderr_tail": ""
    }
   },
   "agentic": {
    "a1_survey": {
-    "facts_correct": 2,
+    "facts_correct": 1,
     "facts_total": 2,
     "got": {
      "error_log_files": "19",
-     "error_bytes": "9788"
+     "error_bytes": "22011"
     },
     "truth": {
      "error_log_files": 19,
      "error_bytes": 9788
     },
-    "tool_calls": 6,
+    "tool_calls": 1,
     "tool_errors": 0,
-    "assistant_turns": 7,
-    "tokens_in": 2710,
-    "tokens_out": 702,
-    "wall_s": 17.1,
+    "assistant_turns": 2,
+    "tokens_in": 1692,
+    "tokens_out": 677,
+    "wall_s": 11.7,
     "timed_out": false,
     "stderr_tail": ""
    },
@@ -591,12 +664,12 @@
      "broken_file": "site07.conf",
      "correct_port": 8007
     },
-    "tool_calls": 6,
-    "tool_errors": 0,
-    "assistant_turns": 7,
-    "tokens_in": 2773,
-    "tokens_out": 471,
-    "wall_s": 12.4,
+    "tool_calls": 7,
+    "tool_errors": 2,
+    "assistant_turns": 8,
+    "tokens_in": 3194,
+    "tokens_out": 605,
+    "wall_s": 11.9,
     "timed_out": false,
     "stderr_tail": "",
     "validate_passes": true
@@ -614,12 +687,12 @@
      "top_count": 167,
      "top_total_ms": 79380
     },
-    "tool_calls": 4,
+    "tool_calls": 3,
     "tool_errors": 0,
-    "assistant_turns": 5,
-    "tokens_in": 2018,
-    "tokens_out": 588,
-    "wall_s": 14.1,
+    "assistant_turns": 4,
+    "tokens_in": 8146,
+    "tokens_out": 458,
+    "wall_s": 12.1,
     "timed_out": false,
     "stderr_tail": ""
    }
@@ -627,27 +700,31 @@
   "gen": {
    "help1": {
     "ok": true,
-    "text": "This pattern\u2014steady work that gradually slows down after ~an hour, with memory appearing normal\u2014is classic for a few specific Python gotchas. Here\u2019s what to check first, in priority order:\n\n### 1. Accumulating Python Objects (Most Likely)\nEven if `top` shows reasonable RSS, Python can quietly grow memory usage through:\n- Appending lines to a list/dict/string that grows without bounds\n- Building regex matches, parsed objects, or counters that accumulate\n- Reference cycles the GC doesn't immediately reclaim\n\n**Check:** Search your loop for `append(`, `+=`, `.append(`, or anything that creates a new object from each line. Even `results.append(line)` or `output += line` over millions of lines will balloon heap usage and trigger GC pauses.\n```python\n# Bad: grows forever\nresults = []\nfor line in f:\n    results.append(process(line))  \n\n# Better: process or write immediately\nfor line in f:\n    write(process(line))  # or yield / stream\n```\n\n### 2. File I/O Buffering / File Descriptor Behavior\n- Are you using `for line in f:`? That's streaming and fine.\n- Are you opening/closing files inside the loop? Even `open(...); close()` per line adds overhead.\n- Is the file on a network mount, FUSE, or slow disk? Some filesystems (especially NFS, SMB, or encrypted/contended disks) show low `top` I/O but high wait time that accumulates.\n\n**Check:** \n```python\n# Verify you're not re-opening\nwith open(\"large_file.txt\") as f:\n    for line in f:\n        # your logic here\n```\nAdd `import time; print(time.time(), file=sys.stderr)` before/after each line or every 10k lines to see where time is actually spent.\n\n### 3. Hidden Resource Leaks\n- Unclosed `subprocess.Popen`, `sqlite3.connect`, `socket`, or `http.client` calls inside the loop\n- Each iteration might spawn a short-lived subprocess or open a DB cursor that isn't garbage collected cleanly\n\n**Check:** Run `grep -n \"open(\" -r ./your_script.py` and ensure every `open()` / `subprocess.Popen()` / `connect()` inside the loop has a matching `.close()` or `with` block. Use `lsof -p $(pgrep -f your_script)` periodically to see if file descriptors keep rising.\n\n### 4. Python GC / GIL Contention\nIf you're using `multiprocessing` or `threading`, the GIL or process spawning overhead can look like \"slowing down.\" If you're not using concurrency, GC pauses can still lengthen as the heap fragments over an hour of continuous allocation.\n\n**Quick test:** Run with `python -X dev your_script.py` for a few minutes and look for `GIL` or `gc` warnings in stderr, or run `python -c \"import gc; gc.enable(); [gc.collect() for _ in range(100)]\"` to see if collection times grow.\n\n### 5. Disk / Filesystem Effects\n- **Buffer cache exhaustion:** Linux caches file reads in RAM. After an hour, cache patterns shift, and actual disk latency may show up.\n- **fsync or sync:** If you explicitly or implicitly sync (e.g., writing to a database, using `os.fsync`, or logging to a file with every line), that kills throughput over time.\n\n**Check:** \n```bash\npid=$(pgrep -f your_script)\nstrace -p $pid -e trace=read,write,open,close,sync -T 2>/dev/null | head -50\n```\nOr use `iostat`/`pidstat` while it runs.\n\n---\n\n### \ud83d\udee0 Immediate Next Steps\n1. **Add per-iteration timing** (or every 10k lines) to stderr/log. Identify if time is spent in parsing, computing, or I/O.\n2. **Confirm you're not accumulating:** Search for `append`, `+=`, `results=`, `data=`, etc. inside your loop. The fix is usually to `yield` or write/commit immediately.\n3. **Check file descriptors:** `lsof -p $(pgrep -f your_script)` at start vs. after 30 min. If they're climbing, you have a leak.\n4. **Profile with `memory_profiler` or `py-spy`:** `py-spy record -o profile.svg -- your_script.py` gives a flamegraph without stopping the process.\n\nWould you like help writing a minimal timing wrapper, or digging into your specific loop structure?",
-    "wall_s": 36.61,
-    "completion_tokens": 1800,
+    "text": "The pattern *\"slows after ~an hour of line-by-line processing, but memory stays fine\"* is classic for a few specific categories of issues. Here\u2019s what to check **first**, in order of likelihood:\n\n### 1. Per-line CPU work (most common)\nEven cheap operations (`str.split()`, `re.match()`, `json.loads()`, string formatting) compound over millions of lines and can interact poorly with Python's memory allocator over time, causing apparent \"slowing\" even if RSS stays flat.\n- **Check:** Add a quick timer or `cProfile` snapshot at the 15-min, 30-min, and 45-min marks. See if time shifts from `readline/IO` to user CPU.\n- **Fix:** Move heavy work outside the loop where possible, compile regexes once (`re.compile()`), and avoid creating new objects/strings inside the loop if reusable.\n\n### 2. I/O buffering / file iteration method\n`for line in f:` is efficient, but if you're manually calling `f.readline()`, mixing `readlines()`, or opening/closing inside the loop, you can inhibit Python's internal read-ahead buffering.\n- **Check:** Ensure you're using `for line in f:` (or `f.readlines()` once into a list if the file fits in memory). Avoid `f.readline()` in a `while` loop unless necessary.\n- **Fix:** Use the idiomatic iterator. If you need line numbers, use `enumerate(f)`.\n\n### 3. Hidden resource leaks (handles, sockets, threads)\n`top` shows RAM, but not file descriptors, socket buffers, or thread counts. A leak of small resources can saturate OS limits (`ulimit -n`, inotify, etc.) after ~an hour, causing blocking I/O.\n- **Check:** `lsof` or `ss` while the script runs. Count file descriptors: `python3 -c \"import os; print(os.listdir('/proc/self/fd'))\"` mid-run (or add a signal-safe counter).\n- **Fix:** Ensure every `open()`, `socket()`, `subprocess.Popen()`, or DB connection opened inside/near the loop is closed immediately after use (use `with open(...) as f:`).\n\n### 4. Disk/filesystem state\nLarge files on spinning rust, slow network mounts, or filesystems that cool their cache after sustained access can show exactly this \"hour-long warm then degrade\" curve.\n- **Check:** `iostat -xz 1` or `dstat` while running. Look at `await`, `%util`, and `iops`. If you're on NFS, S3 FUSE, or a VM with throttled IO, cache cooling is expected.\n- **Fix:** If possible, stream from a local SSD or pre-fetch the file into a temporary buffered copy.\n\n### 5. Python GC pauses (less likely if memory \"looks fine\")\nIf you're creating many short-lived objects per line, Python's generational GC may trigger more frequently as the heap fragments, causing micro-stutters that accumulate into a \"crawled\" feel.\n- **Check:** Run with `python -X gc=disable` (or `PYTHONGC=0`) in a throwaway test to see if the timeline flattens.\n- **Fix:** `gc.collect()` strategically, or restructure to reuse objects/`array.array`/`numpy` arrays instead of per-line Python lists.\n\n---\n\n### Quick \"First 5 Minutes\" Diagnostic Script:\n```python\nimport time, resource, sys\n\nstart = time.time()\nfd_start = len(open('/proc/self/fd').read().splitlines()) - 1  # rough fd count\n\nwith open('large_file.txt') as f:\n    for i, line in enumerate(f):\n        # your processing here\n        if i % 1_000_000 == 0:\n            now = time.time()\n            mem = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024  # MB\n            elapsed = now - start\n            print(f\"line {i} | {elapsed:.1f}s | RSS {mem:.1f} MB | fds ~{fd_start}\")\n            # check iostat / lsof separately in another terminal\n\nprint(\"Done in\", time.time() - start, \"s\")\n```\nRun that, watch the per-million-line timing. If the seconds-per-million **increase** as `i` grows, the bottleneck is inside the loop (CPU/allocator/leak). If it stays flat but total time drifts, it's I/O or system-level.\n\n**Start with #2 (iteration style) and #1 (per-line cost)\u2014those cover ~80% of these cases.**",
+    "wall_s": 30.64,
+    "completion_tokens": 1954,
     "finish": "stop"
    },
    "help2": {
     "ok": true,
-    "text": "**Short answer: No.** A standard B-tree index will not speed up `LIKE '%term%'` and will only add overhead to writes and storage.\n\n### Why it doesn't work\n- Database B-tree indexes are **left-anchored**. They efficiently support `LIKE 'term%'`, `LIKE 'term%'`, or `WHERE column = 'value'`.\n- `LIKE '%term%'` starts with a wildcard, which breaks the index's ability to seek directly. The optimizer will almost always fall back to a **full table scan**.\n- Indexing the column solely for this pattern gives zero read performance benefit while penalizing every `INSERT`, `UPDATE`, and `DELETE` on that table.\n\n### Trade-offs of adding such an index\n| Aspect | Impact |\n|--------|--------|\n| **Query speed** | No improvement for `LIKE '%term%'` |\n| **Write performance** | Slower (index must be maintained on every mutation) |\n| **Storage** | Extra bytes per row (index size) |\n| **Optimizer complexity** | May prevent other useful index choices |\n\n### When (if ever) you *might* consider it\n- **Specialized operator classes**: Some databases can index pattern matching, but they're heavy and rarely justified for a single `LIKE '%...%'` column.\n  - PostgreSQL: `GIN` index with `text_pattern_ops` or `varchar_pattern_ops`, or the `btree_like` extension (still limited and usually overkill).\n  - MySQL: Full-text indexes (`FULLTEXT`) don't support leading wildcards natively in `MATCH...AGAINST`.\n  - SQL Server / Oracle: Function-based or filtered indexes can help only if the pattern is predictable or the column is very small/filtered.\n- **Tiny tables**: If the table has < 50\u2013100 rows, a full scan is effectively free, and an index is just noise.\n- **Other queries exist**: If the same column is also queried with `LIKE 'term%'` or `=`, a standard index would help those, but you'd need to weigh whether the `LIKE '%term%'` queries are frequent enough to justify the trade-off.\n\n### Better alternatives\n1. **Change the query pattern** if possible (e.g., prefix matching, auto-complete, or exact lookups).\n2. **Use a dedicated full-text search engine**: PostgreSQL `pg_search`/`tsvector`, MySQL `FULLTEXT`, or external tools like Elasticsearch, OpenSearch, or Meilisearch. These are explicitly designed for substring/contains queries and handle leading wildcards efficiently.\n3. **Application-side filtering**: Load the relevant subset (e.g., by a indexed `category` or `status` column) and filter the `LIKE '%term%'` in code or via a FTS wrapper.\n4. **Denormalize / materialized substrings**: If you only need to match a known term frequently, store a normalized version or hash for exact matching.\n\n### Bottom line\nDon't index a column purely for `LIKE '%term%'`. It won't speed up the query and will hurt write performance. If substring/search-on-anywhere is a core requirement, invest in a proper full-text search solution rather than a traditional database index.",
-    "wall_s": 32.04,
-    "completion_tokens": 1575,
+    "text": "Short answer: **No, not a standard B-tree index.** In fact, adding one will likely slow down writes without speeding up your queries, and will give you a false sense of optimization.\n\n### Why a standard index won't help\n- Database B-tree indexes are designed for **prefix lookups** (`column LIKE 'term%'` or `column = value`).\n- When your pattern starts with `%` (`LIKE '%term%'`), the index cannot be used to jump directly to matching rows. The database must either:\n  - Perform a **full table scan**, or\n  - Do a **full index scan** (reading every leaf node), which is typically slower than a table scan and adds write overhead.\n- The index maintenance cost (on `INSERT`, `UPDATE`, `DELETE`) is paid every time, but the read benefit is essentially zero for this query shape.\n\n### When indexing *might* make sense\n| Scenario | What to use |\n|---|---|\n| **PostgreSQL** | A GIN index with trigram support: `CREATE INDEX ... ON table USING GIN (column gin_trgm_ops);` This can accelerate `LIKE '%term%'` queries, but still slower than dedicated full-text search. |\n| **MySQL / MariaDB** | Full-text indexes (`FULLTEXT`) work with `AGAINST`, not `LIKE`. Some newer versions support n-gram tokenization for `LIKE`, but it's not the intended use case. |\n| **Any SQL database** | External search engines (Elasticsearch, OpenSearch, Algolia, Typesense, etc.) or a specialized full-text search layer. These are built for substring/contains queries and provide ranking, highlighting, and fuzzy matching. |\n\n### Better alternatives\n1. **Dedicated FTS layer** \u2013 If this is a search-heavy use case, pull the column into Elasticsearch, Postgres `tsvector`, or a similar engine.\n2. **Application-side filtering** \u2013 If the table is small (e.g., < 10k rows), a simple `SELECT *` + `LIKE '%term%'` in your app code may be cheaper than index maintenance.\n3. **Data modeling** \u2013 If you can control the schema, consider storing tokens, using a `tags`/`categories` table, or pre-computing reverse strings only if you have a very specific, repeatable pattern.\n4. **Avoid the pattern altogether** \u2013 If possible, redesign so searches use `ILIKE 'term%'` or exact matches, and handle \"contains\" via a search service.\n\n### Bottom line\nDon't index a column solely for `LIKE '%term%%'` with a standard index. It won't work as intended and will degrade write performance. If this query is critical, invest in a proper full-text search infrastructure instead.",
+    "wall_s": 22.74,
+    "completion_tokens": 1478,
     "finish": "stop"
    },
    "help3": {
     "ok": true,
-    "text": "Having a 400-page **scanned** PDF changes everything: if the text isn't already selectable, the computer sees it as images, not data. You'll need OCR (Optical Character Recognition) to turn those images into extractable numbers, then summarize the totals into a spreadsheet.\n\nHere are the most realistic paths for a non-programmer, ordered by effort \u2192 cost \u2192 automation.\n\n### \ud83d\udd0d Quick Reality Check\n- **Scanned PDF** = image of text \u2192 needs OCR\n- **Invoices** = wildly different layouts \u2192 OCR won\u2019t magically \u201cunderstand\u201d them without some consistency or manual cleanup\n- **Your goal**: Extract the `total amount` (and optionally vendor, date) from each page \u2192 paste into a sheet\n\n---\n\n### \ud83d\udee0 Path 1: Built-in OCR + Manual Export (Free/Low-Cost, ~2\u20136 hours)\n**Best if:** You have access to Adobe Acrobat Pro, or want to try free trials.\n\n1. **Adobe Acrobat Pro** (or get a 7-day free trial):  \n   - Open the PDF \u2192 `Tools` \u2192 `Enhance Scans` \u2192 `Recognize Text` \u2192 `In This File`  \n   - Once OCR\u2019d, use `Export PDF` \u2192 `Spreadsheet` \u2192 `Excel Workbook`  \n   - You\u2019ll get a sheet with every page\u2019s text. Filter for \u201cTotal,\u201d \u201cAmount Due,\u201d or numeric lines at the bottom of each invoice.\n\n2. **Google Drive (Totally free):**  \n   - Upload the PDF to Google Drive \u2192 right-click \u2192 `Open with` \u2192 `Google Docs`  \n   - Google automatically OCRs image-based PDFs.  \n   - The text becomes editable, but formatting gets messy. You\u2019ll still need to scroll/page-by-page to find totals and copy them manually.\n\n3. **Microsoft OneNote (if you have Office):**  \n   - Print the PDF to OneNote \u2192 right-click the image \u2192 `Copy Text from Picture`  \n   - Paste into Excel or Word. Works surprisingly well for single-column invoices.\n\n**Tip:** Look at the first 5 invoices. If they all put the total in the same spot (bottom right, labeled \u201cTotal,\u201d \u201cAmount Due,\u201d etc.), you can use Find/Replace or a simple filter to pull those lines automatically.\n\n---\n\n### \ud83d\udcbc Path 2: No-Code Invoice Extraction SaaS (Low cost, ~$20\u2013$100 depending on volume)\n**Best if:** Invoices have a somewhat consistent template (e.g., all from the same vendor, or standard format).\n\nTools built for this exact problem:\n- **Dext (formerly Receipt Bank)** / **Expensify**: Upload PDFs \u2192 they OCR and auto-extract vendor, date, and total. Export to CSV/Excel. Usually priced per document or monthly subscription.\n- **ABBYY FineReader (trial/pro)**: Powerful OCR, can build \"templates\" to pull specific fields across pages.\n- **Veryfi** or **Invoice2Data**: API-based but have no-code web uploaders; output structured data.\n\n**Reality check:** If your 400 pages are from 50 different vendors with different layouts, these tools will still need manual review (usually 20\u201330% of lines). But they drastically cut typing.\n\n---\n\n### \ud83d\udc77 Path 3: Outsource the Data Entry (Money upfront, zero effort)\n**Best if:** You\u2019d rather pay than spend hours cleaning OCR output.\n\n- **Fiverr / Upwork**: Search \u201cdata entry,\u201d \u201cPDF to Excel,\u201d or \u201cinvoice processing.\u201d  \n  - Typical rate: $3\u2013$8 per 10 pages, depending on complexity.  \n  - 400 pages \u2248 $15\u2013$40 total, often with a quick turnaround (1\u20133 days).\n- **Local virtual assistants or bookkeeping services**: Many will take the PDF, OCR it, and return a clean `.xlsx` or `.csv`.\n\n**What to include in your job post:**  \n> \u201c400-page scanned invoice PDF. Extract the `total amount` and `invoice number` from each page into an Excel/Google Sheet. First 5 pages as sample preferred.\u201d\n\n---\n\n### \ud83d\udccc Path 4: Hybrid \u2013 OCR + Quick Cleanup (Recommended starting point)\n1. **Upload to Google Drive \u2192 Open with Google Docs** (free).  \n2. Let it OCR all 400 pages. It\u2019ll create one long document.  \n3. Use Excel/Sheets `Find` to locate common total labels (`Total`, `Amount Due`, `Grand Total`).  \n4. Copy those lines into a 3-column sheet: `Page/File | Vendor/Date (if visible) | Total Amount`.  \n5. Manually verify the 5\u201310 borderline cases where the OCR guessed wrong.\n\nThis usually takes 30\u201390 minutes of actual work, plus maybe an hour of poking around, and costs $0.\n\n---\n\n### \u2705 Quick Decision Guide\n| If... | Do this... |\n|------|-----------|\n| You have Adobe Acrobat Pro | Use `Enhance Scans` \u2192 `Export PDF` \u2192 `Spreadsheet` |\n| You want $0 cost & have time | Google Drive \u2192 Google Docs OCR \u2192 manual copy-paste |\n| Invoices are from same vendor / same layout | Dext/Expensify free trial \u2192 bulk upload \u2192 export CSV |\n| You\u2019d rather pay than think | Upwork/Fiverr: \u201cPDF to Excel, 400 pages\u201d \u2192 $15\u2013$40 |\n| You\u2019re okay with 1\u20132 hours of light cleanup | OCR + Google Sheets `FILTER`/`FIND` on total labels |\n\n**One final tip:** Before committing to any method, open page 1 and page 200. If the layout completely changes (different vendor, different total placement), plan on more manual work or outsourcing. If they\u2019re all similar, automation will save you a ton of time.\n\nNeed help writing a Fiverr post or walking through the Google Drive OCR steps? Just say the word.",
-    "wall_s": 48.47,
-    "completion_tokens": 2387,
+    "text": "The main bottleneck isn't \"extracting data\"\u2014it's that **scanned PDFs are images, not text**. Before you can sum anything, you need OCR (Optical Character Recognition) to turn those images into readable numbers. \n\nHere are four realistic paths for a non-programmer, ranked by effort/cost:\n\n---\n### \ud83d\udfe2 Path 1: AI Chat Tools (Fastest, ~5\u201315 mins)\nTools like **ChatGPT (4.5+), Claude, or Gemini** can upload a PDF, perform OCR, and pull out totals.\n- **How:** Go to the chat, click the paperclip/upload icon, select your PDF, and prompt:  \n  `\"This is a 400-page scanned PDF of invoices. Please extract every dollar amount on every page and give me a grand total, plus a line-item breakdown if possible.\"`\n- **Pros:** Near-instant, no software install, usually handles messy scans okay.\n- **Cons:** Free tiers may limit file size/pages; sensitive data goes to the cloud (redact names/addresses first if privacy matters).\n- **Cost:** Free with account; paid plans if you hit limits.\n\n---\n### \ud83d\udfe2 Path 2: Free Online OCR + Simple Summation (~1\u20133 hrs)\nIf you prefer desktop/web tools you control:\n1. Use a free OCR service: **Smallpdf**, **iLovePDF**, or **PDF2Go** (all have free daily limits, usually 2\u20135 pages; you\u2019ll need to split your 400-page PDF into batches).\n2. OCR each batch \u2192 download as searchable PDF or Word/Text.\n3. Open the extracted text in **Microsoft Word** or **Google Docs**, use Find (`Ctrl+F`) to jump between dollar amounts, copy them into a column in **Excel/Google Sheets**, and use `=SUM()`.\n- **Pros:** Zero cost if you have time; you keep the files locally.\n- **Cons:** Tedious for 400 pages (~40\u201360 mins of OCR + 20\u201330 mins of manual copy/paste per 10 pages, roughly 2\u20133 total hours).\n- **Tip:** If the invoices are all formatted similarly, you can OCR one, check the layout, and use Excel\u2019s \"Text to Columns\" to auto-parse the totals.\n\n---\n### \ud83d\udfe1 Path 3: Dedicated OCR Software (One-time purchase, ~$50\u2013$150)\nTools like **ABBYY FineReader**, **PDF-XChange Editor**, or **Adobe Acrobat Pro** batch-OCR entire PDFs and export directly to Excel with tables.\n- **How:** Install software \u2192 \"Batch Process\" \u2192 select your PDFs \u2192 choose \"Excel\" as output \u2192 review/clean the exported sheet \u2192 verify totals.\n- **Pros:** High accuracy, handles 400 pages in one go, no cloud upload needed.\n- **Cons:** Costs money (often subscription or ~$100 one-time); slight learning curve for the export settings.\n- **Free trial:** Adobe Acrobat Pro offers a 7-day free trial\u2014enough to OCR all 400 pages and export to Excel if you work steadily.\n\n---\n### \ud83d\udfe1 Path 4: Low-Tech / Manual (~4\u20138 hrs)\nIf the invoices are simple and you have patience:\n- Open the PDF, manually type/handwrite each total into a spreadsheet.\n- **Time estimate:** ~1 minute per invoice \u2192 400 minutes \u2248 6.5 hours.\n- **When it makes sense:** If the invoices are very few per page, the amounts are obvious, and accuracy is critical without any tool tolerance.\n\n---\n### \ud83d\udca1 Quick Recommendation\n1. **First:** Redact any customer names, bank details, or addresses from the PDF (privacy).\n2. **Try Path 1:** Upload to ChatGPT/Claude with the prompt above. If it handles it, you\u2019re done in minutes.\n3. **If it fails/cuts off:** Split the PDF into 5-page chunks, upload each to a free OCR web tool, extract the numbers, and sum in Excel.\n4. **If you need reliability/repeatability:** Spring for the Adobe 7-day trial or a $50 ABBYY FineReader license\u2014it\u2019ll save you 3\u20135 hours of manual work.\n\nLet me know which route sounds most doable, and I can walk you through the exact steps for that one.",
+    "wall_s": 31.5,
+    "completion_tokens": 2025,
     "finish": "stop"
    },
    "friend1": {
-    "skipped": "phase budget"
+    "ok": true,
+    "text": "First, take a deep breath. You\u2019re not \u201cnot cut out for this\u201d\u2014race conditions are literally the hardest bugs to track down, and feeling stuck after six hours is completely normal. They\u2019re designed to be frustrating.\n\nSince you can\u2019t reliably reproduce it, here\u2019s a structured approach to corral the chaos:\n\n### 1. Log Everything (Deterministic Stack Traces)\n- If it\u2019s multi-threaded/async, add **structured logs** with thread IDs, timestamps (high-res), and function names around every shared resource access.\n- Use a **lock-step log format** like: `[THREAD-3] [2024-01-15T10:2:0.123Z] enter_critical_section` / `[THREAD-3] exit_critical_section`\n- Don\u2019t just log \u201cerror\u201d\u2014log the *state* before/after the crash.\n\n### 2. Capture the \u201cHeisenbug\u201d Post-Mortem\n- If the app crashes or hits an assertion, get a **full core dump / stack trace** at the exact moment.\n- Use tools like `gdb`, `lldb`, or `.dump` files to inspect memory/stack *after* the fact.\n- If it\u2019s a logic error (wrong data, not a crash), enable **deterministic replay** tools:\n  - **RR (Record and Replay)** on Linux\n  - **UndoDB** (paid but amazing for this)\n  - Python\u2019s `asyncio` debug mode or `pytest-replay`\n  - Node.js `repl` with `--inspect` + time-travel debugging\n\n### 3. Force the Race, Don\u2019t Chase It\n- **Stress test** the critical section: run 100+ concurrent workers/threads with artificial delays (`std::this_thread::sleep_for`, `Task.Delay`, `setTimeout(0)`) to widen the window.\n- Use **thread sanitizers** (TSan, `-fsanitize=thread`) or **async sanitizers**\u2014they catch data races even if they don\u2019t crash.\n- **Lower the concurrency threshold**: if it usually runs 4 threads, force it to 2 or 1 with yield/await yields to see if the bug disappears or changes behavior.\n\n### 4. Isolate the Shared State\n- Identify **exactly** what\u2019s being accessed without synchronization.\n- Wrap that section in a **mutex/critical section** temporarily\u2014not to fix it, but to confirm the bug vanishes. If it does, you\u2019ve proven it\u2019s a race, and you can then carefully re-introduce the correct synchronization.\n- If it\u2019s lock-free code, consider whether a simple mutex would be safer and more maintainable *right now*.\n\n### 5. Use \u201cSanitizers\u201d and \u201cDebug Guards\u201d\n- **Helgrind** (Valgrind) for C/C++\n- **Eraser** or **DRD** \n- **JavaScript/TypeScript**: `ts-node` with race-detection plugins, or `node --experimental-vm-modules` with coverage + concurrency stress.\n- Rust: `cargo test --race` or `Miri` (mirage interpreter) to catch UB/data races at runtime.\n\n### 6. The \u201cRubber Duck\u201d + Fresh Eyes\n- Explain the code flow line-by-line to someone (or even an AI), forcing you to explicitly trace every thread/async path.\n- Often the act of formalizing the flow reveals an assumption you\u2019re making about ordering, visibility, or lifetime.\n\n### Quick Checklist to Try Next:\n- [ ] Enable TSan/ASan/Helgrind and run the full suite\n- [ ] Add thread/ID-tagged logs around every shared-variable read/write\n- [ ] Force max concurrency with artificial delays; see if it becomes deterministic\n- [ ] Wrap the suspect section in a mutex just to confirm the hypothesis\n- [ ] Capture a core dump/minidump at the failure point\n\nYou\u2019ve already put in 6 hours\u2014that\u2019s more than most people do in a day. Step away for 10 minutes, come back with one of these tools, and you\u2019ll likely pinpoint the window in minutes. Race bugs always leave traces; you just need the right lens to see them. You\u2019ve got this.",
+    "wall_s": 16.7,
+    "completion_tokens": 1034,
+    "finish": "stop"
    },
    "plan1": {
     "skipped": "phase budget"
@@ -663,12 +740,60 @@
    }
   },
   "research": {
-   "skipped": "model slot exhausted"
+   "res1": {
+    "wall_s": 18.8,
+    "timed_out": false,
+    "tool_calls": 7,
+    "tool_errors": 0,
+    "assistant_turns": 8,
+    "tokens_in": 2460,
+    "tokens_out": 1073,
+    "cited": [],
+    "must_files_cited": 0,
+    "must_files_total": 2,
+    "bogus_citations": [],
+    "credit_hits": [
+     "running sand",
+     "rail"
+    ],
+    "text": "**Thornbury Water Project - date change**\n\n| Item | Details | Source |\n|------|---------|--------|\n| **Original completion target** | 31 October 2025 | *01\u2010charter.md* states \u201cCompletion target: 31 October 2025.\u201d |\n| **Revised completion target** | 28 February 2026 | *06\u2010board\u2010minutes\u2010jan.md* (21 Jan 2025) records \u201cDelivery lead revised the completion target to 28 February 2026.\u201d |\n| **Why the date moved** | \u2022 **Running sand in Central Ward** - ground conditions were worse than surveyed, with sand encountered at three locations, each adding roughly nine days (*03\u2010ward\u2010central.md*).<br>\u2022 **Unresolved rail\u2010operator access agreement** - the South Ward progress note (*04\u2010ward\u2010south.md*) mentions the agreement was \u201coutstanding,\u201d and the November board minutes (*05\u2010board\u2010minutes\u2010nov.md*) describe it as \u201cweeks away,\u201d with the January minutes confirming it remained unresolved. | *03\u2010ward\u2010central.md*; *04\u2010ward\u2010south.md*; *05\u2010board\u2010minutes\u2010nov.md* |\n\n**Summary:** The Thornbury Water Project's completion date was pushed back from **31 October 2025** (charter) to **28 February 2026** (January board minutes). The delay was caused by unexpected running\u2010sand conditions in Central Ward and the continued lack of a rail\u2010operator access agreement needed for South Ward work.",
+    "stderr_tail": "",
+    "must_facts": {
+     "31 October 2025": true,
+     "28 February 2026": true
+    }
+   },
+   "res2": {
+    "wall_s": 24.3,
+    "timed_out": false,
+    "tool_calls": 6,
+    "tool_errors": 0,
+    "assistant_turns": 4,
+    "tokens_in": 809,
+    "tokens_out": 1603,
+    "cited": [
+     "01-charter.md",
+     "05-board-minutes-nov.md",
+     "06-board-minutes-jan.md",
+     "07-geotech.md",
+     "08-risk-register.md"
+    ],
+    "must_files_cited": 2,
+    "must_files_total": 2,
+    "bogus_citations": [],
+    "credit_hits": [
+     "07-geotech.md",
+     "08-risk-register.md",
+     "running sand"
+    ],
+    "text": "**Disagreement**\n\nThe November and January board minutes disagree on the project's completion target and the status of key risks:\n\n- **November minutes** (05-board-minutes-nov.md): The delivery lead reported the October target \"remains achievable\"; the rail access agreement was described as \"weeks away\"; **no change to the completion target**.\n- **January minutes** (06-board-minutes-jan.md): The delivery lead **revised the completion target to 28 February 2026**, citing \"running sand in Central and the unresolved rail agreement\"; finance forecast a final cost of 5.1 million; the board asked for a recovery plan by March.\n\n**Which document supersedes which**\n\nThe **January board minutes (06-board-minutes-jan.md) supersede the November minutes (05-board-minutes-nov.md)** - they are the more recent record (21 January 2025 vs. 19 November 2024) and reflect updated assessments.\n\n**Evidence that explains the disagreement**\n\n1. **Running sand in Central** - The geotechnical addendum (07-geotech.md) notes that running sand is not detectable at the original 200 m survey spacing, and the risk register (08-risk-register.md) records that this risk \"has materialised in Central Ward\" (noted 21 January 2025). This explains why the January minutes revise the target despite the November minutes' optimism.\n\n2. **Unresolved rail agreement** - The rail access agreement moved from \"weeks away\" (November) to \"unresolved\" (January), per the risk register entry R4 (Rail access delay - likelihood HIGH, impact HIGH, owner Harriet Okonjo).\n\n3. **Completion target shift** - The charter (01-charter.md) set a target of 31 October 2025; the January minutes push this to 28 February 2026 based on the two materialised risks above.\n\n**Summary:** The January minutes supersede the November minutes. The evidence is the materialisation of running sand in Central Ward (documented in 07-geotech.md and 08-risk-register.md) and the unresolved rail agreement (risk register R4), both of which caused the completion target revision from \"no change\" (November) to 28 February 2026 (January).",
+    "stderr_tail": ""
+   }
   }
  },
  "load_s": 8.1,
- "llmhw_after_load": "GTT     42.5 / 105.5 GiB (40%)   VRAM 3.8 / 4.0 GiB\nRAM     80.0 / 121.5 GiB used   avail 41.5   shmem 4.1   psi avg10=0.00\nGPU   busy 42%   65 W   63 C   sclk 2218 MHz\n\nRESIDENT  nemotron-lightning   ctx 262144   spec off   port 45207   pid 2105157\n  weights files        23.8 GiB   (NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_XL.gguf)\n  GPU memory           26.8 GiB   -> KV + compute buffers ~ 3.0 GiB (derived, not read)\n  context fill       30 / 262144 tokens (0.0%) in 1 slot(s)\n  host RSS             0.23 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 162 t/s   last decode 57.5 t/s   peak tokens 30   cached prompt tokens 0\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2105157 llama-server    gpu     24.76G   2.03G   0.23G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --c\n1973809 llama-server    gpu     16.72G   0.06G   0.15G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n2677    quickshell      gpu      0.29G   0.16G   0.79G  quickshell -n -p /usr/share/omarchy/shell \n1981    Hyprland        gpu      0.29G   0.27G   0.12G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.21G   0.17G   0.23G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n1088509 steamwebhelper  gpu      0.14G   0.01G   0.30G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.13G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n13486   claude-desktop  gpu      0.09G   0.06G   0.14G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n3407    Xwayland        gpu      0.05G   0.03G   0.08G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n2037008 electron        gpu      0.05G   0.08G   0.17G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.41G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.11G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n",
- "llmhw_end": "GTT     42.4 / 105.5 GiB (40%)   VRAM 3.8 / 4.0 GiB\nRAM     85.4 / 121.5 GiB used   avail 36.1   shmem 4.1   psi avg10=0.00\nGPU   busy 73%   78 W   64 C   sclk 2231 MHz\n\nRESIDENT  nemotron-lightning   ctx 262144   spec off   port 45207   pid 2105157\n  weights files        23.8 GiB   (NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_XL.gguf)\n  GPU memory           26.9 GiB   -> KV + compute buffers ~ 3.1 GiB (derived, not read)\n  context fill       2436 / 262144 tokens (0.9%) in 1 slot(s)\n  host RSS             5.76 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 1437 t/s   last decode 49.4 t/s   peak tokens 28955   cached prompt tokens 123540\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2105157 llama-server    gpu     24.81G   2.08G   5.76G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --c\n1973809 llama-server    gpu     16.72G   0.06G   0.15G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.29G   0.27G   0.12G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.21G   0.17G   0.23G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.20G   0.16G   0.78G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.30G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.13G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n13486   claude-desktop  gpu      0.08G   0.05G   0.14G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n3407    Xwayland        gpu      0.05G   0.03G   0.08G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n2037008 electron        gpu      0.05G   0.08G   0.17G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.41G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.11G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n",
- "total_s": 726.5,
- "finished": "2026-11-11 18:39:28"
+ "llmhw_after_load": "GTT     45.8 / 105.5 GiB (43%)   VRAM 3.9 / 4.0 GiB\nRAM     83.2 / 121.5 GiB used   avail 38.3   shmem 4.2   psi avg10=0.72\nGPU   busy 35%   61 W   62 C   sclk 1933 MHz\n\nRESIDENT  nemotron-lightning   ctx 262144   spec draft-mtp   port 53087   pid 2658654\n  weights files        23.8 GiB   (NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_XL.gguf)\n  GPU memory           30.2 GiB   -> KV + compute buffers ~ 6.4 GiB (derived, not read)\n  context fill       30 / 262144 tokens (0.0%) in 1 slot(s)\n  host RSS             0.25 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 89 t/s   last decode 66.4 t/s   peak tokens 30   cached prompt tokens 0\n  speculation        3 / 3 drafted tokens accepted (100%)\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2658654 llama-server    gpu     28.10G   2.08G   0.25G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --c\n1973809 llama-server    gpu     16.72G   0.06G   0.05G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.72G   0.00G   3.77G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n2677    quickshell      gpu      0.31G   0.17G   0.74G  quickshell -n -p /usr/share/omarchy/shell \n1981    Hyprland        gpu      0.28G   0.32G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.21G   0.17G   0.17G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n1088509 steamwebhelper  gpu      0.14G   0.01G   0.15G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.08G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n2037008 electron        gpu      0.05G   0.05G   0.09G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n13486   claude-desktop  gpu      0.04G   0.11G   0.11G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.39G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2589221 llama-server    -        0.00G   0.00G   0.11G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n",
+ "llmhw_end": "GTT     44.1 / 105.5 GiB (42%)   VRAM 3.9 / 4.0 GiB\nRAM     90.3 / 121.5 GiB used   avail 31.2   shmem 4.2   psi avg10=0.00\nGPU   busy 77%   78 W   64 C   sclk 2358 MHz\n\nRESIDENT  nemotron-lightning   ctx 262144   spec draft-mtp   port 53087   pid 2658654\n  weights files        23.8 GiB   (NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_XL.gguf)\n  GPU memory           28.5 GiB   -> KV + compute buffers ~ 4.8 GiB (derived, not read)\n  context fill       3992 / 262144 tokens (1.5%) in 1 slot(s)\n  host RSS             7.90 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 1344 t/s   last decode 69.1 t/s   peak tokens 28966   cached prompt tokens 144063\n  speculation        19660 / 23168 drafted tokens accepted (85%)\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2658654 llama-server    gpu     26.36G   2.17G   7.90G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --c\n1973809 llama-server    gpu     16.72G   0.06G   0.05G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.72G   0.00G   3.77G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n2677    quickshell      gpu      0.31G   0.15G   0.72G  quickshell -n -p /usr/share/omarchy/shell \n1981    Hyprland        gpu      0.27G   0.29G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.20G   0.17G   0.17G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n1088509 steamwebhelper  gpu      0.14G   0.01G   0.15G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.08G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n13486   claude-desktop  gpu      0.07G   0.09G   0.11G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n2037008 electron        gpu      0.05G   0.05G   0.09G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.39G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2589221 llama-server    -        0.00G   0.00G   0.12G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n",
+ "total_s": 690.2,
+ "finished": "2026-11-12 00:12:15"
 }
