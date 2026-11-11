@@ -1,0 +1,133 @@
+17:41:59 === run start (round 1): 13 models, slot 720s, deadline 3.0h ===
+17:41:59 guard: skip load below 14.0 GiB MemAvailable
+17:41:59 [1/13 lfm2.5] loading (evicts resident)  effective=74.5GiB raw=62.9GiB
+17:42:21 [lfm2.5] resident after 21.8s  rss=0.12GiB  slot 720s
+17:45:21 [lfm2.5] speed: 180.0s (budget 120s)
+17:50:23 [lfm2.5] probes: 301.4s (budget 300s)
+17:51:09 [lfm2.5] longctx: 46.3s (budget 150s)
+17:53:11 [lfm2.5] coder: 122.1s (budget 120s)
+17:53:50 [lfm2.5] agentic: 38.5s (budget 69s)
+17:53:50 [lfm2.5] gen: SKIP (slot exhausted)
+17:53:50 [lfm2.5] research: SKIP (slot exhausted)
+17:53:50 [lfm2.5] done in 711.2s
+17:53:50 [2/13 gpt-oss] loading (evicts resident)  effective=76.1GiB raw=49.6GiB
+17:53:56 [gpt-oss] resident after 5.5s  rss=0.18GiB  slot 720s
+17:54:09 [gpt-oss] speed: 13.2s (budget 120s)
+17:59:57 [gpt-oss] probes: 347.4s (budget 300s)
+18:00:33 [gpt-oss] longctx: 36.4s (budget 150s)
+18:01:39 [gpt-oss] coder: 65.6s (budget 120s)
+18:01:59 [gpt-oss] agentic: 20.1s (budget 120s)
+18:03:49 [gpt-oss] gen: 110.1s (budget 90s)
+18:04:16 [gpt-oss] research: 26.8s (budget 60s)
+18:04:17 [gpt-oss] done in 626.4s
+18:04:17 [3/13 laguna-xs] loading (evicts resident)  effective=75.3GiB raw=49.8GiB
+18:04:26 [laguna-xs] resident after 8.7s  rss=0.14GiB  slot 720s
+18:04:44 [laguna-xs] speed: 18.4s (budget 120s)
+18:10:12 [laguna-xs] probes: 327.8s (budget 300s)
+18:11:08 [laguna-xs] longctx: 55.2s (budget 150s)
+18:12:20 [laguna-xs] coder: 71.8s (budget 120s)
+18:13:05 [laguna-xs] agentic: 45.5s (budget 120s)
+18:15:02 [laguna-xs] gen: 116.6s (budget 90s)
+18:15:35 [laguna-xs] research: 32.8s (budget 60s)
+18:15:35 [laguna-xs] done in 678.1s
+18:15:35 [4/13 gemma4-moe-mtp] loading (evicts resident)  effective=73.6GiB raw=37.7GiB
+18:15:43 [gemma4-moe-mtp] resident after 7.8s  rss=0.31GiB  slot 720s
+18:16:03 [gemma4-moe-mtp] speed: 19.8s (budget 120s)
+18:21:06 [gemma4-moe-mtp] probes: 302.6s (budget 300s)
+18:21:50 [gemma4-moe-mtp] longctx: 43.9s (budget 150s)
+18:24:38 [gemma4-moe-mtp] coder: 168.5s (budget 120s)
+18:25:27 [gemma4-moe-mtp] agentic: 48.9s (budget 120s)
+18:27:22 [gemma4-moe-mtp] gen: 114.0s (budget 90s)
+18:27:22 [gemma4-moe-mtp] research: SKIP (slot exhausted)
+18:27:22 [gemma4-moe-mtp] done in 706.8s
+18:27:22 [5/13 nemotron-lightning] loading (evicts resident)  effective=60.0GiB raw=24.2GiB
+18:27:30 [nemotron-lightning] resident after 8.1s  rss=0.23GiB  slot 720s
+18:29:04 [nemotron-lightning] speed: 93.9s (budget 120s)
+18:34:08 [nemotron-lightning] probes: 303.2s (budget 300s)
+18:34:50 [nemotron-lightning] longctx: 42.6s (budget 150s)
+18:36:47 [nemotron-lightning] coder: 116.7s (budget 120s)
+18:37:31 [nemotron-lightning] agentic: 43.7s (budget 120s)
+18:39:28 [nemotron-lightning] gen: 117.1s (budget 90s)
+18:39:28 [nemotron-lightning] research: SKIP (slot exhausted)
+18:39:28 [nemotron-lightning] done in 726.5s
+18:39:29 [6/13 north-mini-code] loading (evicts resident)  effective=72.5GiB raw=36.1GiB
+18:39:38 [north-mini-code] resident after 9.0s  rss=0.19GiB  slot 720s
+18:40:16 [north-mini-code] speed: 37.7s (budget 120s)
+18:45:55 [north-mini-code] probes: 339.0s (budget 300s)
+18:46:57 [north-mini-code] longctx: 61.8s (budget 150s)
+18:50:07 [north-mini-code] coder: 190.6s (budget 120s)
+18:51:27 [north-mini-code] agentic: 79.4s (budget 90s)
+18:51:27 [north-mini-code] gen: SKIP (slot exhausted)
+18:51:27 [north-mini-code] research: SKIP (slot exhausted)
+18:51:27 [north-mini-code] done in 718.5s
+18:51:27 [7/13 tiel-coder] loading (evicts resident)  effective=62.6GiB raw=24.9GiB
+18:51:38 [tiel-coder] resident after 10.3s  rss=0.52GiB  slot 720s
+18:52:06 [tiel-coder] speed: 28.1s (budget 120s)
+18:57:46 [tiel-coder] probes: 339.4s (budget 300s)
+18:58:33 [tiel-coder] longctx: 47.3s (budget 150s)
+18:59:06 [tiel-coder] coder: 33.4s (budget 120s)
+18:59:25 [tiel-coder] agentic: 18.7s (budget 120s)
+19:00:58 [tiel-coder] gen: 92.6s (budget 90s)
+19:01:28 [tiel-coder] research: 29.5s (budget 60s)
+19:01:28 [tiel-coder] done in 600.5s
+19:01:28 [8/13 qwen3.6] loading (evicts resident)  effective=70.8GiB raw=28.6GiB
+19:01:37 [qwen3.6] resident after 8.8s  rss=0.47GiB  slot 720s
+19:02:40 [qwen3.6] speed: 63.0s (budget 120s)
+19:07:41 [qwen3.6] probes: 301.1s (budget 300s)
+19:08:39 [qwen3.6] longctx: 57.3s (budget 150s)
+19:09:24 [qwen3.6] coder: 44.8s (budget 120s)
+19:09:41 [qwen3.6] agentic: 17.2s (budget 120s)
+19:11:26 [qwen3.6] gen: 105.3s (budget 90s)
+19:11:50 [qwen3.6] research: 23.4s (budget 60s)
+19:11:50 [qwen3.6] done in 622.1s
+19:11:50 [9/13 holo4] loading (evicts resident)  effective=72.3GiB raw=30.2GiB
+19:11:58 [holo4] resident after 7.6s  rss=0.34GiB  slot 720s
+19:13:11 [holo4] speed: 72.4s (budget 120s)
+19:18:25 [holo4] probes: 314.1s (budget 300s)
+19:19:33 [holo4] longctx: 68.5s (budget 150s)
+19:20:29 [holo4] coder: 55.2s (budget 120s)
+19:20:51 [holo4] agentic: 22.7s (budget 120s)
+19:22:30 [holo4] gen: 98.6s (budget 90s)
+19:23:06 [holo4] research: 35.9s (budget 60s)
+19:23:06 [holo4] done in 676.1s
+19:23:06 [10/13 minicpm-v-4.7] loading (evicts resident)  effective=72.0GiB raw=33.8GiB
+19:23:15 [minicpm-v-4.7] resident after 8.0s  rss=0.32GiB  slot 720s
+19:23:28 [minicpm-v-4.7] speed: 12.8s (budget 120s)
+19:29:23 [minicpm-v-4.7] probes: 355.3s (budget 300s)
+19:30:03 [minicpm-v-4.7] longctx: 39.2s (budget 150s)
+19:30:41 [minicpm-v-4.7] coder: 38.7s (budget 120s)
+19:31:00 [minicpm-v-4.7] agentic: 18.8s (budget 120s)
+19:32:44 [minicpm-v-4.7] gen: 104.2s (budget 90s)
+19:33:08 [minicpm-v-4.7] research: 23.1s (budget 60s)
+19:33:08 [minicpm-v-4.7] done in 601.5s
+19:33:08 [11/13 qwen3.8] loading (evicts resident)  effective=70.5GiB raw=32.6GiB
+19:33:16 [qwen3.8] resident after 7.9s  rss=0.68GiB  slot 720s
+19:36:16 [qwen3.8] speed: 179.2s (budget 120s)
+19:41:20 [qwen3.8] probes: 304.0s (budget 300s)
+19:44:02 [qwen3.8] longctx: 161.9s (budget 150s)
+19:45:31 [qwen3.8] coder: 88.7s (budget 74s)
+19:45:31 [qwen3.8] agentic: SKIP (slot exhausted)
+19:45:31 [qwen3.8] gen: SKIP (slot exhausted)
+19:45:31 [qwen3.8] research: SKIP (slot exhausted)
+19:45:31 [qwen3.8] done in 742.9s
+19:45:31 [12/13 gemma4-dense-mtp] loading (evicts resident)  effective=65.4GiB raw=24.0GiB
+19:45:43 [gemma4-dense-mtp] resident after 11.9s  rss=0.33GiB  slot 720s
+19:46:50 [gemma4-dense-mtp] speed: 66.6s (budget 120s)
+19:52:41 [gemma4-dense-mtp] probes: 351.1s (budget 300s)
+19:55:28 [gemma4-dense-mtp] longctx: 166.2s (budget 150s)
+19:58:35 [gemma4-dense-mtp] coder: 187.2s (budget 120s)
+19:58:35 [gemma4-dense-mtp] agentic: SKIP (slot exhausted)
+19:58:35 [gemma4-dense-mtp] gen: SKIP (slot exhausted)
+19:58:35 [gemma4-dense-mtp] research: SKIP (slot exhausted)
+19:58:35 [gemma4-dense-mtp] done in 784.3s
+19:58:36 [13/13 muse-glimmer] loading (evicts resident)  effective=55.4GiB raw=9.3GiB
+19:58:46 [muse-glimmer] resident after 10.4s  rss=0.89GiB  slot 720s
+20:01:03 [muse-glimmer] speed: 136.3s (budget 120s)
+20:07:00 [muse-glimmer] probes: 356.6s (budget 300s)
+20:09:36 [muse-glimmer] longctx: 156.5s (budget 150s)
+20:11:09 [muse-glimmer] coder: 93.0s (budget 70s)
+20:11:09 [muse-glimmer] agentic: SKIP (slot exhausted)
+20:11:09 [muse-glimmer] gen: SKIP (slot exhausted)
+20:11:09 [muse-glimmer] research: SKIP (slot exhausted)
+20:11:09 [muse-glimmer] done in 753.9s
+20:11:09 === run complete ===
