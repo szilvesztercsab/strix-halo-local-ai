@@ -1,0 +1,63 @@
+{
+  "model": "nemotron-lightning",
+  "first_request": {
+    "status": 200,
+    "wall_s_incl_load": 11.4,
+    "content": "391",
+    "reasoning_chars": 503,
+    "finish": "stop",
+    "timings_draft_n": null,
+    "draft_accepted": null
+  },
+  "tool_call": {
+    "status": 200,
+    "parsed": [
+      [
+        "get_weather",
+        "{\"city\":\"Paris\"}"
+      ]
+    ],
+    "content": ""
+  },
+  "tool_followup": {
+    "status": 200,
+    "content": "The current weather in Paris is **14\u202f\u00b0C** with **rain** (overcast/rainy conditions)."
+  },
+  "effort": {
+    "none": {
+      "status": 200,
+      "reasoning_chars": 0,
+      "content": "101"
+    },
+    "minimal": {
+      "status": 200,
+      "reasoning_chars": 790,
+      "content": ""
+    },
+    "low": {
+      "status": 200,
+      "reasoning_chars": 800,
+      "content": ""
+    },
+    "medium": {
+      "status": 200,
+      "reasoning_chars": 800,
+      "content": ""
+    },
+    "high": {
+      "status": 200,
+      "reasoning_chars": 800,
+      "content": ""
+    },
+    "xhigh": {
+      "status": 200,
+      "reasoning_chars": 800,
+      "content": ""
+    },
+    "max": {
+      "status": 200,
+      "reasoning_chars": 800,
+      "content": ""
+    }
+  }
+}
