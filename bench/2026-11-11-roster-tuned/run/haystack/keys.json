@@ -1,0 +1,6 @@
+{
+ "needle": "QX-4417",
+ "hop": "8831-KV",
+ "q_needle": "What is the calibration constant for sensor R-88? It appears exactly once in the document above.\n\nEnd with a final line: ANSWER=<value>",
+ "q_hop": "Unit Wren-9 needs an override. Trace it: find which depot that unit reports to, who manages that depot, and that manager's override code. Report the override code.\n\nEnd with a final line: ANSWER=<value>"
+}
