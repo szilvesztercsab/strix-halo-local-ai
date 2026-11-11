@@ -1,0 +1,1102 @@
+{
+ "model": "gemma4-moe-mtp",
+ "started": "2026-11-11 18:15:35",
+ "monitor": [
+  {
+   "when": "before-load",
+   "mem_avail_gib": 37.7,
+   "swap_used_gib": 5.4,
+   "resident_gib": 4.81,
+   "gpu_busy": 60,
+   "gtt_used_gib": 41.83,
+   "t": "18:15:35"
+  },
+  {
+   "when": "after-load",
+   "mem_avail_gib": 43.5,
+   "swap_used_gib": 5.5,
+   "resident_gib": 0.31,
+   "gpu_busy": 22,
+   "gtt_used_gib": 41.49,
+   "t": "18:15:43"
+  },
+  {
+   "when": "after-speed",
+   "mem_avail_gib": 42.0,
+   "swap_used_gib": 5.5,
+   "resident_gib": 1.29,
+   "gpu_busy": 80,
+   "gtt_used_gib": 41.57,
+   "t": "18:16:03"
+  },
+  {
+   "when": "after-probes",
+   "mem_avail_gib": 38.1,
+   "swap_used_gib": 5.5,
+   "resident_gib": 4.77,
+   "gpu_busy": 80,
+   "gtt_used_gib": 41.59,
+   "t": "18:21:06"
+  },
+  {
+   "when": "after-longctx",
+   "mem_avail_gib": 37.0,
+   "swap_used_gib": 5.5,
+   "resident_gib": 5.99,
+   "gpu_busy": 78,
+   "gtt_used_gib": 41.74,
+   "t": "18:21:50"
+  },
+  {
+   "when": "after-coder",
+   "mem_avail_gib": 30.5,
+   "swap_used_gib": 5.5,
+   "resident_gib": 12.28,
+   "gpu_busy": 76,
+   "gtt_used_gib": 41.84,
+   "t": "18:24:38"
+  },
+  {
+   "when": "after-agentic",
+   "mem_avail_gib": 26.5,
+   "swap_used_gib": 5.5,
+   "resident_gib": 16.64,
+   "gpu_busy": 71,
+   "gtt_used_gib": 41.85,
+   "t": "18:25:27"
+  },
+  {
+   "when": "after-gen",
+   "mem_avail_gib": 24.2,
+   "swap_used_gib": 5.5,
+   "resident_gib": 17.81,
+   "gpu_busy": 80,
+   "gtt_used_gib": 41.86,
+   "t": "18:27:22"
+  },
+  {
+   "when": "before-load",
+   "mem_avail_gib": 29.2,
+   "swap_used_gib": 8.2,
+   "resident_gib": 5.15,
+   "gpu_busy": 54,
+   "gtt_used_gib": 48.52,
+   "t": "21:17:46"
+  },
+  {
+   "when": "after-load",
+   "mem_avail_gib": 41.0,
+   "swap_used_gib": 8.2,
+   "resident_gib": 0.3,
+   "gpu_busy": 24,
+   "gtt_used_gib": 41.56,
+   "t": "21:17:53"
+  },
+  {
+   "when": "after-probes2",
+   "mem_avail_gib": 36.8,
+   "swap_used_gib": 8.2,
+   "resident_gib": 4.15,
+   "gpu_busy": 80,
+   "gtt_used_gib": 41.6,
+   "t": "21:25:36"
+  },
+  {
+   "when": "after-coder2",
+   "mem_avail_gib": 32.4,
+   "swap_used_gib": 8.2,
+   "resident_gib": 8.5,
+   "gpu_busy": 78,
+   "gtt_used_gib": 41.61,
+   "t": "21:27:18"
+  },
+  {
+   "when": "after-agentic2",
+   "mem_avail_gib": 29.6,
+   "swap_used_gib": 8.2,
+   "resident_gib": 11.42,
+   "gpu_busy": 74,
+   "gtt_used_gib": 41.61,
+   "t": "21:27:45"
+  },
+  {
+   "when": "after-deepctx",
+   "mem_avail_gib": 28.4,
+   "swap_used_gib": 8.2,
+   "resident_gib": 12.3,
+   "gpu_busy": 77,
+   "gtt_used_gib": 41.98,
+   "t": "21:30:41"
+  }
+ ],
+ "incidents": [],
+ "phases": {
+  "speed": {
+   "d1k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 0.77,
+    "prompt_tokens": 737,
+    "completion_tokens": 24,
+    "prompt_ts": 1499.7308702137013,
+    "predict_ts": 83.67896383613476
+   },
+   "d8k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 3.9,
+    "prompt_tokens": 5808,
+    "completion_tokens": 24,
+    "prompt_ts": 1638.308111503233,
+    "predict_ts": 67.09432002823796
+   },
+   "d32k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 1.51,
+    "prompt_tokens": 7214,
+    "completion_tokens": 24,
+    "prompt_ts": 1245.6905248567894,
+    "predict_ts": 70.19964167661162
+   },
+   "decode": {
+    "ok": true,
+    "error": null,
+    "wall_s": 13.64,
+    "completion_tokens": 1207,
+    "predict_ts": 90.77672358352181
+   }
+  },
+  "probes": [
+   {
+    "id": "int1",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got -38.0",
+    "wall_s": 35.2,
+    "completion_tokens": 3206,
+    "prompt_tokens": 161,
+    "reasoning_chars": 5977,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int2",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 3.0",
+    "wall_s": 19.64,
+    "completion_tokens": 1810,
+    "prompt_tokens": 90,
+    "reasoning_chars": 2806,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int3",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 9.0",
+    "wall_s": 51.53,
+    "completion_tokens": 4647,
+    "prompt_tokens": 105,
+    "reasoning_chars": 7824,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int4",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 651.0",
+    "wall_s": 33.32,
+    "completion_tokens": 3076,
+    "prompt_tokens": 75,
+    "reasoning_chars": 4426,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int5",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 44.0",
+    "wall_s": 4.75,
+    "completion_tokens": 441,
+    "prompt_tokens": 142,
+    "reasoning_chars": 640,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int6",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 6.0",
+    "wall_s": 7.96,
+    "completion_tokens": 754,
+    "prompt_tokens": 84,
+    "reasoning_chars": 1337,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int7",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": false,
+    "detail": "no ANSWER line",
+    "wall_s": 56.18,
+    "completion_tokens": 4800,
+    "prompt_tokens": 129,
+    "reasoning_chars": 13257,
+    "finish": "length",
+    "text": null
+   },
+   {
+    "id": "int8",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 52.0",
+    "wall_s": 16.84,
+    "completion_tokens": 1568,
+    "prompt_tokens": 90,
+    "reasoning_chars": 2522,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc1",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 440.0",
+    "wall_s": 12.05,
+    "completion_tokens": 1117,
+    "prompt_tokens": 150,
+    "reasoning_chars": 2266,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc2",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 'D'",
+    "wall_s": 12.38,
+    "completion_tokens": 1140,
+    "prompt_tokens": 156,
+    "reasoning_chars": 2186,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc3",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 84.0",
+    "wall_s": 7.05,
+    "completion_tokens": 672,
+    "prompt_tokens": 147,
+    "reasoning_chars": 1435,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc4",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 37.0",
+    "wall_s": 26.55,
+    "completion_tokens": 2387,
+    "prompt_tokens": 104,
+    "reasoning_chars": 4971,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc5",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 603.5",
+    "wall_s": 9.01,
+    "completion_tokens": 850,
+    "prompt_tokens": 72,
+    "reasoning_chars": 1686,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc6",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 1250.0",
+    "wall_s": 10.18,
+    "completion_tokens": 928,
+    "prompt_tokens": 79,
+    "reasoning_chars": 1792,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "fmt1",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt2",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt3",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt4",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt5",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt6",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal1",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal2",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal3",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal4",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal5",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal6",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref1",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref2",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref3",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref4",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref5",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref6",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "int1",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int2",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int3",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int4",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int5",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int6",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int7",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int8",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc1",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc2",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc3",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc4",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc5",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc6",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   }
+  ],
+  "longctx": {
+   "8000": {
+    "needle": {
+     "ok": true,
+     "correct": true,
+     "got": "QX-4417",
+     "wall_s": 4.23,
+     "prompt_tokens": 7241,
+     "prompt_ts": 1242.3959021527426
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 6.3,
+     "prompt_tokens": 7257,
+     "prompt_ts": 212.021202120212
+    }
+   },
+   "32000": {
+    "needle": {
+     "ok": true,
+     "correct": true,
+     "got": "QX-4417",
+     "wall_s": 26.58,
+     "prompt_tokens": 28621,
+     "prompt_ts": 1160.3689595342107
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 6.84,
+     "prompt_tokens": 28637,
+     "prompt_ts": 241.4754606258315
+    }
+   }
+  },
+  "coder": {
+   "c1_binsearch": {
+    "passed": 10,
+    "total": 10,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "assistant_turns": 6,
+    "tokens_in": 1729,
+    "tokens_out": 1506,
+    "wall_s": 19.7,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c2_parsecfg": {
+    "passed": 6,
+    "total": 6,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "assistant_turns": 6,
+    "tokens_in": 2000,
+    "tokens_out": 5364,
+    "wall_s": 67.8,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c3_accumulate": {
+    "passed": 6,
+    "total": 6,
+    "tool_calls": 6,
+    "tool_errors": 0,
+    "assistant_turns": 7,
+    "tokens_in": 1970,
+    "tokens_out": 1497,
+    "wall_s": 20.7,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c4_paths": {
+    "passed": 6,
+    "total": 6,
+    "tool_calls": 9,
+    "tool_errors": 3,
+    "assistant_turns": 10,
+    "tokens_in": 3855,
+    "tokens_out": 3035,
+    "wall_s": 60.2,
+    "timed_out": false,
+    "stderr_tail": ""
+   }
+  },
+  "agentic": {
+   "a1_survey": {
+    "facts_correct": 2,
+    "facts_total": 2,
+    "got": {
+     "error_log_files": "19",
+     "error_bytes": "9788"
+    },
+    "truth": {
+     "error_log_files": 19,
+     "error_bytes": 9788
+    },
+    "tool_calls": 10,
+    "tool_errors": 0,
+    "assistant_turns": 11,
+    "tokens_in": 3339,
+    "tokens_out": 1920,
+    "wall_s": 28.4,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "a2_fix": {
+    "facts_correct": 2,
+    "facts_total": 2,
+    "got": {
+     "broken_file": "site07.conf",
+     "correct_port": "8007"
+    },
+    "truth": {
+     "broken_file": "site07.conf",
+     "correct_port": 8007
+    },
+    "tool_calls": 5,
+    "tool_errors": 1,
+    "assistant_turns": 6,
+    "tokens_in": 1721,
+    "tokens_out": 460,
+    "wall_s": 8.2,
+    "timed_out": false,
+    "stderr_tail": "",
+    "validate_passes": true
+   },
+   "a3_extract": {
+    "facts_correct": 3,
+    "facts_total": 3,
+    "got": {
+     "top_host": "delta",
+     "top_count": "167",
+     "top_total_ms": "79380"
+    },
+    "truth": {
+     "top_host": "delta",
+     "top_count": 167,
+     "top_total_ms": 79380
+    },
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "assistant_turns": 5,
+    "tokens_in": 1741,
+    "tokens_out": 803,
+    "wall_s": 12.3,
+    "timed_out": false,
+    "stderr_tail": ""
+   }
+  },
+  "gen": {
+   "help1": {
+    "ok": true,
+    "text": "If memory usage appears stable in `top`, you likely don't have a traditional \"leak\" (where memory grows infinitely). Instead, you are likely experiencing **algorithmic complexity degradation** or **resource contention.**\n\nHere is a checklist of what to check, ordered from most to least likely:\n\n### 1. The \"Hidden\" $O(n^2)$ Trap (Most Likely)\nEven if you are reading the file \"line by line,\" what are you doing with the data inside that loop?\n*   **The Problem:** Are you appending data to a list and then searching through that list for every new line? \n    *   *Example:* `if line_content in my_list:`\n    *   As `my_list` grows, the time it takes to perform that check increases linearly. After an hour, your list is huge, and every single line takes exponentially longer to process than the first line.\n*   **The Fix:** Use a **`set`** or a **`dict`** for lookups. Membership testing (`if x in my_set`) is $O(1)$ (constant time), whereas searching a list is $O(n)$ (linear time).\n\n### 2. Growing Data Structures & Hashing\nIf you are using a dictionary or a set to track things, they don't just take up space; they take up *management* time.\n*   **The Problem:** As a Python dictionary grows, it occasionally needs to perform a \"resize/rehash\" operation. While usually fast, if you are approaching the limits of your available RAM (even if `top` shows you have room), the OS might be starting to perform \"page swapping.\"\n*   **The Check:** Even if `top` says memory is \"fine,\" check the **Swap** usage. If Swap is increasing, your script is hitting the disk to manage memory, which is orders of magnitude slower than RAM.\n\n### 3. I/O Bottlenecks (Logging and Output)\nAre you writing to a log file or printing to the console?\n*   **The Problem:** \n    *   **Log File Size:** If you are writing logs to a file, that file is now massive. Depending on the filesystem and how you are seeking/writing, this can become slow.\n    *   **Stdout Buffer:** If you are printing to a console (like a Docker log or a SSH terminal), the bottleneck might not be your Python script, but the terminal emulator or the logging driver trying to render/write the massive stream of text.\n*   **The Fix:** Use the `logging` module with a `RotatingFileHandler` to keep log files at a manageable size.\n\n### 4. The \"Death by a Thousand Cuts\" (Object Accumulation)\nYou mentioned memory looks fine, but Python's Garbage Collector (GC) might be struggling.\n*   **The Problem:** You might be creating millions of small objects. While the *total* memory might stay under your limit, the Python GC has to traverse the entire \"object graph\" to see what can be deleted. As the number of objects in memory grows, the GC takes longer and longer to run, effectively \"pausing\" your script for increasing increments.\n*   **The Check:** Manually trigger the GC or monitor GC stats using the `gc` module:\n    ```python\n    import gc\n    print(gc.get_count()) # Check how many objects are in each generation\n    ```\n\n### 5. External Resource Degradation\nIs your script talking to a database or an API?\n*   **The Problem:** \n    *   **Database:** If you are inserting rows into a DB, the table might be getting larger, making indexes slower or causing fragmentation.\n    *   **API:** You might be hitting rate limits, or the remote server's latency is increasing as it also struggles with the volume of requests.\n\n---\n\n### Summary: How to Diagnose Quickly\n\nDon't guess; profile. Run these two tools:\n\n1.  **`cProfile` (The \"Where is the time going?\" tool):**\n    Run your script through the profiler to see which function is eating the time:\n    ```bash\n    python -m cProfile -s cumulative my_script.py\n    ```\n    *If `method '__contains__' of 'list' objects` is at the top, you have the $O(n^2)$ problem (Point 1).*\n\n2.  **`memory_profiler` (The \"Line-by-line\" tool):**\n    Install it via pip and use the `@profile` decorator on your main loop. It will show you exactly which line is causing memory/time spikes.\n\n**My bet:** You have a `list` somewhere that you are searching through, and it has grown large enough to turn your script into an $O(n^2)$ operation.",
+    "wall_s": 24.41,
+    "completion_tokens": 1882,
+    "finish": "stop"
+   },
+   "help2": {
+    "ok": true,
+    "text": "The short answer is: **No, you should not use a standard B-Tree index.**\n\nIf you create a traditional index on a column and query it using `LIKE '%term%'` (with a leading wildcard), the database engine will almost certainly ignore that index and perform a **Full Table Scan**.\n\nHere is the detailed explanation of why this happens and what you should do instead.\n\n---\n\n### 1. Why a standard B-Tree index fails\nMost relational databases (MySQL, PostgreSQL, SQL Server) use **B-Tree** structures for their default indexes. B-Trees store data in a sorted, hierarchical structure based on the characters in the column.\n\n*   **Prefix Searching works:** If you search for `LIKE 'term%'` (no leading wildcard), the database can use the index. It knows exactly where to start looking (the \"t\" section) and can quickly navigate the tree to find all matches.\n*   **Substring Searching fails:** When you search for `LIKE '%term%'`, the database has no idea where the string starts. The sequence could be anywhere. Because the \"starting point\" is unknown, the sorted nature of the B-Tree becomes useless. The database must visit every single row in the table to check if the pattern exists, which is computationally expensive and slow as the table grows.\n\n### 2. When you SHOULD use an index (The Alternatives)\nIf your performance requirements require you to find these substrings quickly, you cannot use a standard index. You must use specialized indexing techniques designed for pattern matching:\n\n#### A. Trigram Indexes (Highly Recommended for PostgreSQL)\nIf you are using PostgreSQL, you can use the `pg_trgm` extension. A trigram index breaks every string into three-character chunks (trigrams). For example, \"apple\" becomes `{\"  a\",\" ap\",\"apl\",\"ppl\",\"ple\",\"le \"}`.\n*   **How it works:** When you search for `%term%`, the engine looks for the trigrams that make up that term.\n*   **Effectiveness:** This is extremely effective for `LIKE` queries with leading wildcards.\n\n#### B. Full-Text Search (FTS)\nMost modern databases have a built-in Full-Text Search engine (e.g., `MATCH AGAINST` in MySQL, or `tsvector` in PostgreSQL).\n*   **How it works:** These create an \"inverted index,\" which maps words/tokens to the rows they appear in.\n*   **Pros:** Much faster than `LIKE` for large text blocks.\n*   **Cons:** It is designed for finding *words*, not necessarily arbitrary substrings inside a word.\n\n#### C. N-gram Indexes (Elasticsearch / Solr)\nIf you are working at massive scale (millions/billions of rows) and your primary feature is \"search-as-you-type,\" you should move the data out of a relational database and into a dedicated search engine like Elasticsearch.\n*   **How it works:** It uses n-gram tokenization to index every possible substring of a certain length, making partial matches nearly instantaneous.\n\n### Summary Decision Matrix\n\n| If your query is... | And your DB is... | Use this... |\n| :--- | :--- | :--- |\n| `LIKE 'term%'` | Any | **Standard B-Tree Index** |\n| `LIKE '%term%'` | MySQL / SQL Server | **Full-Text Search (FTS)** |\n| `LIKE '%term%'` | PostgreSQL | **Trigram Index (`pg_trgm`)** |\n| `LIKE '%term%'` | Any (Massive Scale) | **Elasticsearch / Algolia** |\n\n**Conclusion:** If you are using a standard B-Tree index for a leading-wildcard query, you are wasting disk space and memory (buffer cache) because the database will never actually use that index to satisfy the query.",
+    "wall_s": 17.53,
+    "completion_tokens": 1448,
+    "finish": "stop"
+   },
+   "help3": {
+    "ok": true,
+    "text": "Since your PDF is **scanned** (meaning it is a collection of images, not selectable text), you cannot simply \"copy and paste.\" You need a process called **OCR (Optical Character Recognition)** combined with **Document Parsing** (telling the computer which numbers are \"totals\" vs. \"invoice numbers\").\n\nBecause you are not a programmer, you should avoid trying to code a solution. Instead, you should use a \"No-Code\" tool.\n\nHere are your three most realistic paths, ranked from \"Easiest/Most Expensive\" to \"Hardest/Cheapest.\"\n\n---\n\n### Path 1: The \"Hands-Off\" Professional Way (Best for accuracy)\n**Use an AI Document Parser (e.g., Nanonets, Rossum, or Docparser)**\n\nThese tools are designed specifically for this problem. You upload the PDF, and the AI \"looks\" at the pages, identifies what an invoice is, finds the \"Total\" field, and lets you export a clean Excel file.\n\n*   **How it works:** You upload the 400 pages $\\rightarrow$ The AI scans them $\\rightarrow$ You review a few pages to ensure it's reading the \"Total\" correctly $\\rightarrow$ Click \"Export to Excel.\"\n*   **Pros:** Extremely high accuracy; handles messy/tilted scans well; requires zero technical skill.\n*   **Cons:** These are paid services (usually charging per page or per document). \n*   **Estimated Cost:** $50\u2013$150 depending on the provider and volume.\n*   **Recommendation:** Start with **Nanonets**. They have a very intuitive interface and often allow you to test a few pages for free.\n\n---\n\n### Path 2: The \"AI Assistant\" Way (Best for one-off tasks)\n**Use ChatGPT Plus (GPT-4o) or Claude 3.5 Sonnet**\n\nIf this is a one-time project and you don't want to learn new software, you can use the \"Data Analyst\" capabilities of paid AI models.\n\n*   **How it works:** \n    1.  Split your 400-page PDF into smaller chunks (e.g., 20 pages each) using a free tool like [ILovePDF](https://www.ilovepdf.com/). (AI models have \"memory limits\" and might skip pages if you upload all 400 at once).\n    2.  Upload a chunk to ChatGPT and say: *\"I am uploading a scan of invoices. Please extract the 'Total Amount' from every invoice in this file and provide it to me in a table format compatible with Excel.\"*\n    3.  Copy the table into Excel.\n*   **Pros:** Very easy to \"talk\" to the tool; very cheap ($20/month subscription).\n*   **Cons:** You **must** manually check the work. AI can \"hallucinate\" (make up a number) if a scan is blurry. It is also tedious to do in chunks.\n*   **Recommendation:** Use this if you have a moderate budget and don't mind checking the math.\n\n---\n\n### Path 3: The \"Accounting\" Way (Best if you do this for work/tax)\n**Use an Automated Accounting Tool (e.g., Dext, Hubdoc, or QuickBooks Online)**\n\nIf these invoices are for a business and you need to track them for taxes, don't extract them to Excel; extract them into your accounting software.\n\n*   **How it works:** These tools are built for bookkeepers. You upload the PDF, and they automatically extract the supplier, date, tax, and total, then sync it to your ledger.\n*   **Pros:** It solves two problems at once (data extraction + bookkeeping).\n*   **Cons:** Requires a monthly subscription; might be \"overkill\" if you only need a one-time spreadsheet.\n*   **Recommendation:** Use this if you are a small business owner and this is a recurring monthly task.\n\n---\n\n### Summary Comparison Table\n\n| Feature | **AI Parser (Nanonets)** | **ChatGPT / Claude** | **Accounting (Dext/Hubdoc)** |\n| :--- | :--- | :--- | :--- |\n| **Effort** | Very Low | Moderate (Manual chunks) | Low |\n| **Accuracy** | Very High | Medium (Needs verification) | Very High |\n| **Setup Time** | 5 minutes | 10 minutes | 20 minutes |\n| **Best For** | One large, complex job | A cheap, one-time job | Ongoing business expense |\n\n### My \"Final Answer\" Advice:\n1.  **If you want it done perfectly with the least amount of stress:** Use **Nanonets**. It is built exactly for the \"scanned invoice to spreadsheet\" workflow.\n2.  **Crucial Rule:** No matter which path you choose, **you must perform a \"Spot Check.\"** Take 5 random pages, find the total manually, and compare it to what the software says. If the software is wrong on those 5, it's wrong on the whole 400.",
+    "wall_s": 24.58,
+    "completion_tokens": 1943,
+    "finish": "stop"
+   },
+   "friend1": {
+    "ok": true,
+    "text": "First, take a deep breath and hear this clearly: **Being stuck on a race condition does not mean you aren't cut out for this. It means you are doing real engineering.**\n\nRace conditions are the \"final boss\" of software development. They are non-deterministic, they disappear when you try to look at them (Heisenbugs), and they have broken the best engineers in the world. Feeling defeated by one isn't a sign of inadequacy; it\u2019s a sign that you\u2019ve encountered one of the hardest problems in computer science.\n\nWhen you are ready to stop beating yourself up and want to attack it again, here is a tactical battle plan to help you find the ghost in the machine.\n\n### 1. Stop trying to \"fix\" it and start trying to \"break\" it\nIf you can't reproduce it, you need to increase the probability of it happening. You need to turn a 1-in-a-million event into a 1-in-10 event.\n\n*   **The Loop Stress Test:** Wrap the suspicious code path in a script that runs it thousands of times in a loop.\n*   **Resource Throttling:** If you are on a multi-core machine, try limiting your environment to a single core. If the bug disappears, you have confirmed it is a concurrency issue.\n*   **Chaos Injection (The \"Sleep\" Method):** This is the most effective manual trick. Find the areas where shared state is accessed and inject tiny, random delays (`sleep`, `setTimeout`, or a microsecond pause) right before and after the critical section. This artificially expands the \"window of vulnerability\" where a race can occur.\n\n### 2. Improve your \"Observability\"\nStandard print statements often fail because the act of printing (I/O) slows down the execution enough to \"fix\" the timing of the race condition.\n\n*   **In-Memory Logging:** Instead of printing to the console (which is slow), write logs to a fast, in-memory circular buffer or an array. Once the crash/error occurs, dump that buffer to a file. This minimizes the \"observer effect.\"\n*   **Thread/Task IDs:** Ensure every log entry includes the Thread ID or Task ID. Without knowing *who* is doing *what*, you're just looking at a pile of text.\n*   **Sequence Numbers:** Add a monotonically increasing sequence number to your logs. This helps you see if an operation that *should* have happened second actually happened first.\n\n### 3. Use the \"State Machine\" Mental Model\nInstead of looking at lines of code, look at **State Transitions**.\n*   Ask yourself: \"What are the valid states for this variable/object?\"\n*   \"Is there any path where an object moves from State A to State C without hitting State B?\"\n*   \"Is there a moment where a piece of data is being updated but is still in an 'in-between' or invalid state?\"\n\n### 4. Lean on the Tools\nDon't do all the heavy lifting yourself.\n*   **Sanitizers:** If you are using C/C++, use **ThreadSanitizer (TSan)**. It is a miracle worker for detecting data races.\n*   **Static Analyzers:** Use tools that look for common concurrency patterns (like un-synchronized access to shared variables).\n*   **Debugger \"Pause\":** If you can get it to reproduce once, use a debugger to set a breakpoint and then manually step through the other threads to see how they interact.\n\n### 5. The Most Important Step: The \"Walk Away\"\nIf you have been at this for six hours, your brain is currently in \"tunnel vision\" mode. Your prefrontal cortex is exhausted, and you are likely scanning the same lines of code over and over without actually *seeing* them.\n\n**Get up. Walk away. Do not think about code.**\n*   Go for a walk.\n*   Take a shower.\n*   Sleep.\n\nMany of the most famous \"Aha!\" moments in programming happen when the brain is in \"diffuse mode\"\u2014when you are doing something mindless and your subconscious is allowed to connect the dots.\n\n**You will find it. You are a developer. This is what we do.**",
+    "wall_s": 20.71,
+    "completion_tokens": 1611,
+    "finish": "stop"
+   },
+   "plan1": {
+    "ok": true,
+    "text": "To migrate a 200 GB database with under 15 minutes of downtime, you cannot use a standard `pg_dump`/`pg_restore` method (the restore time alone would exceed your window).\n\nThe only reliable method is **Physical Streaming Replication**. This involves setting up the new host as a \"Read Replica\" of the old host, allowing data to sync in the background while the production database remains online.\n\nHere is the ordered execution plan.\n\n### Phase 1: Preparation (No Downtime)\n1.  **Provision New Host:** Set up the new server with the same OS and the **exact same PostgreSQL version** as the source.\n2.  **Configure Networking:** Ensure the new host can communicate with the old host on the PostgreSQL port (default 5432).\n3.  **Optimize New Host Config:** Adjust `postgresql.conf` on the new host to match the resource allocation (RAM/CPU) of the old host.\n4.  **Prepare Source Configuration:** On the **Source** host, modify `postgresql.conf` to allow replication:\n    *   `wal_level = replica`\n    *   `max_wal_senders = 10` (or higher)\n    *   `archive_mode = on` (optional, but recommended for safety)\n    *   Restart PostgreSQL if these changes require it (if the DB is already running with these settings, skip the restart).\n5.  **Create Replication User:** On the **Source** host, create a dedicated user for the sync:\n    ```sql\n    CREATE ROLE replicator WITH REPLICATION LOGIN PASSWORD 'your_secure_password';\n    ```\n6.  **Update Host Access:** Update `pg_hba.conf` on the **Source** host to allow the `replicator` user to connect from the **New Host's IP**.\n\n### Phase 2: Initial Data Sync (No Downtime)\n7.  **Perform Physical Backup:** On the **New Host**, use `pg_basebackup` to pull the entire data directory from the source. This is done while the source is live.\n    ```bash\n    # Run this on the NEW host\n    sudo -u postgres pg_basebackup -h [SOURCE_IP] -D /var/lib/postgresql/data -U replicator -P -v -R -X stream\n    ```\n    *   `-R` creates the `standby.signal` file (essential for making it a replica).\n    *   `-X stream` ensures the WAL files are included.\n8.  **Start the Replica:** Start the PostgreSQL service on the **New Host**.\n9.  **Verify Replication:** On the **Source** host, run:\n    ```sql\n    SELECT * FROM pg_stat_replication;\n    ```\n    Ensure you see the new host listed with `state = 'streaming'` and minimal `replay_lag`.\n\n### Phase 3: The Cutover (The Downtime Window)\n*At this point, the new host is a mirror of the old host. The downtime begins now.*\n\n10. **Stop Application Writes:** Stop your application services or put the application in \"Maintenance Mode\" to ensure no new data is being written to the source.\n11. **Verify Zero Lag:** On the **Source** host, ensure `pg_stat_replication` shows zero lag and no active transactions are pending.\n12. **Promote the Replica:** On the **New Host**, promote it to become the new Primary (it will stop being a replica and become a standalone writable database):\n    ```bash\n    sudo -u postgres pg_ctl promote -D /var/lib/postgresql/data\n    ```\n13. **Update Connection Strings:** \n    *   **Option A (Fastest):** If using a Load Balancer or DNS, update the DNS record to point to the **New Host IP**.\n    *   **Option B:** Update the application environment variables/config files with the **New Host IP**.\n14. **Start Application Services:** Restart your applications.\n15. **Verify Integrity:** Log into the new database and run a quick count on a large table to ensure data parity.\n\n### Phase 4: Post-Migration (No Downtime)\n16. **Monitor Performance:** Watch CPU, IOPS, and memory usage on the new host.\n17. **Cleanup:** Once you are certain the new host is stable (after 24\u201348 hours), decommission the old host.\n18. **Setup Backups:** Immediately set up your backup routine (e.g., pgBackRest or Barman) on the **new** host.\n\n---\n\n### Summary of Downtime Impact\n| Step | Action | Estimated Time |\n| :--- | :--- | :--- |\n| 10 | Stop Application | 1 min |\n| 11 | Verify Sync/Lag | 2 mins |\n| 12 | Promote Replica | 1 min |\n| 13 | Update DNS/Config | 2-5 mins |\n| 14 | Restart App | 2 mins |\n| **Total** | | **~11 Minutes** |",
+    "wall_s": 26.73,
+    "completion_tokens": 2138,
+    "finish": "stop"
+   },
+   "plan2": {
+    "skipped": "phase budget"
+   },
+   "write1": {
+    "skipped": "phase budget"
+   },
+   "write2": {
+    "skipped": "phase budget"
+   }
+  },
+  "research": {
+   "skipped": "model slot exhausted"
+  },
+  "probes2": [
+   {
+    "id": "h_acc1",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 51455.0",
+    "wall_s": 22.99,
+    "completion_tokens": 2077,
+    "prompt_tokens": 199,
+    "reasoning_chars": 4209,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal1",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 94.2",
+    "wall_s": 10.21,
+    "completion_tokens": 885,
+    "prompt_tokens": 222,
+    "reasoning_chars": 2635,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int1",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 24.0",
+    "wall_s": 12.38,
+    "completion_tokens": 1193,
+    "prompt_tokens": 160,
+    "reasoning_chars": 2047,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc2",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 5.23",
+    "wall_s": 49.48,
+    "completion_tokens": 4382,
+    "prompt_tokens": 205,
+    "reasoning_chars": 9083,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal2",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 36500.0",
+    "wall_s": 5.92,
+    "completion_tokens": 506,
+    "prompt_tokens": 207,
+    "reasoning_chars": 1333,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int2",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 'Quinn'",
+    "wall_s": 18.13,
+    "completion_tokens": 1671,
+    "prompt_tokens": 127,
+    "reasoning_chars": 2955,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc3",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 4322.0",
+    "wall_s": 52.16,
+    "completion_tokens": 4590,
+    "prompt_tokens": 224,
+    "reasoning_chars": 10181,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal3",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 4.66,
+    "completion_tokens": 403,
+    "prompt_tokens": 235,
+    "reasoning_chars": 1352,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int3",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 'BNcHmrKNg'",
+    "wall_s": 49.72,
+    "completion_tokens": 4434,
+    "prompt_tokens": 119,
+    "reasoning_chars": 10289,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc4",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 22500.0",
+    "wall_s": 21.18,
+    "completion_tokens": 1941,
+    "prompt_tokens": 65,
+    "reasoning_chars": 3160,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal4",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 4.8,
+    "completion_tokens": 419,
+    "prompt_tokens": 223,
+    "reasoning_chars": 1270,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int4",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 68.0",
+    "wall_s": 49.06,
+    "completion_tokens": 4624,
+    "prompt_tokens": 92,
+    "reasoning_chars": 5884,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc5",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 2738.8",
+    "wall_s": 48.03,
+    "completion_tokens": 4488,
+    "prompt_tokens": 75,
+    "reasoning_chars": 7000,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal5",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 4.76,
+    "completion_tokens": 442,
+    "prompt_tokens": 223,
+    "reasoning_chars": 1670,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int5",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 8.0",
+    "wall_s": 42.96,
+    "completion_tokens": 3938,
+    "prompt_tokens": 122,
+    "reasoning_chars": 7008,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc6",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 31.0",
+    "wall_s": 5.41,
+    "completion_tokens": 501,
+    "prompt_tokens": 123,
+    "reasoning_chars": 1634,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal6",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 7.1,
+    "completion_tokens": 661,
+    "prompt_tokens": 231,
+    "reasoning_chars": 2096,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int6",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 80.0",
+    "wall_s": 53.41,
+    "completion_tokens": 5044,
+    "prompt_tokens": 86,
+    "reasoning_chars": 6617,
+    "finish": "stop"
+   }
+  ],
+  "coder2": {
+   "h_c1_intervals": {
+    "passed": 8,
+    "total": 8,
+    "tool_calls": 6,
+    "tool_errors": 0,
+    "assistant_turns": 7,
+    "tokens_in": 2221,
+    "tokens_out": 1254,
+    "wall_s": 17.1,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_c2_lru": {
+    "passed": 8,
+    "total": 8,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "assistant_turns": 6,
+    "tokens_in": 2161,
+    "tokens_out": 1774,
+    "wall_s": 23.5,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_c3_csv": {
+    "passed": 7,
+    "total": 7,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "assistant_turns": 6,
+    "tokens_in": 2222,
+    "tokens_out": 5011,
+    "wall_s": 60.6,
+    "timed_out": false,
+    "stderr_tail": ""
+   }
+  },
+  "agentic2": {
+   "h_a1_uniq": {
+    "facts_correct": 1,
+    "facts_total": 1,
+    "got": {
+     "unique_clients": "25"
+    },
+    "truth": {
+     "unique_clients": 25
+    },
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "assistant_turns": 5,
+    "tokens_in": 1842,
+    "tokens_out": 632,
+    "wall_s": 9.9,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_a2_recover": {
+    "facts_correct": 1,
+    "facts_total": 1,
+    "got": {
+     "result": "94395"
+    },
+    "truth": {
+     "result": 94395
+    },
+    "tool_calls": 10,
+    "tool_errors": 2,
+    "assistant_turns": 11,
+    "tokens_in": 3440,
+    "tokens_out": 1066,
+    "wall_s": 17.0,
+    "timed_out": false,
+    "stderr_tail": "",
+    "script_runs": true,
+    "script_output": "RESULT=94395"
+   }
+  },
+  "deepctx": {
+   "110000": {
+    "needle": {
+     "ok": true,
+     "correct": true,
+     "got": "QX-4417",
+     "wall_s": 169.57,
+     "prompt_tokens": 97733,
+     "prompt_ts": 597.6750071602538
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 7.16,
+     "prompt_tokens": 97749,
+     "prompt_ts": 155.72937173482518
+    }
+   }
+  }
+ },
+ "load_s": 7.7,
+ "llmhw_after_load": "GTT     41.6 / 105.5 GiB (39%)   VRAM 3.9 / 4.0 GiB\nRAM     80.5 / 121.5 GiB used   avail 40.9   shmem 4.0   psi avg10=0.00\nGPU   busy 23%   57 W   66 C   sclk 1578 MHz\n\nRESIDENT  gemma4-moe-mtp   ctx 262144   spec draft-mtp   port 37911   pid 2373310\n  weights files        14.8 GiB   (gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf, mmproj-F16.gguf, mtp-gemma-4-26B-A4B-it-Q8_0.gguf)\n  GPU memory           26.0 GiB   -> KV + compute buffers ~ 11.2 GiB (derived, not read)\n  context fill       30 / 262144 tokens (0.0%) in 1 slot(s)\n  host RSS             0.30 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 146 t/s   last decode 88.7 t/s   peak tokens 30   cached prompt tokens 0\n  speculation        4 / 5 drafted tokens accepted (80%)\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2373310 llama-server    gpu     23.79G   2.21G   0.30G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.29G   0.29G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.24G   0.13G   0.18G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.18G   0.16G   0.75G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.15G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n13486   claude-desktop  gpu      0.11G   0.07G   0.11G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n2187689 code            gpu      0.10G   0.01G   0.11G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.09G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n2037008 electron        gpu      0.06G   0.04G   0.10G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.41G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.09G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n",
+ "llmhw_end": "GTT     42.0 / 105.5 GiB (40%)   VRAM 3.9 / 4.0 GiB\nRAM     93.1 / 121.5 GiB used   avail 28.4   shmem 4.0   psi avg10=0.00\nGPU   busy 75%   78 W   68 C   sclk 2195 MHz\n\nRESIDENT  gemma4-moe-mtp   ctx 262144   spec draft-mtp   port 37911   pid 2373310\n  weights files        14.8 GiB   (gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf, mmproj-F16.gguf, mtp-gemma-4-26B-A4B-it-Q8_0.gguf)\n  GPU memory           26.5 GiB   -> KV + compute buffers ~ 11.6 GiB (derived, not read)\n  context fill       98077 / 262144 tokens (37.4%) in 1 slot(s)\n  host RSS            12.30 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 630 t/s   last decode 90.0 t/s   peak tokens 98079   cached prompt tokens 170815\n  speculation        33257 / 38501 drafted tokens accepted (86%)\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2373310 llama-server    gpu     24.24G   2.22G  12.30G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.30G   0.28G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.23G   0.13G   0.18G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.18G   0.16G   0.75G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.15G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n2187689 code            gpu      0.10G   0.01G   0.11G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.09G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n13486   claude-desktop  gpu      0.08G   0.07G   0.11G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n2037008 electron        gpu      0.06G   0.04G   0.10G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.41G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.10G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n",
+ "total_s": 776.2,
+ "finished": "2026-11-11 21:30:42"
+}

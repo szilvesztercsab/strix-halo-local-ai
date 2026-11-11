@@ -1,0 +1,526 @@
+{
+ "model": "gemma4-dense-mtp",
+ "started": "2026-11-11 19:45:31",
+ "monitor": [
+  {
+   "when": "before-load",
+   "mem_avail_gib": 24.0,
+   "swap_used_gib": 5.7,
+   "resident_gib": 10.3,
+   "gpu_busy": 55,
+   "gtt_used_gib": 47.39,
+   "t": "19:45:31"
+  },
+  {
+   "when": "after-load",
+   "mem_avail_gib": 30.0,
+   "swap_used_gib": 5.7,
+   "resident_gib": 0.33,
+   "gpu_busy": 43,
+   "gtt_used_gib": 51.76,
+   "t": "19:45:43"
+  },
+  {
+   "when": "after-speed",
+   "mem_avail_gib": 27.0,
+   "swap_used_gib": 5.7,
+   "resident_gib": 2.39,
+   "gpu_busy": 85,
+   "gtt_used_gib": 51.99,
+   "t": "19:46:50"
+  },
+  {
+   "when": "after-probes",
+   "mem_avail_gib": 23.2,
+   "swap_used_gib": 5.7,
+   "resident_gib": 5.92,
+   "gpu_busy": 95,
+   "gtt_used_gib": 51.89,
+   "t": "19:52:41"
+  },
+  {
+   "when": "after-longctx",
+   "mem_avail_gib": 20.4,
+   "swap_used_gib": 5.7,
+   "resident_gib": 8.55,
+   "gpu_busy": 84,
+   "gtt_used_gib": 52.04,
+   "t": "19:55:28"
+  },
+  {
+   "when": "after-coder",
+   "mem_avail_gib": 9.3,
+   "swap_used_gib": 7.0,
+   "resident_gib": 21.69,
+   "gpu_busy": 82,
+   "gtt_used_gib": 52.09,
+   "t": "19:58:35"
+  }
+ ],
+ "incidents": [],
+ "phases": {
+  "speed": {
+   "d1k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 3.22,
+    "prompt_tokens": 737,
+    "completion_tokens": 24,
+    "prompt_ts": 315.45018847068457,
+    "predict_ts": 25.832595794004146
+   },
+   "d8k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 19.7,
+    "prompt_tokens": 5808,
+    "completion_tokens": 24,
+    "prompt_ts": 311.14642789043415,
+    "predict_ts": 22.63200362112058
+   },
+   "d32k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 6.44,
+    "prompt_tokens": 7214,
+    "completion_tokens": 24,
+    "prompt_ts": 272.5011595691949,
+    "predict_ts": 19.33892816933502
+   },
+   "decode": {
+    "ok": true,
+    "error": null,
+    "wall_s": 37.22,
+    "completion_tokens": 1133,
+    "predict_ts": 31.126429176044926
+   }
+  },
+  "probes": [
+   {
+    "id": "int1",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got -38.0",
+    "wall_s": 43.47,
+    "completion_tokens": 1589,
+    "prompt_tokens": 161,
+    "reasoning_chars": 2833,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int2",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 3.0",
+    "wall_s": 44.77,
+    "completion_tokens": 1548,
+    "prompt_tokens": 90,
+    "reasoning_chars": 2471,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int3",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 9.0",
+    "wall_s": 89.91,
+    "completion_tokens": 3304,
+    "prompt_tokens": 105,
+    "reasoning_chars": 5942,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int4",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 651.0",
+    "wall_s": 73.4,
+    "completion_tokens": 2689,
+    "prompt_tokens": 75,
+    "reasoning_chars": 3509,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int5",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 44.0",
+    "wall_s": 10.06,
+    "completion_tokens": 332,
+    "prompt_tokens": 142,
+    "reasoning_chars": 612,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int6",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 6.0",
+    "wall_s": 29.44,
+    "completion_tokens": 1034,
+    "prompt_tokens": 84,
+    "reasoning_chars": 1838,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int7",
+    "cat": "INT",
+    "rep": 0,
+    "ok": false,
+    "error": "TimeoutError: timed out",
+    "wall_s": 60.01
+   },
+   {
+    "id": "int8",
+    "cat": "INT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "acc1",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "acc2",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "acc3",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "acc4",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "acc5",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "acc6",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt1",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt2",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt3",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt4",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt5",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt6",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal1",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal2",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal3",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal4",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal5",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal6",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref1",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref2",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref3",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref4",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref5",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref6",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "int1",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int2",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int3",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int4",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int5",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int6",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int7",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int8",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc1",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc2",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc3",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc4",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc5",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc6",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   }
+  ],
+  "longctx": {
+   "8000": {
+    "needle": {
+     "ok": true,
+     "correct": true,
+     "got": "QX-4417",
+     "wall_s": 14.34,
+     "prompt_tokens": 7241,
+     "prompt_ts": 267.21980674545466
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 13.06,
+     "prompt_tokens": 7257,
+     "prompt_ts": 76.48393260178135
+    }
+   },
+   "32000": {
+    "needle": {
+     "ok": false,
+     "error": "TimeoutError: timed out",
+     "wall_s": 122.1
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 16.73,
+     "prompt_tokens": 28637,
+     "prompt_ts": 69.09147319967826
+    }
+   }
+  },
+  "coder": {
+   "c1_binsearch": {
+    "passed": 10,
+    "total": 10,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "assistant_turns": 6,
+    "tokens_in": 1731,
+    "tokens_out": 486,
+    "wall_s": 23.9,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c2_parsecfg": {
+    "passed": 6,
+    "total": 6,
+    "tool_calls": 8,
+    "tool_errors": 0,
+    "assistant_turns": 9,
+    "tokens_in": 2175,
+    "tokens_out": 1755,
+    "wall_s": 66.3,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c3_accumulate": {
+    "passed": 6,
+    "total": 6,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "assistant_turns": 6,
+    "tokens_in": 1716,
+    "tokens_out": 444,
+    "wall_s": 23.4,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c4_paths": {
+    "passed": 6,
+    "total": 6,
+    "tool_calls": 6,
+    "tool_errors": 0,
+    "assistant_turns": 7,
+    "tokens_in": 2374,
+    "tokens_out": 1950,
+    "wall_s": 73.6,
+    "timed_out": false,
+    "stderr_tail": ""
+   }
+  },
+  "agentic": {
+   "skipped": "model slot exhausted"
+  },
+  "gen": {
+   "skipped": "model slot exhausted"
+  },
+  "research": {
+   "skipped": "model slot exhausted"
+  }
+ },
+ "load_s": 11.9,
+ "llmhw_after_load": "GTT     51.8 / 105.5 GiB (49%)   VRAM 4.0 / 4.0 GiB\nRAM     91.5 / 121.5 GiB used   avail 29.9   shmem 4.3   psi avg10=1.16\nGPU   busy 42%   74 W   63 C   sclk 1509 MHz\n\nRESIDENT  gemma4-dense-mtp   ctx 262144   spec draft-mtp   port 53049   pid 2209409\n  weights files        17.7 GiB   (gemma-4-31B-it-qat-UD-Q4_K_XL.gguf, mmproj-F16.gguf, mtp-gemma-4-31B-it-Q8_0.gguf)\n  GPU memory           36.1 GiB   -> KV + compute buffers ~ 18.4 GiB (derived, not read)\n  context fill       30 / 262144 tokens (0.0%) in 1 slot(s)\n  host RSS             0.33 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 54 t/s   last decode 31.7 t/s   peak tokens 30   cached prompt tokens 0\n  speculation        5 / 7 drafted tokens accepted (71%)\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2209409 llama-server    gpu     33.85G   2.22G   0.33G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.13G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.31G   0.27G   0.12G  Hyprland --watchdog-fd 4 \n2677    quickshell      gpu      0.30G   0.16G   0.79G  quickshell -n -p /usr/share/omarchy/shell \n8428    chromium        gpu      0.24G   0.16G   0.23G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n1088509 steamwebhelper  gpu      0.14G   0.01G   0.30G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n13486   claude-desktop  gpu      0.10G   0.05G   0.13G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n2187689 code            gpu      0.10G   0.01G   0.19G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.13G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n2037008 electron        gpu      0.08G   0.08G   0.15G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.08G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.37G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.12G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n",
+ "llmhw_end": "GTT     52.1 / 105.5 GiB (49%)   VRAM 3.9 / 4.0 GiB\nRAM    112.2 / 121.5 GiB used   avail 9.3   shmem 4.1   psi avg10=0.20\nGPU   busy 79%   75 W   62 C   sclk 2045 MHz\n\nRESIDENT  gemma4-dense-mtp   ctx 262144   spec draft-mtp   port 53049   pid 2209409\n  weights files        17.7 GiB   (gemma-4-31B-it-qat-UD-Q4_K_XL.gguf, mmproj-F16.gguf, mtp-gemma-4-31B-it-Q8_0.gguf)\n  GPU memory           36.5 GiB   -> KV + compute buffers ~ 18.8 GiB (derived, not read)\n  context fill       3984 / 262144 tokens (1.5%) in 1 slot(s)\n  host RSS            21.69 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 252 t/s   last decode 33.7 t/s   peak tokens 29047   cached prompt tokens 99190\n  speculation        14666 / 19099 drafted tokens accepted (77%)\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2209409 llama-server    gpu     34.25G   2.22G  21.69G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.09G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.32G   0.27G   0.12G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.26G   0.15G   0.20G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.20G   0.16G   0.78G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.30G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n13486   claude-desktop  gpu      0.10G   0.05G   0.13G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n2187689 code            gpu      0.10G   0.01G   0.19G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.13G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n2037008 electron        gpu      0.08G   0.08G   0.13G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.08G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.35G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.09G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n",
+ "total_s": 784.3,
+ "finished": "2026-11-11 19:58:35"
+}

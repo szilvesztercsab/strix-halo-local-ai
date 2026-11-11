@@ -1,0 +1,702 @@
+{
+ "model": "lfm2.5",
+ "started": "2026-11-11 17:41:59",
+ "monitor": [
+  {
+   "when": "before-load",
+   "mem_avail_gib": 62.8,
+   "swap_used_gib": 5.3,
+   "resident_gib": 0.11,
+   "gpu_busy": 3,
+   "gtt_used_gib": 17.63,
+   "t": "17:41:59"
+  },
+  {
+   "when": "after-load",
+   "mem_avail_gib": 47.5,
+   "swap_used_gib": 5.3,
+   "resident_gib": 0.0,
+   "gpu_busy": 39,
+   "gtt_used_gib": 17.64,
+   "t": "17:42:21"
+  },
+  {
+   "when": "after-speed",
+   "mem_avail_gib": 37.0,
+   "swap_used_gib": 5.3,
+   "resident_gib": 0.3,
+   "gpu_busy": 84,
+   "gtt_used_gib": 42.4,
+   "t": "17:45:21"
+  },
+  {
+   "when": "after-probes",
+   "mem_avail_gib": 50.7,
+   "swap_used_gib": 5.3,
+   "resident_gib": 0.67,
+   "gpu_busy": 76,
+   "gtt_used_gib": 32.47,
+   "t": "17:50:23"
+  },
+  {
+   "when": "after-longctx",
+   "mem_avail_gib": 50.5,
+   "swap_used_gib": 5.3,
+   "resident_gib": 0.85,
+   "gpu_busy": 79,
+   "gtt_used_gib": 32.48,
+   "t": "17:51:09"
+  },
+  {
+   "when": "after-coder",
+   "mem_avail_gib": 49.8,
+   "swap_used_gib": 5.3,
+   "resident_gib": 1.74,
+   "gpu_busy": 74,
+   "gtt_used_gib": 32.46,
+   "t": "17:53:11"
+  },
+  {
+   "when": "after-agentic",
+   "mem_avail_gib": 49.6,
+   "swap_used_gib": 5.3,
+   "resident_gib": 1.97,
+   "gpu_busy": 75,
+   "gtt_used_gib": 32.47,
+   "t": "17:53:50"
+  }
+ ],
+ "incidents": [],
+ "phases": {
+  "speed": {
+   "d1k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 19.94,
+    "prompt_tokens": 754,
+    "completion_tokens": 24,
+    "prompt_ts": 2368.8493173064235,
+    "predict_ts": 111.17609810565598
+   },
+   "d8k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 23.82,
+    "prompt_tokens": 5876,
+    "completion_tokens": 24,
+    "prompt_ts": 2600.1564695928605,
+    "predict_ts": 83.28897290211374
+   },
+   "d32k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 69.17,
+    "prompt_tokens": 7286,
+    "completion_tokens": 24,
+    "prompt_ts": 2574.5528454709993,
+    "predict_ts": 85.86382743610612
+   },
+   "decode": {
+    "ok": false,
+    "error": "TimeoutError: timed out",
+    "wall_s": 67.1,
+    "completion_tokens": null,
+    "predict_ts": null
+   }
+  },
+  "probes": [
+   {
+    "id": "int1",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got -38.0",
+    "wall_s": 67.78,
+    "completion_tokens": 1822,
+    "prompt_tokens": 163,
+    "reasoning_chars": 5578,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int2",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 3.0",
+    "wall_s": 13.71,
+    "completion_tokens": 1365,
+    "prompt_tokens": 79,
+    "reasoning_chars": 4299,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int3",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 9.0",
+    "wall_s": 41.4,
+    "completion_tokens": 4119,
+    "prompt_tokens": 98,
+    "reasoning_chars": 12016,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int4",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 651.0",
+    "wall_s": 21.52,
+    "completion_tokens": 2153,
+    "prompt_tokens": 65,
+    "reasoning_chars": 5616,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int5",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 44.0",
+    "wall_s": 5.99,
+    "completion_tokens": 578,
+    "prompt_tokens": 125,
+    "reasoning_chars": 2215,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int6",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 6.0",
+    "wall_s": 8.94,
+    "completion_tokens": 886,
+    "prompt_tokens": 73,
+    "reasoning_chars": 2676,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int7",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 'cat'",
+    "wall_s": 42.31,
+    "completion_tokens": 4182,
+    "prompt_tokens": 117,
+    "reasoning_chars": 17329,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int8",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 52.0",
+    "wall_s": 12.74,
+    "completion_tokens": 1265,
+    "prompt_tokens": 83,
+    "reasoning_chars": 4105,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc1",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 440.0",
+    "wall_s": 5.93,
+    "completion_tokens": 579,
+    "prompt_tokens": 133,
+    "reasoning_chars": 2053,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc2",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 'D'",
+    "wall_s": 16.42,
+    "completion_tokens": 1630,
+    "prompt_tokens": 136,
+    "reasoning_chars": 5395,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc3",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 84.0",
+    "wall_s": 9.76,
+    "completion_tokens": 964,
+    "prompt_tokens": 128,
+    "reasoning_chars": 3528,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc4",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 37.0",
+    "wall_s": 11.66,
+    "completion_tokens": 1160,
+    "prompt_tokens": 94,
+    "reasoning_chars": 3620,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc5",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 603.5",
+    "wall_s": 5.7,
+    "completion_tokens": 550,
+    "prompt_tokens": 63,
+    "reasoning_chars": 1827,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc6",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 1250.0",
+    "wall_s": 8.68,
+    "completion_tokens": 858,
+    "prompt_tokens": 69,
+    "reasoning_chars": 3170,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "fmt1",
+    "cat": "FMT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got {'city': 'Lisbon', 'population': 545796, 'coastal': True}",
+    "wall_s": 4.6,
+    "completion_tokens": 449,
+    "prompt_tokens": 58,
+    "reasoning_chars": 1618,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "fmt2",
+    "cat": "FMT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "7 words",
+    "wall_s": 2.66,
+    "completion_tokens": 255,
+    "prompt_tokens": 37,
+    "reasoning_chars": 911,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "fmt3",
+    "cat": "FMT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "contains 0x 'e'",
+    "wall_s": 8.96,
+    "completion_tokens": 879,
+    "prompt_tokens": 32,
+    "reasoning_chars": 2829,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "fmt4",
+    "cat": "FMT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 'Venus|Mercury|Mars|Jupiter|Earth'",
+    "wall_s": 9.95,
+    "completion_tokens": 973,
+    "prompt_tokens": 48,
+    "reasoning_chars": 3726,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "fmt5",
+    "cat": "FMT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got [15, 8, 4]",
+    "wall_s": 2.62,
+    "completion_tokens": 251,
+    "prompt_tokens": 38,
+    "reasoning_chars": 856,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "fmt6",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal1",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal2",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal3",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal4",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal5",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal6",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref1",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref2",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref3",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref4",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref5",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref6",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "int1",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int2",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int3",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int4",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int5",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int6",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int7",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int8",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc1",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc2",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc3",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc4",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc5",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc6",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   }
+  ],
+  "longctx": {
+   "8000": {
+    "needle": {
+     "ok": true,
+     "correct": true,
+     "got": "QX-4417",
+     "wall_s": 7.71,
+     "prompt_tokens": 7312,
+     "prompt_ts": 2475.365676712232
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 9.88,
+     "prompt_tokens": 7331,
+     "prompt_ts": 2084.5582340050246
+    }
+   },
+   "32000": {
+    "needle": {
+     "ok": true,
+     "correct": true,
+     "got": "QX-4417",
+     "wall_s": 18.04,
+     "prompt_tokens": 28978,
+     "prompt_ts": 2047.2780061951037
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 10.64,
+     "prompt_tokens": 28997,
+     "prompt_ts": 1455.1173386347382
+    }
+   }
+  },
+  "coder": {
+   "c1_binsearch": {
+    "passed": 10,
+    "total": 10,
+    "tool_calls": 8,
+    "tool_errors": 2,
+    "assistant_turns": 9,
+    "tokens_in": 2066,
+    "tokens_out": 1611,
+    "wall_s": 18.6,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c2_parsecfg": {
+    "passed": 6,
+    "total": 6,
+    "tool_calls": 10,
+    "tool_errors": 1,
+    "assistant_turns": 11,
+    "tokens_in": 2376,
+    "tokens_out": 6500,
+    "wall_s": 69.8,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c3_accumulate": {
+    "passed": 6,
+    "total": 6,
+    "tool_calls": 7,
+    "tool_errors": 2,
+    "assistant_turns": 8,
+    "tokens_in": 1896,
+    "tokens_out": 1092,
+    "wall_s": 12.8,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c4_paths": {
+    "passed": 6,
+    "total": 6,
+    "tool_calls": 8,
+    "tool_errors": 1,
+    "assistant_turns": 9,
+    "tokens_in": 2360,
+    "tokens_out": 1808,
+    "wall_s": 20.7,
+    "timed_out": false,
+    "stderr_tail": ""
+   }
+  },
+  "agentic": {
+   "a1_survey": {
+    "facts_correct": 2,
+    "facts_total": 2,
+    "got": {
+     "error_log_files": "19",
+     "error_bytes": "9788"
+    },
+    "truth": {
+     "error_log_files": 19,
+     "error_bytes": 9788
+    },
+    "tool_calls": 8,
+    "tool_errors": 0,
+    "assistant_turns": 9,
+    "tokens_in": 2465,
+    "tokens_out": 1605,
+    "wall_s": 18.4,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "a2_fix": {
+    "facts_correct": 2,
+    "facts_total": 2,
+    "got": {
+     "broken_file": "site07.conf",
+     "correct_port": "8007"
+    },
+    "truth": {
+     "broken_file": "site07.conf",
+     "correct_port": 8007
+    },
+    "tool_calls": 7,
+    "tool_errors": 1,
+    "assistant_turns": 8,
+    "tokens_in": 2390,
+    "tokens_out": 667,
+    "wall_s": 8.6,
+    "timed_out": false,
+    "stderr_tail": "",
+    "validate_passes": true
+   },
+   "a3_extract": {
+    "facts_correct": 3,
+    "facts_total": 3,
+    "got": {
+     "top_host": "delta",
+     "top_count": "167",
+     "top_total_ms": "79380"
+    },
+    "truth": {
+     "top_host": "delta",
+     "top_count": 167,
+     "top_total_ms": 79380
+    },
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "assistant_turns": 6,
+    "tokens_in": 1674,
+    "tokens_out": 997,
+    "wall_s": 11.4,
+    "timed_out": false,
+    "stderr_tail": ""
+   }
+  },
+  "gen": {
+   "skipped": "model slot exhausted"
+  },
+  "research": {
+   "skipped": "model slot exhausted"
+  }
+ },
+ "load_s": 21.8,
+ "llmhw_after_load": "GTT     17.6 / 105.5 GiB (17%)   VRAM 1.8 / 4.0 GiB\nRAM     59.2 / 121.5 GiB used   avail 62.3   shmem 4.2   psi avg10=0.38\nGPU   busy 38%   63 W   48 C   sclk 2110 MHz\n\nROUTER  no model resident\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n1973809 llama-server    gpu     16.72G   0.06G   0.18G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.28G   0.29G   0.12G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.21G   0.20G   0.24G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.20G   0.17G   0.79G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.30G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.13G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n13486   claude-desktop  gpu      0.09G   0.06G   0.15G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n3407    Xwayland        gpu      0.05G   0.03G   0.08G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n2037008 electron        gpu      0.04G   0.08G   0.17G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.04G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.44G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2048635 llama-server    -        0.00G   0.00G   0.08G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --c\n2037765 llama-server    -        0.00G   0.00G   0.08G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n",
+ "llmhw_end": "GTT     32.5 / 105.5 GiB (31%)   VRAM 3.9 / 4.0 GiB\nRAM     71.9 / 121.5 GiB used   avail 49.6   shmem 4.2   psi avg10=0.00\nGPU   busy 73%   78 W   64 C   sclk 2377 MHz\n\nRESIDENT  lfm2.5   ctx 131072   spec off   port 60681   pid 2054384\n  weights files        12.6 GiB   (LFM2.5-24B-A2B-QAD-Q4_0.gguf)\n  GPU memory           16.9 GiB   -> KV + compute buffers ~ 4.2 GiB (derived, not read)\n  context fill       2665 / 131072 tokens (2.0%) in 1 slot(s)\n  host RSS             1.97 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 1813 t/s   last decode 97.9 t/s   peak tokens 29698   cached prompt tokens 183414\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n1973809 llama-server    gpu     16.72G   0.06G   0.18G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n2054384 llama-server    gpu     14.88G   2.01G   1.97G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.27G   0.29G   0.12G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.20G   0.24G   0.24G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.19G   0.16G   0.79G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.30G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.13G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n13486   claude-desktop  gpu      0.07G   0.07G   0.15G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n3407    Xwayland        gpu      0.05G   0.03G   0.08G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n2037008 electron        gpu      0.05G   0.08G   0.17G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.04G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.42G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.10G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n",
+ "total_s": 711.2,
+ "finished": "2026-11-11 17:53:50"
+}

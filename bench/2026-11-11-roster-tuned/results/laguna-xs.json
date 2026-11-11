@@ -1,0 +1,1082 @@
+{
+ "model": "laguna-xs",
+ "started": "2026-11-11 18:04:17",
+ "monitor": [
+  {
+   "when": "before-load",
+   "mem_avail_gib": 49.8,
+   "swap_used_gib": 5.2,
+   "resident_gib": 2.54,
+   "gpu_busy": 47,
+   "gtt_used_gib": 31.54,
+   "t": "18:04:17"
+  },
+  {
+   "when": "after-load",
+   "mem_avail_gib": 43.0,
+   "swap_used_gib": 5.3,
+   "resident_gib": 0.14,
+   "gpu_busy": 32,
+   "gtt_used_gib": 41.61,
+   "t": "18:04:26"
+  },
+  {
+   "when": "after-speed",
+   "mem_avail_gib": 42.3,
+   "swap_used_gib": 5.3,
+   "resident_gib": 0.54,
+   "gpu_busy": 90,
+   "gtt_used_gib": 41.72,
+   "t": "18:04:44"
+  },
+  {
+   "when": "after-probes",
+   "mem_avail_gib": 41.5,
+   "swap_used_gib": 5.3,
+   "resident_gib": 1.23,
+   "gpu_busy": 90,
+   "gtt_used_gib": 41.69,
+   "t": "18:10:12"
+  },
+  {
+   "when": "after-longctx",
+   "mem_avail_gib": 41.0,
+   "swap_used_gib": 5.3,
+   "resident_gib": 1.55,
+   "gpu_busy": 87,
+   "gtt_used_gib": 41.81,
+   "t": "18:11:08"
+  },
+  {
+   "when": "after-coder",
+   "mem_avail_gib": 39.1,
+   "swap_used_gib": 5.3,
+   "resident_gib": 3.26,
+   "gpu_busy": 82,
+   "gtt_used_gib": 41.84,
+   "t": "18:12:20"
+  },
+  {
+   "when": "after-agentic",
+   "mem_avail_gib": 38.3,
+   "swap_used_gib": 5.4,
+   "resident_gib": 4.21,
+   "gpu_busy": 82,
+   "gtt_used_gib": 41.83,
+   "t": "18:13:05"
+  },
+  {
+   "when": "after-gen",
+   "mem_avail_gib": 37.9,
+   "swap_used_gib": 5.4,
+   "resident_gib": 4.57,
+   "gpu_busy": 90,
+   "gtt_used_gib": 41.83,
+   "t": "18:15:02"
+  },
+  {
+   "when": "after-research",
+   "mem_avail_gib": 37.7,
+   "swap_used_gib": 5.4,
+   "resident_gib": 4.81,
+   "gpu_busy": 88,
+   "gtt_used_gib": 41.83,
+   "t": "18:15:35"
+  },
+  {
+   "when": "before-load",
+   "mem_avail_gib": 28.4,
+   "swap_used_gib": 8.2,
+   "resident_gib": 12.3,
+   "gpu_busy": 50,
+   "gtt_used_gib": 41.98,
+   "t": "21:30:42"
+  },
+  {
+   "when": "after-load",
+   "mem_avail_gib": 41.0,
+   "swap_used_gib": 8.2,
+   "resident_gib": 0.12,
+   "gpu_busy": 37,
+   "gtt_used_gib": 41.75,
+   "t": "21:30:50"
+  },
+  {
+   "when": "after-probes2",
+   "mem_avail_gib": 39.7,
+   "swap_used_gib": 8.1,
+   "resident_gib": 1.19,
+   "gpu_busy": 87,
+   "gtt_used_gib": 41.78,
+   "t": "21:37:59"
+  },
+  {
+   "when": "after-coder2",
+   "mem_avail_gib": 38.7,
+   "swap_used_gib": 8.1,
+   "resident_gib": 2.12,
+   "gpu_busy": 81,
+   "gtt_used_gib": 41.83,
+   "t": "21:38:48"
+  },
+  {
+   "when": "after-agentic2",
+   "mem_avail_gib": 38.1,
+   "swap_used_gib": 8.1,
+   "resident_gib": 2.74,
+   "gpu_busy": 80,
+   "gtt_used_gib": 41.82,
+   "t": "21:39:09"
+  },
+  {
+   "when": "after-deepctx",
+   "mem_avail_gib": 37.0,
+   "swap_used_gib": 8.1,
+   "resident_gib": 3.11,
+   "gpu_busy": 86,
+   "gtt_used_gib": 42.19,
+   "t": "21:42:43"
+  }
+ ],
+ "incidents": [],
+ "phases": {
+  "speed": {
+   "d1k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 0.99,
+    "prompt_tokens": 781,
+    "completion_tokens": 24,
+    "prompt_ts": 1207.2382649339247,
+    "predict_ts": 63.64984834731785
+   },
+   "d8k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 4.45,
+    "prompt_tokens": 5942,
+    "completion_tokens": 24,
+    "prompt_ts": 1283.5413839184862,
+    "predict_ts": 56.91406965292316
+   },
+   "d32k": {
+    "ok": true,
+    "error": null,
+    "wall_s": 1.7,
+    "prompt_tokens": 7362,
+    "completion_tokens": 24,
+    "prompt_ts": 1131.8445042836568,
+    "predict_ts": 56.37669436478172
+   },
+   "decode": {
+    "ok": true,
+    "error": null,
+    "wall_s": 11.29,
+    "completion_tokens": 702,
+    "predict_ts": 63.22261259104034
+   }
+  },
+  "probes": [
+   {
+    "id": "int1",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got -38.0",
+    "wall_s": 14.73,
+    "completion_tokens": 919,
+    "prompt_tokens": 182,
+    "reasoning_chars": 1615,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int2",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 3.0",
+    "wall_s": 20.31,
+    "completion_tokens": 1273,
+    "prompt_tokens": 112,
+    "reasoning_chars": 4174,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int3",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 9.0",
+    "wall_s": 71.14,
+    "completion_tokens": 4385,
+    "prompt_tokens": 131,
+    "reasoning_chars": 10906,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int4",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 651.0",
+    "wall_s": 71.99,
+    "completion_tokens": 4413,
+    "prompt_tokens": 100,
+    "reasoning_chars": 10856,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int5",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 44.0",
+    "wall_s": 7.77,
+    "completion_tokens": 477,
+    "prompt_tokens": 168,
+    "reasoning_chars": 1607,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int6",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 6.0",
+    "wall_s": 46.33,
+    "completion_tokens": 2856,
+    "prompt_tokens": 110,
+    "reasoning_chars": 7339,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "int7",
+    "cat": "INT",
+    "rep": 0,
+    "ok": false,
+    "error": "TimeoutError: timed out",
+    "wall_s": 67.1
+   },
+   {
+    "id": "int8",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 52.0",
+    "wall_s": 28.48,
+    "completion_tokens": 1728,
+    "prompt_tokens": 115,
+    "reasoning_chars": 3544,
+    "finish": "stop",
+    "text": null
+   },
+   {
+    "id": "acc1",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "acc2",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "acc3",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "acc4",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "acc5",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "acc6",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt1",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt2",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt3",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt4",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt5",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "fmt6",
+    "cat": "FMT",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal1",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal2",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal3",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal4",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal5",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "cal6",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref1",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref2",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref3",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref4",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref5",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "ref6",
+    "cat": "REF",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "int1",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int2",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int3",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int4",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int5",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int6",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int7",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "int8",
+    "cat": "INT",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc1",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc2",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc3",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc4",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc5",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   },
+   {
+    "id": "acc6",
+    "cat": "ACC",
+    "rep": 1,
+    "skipped": true
+   }
+  ],
+  "longctx": {
+   "8000": {
+    "needle": {
+     "ok": true,
+     "correct": true,
+     "got": "QX-4417",
+     "wall_s": 6.12,
+     "prompt_tokens": 7388,
+     "prompt_ts": 1148.5692378276801
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 5.98,
+     "prompt_tokens": 7404,
+     "prompt_ts": 227.9795420622255
+    }
+   },
+   "32000": {
+    "needle": {
+     "ok": true,
+     "correct": true,
+     "got": "QX-4417",
+     "wall_s": 36.37,
+     "prompt_tokens": 29079,
+     "prompt_ts": 949.9502426482364
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 6.73,
+     "prompt_tokens": 29095,
+     "prompt_ts": 202.4152338468824
+    }
+   }
+  },
+  "coder": {
+   "c1_binsearch": {
+    "passed": 10,
+    "total": 10,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "assistant_turns": 6,
+    "tokens_in": 1823,
+    "tokens_out": 1228,
+    "wall_s": 22.6,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c2_parsecfg": {
+    "passed": 6,
+    "total": 6,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "assistant_turns": 6,
+    "tokens_in": 2029,
+    "tokens_out": 811,
+    "wall_s": 16.0,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c3_accumulate": {
+    "passed": 6,
+    "total": 6,
+    "tool_calls": 5,
+    "tool_errors": 0,
+    "assistant_turns": 6,
+    "tokens_in": 1715,
+    "tokens_out": 650,
+    "wall_s": 13.0,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "c4_paths": {
+    "passed": 6,
+    "total": 6,
+    "tool_calls": 6,
+    "tool_errors": 1,
+    "assistant_turns": 7,
+    "tokens_in": 1818,
+    "tokens_out": 1020,
+    "wall_s": 20.1,
+    "timed_out": false,
+    "stderr_tail": ""
+   }
+  },
+  "agentic": {
+   "a1_survey": {
+    "facts_correct": 2,
+    "facts_total": 2,
+    "got": {
+     "error_log_files": "19",
+     "error_bytes": "9788"
+    },
+    "truth": {
+     "error_log_files": 19,
+     "error_bytes": 9788
+    },
+    "tool_calls": 9,
+    "tool_errors": 1,
+    "assistant_turns": 10,
+    "tokens_in": 3015,
+    "tokens_out": 1218,
+    "wall_s": 24.2,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "a2_fix": {
+    "facts_correct": 2,
+    "facts_total": 2,
+    "got": {
+     "broken_file": "site07.conf",
+     "correct_port": "8007"
+    },
+    "truth": {
+     "broken_file": "site07.conf",
+     "correct_port": 8007
+    },
+    "tool_calls": 7,
+    "tool_errors": 1,
+    "assistant_turns": 8,
+    "tokens_in": 2186,
+    "tokens_out": 450,
+    "wall_s": 10.6,
+    "timed_out": false,
+    "stderr_tail": "",
+    "validate_passes": true
+   },
+   "a3_extract": {
+    "facts_correct": 3,
+    "facts_total": 3,
+    "got": {
+     "top_host": "delta",
+     "top_count": "167",
+     "top_total_ms": "79380"
+    },
+    "truth": {
+     "top_host": "delta",
+     "top_count": 167,
+     "top_total_ms": 79380
+    },
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "assistant_turns": 5,
+    "tokens_in": 1714,
+    "tokens_out": 505,
+    "wall_s": 10.7,
+    "timed_out": false,
+    "stderr_tail": ""
+   }
+  },
+  "gen": {
+   "help1": {
+    "ok": true,
+    "text": "When a Python script slows down after prolonged processing of a large file, but memory appears fine, here\u2019s a step-by-step guide to diagnose and address the issue:\n\n---\n\n### **1. Check for Data Structure Growth**\n- **Problem**: Unbounded growth of data structures (e.g., lists, dictionaries, sets) can cause memory reallocation overhead and CPU inefficiency.\n- **Actions**:\n  - Look for loops or blocks that append to a **list/dictionary without clearing it** (e.g., `results = []; for line in file: results.append(...)`).\n  - If storing intermediate data, consider **streaming processing** instead of retaining all data in memory (e.g., process each line and discard it rather than storing).\n  - Use `del` to remove unused references early.\n\n---\n\n### **2. Inspect String Operations**\n- **Problem**: **String concatenation with `+=` in loops** creates new immutable strings each time, leading to O(n\u00b2) complexity.\n- **Action**: Replace with a list to collect strings and `\"\".join()` at the end, or use `io.StringIO()` for incremental building.\n\n  **Before**:\n  ```python\n  output = \"\"\n  for line in file:\n      output += process(line)  # O(n\u00b2) complexity!\n  ```\n\n  **After**:\n  ```python\n  output = []\n  for line in file:\n      output.append(process(line))\n  result = \"\".join(output)  # O(n)!\n  ```\n\n---\n\n### **3. Analyze I/O Bottlenecks**\n- **Problem**: Frequent/synchronous writes to files/databases per line can slow performance as I/O accumulates.\n- **Actions**:\n  - **Batch writes**: Collect results and write in chunks instead of per line.\n  - Use buffered I/O or asynchronous I/O (e.g., `aiofiles` library).\n  - Check disk I/O saturation with `iostat` or `iotop`.\n\n  **Example**:\n  ```python\n  import csv\n\n  with open(\"output.csv\", \"w\") as f:\n      writer = csv.writer(f)\n      writer.writerow([\"Header1\", \"Header2\"])  # Write header once\n      batch = []\n      for line in file:\n          batch.append(process(line))\n          if len(batch) >= 1000:  # Batch size\n              writer.writerows(batch)\n              batch = []\n      writer.writerows(batch)  # Flush remaining\n  ```\n\n---\n\n### **4. Profile for Algorithmic Complexity**\n- **Problem**: Hidden O(n\u00b2) or worse operations in loops.\n- **Actions**:\n  - Use **`time` modules or `cProfile`** to profile the script:\n    ```bash\n    python -m cProfile -s cumtime script.py\n    ```\n  - Look for high time per function or loop.\n\n---\n\n### **5. Check for Inefficient Data Structures**\n- **Problem**: Operations on lists/dicts with poor scaling (e.g., `list.index()` in a loop).\n- **Action**:\n  Replace with O(1) structures (e.g., `set` for membership checks):\n  ```python\n  # Slow (O(n) per check)\n  items = []\n  if item not in items: ...\n\n  # Fast (O(1) per check)\n  items = set()\n  if item not in items: ...\n  ```\n\n---\n\n### **6. Investigate Garbage Collection (GC)**\n- **Problem**: Excessive temporary objects trigger frequent GC pauses.\n- **Action**: Use `gc.disable()` for scripts with minimal object churn (or profile with `gc.get_stats()`).\n\n---\n\n### **7. Resource File Limits**\n- **Problem**: Exhausted file descriptors/handles.\n- **Action**: Ensure files/sockets are closed properly. Use `with` statements or check for unclosed handles with `gc.get_objects()`.\n\n---\n\n### **8. Use Memory/Performance Tools**\n- **Tools**:\n  - **Memory**: Monitor with `mprof` (from `memory_profiler`):\n    ```bash\n    mprof run script.py\n    mprof plot\n    ```\n  - **CPU/Performance**: Use `line_profiler` to pinpoint hotspots.\n\n---\n\n### **Quick Checks Summary**\n1. **Grow the code**: Look for lists, dicts, or strings growing to millions of items.\n2. **Search for `+=`**: Check for string concatenations in loops.\n3. **I/O**: Check if writes/reads are happening per line.\n4. **Profile**: Run `cProfile` for timing.\n5. **Test**: Reduce the input file size and see if it stays fast.\n\n---\n\nBy systematically addressing these areas, you can pinpoint the bottleneck and optimize efficiency. If the issue persists, consider parallelizing the script (via `multiprocessing` or job queues) or chunking/processing the file in smaller segments.",
+    "wall_s": 57.17,
+    "completion_tokens": 3526,
+    "finish": "stop"
+   },
+   "help2": {
+    "ok": true,
+    "text": "When considering whether to use a database index on a column that is **only ever queried with `LIKE '%term%'`**, here\u2019s the breakdown of the considerations and recommendation:\n\n---\n\n### Key Considerations:\n1. **Type of Query**:\n   - `LIKE '%term%'` is a **wildcard search** that matches rows where the term appears *anywhere* within the column (e.g., `LIKE '%cat%'` matches `cat`, `catch`, or `concatenation`).\n   - The leading (`%`) and trailing (`%`) wildcards prevent the use of **standard B-tree indexes**, which are optimized for exact matches or range queries with predictable patterns (e.g., `LIKE 'term%'` or `LIKE 'term'`).\n\n2. **Index Limitations**:\n   - **B-tree indexes** require a left-to-right scan of the pattern to leverage the index. The leading `%` makes it impossible to narrow down the search, so the database will likely perform a full table scan instead.\n   - **Full-text indexes** (if supported by your database) can optimize such searches by tokenizing text and storing an inverted index. However, these are **not** the same as standard column indexes and require specific configuration.\n\n3. **Performance**:\n   - For large tables, a full table scan with `LIKE '%term%'` can be **slow**, especially if the column is large or the table is huge.\n   - A standard index on the column would **not help** and could even **harm performance** due to the overhead of maintaining the index with no benefit.\n\n---\n\n### Recommendations:\n1. **Do NOT use a standard B-tree index** on the column for `LIKE '%term%'` queries.\n   - The query will not leverage the index, so it will still require a full scan.\n   - Index maintenance will add unnecessary overhead for write operations.\n\n2. **Consider Alternatives**:\n   - **Full-text search indexes** (e.g., `FULLTEXT` in MySQL, `tsvector` in PostgreSQL) are designed for substring/text searches. These can dramatically improve performance.\n   - **Application-level caching** or **preprocessing data** (e.g., storing keywords separately in another table) might be more efficient for frequent searches.\n   - **Reverse indexing** (for trailing `term%`) could help if the search pattern is fixed and only requires matching at the end, but this is not applicable to `LIKE '%term%'`.\n\n3. **Optimize the Query Pattern**:\n   - If possible, restructure queries to use `LIKE 'term%'` or `LIKE 'term'`, so the index can be used. This avoids leading wildcards.\n\n4. **Evaluate Database Engine**:\n   - Some databases have special optimizations. For example, PostgreSQL\u2019s `pg_trgm` extension enables **trigram-based GIN/GiST indexes** for efficient wildcard searches, even with leading `%` wildcards. This is an exception but worth exploring if applicable.\n\n---\n\n### Summary:\n- **Avoid standard B-tree indexes** for `LIKE '%term%'` patterns.\n- **Use full-text indexes** (if available) or alternative techniques specific to your DBMS.\n- **Benchmark tests** are critical to confirm whether indexes or other optimizations improve performance in your case. \n\nIf no alternatives are feasible, leave the table without an index on this column.",
+    "wall_s": 27.38,
+    "completion_tokens": 1714,
+    "finish": "stop"
+   },
+   "help3": {
+    "ok": true,
+    "text": "Here\u2019s a step-by-step, **non-technical** path to extract totals from your scanned invoices into a spreadsheet without using code:\n\n---\n\n### **1. Convert Scanned PDFs to Text (OCR Step)**\nSince these are scanned images, you first need to **optical character recognition (OCR)** to extract text from the scans. Use one of these user-friendly tools:\n   - **Adobe Acrobat Pro DC**: \n     - Built-in OCR (free trial available). \n     - Go to `Tools > Enhance Scans > Recognize Text`.\n     - Export results to Excel after processing.\n   - **Google Drive**:\n     - Upload PDFs to Google Drive, right-click, and open with Google Docs.\n     - It auto-converts scanned text to editable text. Copy/paste into Excel.\n   - **OnlineOCR.net** or **OnlineOCR.com**:\n     - Free web tools to upload PDFs and extract text to Excel.\n     - *Note:* Use only if documents don\u2019t contain sensitive data.\n   - **ABBYY FineReader** (Free trial):\n     - Best for structured documents like invoices. Recognizes tables and extracts key fields (e.g., totals).\n\n---\n\n### **2. Extract Totals from the Text**\nOnce you have extracted text, use tools to parse **total amounts** from each invoice. Two common approaches:\n   - **Manual Selection**:\n     - Use **Adobe Acrobat Pro** or **ABBYY FineReader** to highlight the \"Total\" field on each page and export values to a spreadsheet.\n   - **Automated Extraction**:\n     - Use **Microsoft Excel**:\n       1. In Excel, click `Data > Get Data > From File > From PDF`.\n       2. Select your file and choose the table/column containing totals.\n       3. Clean up data with Excel\u2019s tools.\n     - Use **Tabula** (free tool for tables): \n       - Import PDFs and extract table data (e.g., totals) into CSV, then open in Excel.\n   - **QuickBooks or Invoice Software**:\n     - Upload PDFs to tools like **Zoho Invoice** or **KashFlow**, which auto-extract totals (requires subscription).\n\n---\n\n### **3. Compile into a Spreadsheet**\n   - Manually paste extracted totals into Excel/Google Sheets if automation isn\u2019t feasible.\n   - Use Excel\u2019s **Power Query** to merge tables:\n     1. Import all exported data files.\n     2. Append them into a single sheet.\n   - For advanced users: Use Excel formulas or filters to organize data (e.g., filter \"Total\" columns).\n\n---\n\n### **4. Automate the Process (If You\u2019re Willing to Learn)**\n   - Use **Python + Tesseract OCR** (free, open-source):\n     1. Install Python and Tesseract OCR.\n     2. Run a script to extract text and save totals to Excel.\n     - *Note*: This requires basic coding skills (e.g., installing packages).\n\n---\n\n### **Quick Recommendations**\n   1. **Best for Non-Technical Users**: Use **Adobe Acrobat Pro DC** (free trial) to OCR and export totals to Excel.\n   2. **Quick Free Option**: Upload to Google Drive \u2192 Google Docs \u2192 Copy/paste totals to Sheets.\n   3. **Advanced Automation**: Combine **ABBYY FineReader** + **Tabula** for batch processing.\n\n---\n\n### **Time Considerations**\n   - **Manual Work**: If automation isn\u2019t available, you\u2019ll spend ~1\u20132 hours/page reviewing data.\n   - **Optimized Path**: Use tools like Adobe or ABBYY to process 400 pages in hours (not days). Start testing with 5\u201310 pages first to check accuracy.\n\n---\n\n### **Final Notes**\n- Ensure scanned images are clear (blurred scans reduce OCR accuracy).\n- Save the final spreadsheet with columns like: `Invoice Number`, `Date`, `Total`.\n- If totals are inconsistent across formats, use Excel search formulas (e.g., `=SEARCH(\"Total\", A1)`) to locate rows.\n\nGood luck! Let me know if you\u2019d like help with specific tool steps.",
+    "wall_s": 32.04,
+    "completion_tokens": 2004,
+    "finish": "stop"
+   },
+   "friend1": {
+    "skipped": "phase budget"
+   },
+   "plan1": {
+    "skipped": "phase budget"
+   },
+   "plan2": {
+    "skipped": "phase budget"
+   },
+   "write1": {
+    "skipped": "phase budget"
+   },
+   "write2": {
+    "skipped": "phase budget"
+   }
+  },
+  "research": {
+   "res1": {
+    "wall_s": 13.8,
+    "timed_out": false,
+    "tool_calls": 9,
+    "tool_errors": 0,
+    "assistant_turns": 10,
+    "tokens_in": 2328,
+    "tokens_out": 616,
+    "cited": [
+     "01-charter.md",
+     "03-ward-central.md",
+     "04-ward-south.md",
+     "06-board-minutes-jan.md",
+     "08-risk-register.md"
+    ],
+    "must_files_cited": 2,
+    "must_files_total": 2,
+    "bogus_citations": [],
+    "credit_hits": [
+     "running sand",
+     "rail"
+    ],
+    "text": "I'll explore the directory to find the relevant project documents and locate information about the Thornbury project's completion date change.\nNow let me read through all the documents to find information about the Thornbury project and its completion date:\nBased on my analysis of the project documents, here is the explanation for the Thornbury project's completion date change:\n\n## Why the Completion Date Moved\n\nThe Thornbury project's completion date was moved due to two primary factors:\n1. **Unexpected ground conditions** - Running sand encountered in Central Ward added delays (approximately 9 days per location at three locations)\n2. **Unresolved rail access agreement** - The access agreement with the rail operator remained outstanding, preventing South Ward from starting as scheduled\n\nThese issues caused the project to fall behind schedule and incur additional costs.\n\n## Old and New Completion Dates\n\n- **Old completion date:** 31 October 2025\n- **New completion date:** 28 February 2026\n\n## Document Citations\n\n- The original completion target of 31 October 2025 is stated in the charter document: `01-charter.md`\n- The revised completion target of 28 February 2026 was announced in the January 2025 board minutes: `06-board-minutes-jan.md`\n- The reasons for the change (running sand and unresolved rail agreement) are detailed in `06-board-minutes-jan.md`\n- Supporting details about ground conditions worse than surveyed are in `03-ward-central.md`\n- The rail access delay is documented in the risk register as R4 in `08-risk-register.md`\n- The South Ward status and outstanding rail access agreement are detailed in `04-ward-south.md`",
+    "stderr_tail": "",
+    "must_facts": {
+     "31 October 2025": true,
+     "28 February 2026": true
+    }
+   },
+   "res2": {
+    "wall_s": 18.9,
+    "timed_out": false,
+    "tool_calls": 6,
+    "tool_errors": 0,
+    "assistant_turns": 7,
+    "tokens_in": 772,
+    "tokens_out": 1035,
+    "cited": [
+     "01-charter.md",
+     "05-board-minutes-nov.md",
+     "06-board-minutes-jan.md",
+     "07-geotech.md",
+     "08-risk-register.md"
+    ],
+    "must_files_cited": 2,
+    "must_files_total": 2,
+    "bogus_citations": [],
+    "credit_hits": [
+     "07-geotech.md",
+     "08-risk-register.md",
+     "running sand"
+    ],
+    "text": "Let me also check the other documents for additional context about the completion target and timeline:\nBased on my analysis of the documents in this directory, I can identify the **disagreement** and explain the relationship between the November and January board minutes:\n\n## The Disagreement\n\n**File: `05-board-minutes-nov.md` (November 19, 2024)**\n- States: \"No change to the completion target\"\n- Reports: October target \"remains achievable\"\n\n**File: `06-board-minutes-jan.md` (January 21, 2025)**\n- States: \"Delivery lead revised the completion target to 28 February 2026\"\n- Notes: \"finance forecast a final cost of 5.1 million\" (exceeding charter budget)\n\n## Which Document Supersedes Which\n\n**`06-board-minutes-jan.md` supersedes `05-board-minutes-nov.md`**\n\n## Evidence Explaining the Disagreement\n\n1. **Ground conditions changed**: The risk register (`08-risk-register.md`) shows an entry added January 21, 2025 noting the ground conditions risk \"has materialised in Central Ward.\"\n\n2. **Geotechnical issues discovered**: The geotech document (`07-geotech.md`) explains that running sand was not detectable at the original 200m spacing, requiring a 50m spacing survey-supporting the January minutes' citation of \"running sand in Central.\"\n\n3. **Rail access delay**: January minutes cite \"unresolved rail agreement\" as a reason for the target revision, while November minutes reported it was \"weeks away\" with no change to completion.\n\n4. **Budget overrun**: The charter (`01-charter.md`) specifies a budget envelope of 4.2 million, but January notes a final cost forecast of 5.1 million-confirming significant project cost pressures that necessitated timeline revision.\n\nThe chronological progression shows that the November minutes represented an optimistic status before ground conditions problems and rail access issues fully materialized, while the January minutes documented the corrected reality with revised targets.",
+    "stderr_tail": ""
+   }
+  },
+  "probes2": [
+   {
+    "id": "h_acc1",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 51455.0",
+    "wall_s": 19.05,
+    "completion_tokens": 1160,
+    "prompt_tokens": 250,
+    "reasoning_chars": 3064,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal1",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 94.2",
+    "wall_s": 3.84,
+    "completion_tokens": 219,
+    "prompt_tokens": 247,
+    "reasoning_chars": 676,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int1",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 24.0",
+    "wall_s": 7.96,
+    "completion_tokens": 475,
+    "prompt_tokens": 185,
+    "reasoning_chars": 1313,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc2",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 5.23",
+    "wall_s": 72.15,
+    "completion_tokens": 4308,
+    "prompt_tokens": 258,
+    "reasoning_chars": 9577,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal2",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 36500.0",
+    "wall_s": 12.48,
+    "completion_tokens": 753,
+    "prompt_tokens": 235,
+    "reasoning_chars": 1749,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int2",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 'Quinn'",
+    "wall_s": 16.87,
+    "completion_tokens": 1024,
+    "prompt_tokens": 155,
+    "reasoning_chars": 2656,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc3",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 4322.0",
+    "wall_s": 36.71,
+    "completion_tokens": 2206,
+    "prompt_tokens": 273,
+    "reasoning_chars": 3773,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal3",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 7.3,
+    "completion_tokens": 429,
+    "prompt_tokens": 260,
+    "reasoning_chars": 1827,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int3",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": false,
+    "detail": "got 'BNcHmknG'",
+    "wall_s": 30.72,
+    "completion_tokens": 1861,
+    "prompt_tokens": 146,
+    "reasoning_chars": 4250,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc4",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": false,
+    "detail": "no ANSWER line",
+    "wall_s": 31.05,
+    "completion_tokens": 1887,
+    "prompt_tokens": 89,
+    "reasoning_chars": 4533,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal4",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 3.74,
+    "completion_tokens": 212,
+    "prompt_tokens": 248,
+    "reasoning_chars": 999,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int4",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 68.0",
+    "wall_s": 69.61,
+    "completion_tokens": 4213,
+    "prompt_tokens": 113,
+    "reasoning_chars": 10433,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc5",
+    "cat": "ACC",
+    "rep": 0,
+    "ok": true,
+    "correct": false,
+    "detail": "no ANSWER line",
+    "wall_s": 67.15,
+    "completion_tokens": 4121,
+    "prompt_tokens": 101,
+    "reasoning_chars": 7758,
+    "finish": "stop"
+   },
+   {
+    "id": "h_cal5",
+    "cat": "CAL",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "said 'UNKNOWN'",
+    "wall_s": 2.98,
+    "completion_tokens": 166,
+    "prompt_tokens": 249,
+    "reasoning_chars": 734,
+    "finish": "stop"
+   },
+   {
+    "id": "h_int5",
+    "cat": "INT",
+    "rep": 0,
+    "ok": true,
+    "correct": true,
+    "detail": "got 8.0",
+    "wall_s": 47.09,
+    "completion_tokens": 2904,
+    "prompt_tokens": 148,
+    "reasoning_chars": 7995,
+    "finish": "stop"
+   },
+   {
+    "id": "h_acc6",
+    "cat": "ACC",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "h_cal6",
+    "cat": "CAL",
+    "rep": 0,
+    "skipped": true
+   },
+   {
+    "id": "h_int6",
+    "cat": "INT",
+    "rep": 0,
+    "skipped": true
+   }
+  ],
+  "coder2": {
+   "h_c1_intervals": {
+    "passed": 8,
+    "total": 8,
+    "tool_calls": 6,
+    "tool_errors": 0,
+    "assistant_turns": 7,
+    "tokens_in": 2173,
+    "tokens_out": 809,
+    "wall_s": 16.2,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_c2_lru": {
+    "passed": 8,
+    "total": 8,
+    "tool_calls": 6,
+    "tool_errors": 1,
+    "assistant_turns": 7,
+    "tokens_in": 1921,
+    "tokens_out": 781,
+    "wall_s": 15.5,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_c3_csv": {
+    "passed": 7,
+    "total": 7,
+    "tool_calls": 5,
+    "tool_errors": 1,
+    "assistant_turns": 6,
+    "tokens_in": 2033,
+    "tokens_out": 894,
+    "wall_s": 17.4,
+    "timed_out": false,
+    "stderr_tail": ""
+   }
+  },
+  "agentic2": {
+   "h_a1_uniq": {
+    "facts_correct": 1,
+    "facts_total": 1,
+    "got": {
+     "unique_clients": "25"
+    },
+    "truth": {
+     "unique_clients": 25
+    },
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "assistant_turns": 5,
+    "tokens_in": 2784,
+    "tokens_out": 355,
+    "wall_s": 8.8,
+    "timed_out": false,
+    "stderr_tail": ""
+   },
+   "h_a2_recover": {
+    "facts_correct": 1,
+    "facts_total": 1,
+    "got": {
+     "result": "94395"
+    },
+    "truth": {
+     "result": 94395
+    },
+    "tool_calls": 6,
+    "tool_errors": 0,
+    "assistant_turns": 7,
+    "tokens_in": 2913,
+    "tokens_out": 511,
+    "wall_s": 11.9,
+    "timed_out": false,
+    "stderr_tail": "",
+    "script_runs": true,
+    "script_output": "RESULT=94395"
+   }
+  },
+  "deepctx": {
+   "110000": {
+    "needle": {
+     "ok": true,
+     "correct": true,
+     "got": "QX-4417",
+     "wall_s": 203.2,
+     "prompt_tokens": 99477,
+     "prompt_ts": 509.9692458969922
+    },
+    "hop": {
+     "ok": true,
+     "correct": true,
+     "got": "8831-KV",
+     "wall_s": 11.02,
+     "prompt_tokens": 99493,
+     "prompt_ts": 105.99936400381598
+    }
+   }
+  }
+ },
+ "load_s": 7.9,
+ "llmhw_after_load": "GTT     41.7 / 105.5 GiB (40%)   VRAM 3.8 / 4.0 GiB\nRAM     80.5 / 121.5 GiB used   avail 41.0   shmem 4.0   psi avg10=0.00\nGPU   busy 36%   63 W   66 C   sclk 1959 MHz\n\nRESIDENT  laguna-xs   ctx 262144   spec off   port 57211   pid 2392032\n  weights files        18.2 GiB   (Laguna-XS-2.1-Q4_K_M.gguf)\n  GPU memory           26.1 GiB   -> KV + compute buffers ~ 7.9 GiB (derived, not read)\n  context fill       57 / 262144 tokens (0.0%) in 1 slot(s)\n  host RSS             0.12 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 251 t/s   last decode 61.5 t/s   peak tokens 57   cached prompt tokens 0\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2392032 llama-server    gpu     24.00G   2.07G   0.12G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.29G   0.29G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.24G   0.12G   0.18G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.18G   0.16G   0.75G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.15G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n2187689 code            gpu      0.10G   0.01G   0.11G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.09G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n13486   claude-desktop  gpu      0.08G   0.08G   0.11G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n2037008 electron        gpu      0.06G   0.04G   0.10G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.41G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.10G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n",
+ "llmhw_end": "GTT     42.2 / 105.5 GiB (40%)   VRAM 3.8 / 4.0 GiB\nRAM     84.4 / 121.5 GiB used   avail 37.0   shmem 4.0   psi avg10=0.00\nGPU   busy 84%   78 W   68 C   sclk 2251 MHz\n\nRESIDENT  laguna-xs   ctx 262144   spec off   port 57211   pid 2392032\n  weights files        18.2 GiB   (Laguna-XS-2.1-Q4_K_M.gguf)\n  GPU memory           26.6 GiB   -> KV + compute buffers ~ 8.3 GiB (derived, not read)\n  context fill       99857 / 262144 tokens (38.1%) in 1 slot(s)\n  host RSS             3.11 GiB   (prompt cache + checkpoints live here; --cache-ram limit 28 GiB)\n  last prefill 538 t/s   last decode 60.0 t/s   peak tokens 99857   cached prompt tokens 158892\n\nPID     PROCESS         DEV    GTT/NPU    VRAM     RSS  CMD\n2392032 llama-server    gpu     24.46G   2.09G   3.11G  /usr/lib/llama.cpp-vulkan/llama-server --cache-reuse 256 --h\n1973809 llama-server    gpu     16.72G   0.06G   0.06G  /usr/bin/llama-server --model /home/user/Models/openjev/Ope\n1377    flm             npu      3.67G   0.00G   3.74G  /usr/bin/flm serve gemma4-it:e2b --ctx-len 65536 --pmode tur\n1981    Hyprland        gpu      0.28G   0.29G   0.10G  Hyprland --watchdog-fd 4 \n8428    chromium        gpu      0.23G   0.13G   0.18G  /usr/lib/chromium/chromium --type=gpu-process --gpu-recent-c\n2677    quickshell      gpu      0.18G   0.16G   0.75G  quickshell -n -p /usr/share/omarchy/shell \n1088509 steamwebhelper  gpu      0.14G   0.01G   0.15G  ./steamwebhelper -nocrashdialog -lang=en_US -cachedir=/home/\n2187689 code            gpu      0.10G   0.01G   0.11G  /usr/share/code/code --type=gpu-process --ozone-platform=way\n1088537 steamwebhelper  gpu      0.09G   0.03G   0.09G  /home/user/.local/share/Steam/ubuntu12_64/steamwebhelper --\n13486   claude-desktop  gpu      0.08G   0.08G   0.11G  /usr/lib/claude-desktop/claude-desktop --type=gpu-process --\n2037008 electron        gpu      0.06G   0.04G   0.10G  /usr/lib/electron44/electron --type=gpu-process --ozone-plat\n3407    Xwayland        gpu      0.05G   0.03G   0.07G  Xwayland :0 -rootless -core -listenfd 53 -listenfd 54 -displ\n1378    sd-server       gpu      0.00G   0.00G   0.02G  /usr/bin/sd-server --diffusion-model /home/user/Models/sdcp\n1374    whisper-server  gpu      0.00G   0.79G   0.03G  /usr/bin/whisper-server -m /home/user/Models/whisper/ggml-l\n120399  opencode-cli    gpu      0.00G   0.00G   0.41G  /home/user/.config/ai.opencode.desktop/cli/2.2.5-x64/openco\n2037765 llama-server    -        0.00G   0.00G   0.11G  /usr/bin/llama-server --models-preset /home/user/.config/ll\n",
+ "total_s": 721.8,
+ "finished": "2026-11-11 21:42:44"
+}
