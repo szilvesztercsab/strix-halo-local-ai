@@ -41,3 +41,32 @@ Images: [`raw/compare.png`](raw/compare.png) (base, easycache, easycache 0.5, sp
 - Newer, faster models supported upstream (FLUX.2 klein, Z-Image Turbo) not downloaded or tried.
 - `sd-reclaim.timer` is documented as redundant (WRAPPERS.md) but still active.
 - README and journal describe FLUX at 768x768 as about 99 s; that figure predates this build.
+
+## Addendum: FLUX.2 klein 4B against FLUX.1-dev (same day)
+
+Files in `~/Models/sdcpp/flux2/` (8.9 GB, not in git): `flux-2-klein-4b-Q8_0.gguf` ([leejet/FLUX.2-klein-4B-GGUF](https://huggingface.co/leejet/FLUX.2-klein-4B-GGUF), Apache-2.0), `Qwen3-4B-Q8_0.gguf` ([unsloth/Qwen3-4B-GGUF](https://huggingface.co/unsloth/Qwen3-4B-GGUF), `--llm`), `flux2-vae.safetensors` (ungated copy from `Comfy-Org/flux2-dev`). Recipe from upstream `docs/models/flux2.md`: `--cfg-scale 1.0 --steps 4`. Same prompts, sizes (768x768) and seeds as the FLUX.1-dev runs above; `generate_image` seconds, one run each unless noted.
+
+### Instrument readings
+
+| config | seconds |
+|---|---:|
+| FLUX.1-dev Q8, 20 steps, no cache | 64.4 |
+| FLUX.1-dev Q8, 20 steps, spectrum | 36-39 |
+| klein 4B Q8, 4 steps (lighthouse; repeat 7.71) | 7.87 |
+| klein 4B Q8, 4 steps (portrait) | 8.43 |
+| klein 4B Q8, 8 steps (portrait) | 13.27 |
+| klein 4B Q8, 4 steps, spectrum | 7.90 |
+
+Images: [`raw/compare4.png`](raw/compare4.png) (lighthouse 4 steps, portrait 4 steps, portrait 8 steps).
+
+### Interpretation
+
+- About 8x faster than uncached FLUX.1-dev and about 4.5x faster than the spectrum-cached one. By eye the images are at least as good: sharper, more natural lighting, correct hands, clean sign text. 8 steps looked no better than 4.
+- `spectrum` does nothing at 4 steps (7.9 s vs 7.8 s); leave it off for klein.
+- Not applied to `sd-server.service`: open-webui's saved config sends `steps = 20`, which would waste the 4-step model. Switching needs that setting changed to 4 first.
+
+### Limits
+
+- Two prompts, one seed each, judged by eye; no blind comparison. Q8 only, 4B only (9B klein not tried).
+- Klein's reference-image editing (a possible replacement for Kontext) was not tested.
+- Memory use of klein was not measured.
