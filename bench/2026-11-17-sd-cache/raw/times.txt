@@ -8,3 +8,9 @@ k1b  7.71s --- image.cpp:1140
 k2  8.43s --- image.cpp:1140
 k8  13.27s --- image.cpp:1140
 k1spec  7.90s --- image.cpp:1140
+g1024  12.82s --- image.cpp:1140
+gstyle  8.01s --- image.cpp:1140
+gtext  10.09s --- image.cpp:1140
+e1  6.96s --- image.cpp:1140
+e2  6.95s --- image.cpp:1140
+e3  6.95s --- image.cpp:1140

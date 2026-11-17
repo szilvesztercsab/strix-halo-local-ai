@@ -70,3 +70,19 @@ Images: [`raw/compare4.png`](raw/compare4.png) (lighthouse 4 steps, portrait 4 s
 - Two prompts, one seed each, judged by eye; no blind comparison. Q8 only, 4B only (9B klein not tried).
 - Klein's reference-image editing (a possible replacement for Kontext) was not tested.
 - Memory use of klein was not measured.
+
+## Addendum: open-webui wiring (2026-11-18)
+
+Open-webui 0.11.3 (host network) is configured with the `automatic1111` engine at `:7860`, `steps = 20`, `api_params = {"cfg_scale": 1}`, and **image editing disabled** (`images.edit.enable = false`, engine `openai`, a stale ollama base URL).
+
+Readings, klein 4B on a second server (`sd-klein.service`, `:7862`, started with `--steps 4 --cfg-scale 1.0`):
+
+| call | seconds |
+|---|---:|
+| `POST /v1/images/generations`, 768x768, no extra fields | 8 |
+| `POST /v1/images/edits` (multipart `image[]`, `prompt`, `size`), 512x512 | 6 |
+| `POST /v1/images/edits` with red-jacket prompt: jacket changed, face and sign preserved | 6 |
+
+- The server's own OpenAI routes work for reference edits on this build (upstream `api.md`: references keep their dimensions). The earlier note in `configs/WRAPPERS.md` that `/v1/images/edits` maps to plain img2img at CFG 7 was about an older build and no longer holds for klein; it was not re-tested on FLUX.1-dev or Kontext.
+- A translation shim I wrote first was not needed and was deleted. A first test through it returned an unrelated image because the A1111 `txt2img` route silently ignores `ref_images` on this build (the reference has to go through `sd_cpp_extra_args` or the OpenAI edits route).
+- Open-webui settings were **not changed** (needs a config write and container restart).
