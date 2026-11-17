@@ -1,0 +1,5 @@
+easy1  41.27s --- image.cpp:1140
+easy05  38.69s --- image.cpp:1140
+spectrum  39.00s --- image.cpp:1140
+p2base  64.39s --- image.cpp:1140
+p2spec  36.28s --- image.cpp:1140
