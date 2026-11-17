@@ -925,3 +925,20 @@ models. `mistral-small4` scoring 0% was a hardcoded `medium` meeting a strict te
 "being broken" was a config key that silently does nothing. The third one *was* about a model —
 and it took 2h47m of real work to see, because no benchmark on this box rewrites the same file
 34 times.
+
+---
+
+## 🔧 2026-11-17 — speed tuning round: three applied, two denied, quality unmeasured
+
+**Flint became the default seat in pi, omp and opencode (`2da749f`)**, after its `reasoning_effort` test showed every level returns 200 with no effect, so there is no toggle to wire. Full record, raw outputs and scripts: [`bench/2026-11-17-speed-tuning/RESULTS.md`](bench/2026-11-17-speed-tuning/RESULTS.md); research verdicts: [`TUNING-2026-11-17.md`](TUNING-2026-11-17.md).
+
+| Change | Reading | Status |
+|---|---|---|
+| Muse-Glimmer + Anbeeld DFlash2 drafter | 14.1 → 24–30 t/s at short context (26.7 through the router) | applied, depth unmeasured |
+| q8_0 KV on qwen3.6 and tiel-coder | qwen3.6 44.6 → 50.3 t/s at 64k (+13%); qwen3.8 +9%; depth 0 and prefill equal | applied; tiel-coder inferred, quality unmeasured |
+| ubatch 2048 vs 1024 | prefill +5–7%, decode equal | kept 2048 |
+| `draft-mtp,ngram-mod` on qwen3.6 | mean 80.6 vs 85.9 t/s | denied |
+| Flint drafter n-max 3 / 5 / 7 | 85.9 / 84.2 / 79.2 t/s | kept 3 |
+| `preserve_thinking`, Laguna back to f16 KV | not benchmarked; vendor kwarg and a secondary-source quality concern | applied |
+
+⚠️ One or two repetitions on one box, `llama-bench` without speculation for the KV result, and nothing here has a quality score. The roster depth table from 2026-11-11 is now stale for muse-glimmer, qwen3.6, tiel-coder and laguna-xs. Not yet measured: K2 MoVA and 7B speed, Muse at depth, q8_0 KV combined with MTP, and every quality question above. The `preserve_thinking` cache test was written and never run. The whole list is at the end of the RESULTS file.
