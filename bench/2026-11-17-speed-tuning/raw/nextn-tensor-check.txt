@@ -1,0 +1,2 @@
+/home/user/Models/holo4/q4_k_m.gguf False True
+/home/user/Models/tiel-coder/Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf True True
