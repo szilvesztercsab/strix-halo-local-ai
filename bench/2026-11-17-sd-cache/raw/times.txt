@@ -3,3 +3,8 @@ easy05  38.69s --- image.cpp:1140
 spectrum  39.00s --- image.cpp:1140
 p2base  64.39s --- image.cpp:1140
 p2spec  36.28s --- image.cpp:1140
+k1  7.87s --- image.cpp:1140
+k1b  7.71s --- image.cpp:1140
+k2  8.43s --- image.cpp:1140
+k8  13.27s --- image.cpp:1140
+k1spec  7.90s --- image.cpp:1140
