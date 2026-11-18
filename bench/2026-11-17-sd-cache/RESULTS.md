@@ -39,7 +39,7 @@ Images: [`raw/compare.png`](raw/compare.png) (base, easycache, easycache 0.5, sp
 - Kontext wrappers still pay a cold 21.6 GB load per call (noted in `configs/WRAPPERS.md`: 14.6 s hot vs 42 s cold); moving them to a hot server was not attempted.
 - `t5xxl_fp16` (9.8 GB) to q8 would save about 5 GB with no speed change expected; unmeasured.
 - Newer, faster models supported upstream (FLUX.2 klein, Z-Image Turbo) not downloaded or tried.
-- `sd-reclaim.timer` is documented as redundant (WRAPPERS.md) but still active.
+- `sd-reclaim.timer` was documented as redundant and has since been removed (2026-11-18).
 - README and journal describe FLUX at 768x768 as about 99 s; that figure predates this build.
 
 ## Addendum: FLUX.2 klein 4B against FLUX.1-dev (same day)

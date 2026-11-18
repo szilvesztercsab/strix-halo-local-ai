@@ -1125,3 +1125,11 @@ owner's extensions and skills — holds under either reading.
 | `preserve_thinking`, Laguna back to f16 KV | not benchmarked; vendor kwarg and a secondary-source quality concern | applied |
 
 ⚠️ One or two repetitions on one box, `llama-bench` without speculation for the KV result, and nothing here has a quality score. The roster depth table from 2026-11-11 is now stale for muse-glimmer, qwen3.6, tiel-coder and laguna-xs. Not yet measured: K2 MoVA and 7B speed, Muse at depth, q8_0 KV combined with MTP, and every quality question above. The `preserve_thinking` cache test was written and never run. The whole list is at the end of the RESULTS file.
+
+## 🔧 2026-11-18 — image stack consolidated on FLUX.2 klein, OpenWebUI and sd-reclaim removed
+
+- **sd.cpp:** `--cache-mode spectrum` made FLUX.1-dev 1.6-2× faster (64 s → 39 s at 768²). FLUX.2 klein 4B (4 steps, Apache-2.0) then did the same image in about 8 s, so it replaced the FLUX.1-dev unit under the canonical name `sd-server.service` on `:7860`. Evidence: [`bench/2026-11-17-sd-cache/`](bench/2026-11-17-sd-cache/RESULTS.md); quality was judged by eye on a few prompts and one seed each.
+- **Wrappers:** `sd-gen`, `sd-edit` and `sd-insert` go through `sd-render` to the hot server (4-13 s); `SD_ENGINE=kontext` keeps the cold Kontext path. A global `sd-images` skill documents them. Bodies are in [`configs/WRAPPERS.md`](configs/WRAPPERS.md).
+- **Removed:** `sd-reclaim` (its threshold could no longer be reached) and OpenWebUI (container, image, volume, Tailscale serve entry on `:8443`). The volume was archived to `~/open-webui-backup-2026-11-18.tar.gz` first.
+- **Docs:** README ports, diagram, §3.2 and §5 updated; roster now lists K2 Horizon, K2 Horizon 7B and Flint (sixteen models) and names Flint as the default seat.
+- **Not done:** the `sd-images` skill is only confirmed visible in Claude Code; opencode and omp discovery is untested.
