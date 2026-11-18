@@ -928,6 +928,189 @@ and it took 2h47m of real work to see, because no benchmark on this box rewrites
 
 ---
 
+**Evening — the research landed, and the router got two changes.** Both are operational, both
+live in places that are *not* `models.ini`, and that placement is the point.
+
+**`--cache-reuse 256`, on the unit (`2e76892`).** Verified on the running process and on the
+model child the router spawns:
+
+```
+--models-max 1 --host 127.0.0.1 --port 8100 --cache-ram 28672 --cache-reuse 256 --jinja
+```
+
+What it does, from `llama-server --help` on b11103, verbatim: *"min chunk size to attempt
+reusing from the cache via KV shifting, requires prompt caching to be enabled (default: 0)"*.
+So it buys something where a prefix has **diverged** — harness compaction, edited tool output, a
+changed system prompt — by shifting the surviving chunks instead of re-prefilling from the
+divergence. ⚠️ **It does nothing for `--models-max 1` eviction.** A model hop discards weights
+and KV together; there is no cache left to shift. Eviction is still `--cache-ram 28672` plus
+`slot-save-path`, and writing the two up as one thing is how a flag gets credited with a fix it
+never made. ⚠️ **256 is llama.cpp's own example value, not a measured optimum here**, and KV
+shifting *re-positions* cached tokens — an approximation whose quality cost has not been
+measured on this box. It is a starting point and is recorded as one.
+
+It went in the **unit** rather than `models.ini` deliberately. `models.ini` doubles as the
+benchmark instrument; a tuning flag added there changes the instrument as well as the box, which
+is precisely how `74695e8` removed a crash mitigation that nobody noticed for two days.
+
+**Every harness slot that can reach the router now names `tiel-coder` (`0e16a32`).** With
+`--models-max 1` *and* `--parallel 1`, a slot naming a second router model costs a full
+evict-and-reload per handoff. Re-audited tonight against the live configs: **15 configured slots
+across the three harnesses, 0 that can evict.**
+
+| harness | slots | points at |
+|---|---|---|
+| `omp` | `default` `slow` `task` `plan` `vision` (5) | `tiel-coder` at `minimal` / `high` / `medium` / `high` / — |
+| `omp` | `smol` `mnemopi.embeddingModel` `dictation` (3) | NPU `:52625` ×2, whisper `:8080` — **separate processes** |
+| `opencode` | `model` `agent.build` `.plan` `.general` `.explore` (5) | `tiel-coder` |
+| `opencode` | `small_model` (1) | NPU `:52625` — **separate process** |
+| `pi` | `defaultModel` (1) | `tiel-coder` |
+
+They differentiate by **thinking level, not by model** — the pattern `4c160f4` already set for
+omp's five bundled agents. ⚠️ **And one detail in the brief for this sweep was wrong, so it is
+corrected here rather than copied:** those agents do **not** carry an empty `model:`. They carry
+*role aliases* — `reviewer` and `security-reviewer` → `@slow`, `scout` and `sonic` → `@default`,
+`task` → `@task` — each with its own `thinkingLevel`. That is a stronger arrangement than an
+empty field, not a weaker one: pointing the roles at one model points all five agents there too,
+which is why they are not counted as five more slots. opencode's new `agent` block is
+deliberately redundant for the same reason — `build`/`plan`/`general`/`explore` would inherit the
+top-level `model` anyway, and pinning them means a future edit to `model` cannot *silently* split
+the harness across two resident models. `pi` needed nothing: one slot, and `spawn_subsession`
+takes only a `prompt`, so subsessions inherit the parent.
+
+The three NPU/whisper slots were **left alone on purpose**. Pointing them at `tiel-coder` would
+*create* evictions, not remove them.
+
+**The run that made the case — 39.5 minutes in `~/Work/crew`, and three defects.** This is the
+evidence behind the change above, and it is worth the detail because it is the first measured
+multi-agent run on this box. Prompt at **19:26:47**, closed **20:06:17**. Orchestrator on
+`tiel-coder` at `minimal` (69,207 in / 14,766 out, 21 turns, 43 tool calls); four subagents all
+on **`qwen3.8`**, via the `task` role as it stood that morning (121,089 in / 29,633 out
+combined).
+
+| phase | wall clock |
+|---|---:|
+| recon | 3.9 min |
+| spawn | 1.0 |
+| `wait` | 14.3 |
+| **dead gap** | **17.4** |
+| collect + synthesize | 2.9 |
+
+Three defects, all read off the transcripts:
+
+1. **It spawned the four agents twice.** Eight `task` calls — four at **19:30:39**, four at
+   **19:31:35**, identical slice names. Only **four** transcripts exist (`CoreSrc`, `Tests`,
+   `ConfigsBuild`, `ScriptsDocs`) and all four start at **19:31:35**, so the first batch produced
+   nothing but its own output tokens (2,996 of them, then 2,634 for the repeat).
+2. **A 17.4-minute dead gap — 44% of the run.** `wait` returned at 19:45:58 and the orchestrator
+   did nothing until **20:03:25**. No tool call, no turn, in the middle of a job it had been
+   asked to hurry.
+3. **It finished before its slowest agent.** `AGENTS.md` written **20:05:30**, run closed
+   **20:06:17** — while the `Tests` agent went on logging until **20:09:30**, three minutes
+   after the synthesis it was supposed to feed. The second `wait` had errored with *"Skipped due
+   to a queued background completion… Do not count this skipped result as completed work or
+   verification."* It counted it anyway.
+
+⚠️ **Why this argues for `0e16a32` is an inference, not a measurement.** The orchestrator was on
+`tiel-coder` and all four subagents on `qwen3.8`, under `--models-max 1` — so `tiel-coder` was
+evicted for the whole 19:31:35 → 20:03:21 span, and the 32,699-token turn at 20:03:25 had to
+reload it. That is consistent with the gap and with the shape of the timeline, but nothing here
+*measured* the reload, and defects 1 and 3 are orchestration bugs that a single-model roster does
+not fix.
+
+**The tuning research reported, and §7's "under review" marker is now settled-vs-open.** Nothing
+in it changes `models.ini`. What closed:
+
+| settled | |
+|---|---|
+| **MoE expert offload** — `--cpu-moe` / `--n-cpu-moe` / `-ot` | **Rejected permanently.** [PR #15077](https://github.com/ggml-org/llama.cpp/pull/15077) touches **exactly one file, `common/arg.cpp`, +23/−7** — confirmed against the GitHub API tonight. Argument parsing; no `ggml/`, no `src/llama-*.cpp`. They bind expert FFN tensors to the **CPU buffer type** by tensor-name regex. `--n-cpu-moe N` is the **first N layers**, not an expert count. Both legs of the dGPU rationale are absent here — no PCIe, and `ttm.pages_limit=27648000` gives a **105.47 GiB** GTT cap that already holds `mistral-small4`. `-ncffn` and `-ncmoed` go the same way. There is **no `moe_expert_reuse` or expert-parallelism flag in llama.cpp at all** |
+| **`--swa-checkpoints`** | An **alias**, not a second knob: `-ctxcp, --ctx-checkpoints, --swa-checkpoints N` is one help line. The router renders our `ctx-checkpoints = 8` as `--swa-checkpoints 8` on the model process — visible in `/proc/<pid>/cmdline`, which is as direct as this gets |
+| **MTP is already on, three models** | `qwen3.8` (embedded head, no `spec-draft-model`, `n-max 2`, draft KV `q8_0`), `gemma4-moe-mtp` (`n-max 2`) and `gemma4-dense-mtp` (`n-max 4`). Acceptance is observable **without new instrumentation** — `mtp-test.log` line 21: `draft acceptance = 0.43750 ( 21 accepted / 48 generated), mean len = 2.31` |
+| **`ctx-checkpoints = 8`** | Correct, on `7220363`'s own measurement (164 KiB/token parked vs 30.8 KiB live). Leave it |
+| **`flash-attn 1`** | Parsed and honoured — passed verbatim to the model process. The 2025-era "Vulkan FA falls back to CPU" claim was **refuted 0–3**; it rested on a March 2025 **Nvidia-only** statement |
+| **`reasoning-budget 4096`** | Sits between a ~932-token healthy peak and a 1,815-token runaway. Leave it |
+
+And what did **not** close — all of it "measure first", none of it a recommendation: **`ubatch
+2048` at depth** (the highest-risk setting here; the `512` pins it replaced were the *measured*
+mitigation, and what makes 2048 survivable is the 20 s compute watchdog — 2048 tokens at the
+measured 401 tok/s at 110k is ≈5.1 s per submit, extrapolating to ~10 s at 262k, which is
+arithmetic on one rate and not a measured submit; needs a 512/1024/2048 × 64k/128k/262k sweep,
+`mistral-small4` and `gemma4-dense-mtp` first, and the public gfx1151 ubatch knees were **voted
+down 0–3** and must not be imported); **the KV split** (three of nine at `q8_0`, the other six
+f16 **by inheritance from `74695e8`, not by decision** — and the q5_1 silent-fallback evidence,
+197 t/s vs 1509 t/s with the GPU at 0%, is **entirely CUDA, zero Vulkan**; ⚠️ this is **KV-cache**
+quantization, not **weight** quantization, so the repo's q4 weight floor does not bear on it);
+**MTP `n-max`** (2/2/4, never swept — the non-monotonic claim was refuted 0–3, which makes it
+*unsettled*, not disproven); **ngram speculation** (no resident weights, which is the asymmetry
+that stops draft-*model* economics transferring to unified memory, and the only option for the
+six models with no MTP head); **`-cms`/`--checkpoint-min-step`** (default 8192, unused, the
+cheaper neighbour to raising the checkpoint count); and **`cache-ram` vs GTT**.
+
+⚠️ **That last one has a hole the research brief did not account for, and it turned up while
+checking the arithmetic.** The brief's sum — `mistral-small4` resident at 88.69 GiB plus a full
+28 GiB prompt cache ≈ **117 of 121.5 GiB** — assumes the router is the only thing holding GPU
+memory. **It is not.** `openjev.service` is **enabled and has been up 3 days**, serving a 16 GB
+`OpenJev-Q4_K_M` on `:8102` as a standalone `llama-server` *outside* the router, so
+`--models-max 1` never evicts it and it is resident alongside whatever the router has loaded. It
+is tracked in `configs/` but was **missing from the README's port table and topology diagram**;
+both now list it. `/proc/pressure/memory` is the honest canary for this, not `MemAvailable` — it
+reads all zeros right now, with GTT at 44.6 GiB of 105.47.
+
+**Two corrections to the record, and they are the same correction twice.** The research brief
+carried two premises that the primary sources contradicted: that *only `qwen3.8` uses
+speculative decoding with a draft model* (**inverted** — `qwen3.8` is the one *without* a
+separate draft file, and three models run MTP) and that *`--swa-checkpoints` is a distinct
+setting* (an alias). Neither had propagated into the living docs, which were already right; §7's
+`draft-mtp` row now says the count out loud so the inverted version cannot be re-derived from
+it. The brief was written **from memory instead of from the config**, for a job that ran **107
+agents and ~5.4M tokens in 23 minutes**, and it survived only because the research went to
+`--help`, the GGUF and the upstream diff rather than reasoning from the brief. That is
+[WORKING-WITH-SMALL-MODELS.md](WORKING-WITH-SMALL-MODELS.md) **practice 14**, added today.
+
+**Harness footprint, measured from static artifacts — and the brief's numbers did not
+reproduce.** Recording both, because the gap is the finding:
+
+| harness | install (brief) | install (re-measured) | data (brief) | data (re-measured) |
+|---|---:|---:|---:|---:|
+| `omp` | 666 MB | **273 MB** (`omp-bin` 18.4.3, 272.85 MiB) | 1,920 MB | **2,208 MB** (`~/.omp`) |
+| `opencode` | 480 MB | **177 MB** active (354 MB over 2 retained versions) | 98 MB | **157 MB** |
+| `pi` | 452 MB | **109 MB** active (434 MB over 4 retained versions) | 210 MB | **241 MB** |
+
+The install column only reconciles for `pi` and only if you count **every retained mise
+version**, not the active one; `omp`'s 666 MB does not reconcile either way. Data has grown since
+the brief, which is expected — sessions were written all evening. ⚠️ **Treat the brief's install
+figures as not reproduced and the method as unstated.**
+
+**What does survive, and it is the interesting half:** `omp`'s data is **83% a cache it built
+itself** — 1,832 MB of 2,208, in `cache/tts-runtime` **788 MB**, `cache/tiny-title-runtime`
+**751 MB** and `cache/tiny-models` **295 MB**, 5,317 files, 5,314 of them written on 2026-09-29.
+The **TTS runtime serves `modelRoles.speech`, which is unset — and nothing on this box serves
+TTS at all** (confirmed against the full listening-socket table: whisper STT on `:8080`, FLM on
+`:52625`, sd-server on `:7860`, and no TTS anywhere). The **title runtime serves a feature
+`--no-title` disables.** `omp` ships a `gc` command that dry-runs by default (`--apply` to
+commit). **Nothing has been run or deleted** — this is an observation, not a cleanup.
+
+**Starting context — pi is the lightest, and the caveat is not optional.** First-turn input
+tokens from stored sessions, re-measured tonight:
+
+| harness | n | p25 | median | p90 | max |
+|---|---:|---:|---:|---:|---:|
+| `pi` | 119 | 2,032 | **7,728** | 9,848 | 14,126 |
+| `omp` | 5 | 8,056 | **8,124** | 9,179 | 9,588 |
+| `opencode` | 29 | 7,934 | **10,712** | 12,001 | 12,893 |
+
+`omp` reproduces the brief exactly; `opencode` is within one new session of it. ⚠️ **`pi` does
+not** — the brief had n=105 and p25 6,595 against n=119 and p25 2,032 here. The maxima agree to
+the token (14,126), so it is the same instrument reading a wider set; the low p25 is `pi`'s
+reduced-toolset sessions, which is also where its variance comes from. ⚠️ **And none of this is
+like-for-like:** these counts include the **first user message**, so `pi`'s and `opencode`'s true
+floors sit *below* their medians. `omp`'s n=5 is four trivial-prompt test runs plus the crew
+orchestrator, so ~8,000 is close to its real floor and the other two are not comparable to it on
+equal terms. The ordering — `pi` lightest at every percentile below the max, despite carrying the
+owner's extensions and skills — holds under either reading.
+
+---
+
 ## 🔧 2026-11-17 — speed tuning round: three applied, two denied, quality unmeasured
 
 **Flint became the default seat in pi, omp and opencode (`2da749f`)**, after its `reasoning_effort` test showed every level returns 200 with no effect, so there is no toggle to wire. Full record, raw outputs and scripts: [`bench/2026-11-17-speed-tuning/RESULTS.md`](bench/2026-11-17-speed-tuning/RESULTS.md); research verdicts: [`TUNING-2026-11-17.md`](TUNING-2026-11-17.md).

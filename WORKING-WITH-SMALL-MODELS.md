@@ -181,3 +181,43 @@ test suite look worse than one that does not.
 **The operator move:** when a model has to produce a long edit, make it produce
 a short one. Narrow the range, split the file, or let it `cd` and work in small
 hunks — the same discipline as practice 5, for the same reason.
+
+## 14. Verify the premises of an expensive delegation before you spend the tokens
+
+Practices 1–3 are about distrusting the *model's* output. This one is about
+distrusting **your own input**, and it bites hardest exactly where it costs most.
+
+On 2026-10-01 a research brief on llama.cpp tuning was written **from memory
+instead of from the config**, and shipped **three factual errors** into the job.
+Two are worth naming because both are the same shape — a plausible sentence that
+nobody re-read against the file:
+
+| the premise as briefed | what the machine actually says |
+|---|---|
+| "only `qwen3.8` uses speculative decoding **with a draft model**" | **Inverted.** `qwen3.8` is the one *without* a separate draft file — its MTP head is embedded (`blk.N.nextn.*`). The two that *do* name a `spec-draft-model` are the gemma4 pair. **Three** models run `spec-type = draft-mtp`, not one |
+| "`--swa-checkpoints` is a second checkpoint knob" | It is an **alias**. `llama-server --help` prints one line, three spellings: `-ctxcp, --ctx-checkpoints, --swa-checkpoints N` |
+
+Both were catchable in **one `cat` and one `--help`**, in under a minute, before
+the job started.
+
+**What makes this a discipline and not just an embarrassment is the asymmetry of
+cost.** That brief drove a run of **107 agents and ~5.4M tokens over 23 minutes**.
+A wrong premise in a one-shot question costs one wrong answer; a wrong premise in
+a fan-out costs it *once per agent*, and the agents cannot tell a confidently
+stated premise from a verified one — they will build on it, cite it to each other,
+and hand it back to you in a synthesis that now reads as corroborated.
+
+**It survived only because the research went to primary sources** — `--help`
+output, the GGUF, the upstream diff — rather than reasoning from the brief. That
+is luck dressed as process. The agent **may or may not** catch you, and you do not
+find out which until the bill is paid.
+
+**The operator move:** before a delegation whose cost scales with fan-out, re-read
+every load-bearing claim against the thing itself, and mark in the brief which
+claims you verified and which you are asserting from memory. A premise labelled
+"I believe, unverified" gets checked; the same premise stated flatly does not.
+
+⚠️ **n = 1 brief.** The three-errors count and the 107 / 5.4M / 23-minute figures
+are that single run's, recorded as the operator reported them. The *mechanism* —
+a bad premise multiplying by the fan-out — is an argument, not a measurement, and
+nothing here has measured how often agents catch a wrong premise.
