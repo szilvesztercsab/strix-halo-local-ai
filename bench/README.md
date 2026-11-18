@@ -17,14 +17,14 @@ The scripts behind [BENCHMARKING.md — the `tiel-coder` vs `qwen3.6` head-to-he
 
 ```bash
 # one model resident at a time - the router enforces this with --models-max 1
-systemctl --user stop sd-server.service sd-reclaim.timer   # free ~22 GB first
+systemctl --user stop sd-server.service   # free the image server memory first
 
 ./runmodel.sh tiel-coder   minimal tiel      # current default seat
 ./runmodel.sh qwen3.6      minimal q36
 ./runmodel.sh qwen3.8      medium  q38
 # qwen3.8-flash-next was retired 2026-09-25 and its weights deleted
 
-systemctl --user start sd-server.service sd-reclaim.timer  # restore
+systemctl --user start sd-server.service  # restore
 ```
 
 ⚠️ **Re-run the incumbent on the same day as any challenger.** The 2026-09-23 numbers were taken on the old three-unit topology, a different `ctx-size` for flash-next, and before `load-mode` was settled. Comparing a new model against those stored results would be comparing two machines. `runmodel.sh` now also prints **major fault counts before and after the run** — a model that pages is not comparable to one that doesn't, and that difference will not show up in `t/s` alone.
