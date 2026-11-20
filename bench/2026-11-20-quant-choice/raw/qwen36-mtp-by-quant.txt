@@ -1,0 +1,9 @@
+q36-q4_0-mtp code decode 102.0 t/s n 400 draft 284 acc 256
+q36-q4_0-mtp prose decode 84.0 t/s n 400 draft 322 acc 237
+q36-q4_0-mtp edit decode 95.7 t/s n 183 draft 126 acc 119
+q36-q4km-mtp code decode 96.6 t/s n 400 draft 287 acc 255
+q36-q4km-mtp prose decode 79.0 t/s n 400 draft 334 acc 231
+q36-q4km-mtp edit decode 94.6 t/s n 180 draft 122 acc 119
+q36-ud-mtp code decode 89.3 t/s n 400 draft 292 acc 252
+q36-ud-mtp prose decode 74.9 t/s n 400 draft 333 acc 232
+q36-ud-mtp edit decode 89.1 t/s n 180 draft 122 acc 119
