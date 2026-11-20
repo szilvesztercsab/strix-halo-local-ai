@@ -1,0 +1,9 @@
+q38-base code decode 12.7 t/s n 400 draft None acc None
+q38-base prose decode 12.8 t/s n 400 draft None acc None
+q38-base edit decode 12.8 t/s n 119 draft None acc None
+q38-mtp2 code decode 26.9 t/s n 400 draft 289 acc 254
+q38-mtp2 prose decode 23.6 t/s n 400 draft 334 acc 232
+q38-mtp2 edit decode 27.7 t/s n 300 draft 212 acc 194
+q38-dflash2 code decode 32.5 t/s n 400 draft 345 acc 284
+q38-dflash2 prose decode 23.3 t/s n 400 draft 471 acc 242
+q38-dflash2 edit decode 35.4 t/s n 309 draft 243 acc 227
