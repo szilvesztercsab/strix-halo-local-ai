@@ -1133,3 +1133,11 @@ owner's extensions and skills — holds under either reading.
 - **Removed:** `sd-reclaim` (its threshold could no longer be reached) and OpenWebUI (container, image, volume, Tailscale serve entry on `:8443`). The volume was archived to `~/open-webui-backup-2026-11-18.tar.gz` first.
 - **Docs:** README ports, diagram, §3.2 and §5 updated; roster now lists K2 Horizon, K2 Horizon 7B and Flint (sixteen models) and names Flint as the default seat.
 - **Not done:** the `sd-images` skill is only confirmed visible in Claude Code; opencode and omp discovery is untested.
+
+## 🔧 2026-11-20 — quant sweep on qwen3.6, quant swaps across the roster, Gemma 4 12B and MiniCPM5-1B added
+
+- `power_dpm_force_performance_level` set to `high` and persisted via `/etc/tmpfiles.d/amdgpu-dpm-high.conf`.
+- Research on non-llama.cpp engines for this chip (vLLM, SGLang, Lemonade, FastFlowLM, MAX, mistral.rs and others) found nothing faster than llama.cpp Vulkan for single-user decode; kept as is.
+- qwen3.6 quant sweep: bartowski `Q4_0` 74.5 t/s decode against 59.8 for the old unsloth `UD-Q4_K_M`; with MTP, 93.9 against 84.4. Swapped.
+- Quant swaps to `Q4_0` on qwen3.8, flint, nemotron-lightning, north-mini-code and minicpm-v-4.7 are inferred, not measured, and quality was not measured. qwen3.8 now uses the z-lab DFlash2 drafter (30.4 vs 26.1 mean t/s). Old files kept for rollback.
+- Added `gemma4-12b-mtp` and `minicpm5-1b` (roster is now eighteen). Details: `bench/2026-11-20-quant-choice/RESULTS.md`.
