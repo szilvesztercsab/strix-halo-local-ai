@@ -1141,3 +1141,9 @@ owner's extensions and skills — holds under either reading.
 - qwen3.6 quant sweep: bartowski `Q4_0` 74.5 t/s decode against 59.8 for the old unsloth `UD-Q4_K_M`; with MTP, 93.9 against 84.4. Swapped.
 - Quant swaps to `Q4_0` on qwen3.8, flint, nemotron-lightning, north-mini-code and minicpm-v-4.7 are inferred, not measured, and quality was not measured. qwen3.8 now uses the z-lab DFlash2 drafter (30.4 vs 26.1 mean t/s). Old files kept for rollback.
 - Added `gemma4-12b-mtp` and `minicpm5-1b` (roster is now eighteen). Details: `bench/2026-11-20-quant-choice/RESULTS.md`.
+
+## 🔧 2026-11-30 — k2-horizon-q2 added
+
+- Added `k2-horizon-q2` (bartowski `Q2_K`, 13.6 GB, same 131k context and template settings as `k2-horizon`) to the router, pi, omp and opencode; roster is now twenty.
+- The `Q2_K` was chosen as the fastest Q2 by inference, not benchmark: the 2026-11-20 sweep favoured plain K-quants over IQ and dynamic quants on Vulkan, so bartowski's `IQ2_*` files and CompressedGemma's custom `Q2K-Sieve` were passed over.
+- Not measured: decode speed and any quality loss against the Q4 file. Router needs a restart to pick it up.
