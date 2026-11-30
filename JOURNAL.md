@@ -1,6 +1,6 @@
 # 📜 Dev journal & postmortem — GMKtec EVO-X2 local-AI build
 
-*The box arrived **2026-07-16 ~14:00**. This is the honest record of turning it into a local-AI host — what got built, what got torn down, and what it taught. This doc is the **archive**: history lands here and nothing leaves it. Current state lives elsewhere — [README.md](README.md) (the how/why guide + the canonical current-state box) · [BENCHMARKING.md](BENCHMARKING.md) (the measured results) · [MIGRATION.md](MIGRATION.md) (the ollama→llama.cpp decision record) · [OPENCLAW_SDLC.md](OPENCLAW_SDLC.md) (the retired gateway's portable playbook).*
+*The box arrived **2026-07-16 ~14:00**. This is the honest record of turning it into a local-AI host — what got built, what got torn down, and what it taught. This doc is the **archive**: history lands here and nothing leaves it. Current state lives elsewhere — [README.md](README.md) (the how/why guide + the canonical current-state box) · [BENCHMARKING.md](BENCHMARKING.md) (the measured results) · MIGRATION.md (the ollama→llama.cpp decision record) · OPENCLAW_SDLC.md (the retired gateway's portable playbook).*
 
 ---
 
@@ -10,7 +10,7 @@
 >
 > The OpenClaw run **seeded `OpsBit`** — a WIP autonomous ops & observability assistant. The payoff was the lessons: *observe-the-agent-itself* (the whole debug arc needed raw-stream capture + sqlite spelunking to see what the agent did), hard/robust runaway guards, context-as-a-resource, model-tier = tool-calling ability, scoped tool surfaces, single-source observable state.
 >
-> The POC's portable SDLC playbook (HITL gates, skills, sandboxing) was distilled into [OPENCLAW_SDLC.md](OPENCLAW_SDLC.md); the serving-layer decision record is [MIGRATION.md](MIGRATION.md). Everything below stands as the honest record of that arc.
+> The POC's portable SDLC playbook (HITL gates, skills, sandboxing) was distilled into OPENCLAW_SDLC.md; the serving-layer decision record is MIGRATION.md. Everything below stands as the honest record of that arc.
 
 ---
 
@@ -23,8 +23,8 @@ Make one Strix Halo mini-PC (Ryzen AI Max+ 395, 128 GB unified, ~212 GB/s, one i
 ### ✅ What went right
 
 - **The one rule held all the way down.** `tg ≈ 212 GB/s ÷ active-bytes-per-token` predicted every speed outcome — MoE fast, dense slow, and it even explained why *big context* is slow (KV is bandwidth too). Every model and config decision traced back to it. (The rule itself: [README — the one rule](README.md).)
-- **Measured, didn't assume.** The wins that stuck were the ones we put on a scale: Vulkan-beats-ROCm (+8.5/+13%, [rocm-experiment/](rocm-experiment/README.md)), KV-f16 (the "q8 is 40% faster" claim was just wrong — [BENCHMARKING.md](BENCHMARKING.md)), tokens/sec ≠ tasks/sec, and the base-context trim (9.3k→7.8k). RAG (corroborated web research) repeatedly caught confident-but-wrong reasoning before it became a config.
-- **Every experiment was reversible.** The ROCm and swa-full detours live on as tear-down-able scripts, not scars ([rocm-experiment/](rocm-experiment/README.md) · [gemma4-swa/](gemma4-swa/README.md)). Nothing important was ever one command from unrecoverable.
+- **Measured, didn't assume.** The wins that stuck were the ones we put on a scale: Vulkan-beats-ROCm (+8.5/+13%, rocm-experiment/), KV-f16 (the "q8 is 40% faster" claim was just wrong — [BENCHMARKING.md](BENCHMARKING.md)), tokens/sec ≠ tasks/sec, and the base-context trim (9.3k→7.8k). RAG (corroborated web research) repeatedly caught confident-but-wrong reasoning before it became a config.
+- **Every experiment was reversible.** The ROCm and swa-full detours live on as tear-down-able scripts, not scars (rocm-experiment/ · gemma4-swa/). Nothing important was ever one command from unrecoverable.
 - **We landed clean.** qwen3.6 as a fast, reliable driver; a trimmed roster; a stall-proof "smart consultant" reasoner; ollama on the version that fixes the cold-start; ~50 GB reclaimed.
 
 ### ❌ What went wrong — one root cause, three hats
@@ -33,7 +33,7 @@ The failures below were the *assistant's* implementation calls; the operator's i
 
 | # | Failure | What happened |
 |---|---------|---------------|
-| 1 | **The swa-full container — a day on a false premise** | "Knew" ollama couldn't reuse gemma4's SWA cache and built a whole external llama-server around it. One direct measurement — ollama warm-caching a follow-up in 1.3 s — proved the premise wrong. ([gemma4-swa/](gemma4-swa/README.md)) |
+| 1 | **The swa-full container — a day on a false premise** | "Knew" ollama couldn't reuse gemma4's SWA cache and built a whole external llama-server around it. One direct measurement — ollama warm-caching a follow-up in 1.3 s — proved the premise wrong. (gemma4-swa/) |
 | 2 | **NPU embeddings — wired before verified** | Built the whole embedding pipeline before checking that the NPU's 4-bit quant preserves vector geometry. It doesn't (a *different* pair scored higher than a *similar* one) → reverted to nomic on the iGPU; the NPU stays a *generation* engine. |
 | 3 | **qwen3.8 as orchestrator — deployed before its tool-loop was tested** | A dense reasoning model stalled (600 s, zero output) and gummed up the gateway on autonomous multi-step tool tasks — predictable from its nature, and ≤5 min to have tested first. |
 
@@ -65,7 +65,7 @@ On this hardware the *constraints* win — one GPU, one memory bus, one slot. Si
 
 *(#1–2 came out of this postmortem; #3–6 out of the SRE review of the stack — this table is where both land.)*
 
-> ↪ **Two of these have live successors, recorded 2026-09-25.** **#1 (falsification gate)** is now routine practice: `bench/ggufcheck.py` reads a GGUF's tensor dtypes over an HTTP **Range** request, turning "download 66 GB and find out" into a pre-flight — it is what disqualified `Qwen3.8-Flash-Next-GSQ-RCO` before a byte was pulled; and the capture-proxy rig ([lesson 16](BENCHMARKING.md)) killed a confident premise in one diff. **#6 (config under git instead of `.bak`)** is **done** for the current stack — fourteen `.bak-*` files deleted, the six live files tracked in [`configs/`](configs/README.md) with `sync.sh`. #2–#5 died with the gateway they targeted; the security shape of #4 survives as the standing rule that **uncensored/abliterated models are barred from an `exec`-capable agent seat**.
+> ↪ **Two of these have live successors, recorded 2026-09-25.** **#1 (falsification gate)** is now routine practice: `bench/ggufcheck.py` reads a GGUF's tensor dtypes over an HTTP **Range** request, turning "download 66 GB and find out" into a pre-flight — it is what disqualified `Qwen3.8-Flash-Next-GSQ-RCO` before a byte was pulled; and the capture-proxy rig ([lesson 16](BENCHMARKING.md)) killed a confident premise in one diff. **#6 (config under git instead of `.bak`)** is **done** for the current stack — fourteen `.bak-*` files deleted, the six live files tracked in `configs/` with `sync.sh`. #2–#5 died with the gateway they targeted; the security shape of #4 survives as the standing rule that **uncensored/abliterated models are barred from an `exec`-capable agent seat**.
 
 ---
 
@@ -127,7 +127,7 @@ The OpenClaw config sprint *begins* — first `openclaw.json` backup **Aug 26 04
 
 ### Aug 29 — The ROCm A/B and the gemma4-SWA saga (one day)
 
-Both big experiments landed here `[backups bak-rocm-wire 02:43, bak-swa-wire 04:20; memory rocm-vs-vulkan 02:45, gemma4-swa 15:48]`. ROCm re-evaluated cleanly — Vulkan still wins the all-MoE roster (+8.5% pp / +13% tg), kept reversible ([rocm-experiment/](rocm-experiment/README.md)). The SWA container chased a "snail on OpenClaw" into a false premise (ollama caches fine) and was retired ([gemma4-swa/](gemma4-swa/README.md)); real culprits were compaction thrash + context ballooning.
+Both big experiments landed here `[backups bak-rocm-wire 02:43, bak-swa-wire 04:20; memory rocm-vs-vulkan 02:45, gemma4-swa 15:48]`. ROCm re-evaluated cleanly — Vulkan still wins the all-MoE roster (+8.5% pp / +13% tg), kept reversible (rocm-experiment/). The SWA container chased a "snail on OpenClaw" into a false premise (ollama caches fine) and was retired (gemma4-swa/); real culprits were compaction thrash + context ballooning.
 
 ### Aug 30 — Consolidation, the NPU-embeddings failure, the reasoner, and this postmortem (one day)
 
@@ -176,7 +176,7 @@ Migrated both units to the AUR **`llama.cpp-vulkan-bin`** (`b10453`, `/usr/bin/l
 2. **Validate on the crash-prone canary** — packaged qwen3.8 prefilled **64,326 tokens clean** straight through the old crash zone (zero device-lost) with decode **9.9 t/s = parity**, and a real pi session came back clean (provider llama-cpp-reasoner→:8081, thinking medium, 12/12 turns reasoned, 0 tool errors, 0 blank-bubble, warm to 37.7k ctx).
 3. **Only then** migrated qwen3.6 — **one server at a time, never both down.**
 
-Official `extra/llama-cpp` is CPU-only 0.2.0 (no Vulkan) → the AUR Vulkan prebuilt is the maintained path. Deliberately **not** `IgnorePkg`-pinned (updates flow via `yay -Syu`; re-verify after each). Rollback was dropped and the **source tree removed** (713 MB reclaimed) once the AUR runtime was proven. Router-server mode (`--models-dir/-preset/-max`, now in-build) was evaluated and rejected: it collapses the two independent-lifecycle units into one process/one-fate, breaking the "never restart both at once / never mid-session" safety that the two-unit design exists to protect (reaffirms the llama-swap-not-adopted call in [MIGRATION.md](MIGRATION.md); the transferable lesson: [BENCHMARKING.md](BENCHMARKING.md)).
+Official `extra/llama-cpp` is CPU-only 0.2.0 (no Vulkan) → the AUR Vulkan prebuilt is the maintained path. Deliberately **not** `IgnorePkg`-pinned (updates flow via `yay -Syu`; re-verify after each). Rollback was dropped and the **source tree removed** (713 MB reclaimed) once the AUR runtime was proven. Router-server mode (`--models-dir/-preset/-max`, now in-build) was evaluated and rejected: it collapses the two independent-lifecycle units into one process/one-fate, breaking the "never restart both at once / never mid-session" safety that the two-unit design exists to protect (reaffirms the llama-swap-not-adopted call in MIGRATION.md; the transferable lesson: [BENCHMARKING.md](BENCHMARKING.md)).
 
 ---
 
@@ -558,7 +558,7 @@ The reclaimed headroom then paid for the model's **native `-c 262144`** window (
 
 ## 🔀 Sep 25 — three units become one router; gemma and flash-next out, muse-glimmer and tiel-coder in; speculation closed; opencode mothballed
 
-*Supersedes the Sep 21–23 entry above. Canonical current table: the [README current-state box](README.md); measured tables: [BENCHMARKING.md](BENCHMARKING.md); the live files themselves: [`configs/`](configs/README.md).*
+*Supersedes the Sep 21–23 entry above. Canonical current table: the [README current-state box](README.md); measured tables: [BENCHMARKING.md](BENCHMARKING.md); the live files themselves: `configs/`.*
 
 **The consolidation.** The three per-model systemd units (`:8091` / `:8090` / `:8081`) were replaced by a single **`llama-router.service`** on **`:8100`** — one `llama-server` in router mode, `--models-preset models.ini --models-autoload --models-max 1 --jinja`. Each model is a section in `models.ini`, one flag for one flag against the old units, and the section name becomes the `--alias` a client asks for. `--models-max 1` **evicts before it loads**, which is what makes the arrangement safe: the roster totalled 149 GB of GGUF on a box with a **105.35 GiB** GTT cap, and never co-resided. *(By the end of the same day it was **78 GB** — see the flash-next retirement below — at which point the flag stopped being load-bearing and stayed only because one resident model is the predictable case.)* The practical win is that a model hop stopped being a `systemctl` dance — it is a `model` field in the request. It is still not free (eviction plus a cold KV), so the "pick before the session" rule survives intact.
 
@@ -605,7 +605,7 @@ Installed FLM models went from seven to one (**8,850 MiB reclaimed**, 17.5 GB �
 
 **`omp` (oh-my-pi) was uninstalled** with no traces left (363 MB; sessions archived first).
 
-And the config-versioning habit was ended. Fourteen files like `models.ini.bak-swafull-105448`, `opencode.json.bak-20260925-110717` and `settings.json.bak-20260925-122528` had accumulated *next to the live configs* — undated in any meaningful sense, unordered, and carrying no reason for any change. They were deleted and replaced by [`configs/`](configs/README.md): the six live files tracked in git, with `configs/sync.sh` to pull, `--check` for drift, `--restore` to push back. Git carries what a `.bak` never could — *why*. ⚠️ `pi` writes its last-used model and thinking level back into `settings.json`, so that one drifts on its own; `--check` will say so.
+And the config-versioning habit was ended. Fourteen files like `models.ini.bak-swafull-105448`, `opencode.json.bak-20260925-110717` and `settings.json.bak-20260925-122528` had accumulated *next to the live configs* — undated in any meaningful sense, unordered, and carrying no reason for any change. They were deleted and replaced by `configs/`: the six live files tracked in git, with `configs/sync.sh` to pull, `--check` for drift, `--restore` to push back. Git carries what a `.bak` never could — *why*. ⚠️ `pi` writes its last-used model and thinking level back into `settings.json`, so that one drifts on its own; `--check` will say so.
 
 ### Operator lessons from the day itself
 
@@ -814,7 +814,7 @@ So the accept-sets were measured directly against the router, value by value:
 only"* for `mistral-small4`. **`max` is rejected too.** A third valid state turned up later:
 **omitting `reasoning_effort` entirely is never rejected**, and for `mistral-small4` omitting
 behaves as `none` — 0 reasoning characters and 112 completion tokens, against 525 and 332 at
-`high`. [`configs/check-thinking.py`](configs/README.md) now holds all of this and runs inside
+`high`. `configs/check-thinking.py` now holds all of this and runs inside
 `configs/sync.sh --check`.
 
 **The second bug was omp's, and I had claimed it without proving it.** The morning's commit
@@ -1129,7 +1129,7 @@ owner's extensions and skills — holds under either reading.
 ## 🔧 2026-11-18 — image stack consolidated on FLUX.2 klein, OpenWebUI and sd-reclaim removed
 
 - **sd.cpp:** `--cache-mode spectrum` made FLUX.1-dev 1.6-2× faster (64 s → 39 s at 768²). FLUX.2 klein 4B (4 steps, Apache-2.0) then did the same image in about 8 s, so it replaced the FLUX.1-dev unit under the canonical name `sd-server.service` on `:7860`. Evidence: [`bench/2026-11-17-sd-cache/`](bench/2026-11-17-sd-cache/RESULTS.md); quality was judged by eye on a few prompts and one seed each.
-- **Wrappers:** `sd-gen`, `sd-edit` and `sd-insert` go through `sd-render` to the hot server (4-13 s); `SD_ENGINE=kontext` keeps the cold Kontext path. A global `sd-images` skill documents them. Bodies are in [`configs/WRAPPERS.md`](configs/WRAPPERS.md).
+- **Wrappers:** `sd-gen`, `sd-edit` and `sd-insert` go through `sd-render` to the hot server (4-13 s); `SD_ENGINE=kontext` keeps the cold Kontext path. A global `sd-images` skill documents them. Bodies are in `configs/WRAPPERS.md`.
 - **Removed:** `sd-reclaim` (its threshold could no longer be reached) and OpenWebUI (container, image, volume, Tailscale serve entry on `:8443`). The volume was archived to `~/open-webui-backup-2026-11-18.tar.gz` first.
 - **Docs:** README ports, diagram, §3.2 and §5 updated; roster now lists K2 Horizon, K2 Horizon 7B and Flint (sixteen models) and names Flint as the default seat.
 - **Not done:** the `sd-images` skill is only confirmed visible in Claude Code; opencode and omp discovery is untested.

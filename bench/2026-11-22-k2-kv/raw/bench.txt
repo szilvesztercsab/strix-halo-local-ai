@@ -1,0 +1,24 @@
+### Q4_0 | /home/user/Models/k2-horizon/K2-Horizon-MoVA-36B-A4B-Q4_0.gguf | k=f16 v=f16
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | --------------: | -------------------: |
+| k2-horizon 36B Q4_0            |  20.07 GiB |    37.44 B | Vulkan     | 999 |     2048 |   1 |            tg64 |         50.22 ± 0.00 |
+| k2-horizon 36B Q4_0            |  20.07 GiB |    37.44 B | Vulkan     | 999 |     2048 |   1 |   tg64 @ d10000 |         35.06 ± 0.00 |
+| k2-horizon 36B Q4_0            |  20.07 GiB |    37.44 B | Vulkan     | 999 |     2048 |   1 |   tg64 @ d32000 |         21.03 ± 0.00 |
+### Q4_0 | /home/user/Models/k2-horizon/K2-Horizon-MoVA-36B-A4B-Q4_0.gguf | k=q8_0 v=q8_0
+| model                          |       size |     params | backend    | ngl | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| k2-horizon 36B Q4_0            |  20.07 GiB |    37.44 B | Vulkan     | 999 |     2048 |   q8_0 |   q8_0 |   1 |            tg64 |         50.86 ± 0.00 |
+| k2-horizon 36B Q4_0            |  20.07 GiB |    37.44 B | Vulkan     | 999 |     2048 |   q8_0 |   q8_0 |   1 |   tg64 @ d10000 |         38.72 ± 0.00 |
+| k2-horizon 36B Q4_0            |  20.07 GiB |    37.44 B | Vulkan     | 999 |     2048 |   q8_0 |   q8_0 |   1 |   tg64 @ d32000 |         26.87 ± 0.00 |
+### Q4_0 | /home/user/Models/k2-horizon/K2-Horizon-MoVA-36B-A4B-Q4_0.gguf | k=q8_0 v=q4_0
+| model                          |       size |     params | backend    | ngl | n_ubatch | type_k | type_v |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | -----: | -----: | --: | --------------: | -------------------: |
+| k2-horizon 36B Q4_0            |  20.07 GiB |    37.44 B | Vulkan     | 999 |     2048 |   q8_0 |   q4_0 |   1 |            tg64 |         50.68 ± 0.00 |
+| k2-horizon 36B Q4_0            |  20.07 GiB |    37.44 B | Vulkan     | 999 |     2048 |   q8_0 |   q4_0 |   1 |   tg64 @ d10000 |         39.53 ± 0.00 |
+| k2-horizon 36B Q4_0            |  20.07 GiB |    37.44 B | Vulkan     | 999 |     2048 |   q8_0 |   q4_0 |   1 |   tg64 @ d32000 |         27.45 ± 0.00 |
+### Q4_K_M | /home/user/Models/k2-horizon/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf | k=f16 v=f16
+| model                          |       size |     params | backend    | ngl | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -------: | --: | --------------: | -------------------: |
+| k2-horizon 36B Q4_K - Medium   |  20.82 GiB |    37.44 B | Vulkan     | 999 |     2048 |   1 |            tg64 |         53.01 ± 0.00 |
+| k2-horizon 36B Q4_K - Medium   |  20.82 GiB |    37.44 B | Vulkan     | 999 |     2048 |   1 |   tg64 @ d10000 |         36.00 ± 0.00 |
+| k2-horizon 36B Q4_K - Medium   |  20.82 GiB |    37.44 B | Vulkan     | 999 |     2048 |   1 |   tg64 @ d32000 |         21.21 ± 0.00 |

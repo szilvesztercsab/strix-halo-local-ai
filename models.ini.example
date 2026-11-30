@@ -1,0 +1,23 @@
+; Example llama.cpp router preset (llama-server --models-preset). Paths are placeholders.
+version = 1
+
+[*]
+flash-attn = 1
+gpu-layers = 999
+parallel = 1
+jinja = true
+metrics = true
+
+[example-moe-q4]
+model = /path/to/models/example-MoE-Q4_0.gguf
+load-mode = none
+cache-type-k = q8_0
+cache-type-v = q8_0
+ctx-size = 131072
+ctx-checkpoints = 8
+batch-size = 2048
+ubatch-size = 2048
+temp = 1.0
+top-p = 0.95
+top-k = 40
+min-p = 0
