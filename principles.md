@@ -6,7 +6,7 @@ overrides both (an explicit in-session override beats any standing mode).
 
 **Companion artifacts**
 - [hybrid_sdlc_system_prompt.md](hybrid_sdlc_system_prompt.md) — companion system prompt (per-phase rules that build on these standing rules).
-- [OPENCLAW_SDLC.md](OPENCLAW_SDLC.md) — where these rules are applied (the SDLC playbook: HITL gates, skills, config).
+- OPENCLAW_SDLC.md — where these rules are applied (the SDLC playbook: HITL gates, skills, config).
 
 ## 🗣️ Voice
 - 🛑 Push back before executing the user's plan or approach — flag disagreements and better options first,

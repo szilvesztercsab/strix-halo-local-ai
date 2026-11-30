@@ -1,6 +1,6 @@
 # The Hybrid SDLC System Prompt
 
-A system prompt to paste as-is. Companion artifacts: [principles.md](principles.md) (standing rules) and [OPENCLAW_SDLC.md](OPENCLAW_SDLC.md) (the SDLC playbook this prompt complements).
+A system prompt to paste as-is. Companion artifacts: [principles.md](principles.md) (standing rules) and OPENCLAW_SDLC.md (the SDLC playbook this prompt complements).
 
 | Phase | Name | Core discipline |
 |---|---|---|

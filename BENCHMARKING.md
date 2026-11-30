@@ -466,7 +466,7 @@ Model choice was finally decided by measuring the **job**, not tokens/sec. Every
 | ~65k | **483** / 39.3 | 452 / **43.1** |
 | ~75k | **431** / 37.7 | 413 / **41.0** |
 
-gemma wins **prompt-processing** at every size; qwen wins **generation** at every size (consistent with the pure-speed backend A/B — [rocm-experiment/README.md](rocm-experiment/README.md)). Both lose ~24–28% tg as context grows.
+gemma wins **prompt-processing** at every size; qwen wins **generation** at every size (consistent with the pure-speed backend A/B — rocm-experiment/README.md). Both lose ~24–28% tg as context grows.
 
 > **🐛 CAVEAT / test bug:** the call didn't pass `num_ctx`, so ollama capped the prompt at ~65k — the intended 145k/217k points were truncated. **The "does SWA hold gemma's tg better at 100k+" question is therefore still unmeasured.**
 
@@ -479,7 +479,7 @@ gemma wins **prompt-processing** at every size; qwen wins **generation** at ever
 | P3 120-word explainer | good · 20.5 s (said "quadratic", imprecise) | good · 8.0 s (correct "linear KV") |
 
 - **Smarts ≈ tie** — both nailed the checkable probes; qwen marginally more precise, gemma more complete.
-- **Speed surprise: qwen 2.5–3× faster on fresh-session wall-time (7–8 s vs 18–20 s), reproducibly.** NOT explained by raw pp/tg (which are close). Same signature as gemma's earlier "R1 = 18.5 s" outlier → a real **gemma cold/fresh-response penalty**. Leading (unconfirmed) hypothesis: ollama's **SWA context-checkpointing** for gemma adds per-fresh-request setup cost qwen's full attention avoids — the SWA mechanism itself is documented in [gemma4-swa/README.md](gemma4-swa/README.md).
+- **Speed surprise: qwen 2.5–3× faster on fresh-session wall-time (7–8 s vs 18–20 s), reproducibly.** NOT explained by raw pp/tg (which are close). Same signature as gemma's earlier "R1 = 18.5 s" outlier → a real **gemma cold/fresh-response penalty**. Leading (unconfirmed) hypothesis: ollama's **SWA context-checkpointing** for gemma adds per-fresh-request setup cost qwen's full attention avoids — the SWA mechanism itself is documented in gemma4-swa/README.md.
 
 ### Verdict (honest, regime-dependent)
 
@@ -538,7 +538,7 @@ flowchart TD
 - `NUM_PARALLEL=3` + 262k context → **crashes** on large requests.
 - `NUM_PARALLEL=N>1` therefore only works with context **capped** so `N × ctx` fits (~60–80k/slot at N=3).
 
-**You cannot have both "no context cutting" and multi-slot parallelism on this box** — fixed 128 GB / ~105 GB GTT. Pick per priority: 267k no-cut sessions ⇒ `NUM_PARALLEL=1`; concurrent-load protection ⇒ capped context. (The swa-full container sidestepped this only because it ran its own single `--parallel 1` server — measured **tg 22.3 t/s at 188k context**, no crash; gemma-ollama ~43 t/s at 48k for reference — [gemma4-swa/README.md](gemma4-swa/README.md).)
+**You cannot have both "no context cutting" and multi-slot parallelism on this box** — fixed 128 GB / ~105 GB GTT. Pick per priority: 267k no-cut sessions ⇒ `NUM_PARALLEL=1`; concurrent-load protection ⇒ capped context. (The swa-full container sidestepped this only because it ran its own single `--parallel 1` server — measured **tg 22.3 t/s at 188k context**, no crash; gemma-ollama ~43 t/s at 48k for reference — gemma4-swa/README.md.)
 
 ---
 
@@ -839,8 +839,8 @@ been measuring this instead.
 | [README.md](README.md) | the **one rule** (212 GB/s ÷ active bytes), **current state** (ports, topology, AUR prebuilt), **the roster**, DeviceLost fix (§2.5), sampling history (§2.6), NPU (§4) |
 | [JOURNAL.md](JOURNAL.md) | harness pivot (2026-08-31), ollama decommission (2026-09-02), AUR prebuilt migration (2026-09-03), postmortem, timeline |
 | [bench/](bench/README.md) | the **re-runnable harness** behind the 2026-09-23 roster benchmark — throughput, two probe rounds, the agentic runner + scorer, and the raw result JSON |
-| [`configs/`](configs/README.md) | the **live configs** these numbers were measured against — `models.ini`, the systemd units, pi, opencode, omp — tracked in git with `sync.sh` |
+| `configs/` | the **live configs** these numbers were measured against — `models.ini`, the systemd units, pi, opencode, omp — tracked in git with `sync.sh` |
 | [bench/2026-09-29-flm-fleet/](bench/2026-09-29-flm-fleet/README.md) | the **20-model NPU sweep** — per-model JSON, the harness, and an **eight-point bias audit** of the harness that produced it |
-| [gemma4-swa/README.md](gemma4-swa/README.md) | SWA mechanism, the disproven premise, the 28× `--swa-full` numbers, fresh-penalty experiment |
-| [rocm-experiment/README.md](rocm-experiment/README.md) | the Vulkan-vs-ROCm backend A/B verdict (2026-08-29) |
+| gemma4-swa/README.md | SWA mechanism, the disproven premise, the 28× `--swa-full` numbers, fresh-penalty experiment |
+| rocm-experiment/README.md | the Vulkan-vs-ROCm backend A/B verdict (2026-08-29) |
 | [Artificial Analysis](https://artificialanalysis.ai/) | the intelligence spine for the ranked table |
