@@ -389,27 +389,6 @@
           "thinkingLevelMap": {
             "minimal": null
           }
-        },
-        {
-          "id": "qwen4-heretic-dangerous",
-          "contextWindow": 262144,
-          "input": [
-            "text",
-            "image"
-          ],
-          "reasoning": true,
-          "samplingParams": {
-            "temperature": 1.0,
-            "top_p": 0.95,
-            "top_k": 20,
-            "min_p": 0
-          },
-          "name": "Qwen4 35B-A3B heretic v3 ☠ DANGEROUS · UD-Q4_K_XL + MTP · 262k · sandbox only",
-          "maxTokens": 32768,
-          "thinkingLevelMap": {
-            "minimal": null,
-            "max": null
-          }
         }
       ]
     }
