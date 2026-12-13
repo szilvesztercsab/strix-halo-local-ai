@@ -12,8 +12,6 @@ graph LR
     V --> G["113 GiB GTT shared with CPU"]
 ```
 
-Legend: ⭐ default seat, ⚠️ sandbox only, 🧪 not benchmarked.
-
 Terms used below:
 
 - **GTT**: system RAM that the iGPU can address; on this APU it holds the model weights.
@@ -68,6 +66,8 @@ Terms used below:
 ## 📋 The roster
 
 The ids the router served on 2026-12-13, with the GGUF actually loaded. Sizes are decimal GB of the main file; most sections also load an mmproj and/or a drafter. Drafter and sampling settings are in the [example preset](configs/models.ini.example) and [setup](docs/setup.md#per-model-settings). Context is the `ctx-size` set.
+
+Markers: ⭐ default seat, ⚠️ sandbox only, 🧪 not benchmarked.
 
 **Current default seat: `qwen4-q2`, a trial since 2026-12-13** in pi, omp and opencode. Evidence is thin: see [benchmarks](docs/benchmarks.md#what-was-not-measured).
 
