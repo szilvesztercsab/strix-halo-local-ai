@@ -121,8 +121,6 @@ Image generation (stable-diffusion.cpp) and speech to text (whisper.cpp) also ru
 |---|---|---|
 | ROCm backend | Slower decode than Vulkan on gemma-4-26B-A4B Q4_0 (58.7 against 66.3 tokens/s), and a flash-attention deadlock on gpt-oss. Later ROCm releases may differ; re-test. | 2026-08-29 |
 | A model with a host-side tensor (qwen3.8-flash-next) | A 26.8 GiB tensor had no Vulkan kernel and stayed in CPU memory; decode stayed at 26.3 tokens/s even on a clean box. Check files with [`bench/ggufcheck.py`](bench/ggufcheck.py) before downloading. | 2026-09-23 |
-| qwen-code as a harness | No edge outside Qwen weights. | 2026-09-28 |
-| mistral-small4 | 65.5 GiB, decode fell from 39.7 to 11.4 tokens/s at 111k context, and its template rejects every `reasoning_effort` but `none` and `high`. | 2026-11-11 |
 | `amd_iommu=off`, `iommu=pt` | Not adopted: `iommu=off` gave under 2% decode in older notes, `iommu=pt` no gain. | undated |
 | `--swa-full` | Tried a 220 GiB allocation and crashed; context checkpoints replace it. | undated |
 | CPU/MoE offload flags | Add nothing on unified memory; `gpu-layers = 999`. | undated |
