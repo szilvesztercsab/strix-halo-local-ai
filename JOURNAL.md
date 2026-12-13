@@ -1147,3 +1147,12 @@ owner's extensions and skills — holds under either reading.
 - Added `k2-horizon-q2` (bartowski `Q2_K`, 13.6 GB, same 131k context and template settings as `k2-horizon`) to the router, pi, omp and opencode; roster is now twenty.
 - The `Q2_K` was chosen as the fastest Q2 by inference, not benchmark: the 2026-11-20 sweep favoured plain K-quants over IQ and dynamic quants on Vulkan, so bartowski's `IQ2_*` files and CompressedGemma's custom `Q2K-Sieve` were passed over.
 - Not measured: decode speed and any quality loss against the Q4 file. Router needs a restart to pick it up.
+
+## 🔧 2026-12-05 — qwen4-q2 added
+
+- Added `qwen4-q2` to the router, pi, omp and opencode. Qwen4-35B-A3B (arch `qwen4exp`, 41 layers, 256 experts / 8 used, 2 KV heads, ~3B active) is the only open Qwen4 size, so "smallest" means its smallest quant: unsloth `UD-IQ1_S` is 21.3 GB, but a Q2 with MTP was chosen instead.
+- Files: bartowski `Q2_K` ([repo](https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF), `Qwen4-35B-A3B-Q2_K.gguf`, 26.3 GB; ggml-org's is 27.9 GB, unsloth `UD-Q2_K_XL` 27.7 GB), `mmproj-Qwen4-35B-A3B-f16.gguf` from the same repo (0.9 GB), and unsloth's `MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf` ([repo](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF), 2.0 GB) as `spec-draft-model` with `draft-mtp`, `spec-draft-n-max 3` (the value from the Qwen4 launch blog).
+- Needs llama.cpp >= b13007 (the `qwen4` pre-tokenizer landed upstream by then); verified on b13146. It did not load on llama.cpp-vulkan-bin b12378 or b12752: `unknown pre-tokenizer type: 'qwen4'`.
+- Memory with only this model loaded at 262144 ctx: weights 26.3 GB + MTP drafter 2.0 GB + mmproj 0.9 GB; whole-GPU use ~31.7 GB (GTT 27.5 + VRAM 4.2, includes the desktop).
+- First smoke test on b13146 (one short prompt, tiny sample, not a benchmark): decode 86.3 t/s, MTP draft acceptance 62.7% (126/201, mean accepted length 2.88); the prefill figure is not meaningful. Long-context agentic use in OpenCode (about 14-58k context) ran roughly 50-65 t/s decode, derived from timestamps.
+- Not benchmarked; no quality measured at Q2. Router restarted, model live.
