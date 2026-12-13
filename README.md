@@ -56,7 +56,7 @@ graph LR
    - `mmproj-Qwen4-35B-A3B-f16.gguf` (bartowski, vision) into `~/models/qwen4`
    - `mtp-Qwen4-35B-A3B-Q8_0.gguf` (unsloth, the MTP drafter: a small helper that speeds up decode) into `~/models/qwen4/MTP`
 
-   To skip the drafter and vision, delete the `spec-type`, `spec-draft-model`, `spec-draft-n-max` and `mmproj` lines. Copy [configs/models.ini.example](configs/models.ini.example) to `~/.config/llama-router/models.ini`, keep the `[*]` section and that one model section, and replace every `/path/to/...` (including `slot-save-path`, here `~/llama-slots` written out in full) with your real paths.
+   To skip the drafter and vision, delete the `spec-type`, `spec-draft-model`, `spec-draft-n-max` and `mmproj` lines. Copy [configs/models.ini.example](configs/models.ini.example) to `~/.config/llama-router/models.ini`, keep the `[*]` section and the `[qwen4-q2]` section (delete the other 21 model sections, or keep those you have downloaded), and replace every `/path/to/...` (including `slot-save-path`, here `~/llama-slots` written out in full) with your real paths.
 5. Install and start the user unit (check its `ExecStart` matches `which llama-server`; details in [setup](docs/setup.md#router)):
 
    ```bash
