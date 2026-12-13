@@ -30,10 +30,6 @@ Each directory holds one dated write-up. They state their own method, build and 
 
 The speed write-ups (speed-tuning, quant-choice, sd-cache, lfm2.5) say at the top that quality was not measured. roster-tuned also reports a small auto-scored capability battery (n=1 per cell); roster-additions is a function check only.
 
-## What was dropped
-
-The probe, agentic and orchestration scripts, scorers, raw logs and result JSON are not kept. The agentic task and the launcher ran against a private fleet of other machines and a specific router setup, so they cannot be reproduced from this repository; only their results survive, in the write-ups and in [docs/benchmarks.md](../docs/benchmarks.md). Earlier sweeps of models that have since left the roster, and desk research with nothing run, were dropped for the same reason: no reader can use them.
-
 ## How to measure your own
 
 - Read speed from the server's own `timings` (`prompt_per_second`, `predicted_per_second`), not from wall time.
