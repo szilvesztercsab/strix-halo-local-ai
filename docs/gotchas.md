@@ -2,6 +2,19 @@
 
 Failure modes hit on one Strix Halo box (Ryzen AI Max+ 395, 128 GB) running llama.cpp with Vulkan, each as symptom, cause and fix. For setup see [setup.md](setup.md); for the numbers behind speed claims see [benchmarks.md](benchmarks.md).
 
+Find your symptom:
+
+```mermaid
+flowchart TD
+    A["Something is wrong"] --> B{"What do you see?"}
+    B -->|"won't load / OOM"| C["Memory and loading"]
+    B -->|"crash or device lost"| D["GPU stability"]
+    B -->|"HTTP 500, empty or garbage output"| E["llama.cpp and templates"]
+    B -->|"slow or no speedup"| F["Speculative decoding"]
+    B -->|"slow every turn, cache lost"| G["Harness behaviour"]
+    B -->|"numbers look odd"| H["Measurement traps"]
+```
+
 Most likely first stops:
 
 - [unknown pre-tokenizer](#model-fails-with-unknown-pre-tokenizer-type-qwen4)
@@ -11,7 +24,7 @@ Most likely first stops:
 
 Live-box checks were verified 2026-12-13 against llama.cpp b13146; an entry without a build was measured earlier and not re-run.
 
-## Memory and loading
+## 💾 Memory and loading
 
 ### Model fails with `unknown pre-tokenizer type: 'qwen4'`
 Symptom: load aborts with that message on Qwen4 GGUFs.
@@ -45,7 +58,7 @@ Symptom: with sliding-window attention (SWA) models, 55 GiB KV instead of 5.2 Gi
 Cause: `--swa-full` is an old workaround that context checkpoints replace.
 Fix: omit it; set `ctx-checkpoints = 8`.
 
-## GPU stability
+## 🔥 GPU stability
 
 ### `ErrorDeviceLost` mid-session
 Symptom: long dense-model session ends with `Stream ended without finish_reason`; the server log shows `ggml_vulkan: device lost on Vulkan0`; `dmesg` shows `amdgpu: ring comp_1.1.1 timeout` (the compute queue stalled) then a GPU reset.
@@ -67,7 +80,7 @@ Symptom: `GGML_ASSERT(device)` at startup.
 Cause: `ggml-vulkan` installed without the `ggml-cpu` backend.
 Fix: install both. Once fixed, transcription ran about 12 times faster than CPU-only.
 
-## llama.cpp and templates
+## 🧩 llama.cpp and templates
 
 ### Every turn re-prefills the whole conversation past ~90k tokens
 Symptom: turns take minutes at long context; log line `prompt state size ... exceeds cache size limit 8192.000 MiB, skipping`.
@@ -109,7 +122,7 @@ Symptom: no change and no warning after a config edit.
 Cause: several keys no-op quietly: a draft model without `spec-type`, omp reading `models.yml` rather than `models.json`, a thinking suffix in omp `enabledModels`.
 Fix: confirm on the running process: `tr '\0' ' ' < /proc/<child-pid>/cmdline`, or the child's startup log.
 
-## Speculative decoding
+## ⚡ Speculative decoding
 
 ### No speedup and nothing in the log
 Symptom: a drafter or MTP head is configured and speed is unchanged.
@@ -136,7 +149,7 @@ Symptom: raising `spec-draft-n-max` lowers speed.
 Cause: not isolated. `flint` (one pass per setting, means differ 2 to 8%): 85.9 / 84.2 / 79.2 t/s at n-max 3 / 5 / 7, 2026-11-17. The opposite held on `gemma4-dense-mtp` (standalone draft model): n-max 4 beat 2 by about 25% at 16k (2.52x vs 1.98x, 2026-09-30), while acceptance fell. Fused heads (`qwen3.8`) peaked at 2.
 Fix: sweep per model; the roster here uses 1 to 4.
 
-## Harness behaviour
+## 🛠️ Harness behaviour
 
 ### The whole prompt cache is lost every turn
 Symptom: `cache_read` is 0; each turn re-prefills (62,426 and 108,698 tokens seen).

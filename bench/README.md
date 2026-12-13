@@ -2,6 +2,12 @@
 
 Experiment write-ups and one utility script behind the numbers in [docs/benchmarks.md](../docs/benchmarks.md). Everything was measured on one machine (Ryzen AI Max+ 395, 128 GB) with llama.cpp and Vulkan.
 
+```mermaid
+flowchart LR
+    G["ggufcheck.py: inspect a GGUF"] --> W["Dated write-up per experiment"]
+    W --> B["docs/benchmarks.md: the numbers"]
+```
+
 ## Script
 
 [`ggufcheck.py`](ggufcheck.py) prints the tensor dtype histogram and the embedding, output and MTP (`nextn`) tensors of a GGUF, from a local path or a URL, reading only the header. Use it before downloading a large file. Stdlib only; `python3 ggufcheck.py <path-or-url>`.

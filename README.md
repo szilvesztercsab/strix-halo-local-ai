@@ -4,6 +4,16 @@ Run a 35B-parameter model locally at roughly 60 to 100 tokens/s on an AMD Ryzen 
 
 Verified 2026-12-13 against llama.cpp b13146. One machine, one owner: treat every value as a starting point, not a ranking.
 
+```mermaid
+graph LR
+    H["Harness: pi, omp, opencode"] --> R["Router :8100"]
+    R --> M["One resident llama-server model"]
+    M --> V["Vulkan / RADV"]
+    V --> G["113 GiB GTT shared with CPU"]
+```
+
+Legend: ⭐ default seat, ⚠️ sandbox only, 🧪 not benchmarked.
+
 Terms used below:
 
 - **GTT**: system RAM that the iGPU can address; on this APU it holds the model weights.
@@ -14,13 +24,13 @@ Terms used below:
 - **Harness**: the coding-agent client that talks to the endpoint. This repo has snippets for pi, omp and opencode; any OpenAI-compatible client works.
 - **KV cache**: the per-conversation attention memory; it grows with context and shares the same RAM pool.
 
-## What you need
+## 🧰 What you need
 
 - A Strix Halo machine with 128 GB unified memory. The 113 GiB GTT value and the sizes below assume that; 64 GB is untested and fits only the smaller models.
 - Arch-family Linux (here Omarchy, kernel 7.3.6, Mesa 26.3.1 with RADV). Other distributions: adapt the package and bootloader steps.
 - Roughly 30 GB of disk per 35B model. The default `qwen4-q2` takes about 32 GB of the 121 GiB pool when loaded (see [setup](docs/setup.md#memory-budget)).
 
-## The machine
+## 🖥️ The machine
 
 - Hardware: Ryzen AI Max+ 395 (Radeon 8060S iGPU, 32 threads), 121 GiB visible RAM shared by CPU, iGPU and NPU. GTT is raised to 113.49 GiB with a kernel parameter.
 - Software: `llama.cpp-vulkan-bin` (build in [setup](docs/setup.md#llamacpp)) on the Vulkan (RADV) backend. ROCm is not used.
@@ -28,7 +38,7 @@ Terms used below:
 - Speed: about 62 to 101 tokens/s decode at shallow context for most MoE models, down 31 to 51% by 100k context. The default, `qwen4-q2`, did 86.3 tokens/s on one short prompt and roughly 50 to 65 in OpenCode sessions at 14 to 58k context; it has no benchmark run. Table and caveats: [benchmarks](docs/benchmarks.md#results).
 - Not measured: nothing was re-swept after the llama.cpp and kernel updates of 2026-12-05, and the default has no quality evaluation. See [benchmarks](docs/benchmarks.md#what-was-not-measured).
 
-## Quick start
+## 🚀 Quick start
 
 1. Set the two kernel parameters in [setup](docs/setup.md#hardware-and-memory) and reboot. The `ttm.pages_limit` value there is for 128 GB; scale it to your RAM and leave headroom for the OS. Check after boot.
 2. Install the Vulkan stack and a Vulkan build of llama.cpp (b13007 or newer for Qwen4): [setup](docs/setup.md#os-and-gpu-stack), [setup](docs/setup.md#llamacpp). On Arch:
@@ -55,7 +65,7 @@ Terms used below:
 
 7. Point a harness at `http://127.0.0.1:8100/v1` with a snippet from [configs/harnesses/](configs/harnesses/), then run the [health checks](docs/setup.md#health-checks). Budget memory before adding more models ([setup](docs/setup.md#memory-budget)). If something fails, check [gotchas](docs/gotchas.md).
 
-## The roster
+## 📋 The roster
 
 The ids the router served on 2026-12-13, with the GGUF actually loaded. Sizes are decimal GB of the main file; most sections also load an mmproj and/or a drafter. Drafter and sampling settings are in the [example preset](configs/models.ini.example) and [setup](docs/setup.md#per-model-settings). Context is the `ctx-size` set.
 
@@ -65,7 +75,7 @@ Start with one of these (decode at shallow context, 2026-11-11 table unless note
 
 | id | why | decode, tokens/s |
 |---|---|---:|
-| qwen4-q2 | Current default, trial | 86.3 (smoke test, b13146) |
+| ⭐ qwen4-q2 | Current default, trial | 86.3 (smoke test, b13146) |
 | qwen3.6 | Most-measured model here | 80.3 |
 | gemma4-moe-mtp | Fastest MTP model at shallow depth; falls to 44 at 100k | 89.9 |
 | lfm2.5 | Fastest shallow decode in that table; thinks long | 100.9 |
@@ -76,14 +86,14 @@ Full roster:
 
 | id | what it is | GGUF | ctx | note |
 |---|---|---:|---:|---|
-| **qwen4-q2** | Qwen4-35B-A3B, Q2_K, vision | 26.3 | 262k | Trial default. MTP drafter. Needs llama.cpp b13007 or newer. Not benchmarked. |
+| ⭐ **qwen4-q2** | Qwen4-35B-A3B, Q2_K, vision | 26.3 | 262k | Trial default. MTP drafter. Needs llama.cpp b13007 or newer. Not benchmarked. |
 | qwen3.6 | Qwen3.6-35B-A3B, Q4_0, vision | 20.8 | 262k | Most-measured model here. DFlash2 drafter. |
-| qwen3.6-q3kxl | Qwen3.6-35B-A3B, UD-Q3_K_XL, vision | 16.8 | 262k | Smaller quant of the same model. Not benchmarked. |
-| qwen3.8-iq2xxs | Qwen3.8-27B (dense), UD-IQ2_XXS, vision | 7.2 | 262k | MTP drafter. Not benchmarked. |
-| qwen3.8-9b-heretic-dangerous | Qwen3.8-9B distill, uncensored ("heretic"), vision | 5.8 | 262k | **Sandbox only.** Refusals removed; do not expose to untrusted input or give it tools outside a throwaway environment. |
+| 🧪 qwen3.6-q3kxl | Qwen3.6-35B-A3B, UD-Q3_K_XL, vision | 16.8 | 262k | Smaller quant of the same model. Not benchmarked. |
+| 🧪 qwen3.8-iq2xxs | Qwen3.8-27B (dense), UD-IQ2_XXS, vision | 7.2 | 262k | MTP drafter. Not benchmarked. |
+| ⚠️ qwen3.8-9b-heretic-dangerous | Qwen3.8-9B distill, uncensored ("heretic"), vision | 5.8 | 262k | **Sandbox only.** Refusals removed; do not expose to untrusted input or give it tools outside a throwaway environment. |
 | gemma4-moe-mtp | Gemma 4 26B-A4B QAT, UD-Q4_K_XL, vision | 14.2 | 262k | MTP drafter. Fastest MTP model at shallow depth. |
 | gemma4-dense-mtp | Gemma 4 31B (dense) QAT, UD-Q4_K_XL, vision | 17.3 | 262k | MTP drafter. Dense; slow at depth. |
-| gemma4-12b-mtp | Gemma 4 12B QAT, UD-Q4_K_XL, vision | 6.7 | 262k | MTP drafter. Not benchmarked. |
+| 🧪 gemma4-12b-mtp | Gemma 4 12B QAT, UD-Q4_K_XL, vision | 6.7 | 262k | MTP drafter. Not benchmarked. |
 | gpt-oss | gpt-oss-20b, MXFP4 | 12.1 | 131k | |
 | laguna-xs | Laguna-XS-2.1, Q4_K_M | 19.6 | 262k | No drafter. |
 | lfm2.5 | LFM2.5-24B-A2B, Q4_0 | 13.6 | 131k | Fastest shallow decode in the 2026-11-11 table; thinks long. |
@@ -91,7 +101,7 @@ Full roster:
 | north-mini-code | North-Mini-Code-1.0, Q4_0 | 17.5 | 262k | Function smoke test only. |
 | holo4 | Holo4, Q4_K_M, vision | 21.3 | 262k | Function smoke test only. |
 | minicpm-v-4.7 | MiniCPM-V-4.7-35B-A3B, Q4_0, vision | 19.7 | 262k | Reasoning off. Function smoke test only. |
-| minicpm5-1b | MiniCPM5-1B, Q8_0 | 1.2 | 131k | Small-task model. Not benchmarked. |
+| 🧪 minicpm5-1b | MiniCPM5-1B, Q8_0 | 1.2 | 131k | Small-task model. Not benchmarked. |
 | muse-glimmer | Muse-Glimmer-30B, UD-Q4_K_XL, vision | 15.9 | 131k | Slow without a drafter (13.8 tokens/s shallow); a DFlash2 drafter roughly doubled short-prompt decode, 14.1 to 27.5 (2026-11-17, b12378). Only section using `mmap`. |
 | tiel-coder | Tiel-Coder-35B-A3B, UD-Q4_K_XL, vision | 22.7 | 262k | MTP head in the file. |
 | flint | RecursiveSI flint, Q4_0 | 22.8 | 262k | DFlash2 drafter (llama.cpp's default draft length; the preset sets none). |
@@ -105,7 +115,7 @@ Models are not redistributed here. Each has its own licence and some restrict us
 
 Image generation (stable-diffusion.cpp) and speech to text (whisper.cpp) also run as separate user units; see [setup](docs/setup.md#other-services).
 
-## Evaluated and rejected
+## 🚫 Evaluated and rejected
 
 | Approach | Why not | Date |
 |---|---|---|
@@ -117,7 +127,7 @@ Image generation (stable-diffusion.cpp) and speech to text (whisper.cpp) also ru
 | `--swa-full` | Tried a 220 GiB allocation and crashed; context checkpoints replace it. | undated |
 | CPU/MoE offload flags | Add nothing on unified memory; `gpu-layers = 999`. | undated |
 
-## Where to go next
+## 🧭 Where to go next
 
 - [docs/setup.md](docs/setup.md): kernel, GPU stack, llama.cpp, router, per-model settings, harnesses, health checks.
 - [docs/gotchas.md](docs/gotchas.md): failure modes as symptom, cause, fix. Use when stuck.
@@ -126,6 +136,6 @@ Image generation (stable-diffusion.cpp) and speech to text (whisper.cpp) also ru
 - [bench/](bench/README.md): the experiment write-ups and a GGUF pre-flight script.
 - [configs/](configs/): router unit, example preset, harness snippets.
 
-## Licence
+## 📄 Licence
 
 MIT. See [LICENSE](LICENSE). It covers this repository only, not the models or tools named in it.
