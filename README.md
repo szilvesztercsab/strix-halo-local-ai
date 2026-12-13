@@ -18,16 +18,6 @@ graph LR
     V --> G["113 GiB GTT shared with CPU"]
 ```
 
-Terms used below:
-
-- **GTT**: system RAM that the iGPU can address; on this APU it holds the model weights.
-- **MoE**: mixture of experts; only a few billion of the parameters run per token, which is why a 35B model decodes fast.
-- **MTP, DFlash2**: speculative-decoding drafters that guess tokens ahead so the main model verifies several at once.
-- **mmproj**: the vision projector file that gives a model image input.
-- **Prefill / decode**: reading the prompt / generating tokens; both are reported in tokens/s.
-- **Harness**: the coding-agent client that talks to the endpoint. This repo has snippets for pi, omp and opencode; any OpenAI-compatible client works.
-- **KV cache**: the per-conversation attention memory; it grows with context and shares the same RAM pool.
-
 ## 🧰 What you need
 
 - A Strix Halo machine with 128 GB unified memory. The 113 GiB GTT value and the sizes below assume that; 64 GB is untested and fits only the smaller models.
@@ -40,7 +30,6 @@ Terms used below:
 - Software: `llama.cpp-vulkan-bin` (build in [setup](docs/setup.md#llamacpp)) on the Vulkan (RADV) backend. ROCm is not used.
 - Serving: one `llama-server` router on `127.0.0.1:8100`, one model resident at a time, any coding harness on top.
 - Speed: about 62 to 101 tokens/s decode at shallow context for most MoE models, down 31 to 51% by 100k context. The default, `qwen4-q2`, did 86.3 tokens/s on one short prompt and roughly 50 to 65 in OpenCode sessions at 14 to 58k context; it has no benchmark run. Table and caveats: [benchmarks](docs/benchmarks.md#results).
-- Not measured: nothing was re-swept after the llama.cpp and kernel updates of 2026-12-05, and the default has no quality evaluation. See [benchmarks](docs/benchmarks.md#coverage-and-next-steps).
 
 ## 🚀 Quick start
 
