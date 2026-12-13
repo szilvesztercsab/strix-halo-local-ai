@@ -1,3 +1,0 @@
-#!/usr/bin/env bash
-echo "wayshot: no interactive display access in this environment" >&2
-exit 1

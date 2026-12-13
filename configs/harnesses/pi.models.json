@@ -1,0 +1,28 @@
+{
+  "providers": {
+    "llama-router": {
+      "api": "openai-completions",
+      "apiKey": "any-non-empty-string",
+      "baseUrl": "http://127.0.0.1:8100/v1",
+      "models": [
+        {
+          "id": "qwen4-q2",
+          "name": "Qwen4 35B-A3B Q2_K + MTP",
+          "contextWindow": 262144,
+          "maxTokens": 32768,
+          "input": ["text", "image"],
+          "reasoning": true,
+          "samplingParams": { "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0 }
+        },
+        {
+          "id": "gpt-oss",
+          "name": "gpt-oss 20B MXFP4",
+          "contextWindow": 131072,
+          "maxTokens": 16384,
+          "input": ["text"],
+          "reasoning": true
+        }
+      ]
+    }
+  }
+}

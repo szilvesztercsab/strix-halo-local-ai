@@ -1,0 +1,9 @@
+modelRoles:
+  default: llama-router/qwen4-q2:medium
+  slow: "@default"
+  task: "@default"
+  plan: "@default"
+  vision: "@default"
+enabledModels:
+  - llama-router/qwen4-q2
+  - llama-router/gpt-oss
