@@ -92,7 +92,9 @@ These each produced a wrong conclusion in this project at least once.
 
 Operator-side lessons from the same runs: [operator-lessons.md](operator-lessons.md).
 
-## What was not measured
+## Coverage and next steps
+
+Benchmarking is ongoing. The gaps below are the current to-do list, not permanent omissions; this page is rewritten as each one is closed.
 
 - **qwen4-q2** (Qwen4-35B-A3B, Q2_K, MTP, the current trial default). Only a smoke test on b13146: 86.3 t/s decode and 62.7% draft acceptance (126 of 201) on one short prompt. Two read-only OpenCode observations: long-context use at about 14-58k context ran roughly 50-65 t/s decode, derived from request timestamps (2026-12-05); and one repo-audit session at about 58k context made 47 tool calls with 3 errors and no retry loops (2026-12-13). Neither is a benchmark. No depth sweep, no hard battery, and no quality evaluation at Q2.
 - **Quality of every quant swap.** The Q4_0 files other than qwen3.6 were chosen by analogy from one model's speed result; Q4_0 has a known quality cost against K-quants, and none of this was measured. Same for q8_0 KV, `preserve_thinking`, and drafters (speculation should not change output; not verified).

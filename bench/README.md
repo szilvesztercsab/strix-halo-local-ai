@@ -1,5 +1,7 @@
 # bench
 
+*Experiments are point-in-time snapshots and are not re-run automatically.*
+
 Experiment write-ups and one utility script behind the numbers in [docs/benchmarks.md](../docs/benchmarks.md). Everything was measured on one machine (Ryzen AI Max+ 395, 128 GB) with llama.cpp and Vulkan.
 
 ```mermaid

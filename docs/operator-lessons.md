@@ -1,5 +1,7 @@
 # Operator lessons
 
+*Lessons from one operator's experience, not universal rules.*
+
 Rules for driving a local model through a coding agent (pi, omp, opencode), each backed by one measurement from this machine.
 
 These come from one owner's runs on one box. Each example carries its date; model names and builds have since changed, the rules have not. Server flags and setup live in [setup.md](setup.md) and [gotchas.md](gotchas.md); benchmark tables in [benchmarks.md](benchmarks.md).
