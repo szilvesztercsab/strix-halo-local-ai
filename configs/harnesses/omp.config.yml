@@ -26,4 +26,3 @@ enabledModels:
 - llama-router/k2-horizon-7b
 - llama-router/flint
 - llama-router/minicpm5-1b
-- llama-router/qwen3.8-9b-heretic-dangerous
