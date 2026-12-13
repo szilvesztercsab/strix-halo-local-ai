@@ -1,45 +1,36 @@
-# 🧪 The roster benchmark harness
+# bench
 
-The scripts behind [BENCHMARKING.md — the `tiel-coder` vs `qwen3.6` head-to-head (2026-09-25)](../BENCHMARKING.md) and the superseded three-model roster benchmark before it. Re-runnable: this is how the roster gets re-ranked after a model, quant, or `llama.cpp` change.
+Experiment write-ups and one utility script behind the numbers in [docs/benchmarks.md](../docs/benchmarks.md). Everything was measured on one machine (Ryzen AI Max+ 395, 128 GB) with llama.cpp and Vulkan.
 
-## What each script measures
+## Script
 
-| Script | Instrument | Output |
-|---|---|---|
-| `probes.py <port> <model> <out.json>` | **Raw throughput** (tg shallow, pp/tg at ~20k, read from the server's own `timings`) + **round-1 intelligence probes** | `results/res_<tag>.json` |
-| `hardprobes.py <port> <model> <out.json>` | **Round-2 (hard) intelligence probes** — the discriminating set | `results/hard_<tag>.json` |
-| `agentic.py <provider> <model> <thinking> <prefix>` | **The seven-machine agentic task** through the real `pi` harness, auto-scored against ground truth | `results/agentic_<tag>.json` |
-| `runmodel.sh <model-id> <thinking> <tag>` | Orchestrates one model end-to-end against the **router**: request the model (which evicts whatever was resident) → capture the load report → `probes.py` → `hardprobes.py` → `agentic.py` | all of the above |
+[`ggufcheck.py`](ggufcheck.py) prints the tensor dtype histogram and the embedding, output and MTP (`nextn`) tensors of a GGUF, from a local path or a URL, reading only the header. Use it before downloading a large file. Stdlib only; `python3 ggufcheck.py <path-or-url>`.
 
-## Running it
+## Write-ups
 
-> 🔀 **Topology changed 2026-09-25.** There are no longer three per-model units on three ports. One unit — `llama-router.service` on **`:8100`** — serves every model declared in `~/.config/llama-router/models.ini`, and `--models-max 1` evicts before it loads. So a model is selected by the `model` field in the request, not by starting a unit. `runmodel.sh` takes `<model-id> <thinking> <tag>` now; the old `<unit> <port> <provider> …` signature is gone.
+Each directory holds one dated write-up. They state their own method, build and limits, and separate readings from judgment.
 
-```bash
-# one model resident at a time - the router enforces this with --models-max 1
-systemctl --user stop sd-server.service   # free the image server memory first
+| write-up | topic |
+|---|---|
+| [2026-09-30-qwen38-mtp](2026-09-30-qwen38-mtp/README.md) | MTP speculation, per-model draft length, dense versus MoE |
+| [2026-11-11-roster-tuned](2026-11-11-roster-tuned/RESULTS.md) | decode and prefill at shallow, 28k and 100k context; the `top-k = 0` slowdown |
+| [2026-11-11-lfm2.5](2026-11-11-lfm2.5/RESULTS.md) | a fast model that thinks long; a draft head that loses at depth |
+| [2026-11-11-roster-additions](2026-11-11-roster-additions/SMOKE.md) | function smoke test of four added models (no speed or quality) |
+| [2026-11-17-speed-tuning](2026-11-17-speed-tuning/RESULTS.md) | ubatch size, KV cache type, drafters |
+| [2026-11-17-sd-cache](2026-11-17-sd-cache/RESULTS.md) | image generation: step cache, FLUX.2 klein |
+| [2026-11-20-quant-choice](2026-11-20-quant-choice/RESULTS.md) | quant versus speed, DFlash2 versus MTP |
 
-./runmodel.sh tiel-coder   minimal tiel      # current default seat
-./runmodel.sh qwen3.6      minimal q36
-./runmodel.sh qwen3.8      medium  q38
-# qwen3.8-flash-next was retired 2026-09-25 and its weights deleted
+The speed write-ups (speed-tuning, quant-choice, sd-cache, lfm2.5) say at the top that quality was not measured. roster-tuned also reports a small auto-scored capability battery (n=1 per cell); roster-additions is a function check only.
 
-systemctl --user start sd-server.service  # restore
-```
+## What was dropped
 
-⚠️ **Re-run the incumbent on the same day as any challenger.** The 2026-09-23 numbers were taken on the old three-unit topology, a different `ctx-size` for flash-next, and before `load-mode` was settled. Comparing a new model against those stored results would be comparing two machines. `runmodel.sh` now also prints **major fault counts before and after the run** — a model that pages is not comparable to one that doesn't, and that difference will not show up in `t/s` alone.
+The probe, agentic and orchestration scripts, scorers, raw logs and result JSON are not kept. The agentic task and the launcher ran against a private fleet of other machines and a specific router setup, so they cannot be reproduced from this repository; only their results survive, in the write-ups and in [docs/benchmarks.md](../docs/benchmarks.md). Earlier sweeps of models that have since left the roster, and desk research with nothing run, were dropped for the same reason: no reader can use them.
 
-⚠️ **Dry-run the scorer against a correct answer in the shape you will really get.** `agentic.py`'s `score_report()` once matched *the first line containing the hostname* — on a well-formed report that is the prose preamble, not the table row, and it marked a correct model 24/28. It now prefers an actual markdown table row and falls back to any candidate line. A first-match checker penalises the better writer ([lesson 15](../BENCHMARKING.md)).
+## How to measure your own
 
-`--runs N` sets N per probe (default 2). Each model is run at **its own live thinking level** — the one its `~/.pi/agent/settings.json` entry actually uses — because the point is to rank them *as configured*, not in an artificial common mode.
-
-## The rules this harness encodes
-
-- **🎯 If every model aces round 1, the round is broken.** That is why there are two probe files. `probes.py` returned 16/16 for all three models; `hardprobes.py` exists because that is not a result. Any new probe must be able to *fail*.
-- **✅ Verify the answer key in code before a model sees it**, and **dry-run every checker against a correct AND a wrong answer** — a checker that accepts everything scores 100% and teaches you nothing. (One scorer crash and one silently-broken checker were caught this way.)
-- **🔒 Solo and uncontended.** Stop `sd-server` first; one llama unit up at a time. A `cache_n: 0` assertion and a per-call nonce keep the prompt cache from flattering repeat runs.
-- **📋 Score against ground truth you collected yourself.** `agentic.py` carries the seven machines' real CPU/cores/RAM/OS in `GROUND`; re-collect it if the fleet changes. RAM matches within ±1 GB because `free -g` floors and `/proc/meminfo` rounds.
-
-## Caveats baked into the results
-
-Agentic cells are **N=1**; probes are **N=2**. The agentic task names its six SSH hosts explicitly rather than letting the model discover them from `~/.ssh/config` alone — the config also lists `szilvesztercsab-vm`, which is down, and chasing it adds pure variance. That makes these wall times **not** directly comparable to the 2026-08-12 eight-model run.
+- Read speed from the server's own `timings` (`prompt_per_second`, `predicted_per_second`), not from wall time.
+- Give every prompt a unique nonce and check `prompt_tokens` for the real depth, or the prompt cache and mislabelled depths will flatter the result.
+- Warm up before measuring; interleave configurations and repeat the baseline at the end.
+- Run one model resident with other GPU services stopped, and re-run the incumbent the same day as any challenger.
+- Differences under about 5% at one or two repetitions are noise.
+- Minimal read of speed from a running server: `curl -s localhost:8080/v1/chat/completions -H 'Content-Type: application/json' -d '{"messages":[{"role":"user","content":"Write a haiku. nonce 8123"}],"max_tokens":256}' | jq '.timings | {prompt_per_second, predicted_per_second}'` (adjust host and port).

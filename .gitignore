@@ -1,7 +1,5 @@
-
 *.bak
 *.bak-*
 *.pre-*
 *.pyc
 __pycache__/
-wayvnc-tablet-vnc.md

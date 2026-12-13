@@ -1,0 +1,106 @@
+; llama-server --models-preset file. Paths are placeholders; edit them.
+; Each section name is the model id the router serves. [*] applies to every
+; section; a key in a model section overrides it. The reference box repeats these
+; keys per section instead of using [*]. Comments sit on their own lines.
+
+[*]
+; flash attention on
+flash-attn = 1
+; offload all layers to the iGPU
+gpu-layers = 999
+; one slot: one chat at a time, the whole context for it
+parallel = 1
+batch-size = 2048
+ubatch-size = 2048
+; Prometheus /metrics endpoint
+metrics = true
+; no special load mode; try mmap if loading a model makes the system swap (docs/setup.md)
+load-mode = none
+; prompt-state snapshots kept per slot (llama.cpp default is 32; each costs memory)
+ctx-checkpoints = 8
+slot-save-path = /path/to/llama-slots
+min-p = 0
+reasoning = auto
+; cap on thinking tokens; the message is injected when the cap is hit
+reasoning-budget = 4096
+reasoning-budget-message = Reasoning budget reached. Stop analysing and give your best answer or tool call now.
+
+; MoE, 2-bit quant, vision, MTP drafter in its own GGUF.
+[qwen4-q2]
+model = /path/to/models/qwen4/Qwen4-35B-A3B-Q2_K.gguf
+; vision projector
+mmproj = /path/to/models/qwen4/mmproj-Qwen4-35B-A3B-f16.gguf
+spec-type = draft-mtp
+spec-draft-model = /path/to/models/qwen4/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf
+; tokens drafted per step; best value differs per model
+spec-draft-n-max = 3
+; quantized KV cache: less memory
+cache-type-k = q8_0
+cache-type-v = q8_0
+ctx-size = 262144
+temp = 1.0
+top-p = 0.95
+top-k = 20
+
+; MoE with a DFlash2 drafter (a separate GGUF; no spec-draft-n-max set).
+; The live preset sets no reasoning-budget for this section; this example inherits the [*] cap.
+[qwen3.6]
+model = /path/to/models/qwen3.6/Qwen_Qwen3.6-35B-A3B-Q4_0.gguf
+mmproj = /path/to/models/qwen3.6/mmproj-F16.gguf
+spec-type = draft-dflash2
+spec-draft-model = /path/to/models/qwen3.6/drafter/Qwen3.6-35B-A3B-DFlash2-Q8_0.gguf
+; template option: keep earlier thinking in the prompt
+chat-template-kwargs = {"preserve_thinking": true}
+cache-type-k = q8_0
+cache-type-v = q8_0
+ctx-size = 262144
+temp = 0.6
+top-p = 0.95
+top-k = 20
+
+; Dense model with a standalone MTP drafter and vision.
+[gemma4-dense-mtp]
+model = /path/to/models/gemma4-31b/gemma-4-31B-it-qat-UD-Q4_K_XL.gguf
+mmproj = /path/to/models/gemma4-31b/mmproj-F16.gguf
+spec-type = draft-mtp
+spec-draft-model = /path/to/models/gemma4-31b/MTP/mtp-gemma-4-31B-it-Q8_0.gguf
+spec-draft-n-max = 4
+cache-type-k = q8_0
+cache-type-v = q8_0
+ctx-size = 262144
+temp = 1.0
+top-p = 0.95
+top-k = 64
+
+; Vision model, no drafter, default f16 KV cache.
+; The live preset sets no reasoning-budget for this section.
+[minicpm-v-4.7]
+model = /path/to/models/minicpm-v-4.7/MiniCPM-V-4_7-35B-A3B-Q4_0.gguf
+mmproj = /path/to/models/minicpm-v-4.7/mmproj-model-f16.gguf
+; thinking off for this model
+reasoning = off
+ctx-size = 262144
+temp = 0.7
+top-p = 0.95
+top-k = 100
+repeat-penalty = 1.03
+
+; Small plain model: no drafter, no vision, smaller context.
+[minicpm5-1b]
+model = /path/to/models/minicpm5-1b/MiniCPM5-1B-Q8_0.gguf
+ctx-size = 131072
+temp = 0.9
+top-p = 0.95
+
+; Large model at 2-bit (Q2_K), no drafter.
+; The live preset sets no reasoning-budget for this section.
+[k2-horizon-q2]
+model = /path/to/models/k2-horizon/K2-Horizon-MoVA-36B-A4B-Q2_K.gguf
+; this model's template reads these options
+chat-template-kwargs = {"reasoning_effort": "high", "tool_call_format": "xml"}
+cache-type-k = q8_0
+cache-type-v = q8_0
+ctx-size = 131072
+temp = 1.0
+top-p = 0.95
+top-k = 40

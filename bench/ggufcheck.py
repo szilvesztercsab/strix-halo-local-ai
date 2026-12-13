@@ -1,26 +1,26 @@
-#!/usr/bin/env python3
-"""ggufcheck.py -- pre-flight a GGUF before downloading it.
+"""ggufcheck.py -- inspect a GGUF's tensor types before downloading all of it.
 
-    ./ggufcheck.py <url-or-path> [bytes]
+    python3 ggufcheck.py <url-or-local-path> [header_bytes]
 
-Range-fetches only the GGUF header (a few MB of a multi-GB file) and prints the
-tensor dtype histogram plus the embedding/output tensors. Use it to answer the
-question that actually decides whether a model is usable on this box:
+Reads only the GGUF header (default first 64 MiB, via an HTTP Range request for
+URLs) and prints the dtype histogram plus the embedding and output tensors.
+Raise header_bytes if the parser reports "need N ... have M" (large tensor
+tables). Pure stdlib; read-only.
 
-    DOES EVERY TENSOR HAVE A VULKAN KERNEL?
+Why: a tensor type the backend has no kernel for ends up in a CPU buffer or
+fails to load. Measured 2026-09-25: Qwen3.8-Flash-Next carried
+`per_layer_token_embd.weight` at IQ4_NL, which the Vulkan backend of that build
+could not place; 26.8 GiB stayed host-side and `-ot ...=Vulkan0` aborted. The
+check costs one range request instead of a 91 GB download.
 
-Why this exists (2026-09-25): qwen3.8-flash-next was downloaded at 91 GB and
-only then found to carry `per_layer_token_embd.weight` at IQ4_NL, which the
-Vulkan backend cannot place -- it lands in a CPU buffer, 26.8 GiB permanently
-host-side, whatever the quant or the total size. `-ot ...=Vulkan0` aborts with
-a core dump. The same check on ISTA-DASLab's GSQ-RCO requant found the same
-tensor at the same dtype in shard 2, ruling it out for the cost of one range
-request instead of 66 GB.
-
-Rules of thumb for this machine:
-  * `qwen4exp` arch  -> carries per_layer_token_embd (IQ4_NL). Expect a spill.
-  * type index >= GGML_TYPE_COUNT (43 on this build) -> will not load at all.
-  * Sum the sizes of any un-placeable tensors; that much RAM is off-GTT forever.
+What to look for:
+  * Any dtype printed as `typeN`: the id is not in the table below. Compare with
+    GGML_TYPE_COUNT in ggml/include/ggml.h of your llama.cpp build; ids at or
+    above it will not load.
+  * Large embedding tensors (`per_layer_token_embd`, `token_embd`, `output`) at
+    an unusual dtype. A Q4_0 per_layer_token_embd (as in Qwen4-35B-A3B Q2_K)
+    runs fine on Vulkan; the IQ4_NL one did not.
+  * MTP heads: tensor names containing `nextn` mean the file ships a draft head.
 """
 
 import struct, sys, urllib.request
@@ -28,7 +28,7 @@ import struct, sys, urllib.request
 GGML_TYPES = {0:'F32',1:'F16',2:'Q4_0',3:'Q4_1',6:'Q5_0',7:'Q5_1',8:'Q8_0',9:'Q8_1',
  10:'Q2_K',11:'Q3_K',12:'Q4_K',13:'Q5_K',14:'Q6_K',15:'Q8_K',16:'IQ2_XXS',17:'IQ2_XS',
  18:'IQ3_XXS',19:'IQ1_S',20:'IQ4_NL',21:'IQ3_S',22:'IQ2_S',23:'IQ4_XS',24:'I8',25:'I16',
- 26:'I32',27:'I64',28:'F64',29:'IQ1_M',30:'BF16',34:'TQ1_0',35:'TQ2_0',36:'MXFP4'}
+ 26:'I32',27:'I64',28:'F64',29:'IQ1_M',30:'BF16',34:'TQ1_0',35:'TQ2_0',39:'MXFP4',40:'NVFP4',41:'Q1_0',42:'Q2_0',43:'F8_E4M3'}  # ids from ggml.h, checked 2026-12-13 (GGML_TYPE_COUNT = 44)
 
 class R:
     def __init__(s, b): s.b=b; s.o=0
@@ -70,6 +70,7 @@ def fetch(url, nbytes):
     return urllib.request.urlopen(req, timeout=120).read()
 
 if __name__=='__main__':
+    if len(sys.argv) < 2: sys.exit(__doc__)
     src=sys.argv[1]
     n=int(sys.argv[2]) if len(sys.argv)>2 else 64*1024*1024
     buf = open(src,'rb').read(n) if not src.startswith('http') else fetch(src,n)
@@ -79,7 +80,5 @@ if __name__=='__main__':
     c=Counter(t for _,_,t in tensors)
     print("  dtype histogram:", dict(c.most_common()))
     for name,dims,t in tensors:
-        if 'per_layer' in name or 'token_embd' in name or 'output' in name:
-            sz=1
-            for d in dims: sz*=d
+        if 'per_layer' in name or name.startswith(('token_embd','output')) or 'nextn' in name:
             print(f"    {name:44s} {t:8s} dims={dims}")

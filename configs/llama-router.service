@@ -1,0 +1,20 @@
+# Install as ~/.config/systemd/user/llama-router.service
+# then: systemctl --user daemon-reload && systemctl --user enable --now llama-router
+[Unit]
+Description=llama.cpp router on port 8100
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/llama-server \
+  --models-preset %h/.config/llama-router/models.ini \
+  --models-autoload \
+  --models-max 1 \
+  --host 127.0.0.1 --port 8100 \
+  --cache-ram 28672 \
+  --cache-reuse 256 \
+  --jinja
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
