@@ -1,9 +1,29 @@
 modelRoles:
   default: llama-router/qwen4-q2:medium
-  slow: "@default"
-  task: "@default"
-  plan: "@default"
-  vision: "@default"
+  slow: '@default'
+  task: '@default'
+  plan: '@default'
+  vision: '@default'
 enabledModels:
-  - llama-router/qwen4-q2
-  - llama-router/gpt-oss
+- llama-router/tiel-coder
+- llama-router/laguna-xs
+- llama-router/qwen4-q2
+- llama-router/gemma4-moe-mtp
+- llama-router/qwen3.6
+- llama-router/qwen3.6-q3kxl
+- llama-router/qwen3.8-iq2xxs
+- llama-router/gemma4-dense-mtp
+- llama-router/gemma4-12b-mtp
+- llama-router/muse-glimmer
+- llama-router/gpt-oss
+- llama-router/lfm2.5
+- llama-router/minicpm-v-4.7
+- llama-router/holo4
+- llama-router/north-mini-code
+- llama-router/nemotron-lightning
+- llama-router/k2-horizon
+- llama-router/k2-horizon-q2
+- llama-router/k2-horizon-7b
+- llama-router/flint
+- llama-router/minicpm5-1b
+- llama-router/qwen3.8-9b-heretic-dangerous
