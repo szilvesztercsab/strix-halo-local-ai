@@ -537,39 +537,6 @@
             "min_p": 0
           },
           "attachment": false
-        },
-        "qwen3.8-9b-heretic-dangerous": {
-          "name": "Qwen3.8 9B heretic ☠ DANGEROUS · Q4_K_M · 262k · sandbox only",
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          },
-          "options": {
-            "temperature": 0.6,
-            "top_p": 0.95,
-            "top_k": 20,
-            "min_p": 0
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low",
-              "textVerbosity": "medium"
-            },
-            "high": {
-              "reasoningEffort": "high",
-              "textVerbosity": "low"
-            }
-          },
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
         }
       }
     }

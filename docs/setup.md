@@ -52,7 +52,7 @@ Weights are plain GGUF files. On qwen3.6 only (speed only), plain Q4_0 and Q4_K_
 One systemd user unit runs `llama-server` in router mode. Models are sections of a preset file; the router starts one child process per loaded model and proxies OpenAI-compatible requests by the `model` field.
 
 - Unit: [configs/llama-router.service](../configs/llama-router.service), installed to `~/.config/systemd/user/`. On a headless box run `loginctl enable-linger $USER` so the user unit survives logout.
-- Preset: [configs/models.ini.example](../configs/models.ini.example), all 22 roster models, copied to `~/.config/llama-router/models.ini` with real paths. Delete the sections for models you have not downloaded.
+- Preset: [configs/models.ini.example](../configs/models.ini.example), all 21 roster models, copied to `~/.config/llama-router/models.ini` with real paths. Delete the sections for models you have not downloaded.
 
 ```bash
 systemctl --user daemon-reload

@@ -369,26 +369,6 @@
             "min_p": 0
           },
           "maxTokens": 32768
-        },
-        {
-          "id": "qwen3.8-9b-heretic-dangerous",
-          "contextWindow": 262144,
-          "input": [
-            "text",
-            "image"
-          ],
-          "reasoning": true,
-          "samplingParams": {
-            "temperature": 0.6,
-            "top_p": 0.95,
-            "top_k": 20,
-            "min_p": 0
-          },
-          "name": "Qwen3.8 9B heretic ☠ DANGEROUS · Q4_K_M · 262k · sandbox only",
-          "maxTokens": 32768,
-          "thinkingLevelMap": {
-            "minimal": null
-          }
         }
       ]
     }

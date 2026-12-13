@@ -225,18 +225,6 @@ ctx-size = 131072
 temp = 0.9
 top-p = 0.95
 
-; Uncensored fine-tune. Sandbox only.
-[qwen3.8-9b-heretic-dangerous]
-model = /path/to/models/qwen3.8-9b-heretic/Qwen3.8-9B-Distill-uncensored-heretic.Q4_K_M.gguf
-mmproj = /path/to/models/qwen3.8-9b-heretic/Qwen3.8-9B-Distill-uncensored-heretic.mmproj-f16.gguf
-chat-template-kwargs = {"preserve_thinking": true}
-cache-type-k = q8_0
-cache-type-v = q8_0
-ctx-size = 262144
-temp = 0.6
-top-p = 0.95
-top-k = 20
-
 [qwen3.8-iq2xxs]
 model = /path/to/models/qwen3.8-27b-iq2xxs/Qwen3.8-27B-UD-IQ2_XXS.gguf
 mmproj = /path/to/models/qwen3.8-27b-iq2xxs/mmproj-F16.gguf
