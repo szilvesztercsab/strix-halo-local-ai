@@ -32,7 +32,7 @@ Conditions for every row: router (`--models-max 1`), each model with its own spe
 | muse-glimmer | 13.8 | 13.5 | 12.7 | | | no draft |
 
 ```mermaid
-xychart-beta
+xychart-beta horizontal
   title "Decode, shallow context (t/s)"
   x-axis ["lfm2.5", "gemma4-moe", "qwen3.6", "gpt-oss", "nemotron", "holo4", "north-mini", "tiel", "laguna", "minicpm-v", "gemma4-dense", "qwen3.8", "muse"]
   y-axis "t/s" 0 --> 110
