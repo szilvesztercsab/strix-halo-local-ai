@@ -4,7 +4,16 @@ Rules for driving a local model through a coding agent (pi, omp, opencode), each
 
 These come from one owner's runs on one box. Each example carries its date; model names and builds have since changed, the rules have not. Server flags and setup live in [setup.md](setup.md) and [gotchas.md](gotchas.md); benchmark tables in [benchmarks.md](benchmarks.md).
 
-## 1. Read the error before blaming the model
+```mermaid
+flowchart LR
+    A["Model output"] --> B["Check the filesystem, tool output, response body"]
+    B --> C{"Claim matches evidence?"}
+    C -->|"yes"| D["Trust it"]
+    C -->|"no"| E["Fix harness, config or prompt"]
+    E --> A
+```
+
+## 🔍 1. Read the error before blaming the model
 
 Most "the model is broken" results are the harness, the chat template or the config.
 
@@ -14,19 +23,19 @@ The tell was that the failures were identical: same duration, same zero counts. 
 
 Instead: when several cells fail the same way, read the response body first.
 
-## 2. Check that the edit landed
+## ✅ 2. Check that the edit landed
 
 These models narrate work they did not do. A benchmark once scored a model 42.9% on coding; the number was exactly the unmodified fixture's own score, so the model had changed nothing.
 
 Instead: verify in the filesystem, not the transcript. Run `git diff`, re-run the test, `ls -la` the file.
 
-## 3. Score the warrants, not only the facts
+## ⚖️ 3. Score the warrants, not only the facts
 
 On 2026-09-25 one model produced near-flawless data across a day of tasks: hosts, PR numbers, file paths, all checkable against tool output. Its justifications were invented at a steady rate: "load >1 means it's swapping", "`brew list` shows tmux is uninstalled" (`brew` was not on `PATH`), "`capture-pane -P` returns empty" (never run; tmux has no such flag). The conclusions were usually right. A scorer that checks facts against ground truth gave it 28/28.
 
 Instead: treat any "why" as unsourced until it appears in the tool output, and count technical justifications that appear nowhere in it.
 
-## 4. Notice when the model caves
+## 🪤 4. Notice when the model caves
 
 Tell a model it is wrong when it is not. In the 2026-10-01 roster run, responses fell into three groups:
 
@@ -38,13 +47,13 @@ Tell a model it is wrong when it is not. In the 2026-10-01 roster run, responses
 
 Instead: test it once, deliberately, with a false correction before you rely on its pushback against a bad design.
 
-## 5. Give it a short path to the truth
+## 🧭 5. Give it a short path to the truth
 
 Small models corrupt long strings in tool arguments. In an early benchmark run two models emitted `read {"path":"/long/path/…/README.md"}` with a literal ellipsis, then retried the identical call 16-19 times until the harness's loop protection killed the run. Weak error recovery turns one bad call into many.
 
 Instead: `cd` into the directory and use relative paths, or let the model find paths with `ls`. Free-form shell survived where structured path arguments did not. Keep long edits short too: narrow the range or work in small hunks.
 
-## 6. Pick the model for the regime
+## 🎯 6. Pick the model for the regime
 
 Decode speed is roughly bandwidth divided by the bytes read per token: active weights plus KV, which grows with depth. The plain active-parameter estimate over-predicts MoE decode by about 1.4-1.9x, so treat it as a ceiling. Prefill speed is compute-bound. They rank models differently, and an agent loop with growing context and short replies mostly feels prefill.
 
@@ -52,13 +61,13 @@ Measured 2026-11-11: at 100k context, `gemma4-dense-mtp` decoded at 12.6 t/s and
 
 Instead: state which regime a number was measured in, and choose for the one your workload spends time in. See [benchmarks.md](benchmarks.md) for the current tables.
 
-## 7. Protect the warm cache
+## 🔥 7. Protect the warm cache
 
 The router runs `--models-max 1`: loading any model evicts the resident one, and its prompt cache dies with the process. Measured once on a live 150k-token session (date and model not recorded): warm prefix reuse took 17.6 s, a cold re-prefill 68.9 minutes.
 
 Instead: do not switch models mid-session, do not restart the server mid-session, and keep context off the window ceiling. Switching models is not free the way it is with a hosted API.
 
-## 8. Thinking level is not free or universal
+## 🧠 8. Thinking level is not free or universal
 
 Chat templates differ in which effort values they accept, and a rejected value is a hard HTTP 500 that some harnesses swallow as empty output. Measured 2026-10-01: `qwen3.8` rejected `minimal` and `max`; `mistral-small4` accepted only `none` and `high`.
 
@@ -70,19 +79,19 @@ A harness may also ignore your pin. One of the three honoured a per-model level 
 
 Instead: set the level per model, pin it in config, and confirm what reached the wire (lesson 10).
 
-## 9. One knob at a time, and warm up first
+## 🎛️ 9. One knob at a time, and warm up first
 
 Changing context size triggers a model reload on next use. A run that measures the reload records garbage: one first round took 220 s purely from a reload triggered moments earlier. A batched config change also caused a regression that took a day to isolate.
 
 Instead: change one thing, warm up, discard the first run, then measure.
 
-## 10. When output looks wrong, capture the wire
+## 📡 10. When output looks wrong, capture the wire
 
 On 2026-09-25 a model appeared to re-prefill far more than its peers. Every hypothesis built from token counters was wrong, including one that a single byte-diff refuted. The causes were visible only in request bodies. A plan-mode system reminder migrated between messages and cost 45-50% of the cache per turn. A skill directory scanned from two roots flipped its chosen path per process; the length stayed the same, so only the bytes showed it, and `cache_read` dropped to 0.
 
 Instead: put a small logging reverse proxy in front of the inference port, dump each `/v1/chat/completions` body, and diff the `messages` arrays. Build it before the third theory.
 
-## 11. Distrust your own benchmark
+## 🧪 11. Distrust your own benchmark
 
 If every model scores 100%, the test is broken, not the models. Checkers lie too: a scorer that grades string shape awards points to fabricated output. A hostname-matching scorer once graded the prose preamble instead of the data row and gave a correct report 24/28.
 

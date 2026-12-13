@@ -4,6 +4,12 @@ How to reproduce this machine's local LLM setup, in order: memory, OS, llama.cpp
 
 Verified 2026-12-13 against llama.cpp b13146 on kernel 7.3.6-17-omarchy (Arch-based), Mesa 26.3.1. One machine, one owner's measurements: treat values as starting points.
 
+```mermaid
+flowchart LR
+  A["1 Kernel params + reboot"] --> B["2 Vulkan stack"] --> C["3 llama.cpp b13007+"]
+  C --> D["4 Preset + router unit"] --> E["5 Harness config"] --> F["6 Health checks"]
+```
+
 ## Hardware and memory
 
 The box is an AMD Ryzen AI Max+ 395 (Radeon 8060S iGPU, 32 threads) with 128 GB unified memory. Linux reports 121 GiB of RAM. CPU, iGPU and NPU share that pool.
@@ -53,6 +59,15 @@ One systemd user unit runs `llama-server` in router mode. Models are sections of
 ```bash
 systemctl --user daemon-reload
 systemctl --user enable --now llama-router
+```
+
+```mermaid
+flowchart LR
+  H["Harness"] -->|"model id"| R["Router :8100"]
+  R -->|"loaded"| M["llama-server child"]
+  R -->|"not loaded: evict old, load new"| M
+  M --> D["Drafter (MTP / DFlash2)"]
+  R -.->|"prompt cache"| C["--cache-ram"]
 ```
 
 Router flags:
@@ -113,6 +128,15 @@ Take sampling values from the model card; they differ (temperature 0.1 to 1.0, t
 
 Budget a model as weights + mmproj + drafter + KV cache + compute buffers, never the main GGUF alone. All of it lives in one pool of about 121 GiB that the OS, the desktop and `--cache-ram` also use. GTT is pinned RAM, so "fits in GTT" does not mean "fits". Use the load log (`KV buffer size`, compute buffer lines) for the KV and compute terms: they depend on layers, KV heads, context and cache type. Weights are on disk: add the sizes of every file the section names.
 
+```mermaid
+flowchart TB
+  subgraph POOL["Unified pool, about 121 GiB"]
+    W["Weights"] --- X["mmproj"] --- Y["Drafter"]
+    K["KV cache + compute buffers"] --- Z["--cache-ram (host RAM)"]
+    O["OS + desktop + other GPU services"]
+  end
+```
+
 Worked example, `qwen4-q2` (Qwen4-35B-A3B MoE, Q2_K, MTP, vision):
 
 | Part | Size (GB) |
@@ -127,7 +151,7 @@ The 2.5 GB gap covers KV cache, compute buffers and the desktop, which this meas
 
 Only one model is resident, so the largest single footprint plus `--cache-ram` is the number to keep under the pool. Watch `/proc/pressure/memory` rather than `MemAvailable`. GTT "used" lingers after a model unloads (reclaimable page pool); `/v1/models` shows which model is loaded.
 
-## Harnesses
+## 🔌 Harnesses
 
 Any OpenAI-compatible client works with base URL `http://127.0.0.1:8100/v1` and any non-empty API key. Model ids are the preset section names. Minimal snippets to merge into your own config, in [configs/harnesses/](../configs/harnesses/):
 
@@ -157,8 +181,8 @@ Each runs as its own user unit bound to loopback, outside the router, so none is
 
 | Service | What | Status |
 |---|---|---|
-| sd-server (stable-diffusion.cpp, Vulkan; AUR `stable-diffusion.cpp-vulkan-bin`) | FLUX.2 klein 4B Q8_0 with a Qwen3-4B Q8_0 text encoder and the flux2 VAE; `--flash-attn on --steps 4 --cfg-scale 1.0`, port 7860 | Unit active. cfg 7 (the default) washes out the distilled klein model. |
-| whisper-server (`whisper-cpp` with `ggml` and `ggml-vulkan`) | `ggml-large-v3-turbo-q5_0`, `-t 8`, port 8080, `--inference-path /v1/audio/transcriptions` | Active. Wants 16 kHz mono WAV; convert other formats first. On older Arch, `ggml-vulkan` alone crashed with `GGML_ASSERT(device)` until the separate `ggml-cpu` package was installed; today `ggml` provides it. |
-| FastFlowLM (`flm`, XDNA NPU) | `flm serve gemma4-it:e2b --ctx-len 65536 --pmode turbo --prefill-chunk-len 32768 --embed 1`, would bind port 52625 | Crash-looping, not fixed here; see [gotchas](gotchas.md). |
+| sd-server (stable-diffusion.cpp, Vulkan; AUR `stable-diffusion.cpp-vulkan-bin`) | FLUX.2 klein 4B Q8_0 with a Qwen3-4B Q8_0 text encoder and the flux2 VAE; `--flash-attn on --steps 4 --cfg-scale 1.0`, port 7860 | ✅ Unit active. cfg 7 (the default) washes out the distilled klein model. |
+| whisper-server (`whisper-cpp` with `ggml` and `ggml-vulkan`) | `ggml-large-v3-turbo-q5_0`, `-t 8`, port 8080, `--inference-path /v1/audio/transcriptions` | ✅ Active. Wants 16 kHz mono WAV; convert other formats first. On older Arch, `ggml-vulkan` alone crashed with `GGML_ASSERT(device)` until the separate `ggml-cpu` package was installed; today `ggml` provides it. |
+| FastFlowLM (`flm`, XDNA NPU) | `flm serve gemma4-it:e2b --ctx-len 65536 --pmode turbo --prefill-chunk-len 32768 --embed 1`, would bind port 52625 | ❌ Crash-looping, not fixed here; see [gotchas](gotchas.md). |
 
 Anything configured to use the NPU, such as a small-model or embedding role in a harness, is dead until `flm` runs again. The snippets in this repo do not depend on it.

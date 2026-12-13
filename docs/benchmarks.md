@@ -31,6 +31,14 @@ Conditions for every row: router (`--models-max 1`), each model with its own spe
 | qwen3.8 (27B dense) | 24.8 | 21.2 | 16.4 | | | MTP n-max 2 |
 | muse-glimmer | 13.8 | 13.5 | 12.7 | | | no draft |
 
+```mermaid
+xychart-beta
+  title "Decode, shallow context (t/s)"
+  x-axis ["lfm2.5", "gemma4-moe", "qwen3.6", "gpt-oss", "nemotron", "holo4", "north-mini", "tiel", "laguna", "minicpm-v", "gemma4-dense", "qwen3.8", "muse"]
+  y-axis "t/s" 0 --> 110
+  bar [100.9, 89.9, 80.3, 72.5, 71.6, 70.4, 64.6, 64.5, 63.8, 62.4, 32.8, 24.8, 13.8]
+```
+
 Reading the table:
 
 - Decode is bandwidth-bound: the ceiling is memory bandwidth (about 212 GB/s measured, 83% of the 256 GB/s spec) divided by bytes read per token. Prefill is compute-bound and does not follow this rule.
@@ -51,7 +59,12 @@ Newer readings. Not comparable with the table above unless stated; each carries 
 
 Image generation (not an LLM; stable-diffusion.cpp master_1043_3be2378, 2026-11-17, 768x768): FLUX.1-dev Q8 64.4 s for 20 steps, 36-39 s with `--cache-mode spectrum`; FLUX.2 klein 4B Q8 7.9-8.4 s for 4 steps. [Details](../bench/2026-11-17-sd-cache/RESULTS.md).
 
-## Method
+## 🧪 Method
+
+```mermaid
+flowchart LR
+  A["Unique nonce prompt"] --> B["Server timings"] --> C["Check cache_n, prompt_tokens"] --> D["Mean of 4 runs"]
+```
 
 **Speed probes.** Decode and prefill rates come from the server's own `timings` in each response, not from wall time. Each prompt carries a unique nonce and `cache_n` is checked, so the prompt cache cannot flatter a repeat run; depth is the real `prompt_tokens` (27-29k and 93-99k for the "28k" and "100k" cells). One model is resident, other GPU services are stopped, and cells are the mean of 4 runs. Kernel-level questions (ubatch, KV type, quant) use `llama-bench -fa 1 -ngl 999`; speculation uses a direct `llama-server` on a spare port with three short prompts (code, prose, edit). Speculation is only believed after `spec_decode_num_drafts_total` in `/metrics` is non-zero.
 
@@ -63,7 +76,7 @@ Image generation (not an LLM; stable-diffusion.cpp master_1043_3be2378, 2026-11-
 
 Write-ups with the full method per experiment: [bench/README.md](../bench/README.md).
 
-## Measurement traps
+## ⚠️ Measurement traps
 
 These each produced a wrong conclusion in this project at least once.
 
