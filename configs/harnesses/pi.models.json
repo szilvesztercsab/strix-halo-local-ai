@@ -6,21 +6,389 @@
       "baseUrl": "http://127.0.0.1:8100/v1",
       "models": [
         {
-          "id": "qwen4-q2",
-          "name": "Qwen4 35B-A3B Q2_K + MTP",
+          "id": "tiel-coder",
           "contextWindow": 262144,
-          "maxTokens": 32768,
-          "input": ["text", "image"],
+          "input": [
+            "text",
+            "image"
+          ],
           "reasoning": true,
-          "samplingParams": { "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0 }
+          "samplingParams": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0
+          },
+          "name": "Tiel-Coder 35B-A3B MoE · UD-Q4_K_XL + MTP · 262k",
+          "maxTokens": 32768
+        },
+        {
+          "id": "laguna-xs",
+          "name": "Laguna-XS 2.1 33B-A3B MoE · Q4_K_M · 262k",
+          "contextWindow": 262144,
+          "input": [
+            "text"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 1.0,
+            "top_k": 20,
+            "min_p": 0
+          },
+          "maxTokens": 32768
+        },
+        {
+          "id": "qwen4-q2",
+          "name": "Qwen4 35B-A3B MoE + MTP · Q2_K · 262k",
+          "contextWindow": 262144,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0
+          },
+          "maxTokens": 32768,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "max": null
+          }
+        },
+        {
+          "id": "gemma4-moe-mtp",
+          "name": "Gemma 4 26B-A4B MoE + MTP · Q4 QAT · 262k",
+          "contextWindow": 262144,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64,
+            "min_p": 0
+          },
+          "maxTokens": 32768
+        },
+        {
+          "id": "qwen3.6",
+          "contextWindow": 262144,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0
+          },
+          "name": "Qwen3.6 35B-A3B MoE · Q4_K_M · 262k",
+          "maxTokens": 32768
+        },
+        {
+          "id": "qwen3.6-q3kxl",
+          "contextWindow": 262144,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0
+          },
+          "name": "Qwen3.6 35B-A3B MoE · UD-Q3_K_XL · 262k",
+          "maxTokens": 32768
+        },
+        {
+          "id": "qwen3.8-iq2xxs",
+          "contextWindow": 262144,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0
+          },
+          "name": "Qwen3.8 27B hybrid · UD-IQ2_XXS · 262k",
+          "maxTokens": 32768,
+          "thinkingLevelMap": {
+            "minimal": null
+          }
+        },
+        {
+          "id": "gemma4-dense-mtp",
+          "name": "Gemma 4 31B dense + MTP · Q4 QAT · 262k",
+          "contextWindow": 262144,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64,
+            "min_p": 0
+          },
+          "maxTokens": 32768
+        },
+        {
+          "id": "gemma4-12b-mtp",
+          "name": "Gemma 4 12B Unified + MTP · Q4 QAT · 262k",
+          "contextWindow": 262144,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64,
+            "min_p": 0
+          },
+          "maxTokens": 32768
+        },
+        {
+          "id": "muse-glimmer",
+          "name": "Muse Glimmer 30B · UD-Q4_K_XL · 131k",
+          "contextWindow": 131072,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64,
+            "min_p": 0
+          },
+          "maxTokens": 16384
         },
         {
           "id": "gpt-oss",
-          "name": "gpt-oss 20B MXFP4",
+          "name": "gpt-oss 20B-A3.6B MoE · MXFP4 · 131k",
           "contextWindow": 131072,
-          "maxTokens": 16384,
-          "input": ["text"],
-          "reasoning": true
+          "input": [
+            "text"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 1.0,
+            "min_p": 0
+          },
+          "maxTokens": 16384
+        },
+        {
+          "id": "lfm2.5",
+          "name": "LFM2.5 24B-A2B MoE · QAD Q4_0 · 131k",
+          "contextWindow": 131072,
+          "input": [
+            "text"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 0.1,
+            "top_p": 1.0,
+            "top_k": 50,
+            "min_p": 0
+          },
+          "maxTokens": 16384
+        },
+        {
+          "id": "minicpm-v-4.7",
+          "name": "MiniCPM-V 4.7 35B-A3B MoE · Q4_K_M · 262k",
+          "contextWindow": 262144,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": false,
+          "samplingParams": {
+            "temperature": 0.7,
+            "top_p": 0.95,
+            "top_k": 100,
+            "min_p": 0
+          },
+          "maxTokens": 32768
+        },
+        {
+          "id": "holo4",
+          "name": "Holo4 35B-A3B MoE · Q4_K_M · 262k",
+          "contextWindow": 262144,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0
+          },
+          "maxTokens": 32768
+        },
+        {
+          "id": "north-mini-code",
+          "name": "North-Mini-Code 1.0 30B-A3B MoE · UD-Q4_K_XL · 262k",
+          "contextWindow": 262144,
+          "input": [
+            "text"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "min_p": 0
+          },
+          "maxTokens": 32768
+        },
+        {
+          "id": "nemotron-lightning",
+          "name": "Nemotron 3.5 Lightning 30B-A3B MoE · UD-Q4_K_XL · 262k",
+          "contextWindow": 262144,
+          "input": [
+            "text"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "min_p": 0
+          },
+          "maxTokens": 32768
+        },
+        {
+          "id": "k2-horizon",
+          "name": "K2 Horizon MoVA 36B-A4B MoE · Q4_K_M · 131k",
+          "contextWindow": 131072,
+          "input": [
+            "text"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 40,
+            "min_p": 0
+          },
+          "maxTokens": 32768,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "xhigh": null,
+            "max": null
+          }
+        },
+        {
+          "id": "k2-horizon-q2",
+          "name": "K2 Horizon MoVA 36B-A4B MoE · Q2_K · 131k",
+          "contextWindow": 131072,
+          "input": [
+            "text"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 40,
+            "min_p": 0
+          },
+          "maxTokens": 32768,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "xhigh": null,
+            "max": null
+          }
+        },
+        {
+          "id": "k2-horizon-7b",
+          "name": "K2 Horizon 7B dense · Q4_K_M · 262k",
+          "contextWindow": 262144,
+          "input": [
+            "text"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 40,
+            "min_p": 0
+          },
+          "maxTokens": 32768,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "xhigh": null,
+            "max": null
+          }
+        },
+        {
+          "id": "flint",
+          "name": "Flint 40B-A2.5B MoE · UD-Q4_K_XL · DFlash2 · 262k",
+          "contextWindow": 262144,
+          "input": [
+            "text"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0
+          },
+          "maxTokens": 65536
+        },
+        {
+          "id": "minicpm5-1b",
+          "name": "MiniCPM5 1B · Q8_0 · 131k",
+          "contextWindow": 131072,
+          "input": [
+            "text"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 0.9,
+            "top_p": 0.95,
+            "min_p": 0
+          },
+          "maxTokens": 32768
+        },
+        {
+          "id": "qwen3.8-9b-heretic-dangerous",
+          "contextWindow": 262144,
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "samplingParams": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0
+          },
+          "name": "Qwen3.8 9B heretic ☠ DANGEROUS · Q4_K_M · 262k · sandbox only",
+          "maxTokens": 32768,
+          "thinkingLevelMap": {
+            "minimal": null
+          }
         }
       ]
     }

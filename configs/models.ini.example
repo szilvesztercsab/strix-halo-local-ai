@@ -26,16 +26,13 @@ reasoning = auto
 reasoning-budget = 4096
 reasoning-budget-message = Reasoning budget reached. Stop analysing and give your best answer or tool call now.
 
-; MoE, 2-bit quant, vision, MTP drafter in its own GGUF.
+; MoE, 2-bit quant, vision, MTP drafter in its own GGUF. Default seat (trial).
 [qwen4-q2]
 model = /path/to/models/qwen4/Qwen4-35B-A3B-Q2_K.gguf
-; vision projector
 mmproj = /path/to/models/qwen4/mmproj-Qwen4-35B-A3B-f16.gguf
-spec-type = draft-mtp
 spec-draft-model = /path/to/models/qwen4/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf
-; tokens drafted per step; best value differs per model
+spec-type = draft-mtp
 spec-draft-n-max = 3
-; quantized KV cache: less memory
 cache-type-k = q8_0
 cache-type-v = q8_0
 ctx-size = 262144
@@ -46,24 +43,72 @@ top-k = 20
 ; MoE with a DFlash2 drafter (a separate GGUF; no spec-draft-n-max set).
 [qwen3.6]
 model = /path/to/models/qwen3.6/Qwen_Qwen3.6-35B-A3B-Q4_0.gguf
-mmproj = /path/to/models/qwen3.6/mmproj-F16.gguf
 spec-type = draft-dflash2
 spec-draft-model = /path/to/models/qwen3.6/drafter/Qwen3.6-35B-A3B-DFlash2-Q8_0.gguf
-; template option: keep earlier thinking in the prompt
-chat-template-kwargs = {"preserve_thinking": true}
+mmproj = /path/to/models/qwen3.6/mmproj-F16.gguf
 cache-type-k = q8_0
 cache-type-v = q8_0
+chat-template-kwargs = {"preserve_thinking": true}
 ctx-size = 262144
 temp = 0.6
 top-p = 0.95
 top-k = 20
 
+[qwen3.6-q3kxl]
+model = /path/to/models/qwen3.6-q3kxl/Qwen3.6-35B-A3B-UD-Q3_K_XL.gguf
+spec-type = draft-dflash2
+spec-draft-model = /path/to/models/qwen3.6/drafter/Qwen3.6-35B-A3B-DFlash2-Q8_0.gguf
+mmproj = /path/to/models/qwen3.6/mmproj-F16.gguf
+cache-type-k = q8_0
+cache-type-v = q8_0
+chat-template-kwargs = {"preserve_thinking": true}
+ctx-size = 262144
+temp = 0.6
+top-p = 0.95
+top-k = 20
+
+; Loaded with mmap (load-mode override); DFlash2 drafter.
+[muse-glimmer]
+model = /path/to/models/muse-glimmer/Muse-Glimmer-30B-UD-Q4_K_XL.gguf
+spec-type = draft-dflash2
+spec-draft-model = /path/to/models/muse-glimmer/drafter/Muse-Glimmer-30B-DFlash2-Q8_0.gguf
+mmproj = /path/to/models/muse-glimmer/mmproj-Muse-Glimmer-30B-BF16.gguf
+load-mode = mmap
+ctx-size = 131072
+temp = 1.0
+top-p = 0.95
+top-k = 64
+
+[tiel-coder]
+model = /path/to/models/tiel-coder/Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf
+mmproj = /path/to/models/tiel-coder/mmproj-BF16.gguf
+spec-type = draft-mtp
+spec-draft-n-max = 1
+cache-type-k = q8_0
+cache-type-v = q8_0
+chat-template-kwargs = {"preserve_thinking": true}
+ctx-size = 262144
+temp = 0.6
+top-p = 0.95
+top-k = 20
+
+[gemma4-moe-mtp]
+model = /path/to/models/gemma4-26b-a4b/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf
+mmproj = /path/to/models/gemma4-26b-a4b/mmproj-F16.gguf
+spec-draft-model = /path/to/models/gemma4-26b-a4b/MTP/mtp-gemma-4-26B-A4B-it-Q8_0.gguf
+spec-type = draft-mtp
+spec-draft-n-max = 2
+ctx-size = 262144
+temp = 1.0
+top-p = 0.95
+top-k = 64
+
 ; Dense model with a standalone MTP drafter and vision.
 [gemma4-dense-mtp]
 model = /path/to/models/gemma4-31b/gemma-4-31B-it-qat-UD-Q4_K_XL.gguf
 mmproj = /path/to/models/gemma4-31b/mmproj-F16.gguf
-spec-type = draft-mtp
 spec-draft-model = /path/to/models/gemma4-31b/MTP/mtp-gemma-4-31B-it-Q8_0.gguf
+spec-type = draft-mtp
 spec-draft-n-max = 4
 cache-type-k = q8_0
 cache-type-v = q8_0
@@ -72,18 +117,106 @@ temp = 1.0
 top-p = 0.95
 top-k = 64
 
-; Vision model, no drafter, default f16 KV cache.
-; The live preset sets no reasoning-budget for this section.
+[gemma4-12b-mtp]
+model = /path/to/models/gemma4-12b/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf
+mmproj = /path/to/models/gemma4-12b/mmproj-F16.gguf
+spec-draft-model = /path/to/models/gemma4-12b/MTP/mtp-gemma-4-12B-it.gguf
+spec-type = draft-mtp
+spec-draft-n-max = 4
+cache-type-k = q8_0
+cache-type-v = q8_0
+ctx-size = 262144
+temp = 1.0
+top-p = 0.95
+top-k = 64
+
+[laguna-xs]
+model = /path/to/models/laguna-xs/Laguna-XS-2.1-Q4_K_M.gguf
+ctx-size = 262144
+temp = 1.0
+top-p = 1.0
+top-k = 20
+
+[gpt-oss]
+model = /path/to/models/gpt-oss-20b/gpt-oss-20b-MXFP4.gguf
+ctx-size = 131072
+temp = 1.0
+top-p = 1.0
+top-k = 40
+
+[lfm2.5]
+model = /path/to/models/lfm2.5/LFM2.5-24B-A2B-QAD-Q4_0.gguf
+ctx-size = 131072
+temp = 0.1
+top-p = 1.0
+top-k = 50
+repeat-penalty = 1.05
+
+; Vision model, no drafter, default f16 KV cache. The live preset sets no reasoning-budget here; this section inherits the [*] cap.
 [minicpm-v-4.7]
 model = /path/to/models/minicpm-v-4.7/MiniCPM-V-4_7-35B-A3B-Q4_0.gguf
 mmproj = /path/to/models/minicpm-v-4.7/mmproj-model-f16.gguf
-; thinking off for this model
 reasoning = off
 ctx-size = 262144
 temp = 0.7
 top-p = 0.95
 top-k = 100
 repeat-penalty = 1.03
+
+[holo4]
+model = /path/to/models/holo4/q4_k_m.gguf
+mmproj = /path/to/models/holo4/mmproj.f16.gguf
+ctx-size = 262144
+temp = 0.6
+top-p = 0.95
+top-k = 20
+
+[north-mini-code]
+model = /path/to/models/north-mini-code/North-Mini-Code-1.0-Q4_0.gguf
+ctx-size = 262144
+temp = 1.0
+top-p = 0.95
+top-k = 40
+
+[nemotron-lightning]
+model = /path/to/models/nemotron-lightning/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_0.gguf
+spec-type = draft-mtp
+spec-draft-n-max = 1
+chat-template-kwargs = {"force_nonempty_content": true}
+ctx-size = 262144
+temp = 1.0
+top-p = 0.95
+top-k = 40
+
+; The live preset sets no reasoning-budget here; this section inherits the [*] cap.
+[k2-horizon]
+model = /path/to/models/k2-horizon/K2-Horizon-MoVA-36B-A4B-Q4_0.gguf
+cache-type-k = q8_0
+cache-type-v = q8_0
+chat-template-kwargs = {"reasoning_effort": "high", "tool_call_format": "xml"}
+ctx-size = 131072
+temp = 1.0
+top-p = 0.95
+top-k = 40
+
+; The live preset sets no reasoning-budget here; this section inherits the [*] cap.
+[k2-horizon-7b]
+model = /path/to/models/k2-horizon-7b/K2-Horizon-7B-Q4_K_M.gguf
+chat-template-kwargs = {"reasoning_effort": "high", "tool_call_format": "xml"}
+ctx-size = 262144
+temp = 1.0
+top-p = 0.95
+top-k = 40
+
+; The live preset sets no reasoning-budget here; this section inherits the [*] cap.
+[flint]
+model = /path/to/models/flint/RecursiveSI_flint-Q4_0.gguf
+spec-type = draft-dflash2
+spec-draft-model = /path/to/models/flint/Flint-DFlash2-Q8_0.gguf
+ctx-size = 262144
+temp = 1.0
+top-p = 0.95
+top-k = 20
 
 ; Small plain model: no drafter, no vision, smaller context.
 [minicpm5-1b]
@@ -92,14 +225,38 @@ ctx-size = 131072
 temp = 0.9
 top-p = 0.95
 
-; Large model at 2-bit (Q2_K), no drafter.
-; The live preset sets no reasoning-budget for this section.
-[k2-horizon-q2]
-model = /path/to/models/k2-horizon/K2-Horizon-MoVA-36B-A4B-Q2_K.gguf
-; this model's template reads these options
-chat-template-kwargs = {"reasoning_effort": "high", "tool_call_format": "xml"}
+; Uncensored fine-tune. Sandbox only.
+[qwen3.8-9b-heretic-dangerous]
+model = /path/to/models/qwen3.8-9b-heretic/Qwen3.8-9B-Distill-uncensored-heretic.Q4_K_M.gguf
+mmproj = /path/to/models/qwen3.8-9b-heretic/Qwen3.8-9B-Distill-uncensored-heretic.mmproj-f16.gguf
+chat-template-kwargs = {"preserve_thinking": true}
 cache-type-k = q8_0
 cache-type-v = q8_0
+ctx-size = 262144
+temp = 0.6
+top-p = 0.95
+top-k = 20
+
+[qwen3.8-iq2xxs]
+model = /path/to/models/qwen3.8-27b-iq2xxs/Qwen3.8-27B-UD-IQ2_XXS.gguf
+mmproj = /path/to/models/qwen3.8-27b-iq2xxs/mmproj-F16.gguf
+spec-type = draft-mtp
+spec-draft-model = /path/to/models/qwen3.8-27b-iq2xxs/MTP/mtp-Qwen3.8-27B-Q4_0.gguf
+spec-draft-n-max = 2
+chat-template-kwargs = {"preserve_thinking": true}
+cache-type-k = q8_0
+cache-type-v = q8_0
+ctx-size = 262144
+temp = 0.6
+top-p = 0.95
+top-k = 20
+
+; Large model at 2-bit (Q2_K), no drafter. The live preset sets no reasoning-budget here; this section inherits the [*] cap.
+[k2-horizon-q2]
+model = /path/to/models/k2-horizon/K2-Horizon-MoVA-36B-A4B-Q2_K.gguf
+cache-type-k = q8_0
+cache-type-v = q8_0
+chat-template-kwargs = {"reasoning_effort": "high", "tool_call_format": "xml"}
 ctx-size = 131072
 temp = 1.0
 top-p = 0.95
