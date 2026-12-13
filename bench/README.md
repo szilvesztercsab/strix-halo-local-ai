@@ -33,8 +33,5 @@ The speed write-ups (speed-tuning, quant-choice, sd-cache, lfm2.5) say at the to
 ## How to measure your own
 
 - Read speed from the server's own `timings` (`prompt_per_second`, `predicted_per_second`), not from wall time.
-- Give every prompt a unique nonce and check `prompt_tokens` for the real depth, or the prompt cache and mislabelled depths will flatter the result.
-- Warm up before measuring; interleave configurations and repeat the baseline at the end.
-- Run one model resident with other GPU services stopped, and re-run the incumbent the same day as any challenger.
-- Differences under about 5% at one or two repetitions are noise.
-- Minimal read of speed from a running server: `curl -s localhost:8080/v1/chat/completions -H 'Content-Type: application/json' -d '{"messages":[{"role":"user","content":"Write a haiku. nonce 8123"}],"max_tokens":256}' | jq '.timings | {prompt_per_second, predicted_per_second}'` (adjust host and port).
+- Method details and traps: [benchmarks](../docs/benchmarks.md#method), [gotchas](../docs/gotchas.md#measurement-traps).
+- Minimal read of speed from a running server: `curl -s 127.0.0.1:8100/v1/chat/completions -H 'Content-Type: application/json' -d '{"model":"qwen4-q2","messages":[{"role":"user","content":"Write a haiku. nonce 8123"}],"max_tokens":256}' | jq '.timings | {prompt_per_second, predicted_per_second}'` (needs `jq`; through the router `model` is required, so use a section name from your preset; for a direct llama-server drop it and change the port).

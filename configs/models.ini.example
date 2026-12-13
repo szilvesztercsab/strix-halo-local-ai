@@ -18,6 +18,7 @@ metrics = true
 load-mode = none
 ; prompt-state snapshots kept per slot (llama.cpp default is 32; each costs memory)
 ctx-checkpoints = 8
+; directory must exist; use an absolute path, no ~
 slot-save-path = /path/to/llama-slots
 min-p = 0
 reasoning = auto
@@ -43,7 +44,6 @@ top-p = 0.95
 top-k = 20
 
 ; MoE with a DFlash2 drafter (a separate GGUF; no spec-draft-n-max set).
-; The live preset sets no reasoning-budget for this section; this example inherits the [*] cap.
 [qwen3.6]
 model = /path/to/models/qwen3.6/Qwen_Qwen3.6-35B-A3B-Q4_0.gguf
 mmproj = /path/to/models/qwen3.6/mmproj-F16.gguf

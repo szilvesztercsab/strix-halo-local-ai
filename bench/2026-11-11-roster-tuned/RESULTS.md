@@ -37,7 +37,7 @@ These numbers are stale for qwen3.6, tiel-coder and laguna-xs: later changes (q8
 
 ## Capability instruments
 
-Auto-scored with answer keys; hard battery on three finalists, n=1 per cell, so one probe moves a score by 17-20 points.
+Auto-scored with answer keys; hard battery on four finalists (laguna-xs: 80% intelligence, 60% accuracy, 3451 tokens per correct answer; the three below were 100% accurate), n=1 per cell, so one probe moves a score by 17-20 points.
 
 | instrument | qwen3.6 | tiel-coder | gemma4-moe-mtp |
 |---|---:|---:|---:|
