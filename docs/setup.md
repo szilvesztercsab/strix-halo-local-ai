@@ -1,5 +1,7 @@
 # Setup
 
+*The setup that currently works here, not the only one. Values are starting points; re-verify after upgrades.*
+
 How to reproduce this machine's local LLM setup, in order: memory, OS, llama.cpp, the router, per-model settings, coding harnesses, health checks.
 
 Verified 2026-12-13 against llama.cpp b13146 on kernel 7.3.6-17-omarchy (Arch-based), Mesa 26.3.1. One machine, one owner's measurements: treat values as starting points.

@@ -1,5 +1,7 @@
 # Gotchas
 
+*Observed on one machine up to 2026-12-13. Entries are dated where it matters; re-test before relying on one.*
+
 Failure modes hit on one Strix Halo box (Ryzen AI Max+ 395, 128 GB) running llama.cpp with Vulkan, each as symptom, cause and fix. For setup see [setup.md](setup.md); for the numbers behind speed claims see [benchmarks.md](benchmarks.md).
 
 Find your symptom:

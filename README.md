@@ -2,7 +2,13 @@
 
 Run a 35B-parameter model locally at roughly 60 to 100 tokens/s on an AMD Ryzen AI Max+ 395 mini-PC (GMKtec EVO-X2), behind one OpenAI-compatible endpoint that coding agents can use. This repo is the working config, plus the failures that cost time and the measurements behind both.
 
-Verified 2026-12-13 against llama.cpp b13146. One machine, one owner: treat every value as a starting point, not a ranking.
+> ⚠️ **Read this first: a snapshot, not a verdict.**
+> This repo is one person's subjective, point-in-time evaluation on one machine.
+> Every number, ranking and recommendation reflects the software and models of the
+> date shown (last verified 2026-12-13, llama.cpp b13146) and will age quickly.
+> Parts of the roster have not been benchmarked yet; a deeper benchmark of the whole
+> roster is planned, and until it lands, treat everything here as a starting point
+> to test on your own hardware, not as absolute truth.
 
 ```mermaid
 graph LR
@@ -34,7 +40,7 @@ Terms used below:
 - Software: `llama.cpp-vulkan-bin` (build in [setup](docs/setup.md#llamacpp)) on the Vulkan (RADV) backend. ROCm is not used.
 - Serving: one `llama-server` router on `127.0.0.1:8100`, one model resident at a time, any coding harness on top.
 - Speed: about 62 to 101 tokens/s decode at shallow context for most MoE models, down 31 to 51% by 100k context. The default, `qwen4-q2`, did 86.3 tokens/s on one short prompt and roughly 50 to 65 in OpenCode sessions at 14 to 58k context; it has no benchmark run. Table and caveats: [benchmarks](docs/benchmarks.md#results).
-- Not measured: nothing was re-swept after the llama.cpp and kernel updates of 2026-12-05, and the default has no quality evaluation. See [benchmarks](docs/benchmarks.md#what-was-not-measured).
+- Not measured: nothing was re-swept after the llama.cpp and kernel updates of 2026-12-05, and the default has no quality evaluation. See [benchmarks](docs/benchmarks.md#coverage-and-next-steps).
 
 ## 🚀 Quick start
 
@@ -65,11 +71,11 @@ Terms used below:
 
 ## 📋 The roster
 
-The ids the router served on 2026-12-13, with the GGUF actually loaded. Sizes are decimal GB of the main file; most sections also load an mmproj and/or a drafter. Drafter and sampling settings are in the [example preset](configs/models.ini.example) and [setup](docs/setup.md#per-model-settings). Context is the `ctx-size` set.
+The ids the router served on 2026-12-13, with the GGUF actually loaded. Sizes are decimal GB of the main file; most sections also load an mmproj and/or a drafter. Drafter and sampling settings are in the [example preset](configs/models.ini.example) and [setup](docs/setup.md#per-model-settings). Context is the `ctx-size` set. Benchmark coverage is uneven and still growing: rows marked 🧪 have no numbers yet, and the rest were measured under the conditions listed in [benchmarks](docs/benchmarks.md).
 
 Markers: ⭐ default seat, ⚠️ sandbox only, 🧪 not benchmarked.
 
-**Current default seat: `qwen4-q2`, a trial since 2026-12-13** in pi, omp and opencode. Evidence is thin: see [benchmarks](docs/benchmarks.md#what-was-not-measured).
+**Current default seat: `qwen4-q2`, a trial since 2026-12-13** in pi, omp and opencode. Evidence is thin: see [benchmarks](docs/benchmarks.md#coverage-and-next-steps).
 
 Start with one of these (decode at shallow context, 2026-11-11 table unless noted):
 
@@ -129,7 +135,7 @@ Image generation (stable-diffusion.cpp) and speech to text (whisper.cpp) also ru
 
 - [docs/setup.md](docs/setup.md): kernel, GPU stack, llama.cpp, router, per-model settings, harnesses, health checks.
 - [docs/gotchas.md](docs/gotchas.md): failure modes as symptom, cause, fix. Use when stuck.
-- [docs/benchmarks.md](docs/benchmarks.md): method, results, measurement traps, and what was not measured.
+- [docs/benchmarks.md](docs/benchmarks.md): method, results, measurement traps, and coverage and next steps.
 - [docs/operator-lessons.md](docs/operator-lessons.md): lessons from running local models as coding agents.
 - [bench/](bench/README.md): the experiment write-ups and a GGUF pre-flight script.
 - [configs/](configs/): router unit, example preset, harness snippets.
