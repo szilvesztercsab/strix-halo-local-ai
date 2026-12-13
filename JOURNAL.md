@@ -1156,3 +1156,10 @@ owner's extensions and skills — holds under either reading.
 - Memory with only this model loaded at 262144 ctx: weights 26.3 GB + MTP drafter 2.0 GB + mmproj 0.9 GB; whole-GPU use ~31.7 GB (GTT 27.5 + VRAM 4.2, includes the desktop).
 - First smoke test on b13146 (one short prompt, tiny sample, not a benchmark): decode 86.3 t/s, MTP draft acceptance 62.7% (126/201, mean accepted length 2.88); the prefill figure is not meaningful. Long-context agentic use in OpenCode (about 14-58k context) ran roughly 50-65 t/s decode, derived from timestamps.
 - Not benchmarked; no quality measured at Q2. Router restarted, model live.
+
+## 🔧 2026-12-13 — qwen4-q2 takes the default seat (trial)
+
+- pi `defaultModel`, omp `modelRoles.default` and opencode `model` now point at `qwen4-q2`; thinking `medium` in pi and omp. The live configs already read `qwen3.6` at the time, not the `flint` the README named, so that line was stale.
+- llama.cpp: `qwen4-q2` could not load on `llama.cpp-vulkan-bin` b12378 or b12752 (`unknown pre-tokenizer type: 'qwen4'`, which the `qwen4` pre-tokenizer fixes upstream by b13007); an Omarchy update brought b13146, which loads it.
+- First read-only look at a long OpenCode session (repo-audit task, ~58k context): 47 tool calls, 3 errors, no retry loops; both reported data mismatches verified against the source; decode ~50-65 t/s. One miss: it answered a "1-base" strategy question with a reaper expand. Not a benchmark: no agentic gate, nothing past ~75k, no `qwen3.6` or `tiel-coder` comparison.
+
