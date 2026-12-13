@@ -261,3 +261,17 @@ ctx-size = 131072
 temp = 1.0
 top-p = 0.95
 top-k = 40
+
+; Uncensored (Heretic v3) Qwen4 MoE. Sandbox only. Start from the -00001-of-00002 file; the second (n-gram table) loads by itself. MTP weights are in the main file.
+[qwen4-heretic-dangerous]
+model = /path/to/models/qwen4-heretic/Qwen4-35B-A3B-Uncensored-Heretic-v3-UD-Q4_K_XL-00001-of-00002.gguf
+mmproj = /path/to/models/qwen4-heretic/mmproj-Qwen4-35B-A3B-BF16.gguf
+spec-type = draft-mtp
+spec-draft-n-max = 2
+chat-template-kwargs = {"preserve_thinking": true}
+cache-type-k = q8_0
+cache-type-v = q8_0
+ctx-size = 262144
+temp = 1.0
+top-p = 0.95
+top-k = 20

@@ -56,7 +56,7 @@ graph LR
    - `mmproj-Qwen4-35B-A3B-f16.gguf` (bartowski, vision) into `~/models/qwen4`
    - `mtp-Qwen4-35B-A3B-Q8_0.gguf` (unsloth, the MTP drafter: a small helper that speeds up decode) into `~/models/qwen4/MTP`
 
-   To skip the drafter and vision, delete the `spec-type`, `spec-draft-model`, `spec-draft-n-max` and `mmproj` lines. Copy [configs/models.ini.example](configs/models.ini.example) to `~/.config/llama-router/models.ini`, keep the `[*]` section and the `[qwen4-q2]` section (delete the other 21 model sections, or keep those you have downloaded), and replace every `/path/to/...` (including `slot-save-path`, here `~/llama-slots` written out in full) with your real paths.
+   To skip the drafter and vision, delete the `spec-type`, `spec-draft-model`, `spec-draft-n-max` and `mmproj` lines. Copy [configs/models.ini.example](configs/models.ini.example) to `~/.config/llama-router/models.ini`, keep the `[*]` section and the `[qwen4-q2]` section (delete the other 22 model sections, or keep those you have downloaded), and replace every `/path/to/...` (including `slot-save-path`, here `~/llama-slots` written out in full) with your real paths.
 5. Install and start the user unit (check its `ExecStart` matches `which llama-server`; details in [setup](docs/setup.md#router)):
 
    ```bash
@@ -102,6 +102,7 @@ Full roster:
 | 🧪 qwen3.6-q3kxl | Qwen3.6-35B-A3B, UD-Q3_K_XL, vision | 16.8 | 262k | Smaller quant of the same model. |
 | 🧪 qwen3.8-iq2xxs | Qwen3.8-27B (dense), UD-IQ2_XXS, vision | 7.2 | 262k | MTP drafter. |
 | ⚠️ qwen3.8-9b-heretic-dangerous | Qwen3.8-9B distill, uncensored ("heretic"), vision | 5.8 | 262k | **Sandbox only.** Refusals removed; do not expose to untrusted input or give it tools outside a throwaway environment. |
+| ⚠️ qwen4-heretic-dangerous | Qwen4-35B-A3B heretic v3 (OS-Software), UD-Q4_K_XL, vision | 24.7 (+11.5 n-gram table) | 262k | **Sandbox only.** Refusals removed (2/208 on the author's test); do not expose to untrusted input or give it tools outside a throwaway environment. MTP drafter in the file. Not benchmarked here. pi only. |
 | gemma4-moe-mtp | Gemma 4 26B-A4B QAT, UD-Q4_K_XL, vision | 14.2 | 262k | MTP drafter. |
 | gemma4-dense-mtp | Gemma 4 31B (dense) QAT, UD-Q4_K_XL, vision | 17.3 | 262k | MTP drafter. Dense; slow at depth. |
 | 🧪 gemma4-12b-mtp | Gemma 4 12B QAT, UD-Q4_K_XL, vision | 6.7 | 262k | MTP drafter. |
