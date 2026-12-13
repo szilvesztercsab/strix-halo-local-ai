@@ -52,7 +52,7 @@ Weights are plain GGUF files. On qwen3.6 only (speed only), plain Q4_0 and Q4_K_
 One systemd user unit runs `llama-server` in router mode. Models are sections of a preset file; the router starts one child process per loaded model and proxies OpenAI-compatible requests by the `model` field.
 
 - Unit: [configs/llama-router.service](../configs/llama-router.service), installed to `~/.config/systemd/user/`. On a headless box run `loginctl enable-linger $USER` so the user unit survives logout.
-- Preset: [configs/models.ini.example](../configs/models.ini.example), copied to `~/.config/llama-router/models.ini` with real paths.
+- Preset: [configs/models.ini.example](../configs/models.ini.example), all 22 roster models, copied to `~/.config/llama-router/models.ini` with real paths. Delete the sections for models you have not downloaded.
 
 ```bash
 systemctl --user daemon-reload
@@ -132,7 +132,7 @@ Only one model is resident, so the largest single footprint plus `--cache-ram` i
 
 ## Harnesses
 
-Any OpenAI-compatible client works with base URL `http://127.0.0.1:8100/v1` and any non-empty API key. Model ids are the preset section names. Minimal snippets to merge into your own config, in [configs/harnesses/](../configs/harnesses/):
+Any OpenAI-compatible client works with base URL `http://127.0.0.1:8100/v1` and any non-empty API key. Model ids are the preset section names. Snippets to merge into your own config, covering every roster model (delete the entries you do not run), in [configs/harnesses/](../configs/harnesses/):
 
 | Harness | Provider definition | Default model |
 |---|---|---|
