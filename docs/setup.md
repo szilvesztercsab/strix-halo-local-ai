@@ -1,10 +1,6 @@
 # Setup
 
-*The setup that currently works here, not the only one. Values are starting points; re-verify after upgrades.*
-
-How to reproduce this machine's local LLM setup, in order: memory, OS, llama.cpp, the router, per-model settings, coding harnesses, health checks.
-
-Verified 2026-12-13 against llama.cpp b13146 on kernel 7.3.6-17-omarchy (Arch-based), Mesa 26.3.1.
+*Config and live-box state checked 2026-12-13 on llama.cpp b13146, kernel 7.3.6-17-omarchy (Arch-based), Mesa 26.3.1; measured values carry their own build and date. Starting points, not the only way; re-verify after upgrades.*
 
 ```mermaid
 flowchart LR
@@ -23,7 +19,7 @@ ttm.pages_limit=29748850
 amdgpu.lockup_timeout=2000,20000,2000,2000
 ```
 
-- `ttm.pages_limit` counts 4 KiB pages. 29,748,850 pages is 121,851,289,600 B = 113.49 GiB, which is what the live GTT reports. An earlier setup used 27,648,000 (105.47 GiB). `amdgpu.gttsize` is deprecated.
+- `ttm.pages_limit` counts 4 KiB pages. 29,748,850 pages is 121,851,289,600 B = 113.49 GiB, which is what the live GTT reports. `amdgpu.gttsize` is deprecated.
 - `amdgpu.lockup_timeout` (optional, used here) takes GFX, compute, SDMA, video timeouts in ms. It raises the compute watchdog from 2 s to 20 s so long prompts do not trigger device-lost; evidence and caveats in [gotchas](gotchas.md#errordevicelost-mid-session). Cost: a genuinely hung GPU job takes up to 20 s to reset, so the display can freeze that long.
 
 Check after boot, and again after kernel updates:
@@ -33,43 +29,34 @@ cat /proc/cmdline | tr ' ' '\n' | grep -E 'ttm|lockup'
 cat /sys/class/drm/card1/device/mem_info_gtt_total   # card index may differ
 ```
 
-Where the parameters go depends on your bootloader. Here it is `/etc/default/limine` plus `omarchy-refresh-limine`. GRUB: append to `GRUB_CMDLINE_LINUX_DEFAULT` in `/etc/default/grub`, then `grub-mkconfig -o /boot/grub/grub.cfg`. systemd-boot: edit the `options` line of the entry. Reboot afterwards. The BIOS carve-out is set in firmware (UMA or dedicated graphics memory).
+Where the parameters go depends on your bootloader. Here it is `/etc/default/limine` plus `omarchy-refresh-limine`. GRUB: append to `GRUB_CMDLINE_LINUX_DEFAULT` in `/etc/default/grub`, then `grub-mkconfig -o /boot/grub/grub.cfg`. systemd-boot: edit the `options` line of the entry. Edit an existing `ttm.pages_limit` instead of adding a second one (the later duplicate wins, see [gotchas](gotchas.md)), and keep a copy of the file first; a value above your RAM can leave the machine unable to boot. Reboot afterwards. The BIOS carve-out is set in firmware (UMA or dedicated graphics memory).
 
 ## OS and GPU stack
 
 The backend is Vulkan through Mesa RADV on the in-kernel `amdgpu` driver. Install `mesa` and `vulkan-radeon`; check with `vulkaninfo --summary` (package `vulkan-tools`).
 
-ROCm is not used. Measured 2026-08-29 on gemma-4-26B-A4B Q4_0 with `llama-bench` (pp512/tg128): Vulkan 1203 pp / 66.3 tg against ROCm 1109 pp / 58.7 tg. ROCm's flash-attention path also deadlocked gpt-oss at graph init on gfx1151. Later ROCm releases may support gfx1151 and may have changed this (unverified); re-test before copying the choice.
+ROCm is not used: it was slower on one model (numbers in the [README](../README.md)). ROCm's flash-attention path also deadlocked gpt-oss at graph init on gfx1151. Later ROCm releases may support gfx1151 and may have changed this (unverified); re-test before copying the choice.
 
 `rocm-smi` is not useful here. Read `/sys/class/drm/card1/device/gpu_busy_percent` and `mem_info_gtt_used`, and `sensors` for package power.
 
 ## llama.cpp
 
-Install a Vulkan build. On Arch the AUR package `llama.cpp-vulkan-bin` provides `/usr/bin/llama-server`; this setup runs b13146 (the version all values here were checked on). The official `llama-cpp` package with `ggml-vulkan` was not tested here.
+Install a Vulkan build. On Arch the AUR package `llama.cpp-vulkan-bin` provides `/usr/bin/llama-server`; this setup runs b13146 (the live build; measured values below name their own build). The official `llama-cpp` package with `ggml-vulkan` was not tested here.
 
 Newer architectures need newer builds. Qwen4 needs b13007 or later (the `qwen4` pre-tokenizer); b12378 and b12752 fail with `unknown pre-tokenizer type: 'qwen4'`. After a system update, `llama-server --version` tells you what you have.
 
-Weights are plain GGUF files. On this Vulkan box, plain Q4_0 and Q4_K_M files decoded faster than unsloth dynamic (`UD-`) quants; see [benchmarks](benchmarks.md).
+Weights are plain GGUF files. On qwen3.6 only (speed only), plain Q4_0 and Q4_K_M decoded faster than unsloth dynamic (`UD-`) quants; other models were not re-tested, see [benchmarks](benchmarks.md).
 
 ## Router
 
 One systemd user unit runs `llama-server` in router mode. Models are sections of a preset file; the router starts one child process per loaded model and proxies OpenAI-compatible requests by the `model` field.
 
-- Unit: [configs/llama-router.service](../configs/llama-router.service), installed to `~/.config/systemd/user/`.
+- Unit: [configs/llama-router.service](../configs/llama-router.service), installed to `~/.config/systemd/user/`. On a headless box run `loginctl enable-linger $USER` so the user unit survives logout.
 - Preset: [configs/models.ini.example](../configs/models.ini.example), copied to `~/.config/llama-router/models.ini` with real paths.
 
 ```bash
 systemctl --user daemon-reload
 systemctl --user enable --now llama-router
-```
-
-```mermaid
-flowchart LR
-  H["Harness"] -->|"model id"| R["Router :8100"]
-  R -->|"loaded"| M["llama-server child"]
-  R -->|"not loaded: evict old, load new"| M
-  M --> D["Drafter (MTP / DFlash2)"]
-  R -.->|"prompt cache"| C["--cache-ram"]
 ```
 
 Router flags:
@@ -91,8 +78,8 @@ Preset keys are llama-server long flag names without the leading dashes. The one
 | `gpu-layers` | `999` | Everything on the iGPU. CPU/MoE offload flags add nothing on a unified-memory machine. |
 | `parallel` | `1` | One slot, the full context for one conversation. |
 | `batch-size`, `ubatch-size` | `2048` | |
-| `ctx-checkpoints` | `8` | llama.cpp's default is 32. Each checkpoint stores prompt state, and on one hybrid model 32 of them filled `--cache-ram`. Checkpoints make follow-up turns reuse the prompt (10,432 of 10,443 tokens reused, 8,726 ms down to 210 ms on one test, b11103). Do not use `--swa-full` instead: it tried a 220 GiB allocation and crashed. |
-| `load-mode` | `none` | `mmap` for one model (Muse-Glimmer). An older note says `none` read weights into anonymous memory and caused swap on one large model and `mmap` fixed it. If a load makes the system swap, try `mmap`. |
+| `ctx-checkpoints` | `8` | llama.cpp's default is 32, which filled `--cache-ram` on one hybrid model. Do not use `--swa-full` instead: it crashed on a 220 GiB allocation ([gotchas](gotchas.md)). |
+| `load-mode` | `none` | `mmap` for Muse-Glimmer. If a load makes the system swap, try `mmap` ([gotchas](gotchas.md)). |
 | `slot-save-path` | a directory | Enables saving slot state. |
 | `metrics` | `true` | Prometheus counters, see [Health checks](#health-checks). |
 | `reasoning`, `reasoning-budget` | `auto`, `4096` | See Reasoning under [Per-model settings](#per-model-settings). |
@@ -105,7 +92,7 @@ Take sampling values from the model card; they differ (temperature 0.1 to 1.0, t
 
 **KV cache type.** Use `q8_0` for K and V to save memory; on other hardware default to f16. If you see device-lost errors, set f16.
 
-- Speed: not a gain at short context. On qwen3.6 and a dense qwen3.8 it gave +13% and +9% decode at 64k depth, with equal prefill (llama.cpp b12378, 2026-11-17). Quality was not measured.
+- Speed: not a gain at short context. On qwen3.6 and a dense qwen3.8 it sped up decode at 64k depth (b12378, 2026-11-17; figures in [benchmarks](benchmarks.md#results)). Quality was not measured.
 - Risk: an older note names `q8_0` KV plus MTP plus long context as an RADV device-lost trigger (llama.cpp issue 27076). Configs here run that combination; it was never tested on its own.
 
 **Reasoning.** `reasoning-budget` caps thinking tokens and injects `reasoning-budget-message` when hit. End the message with an "or tool call" escape.
@@ -123,21 +110,11 @@ Take sampling values from the model card; they differ (temperature 0.1 to 1.0, t
 
 - A standalone MTP file must contain the embedding table. An unsloth `mtp-shared` file without it failed on b11103 with `tensor 'token_embd.weight' not found`, server exit 1 and HTTP 500 from the router for every model. Test new drafters on a spare port with the router stopped.
 - Best `spec-draft-n-max` differs per model; sweep it and judge by throughput, not acceptance rate. Values used here: 1 to 4 (see the example preset).
-- DFlash2 beat MTP n2 on qwen3.6 (105 to 107 against 96 to 97 t/s mean) and on a dense qwen3.8 (30.4 against 26.1), measured 2026-11-20 on llama.cpp b12378.
-- Gain is largest on dense models and fades with depth on MoE models. Details: [benchmarks](benchmarks.md).
+- Speed results per drafter, which vary by model and depth: [benchmarks](benchmarks.md#results), [gotchas](gotchas.md).
 
 ## Memory budget
 
 Budget a model as weights + mmproj + drafter + KV cache + compute buffers, never the main GGUF alone. All of it lives in one pool of about 121 GiB that the OS, the desktop and `--cache-ram` also use. GTT is pinned RAM, so "fits in GTT" does not mean "fits". Use the load log (`KV buffer size`, compute buffer lines) for the KV and compute terms: they depend on layers, KV heads, context and cache type. Weights are on disk: add the sizes of every file the section names.
-
-```mermaid
-flowchart TB
-  subgraph POOL["Unified pool, about 121 GiB"]
-    W["Weights"] --- X["mmproj"] --- Y["Drafter"]
-    K["KV cache + compute buffers"] --- Z["--cache-ram (host RAM)"]
-    O["OS + desktop + other GPU services"]
-  end
-```
 
 Worked example, `qwen4-q2` (Qwen4-35B-A3B MoE, Q2_K, MTP, vision):
 
@@ -153,7 +130,7 @@ The 2.5 GB gap covers KV cache, compute buffers and the desktop, which this meas
 
 Only one model is resident, so the largest single footprint plus `--cache-ram` is the number to keep under the pool. Watch `/proc/pressure/memory` rather than `MemAvailable`. GTT "used" lingers after a model unloads (reclaimable page pool); `/v1/models` shows which model is loaded.
 
-## 🔌 Harnesses
+## Harnesses
 
 Any OpenAI-compatible client works with base URL `http://127.0.0.1:8100/v1` and any non-empty API key. Model ids are the preset section names. Minimal snippets to merge into your own config, in [configs/harnesses/](../configs/harnesses/):
 

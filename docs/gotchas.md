@@ -2,7 +2,7 @@
 
 *Observed on one machine up to 2026-12-13. Entries are dated where it matters; re-test before relying on one.*
 
-Failure modes hit on one Strix Halo box (Ryzen AI Max+ 395, 128 GB) running llama.cpp with Vulkan, each as symptom, cause and fix. For setup see [setup.md](setup.md); for the numbers behind speed claims see [benchmarks.md](benchmarks.md).
+One Strix Halo box (Ryzen AI Max+ 395, 128 GB), llama.cpp with Vulkan. Each entry is symptom, cause, fix. For setup see [setup.md](setup.md); for the numbers behind speed claims see [benchmarks.md](benchmarks.md).
 
 Find your symptom:
 
@@ -17,21 +17,14 @@ flowchart TD
     B -->|"numbers look odd"| H["Measurement traps"]
 ```
 
-Most likely first stops:
-
-- [unknown pre-tokenizer](#model-fails-with-unknown-pre-tokenizer-type-qwen4)
-- [device lost](#errordevicelost-mid-session)
-- [no speedup from speculation](#no-speedup-and-nothing-in-the-log)
-- [load-mode](#load-mode--none-versus-mmap)
-
 Live-box checks were verified 2026-12-13 against llama.cpp b13146; an entry without a build was measured earlier and not re-run.
 
 ## 💾 Memory and loading
 
 ### Model fails with `unknown pre-tokenizer type: 'qwen4'`
 Symptom: load aborts with that message on Qwen4 GGUFs.
-Cause: the build is older than Qwen4 support. The `qwen4` model support (PR #33626) merged 2026-12-03 and is contained in b13007.
-Fix: use b13007 or newer. Failed on b12378 and b12752; loads on b13146. The same message pattern applies to any new architecture: update llama.cpp before suspecting the file.
+Cause: the build is older than Qwen4 support. Support (PR #33626) merged 2026-12-03 and first shipped in upstream tag b12969.
+Fix: use b12969 or newer. Failed on b12378 and b12752; first tested working on b13007 and b13146. The same message pattern applies to any new architecture: update llama.cpp before suspecting the file.
 
 ### A large download cannot offload to the GPU
 Symptom: a 91 GB model loads with a 26.8 GiB tensor stuck in host memory; `-ot ...=Vulkan0` aborts with a core dump.
@@ -53,40 +46,33 @@ Fix: read `/sys/class/drm/card1/device/mem_info_gtt_total` after boot instead of
 ### "Fits" is not weights alone
 Symptom: load fails or the box swaps although the GGUF is smaller than memory.
 Cause: on this unified-memory machine GTT is pinned system RAM shared with the CPU side. Budget weights + KV cache at your context + drafter + mmproj, and count other resident GPU services. Worked example with measured numbers: [Memory budget](setup.md#memory-budget).
-Fix: keep `--models-max 1` so the router evicts before it loads, and check `mem_info_gtt_used` before loading a second service. `GET /v1/models` lists declared sections, not what is resident.
-
-### `--swa-full` blows up memory
-Symptom: with sliding-window attention (SWA) models, 55 GiB KV instead of 5.2 GiB, then a 220 GiB allocation crash.
-Cause: `--swa-full` is an old workaround that context checkpoints replace.
-Fix: omit it; set `ctx-checkpoints = 8`.
+Fix: keep `--models-max 1` so the router evicts before it loads, and check `mem_info_gtt_used` before loading a second service. `GET /v1/models` lists every declared section; `status.value` says which one is `loaded`.
 
 ## 🔥 GPU stability
 
 ### `ErrorDeviceLost` mid-session
 Symptom: long dense-model session ends with `Stream ended without finish_reason`; the server log shows `ggml_vulkan: device lost on Vulkan0`; `dmesg` shows `amdgpu: ring comp_1.1.1 timeout` (the compute queue stalled) then a GPU reset.
 Cause: the amdgpu compute-queue watchdog (`lockup_timeout`, default 2000 ms) kills a single dispatch that runs longer. It is not a context-length threshold; deeper prefill just makes each dispatch longer. Reproduced with plain `curl`, so it is below any client.
-Fix: add `amdgpu.lockup_timeout=2000,20000,2000,2000` to the kernel command line (order: GFX, compute, SDMA, video; this lifts only compute to 20 s) and reboot. Result on kernel 7.2.5: a dense Q4 run logged 63 ring timeouts and 2 resets (2026-09-27); a dense Q5 model that died at about 92,160 tokens reached 124,928 with none after the raise (2026-09-28). A kernel update can reset the command line; re-check `/proc/cmdline`. Not universal: one Strix Halo reporter in llama.cpp issue #27076 says the raised timeout did not help them (2026-08-17); others on different AMD GPUs say it did.
+Fix: add `amdgpu.lockup_timeout=2000,20000,2000,2000` to the kernel command line (order: GFX, compute, SDMA, video; this lifts only compute to 20 s) and reboot; re-check `/proc/cmdline` after kernel updates, which can reset it.
+Evidence: on kernel 7.2.5 a dense Q4 run logged 63 ring timeouts and 2 resets (2026-09-27); a dense Q5 model that died at about 92,160 tokens reached 124,928 with none after the raise (2026-09-28). Not universal: one Strix Halo reporter in llama.cpp issue #27076 says the raised timeout did not help them (2026-08-17); others on different AMD GPUs say it did.
 
 ### `--ubatch-size` and the watchdog
 Symptom: crashes at depth that a smaller micro-batch avoided.
 Cause: each submit is one `ubatch` (the number of prompt tokens sent to the GPU per dispatch) of work, so ubatch sets how long a single dispatch runs. Before the timeout was raised (b11103), `ubatch 512` fixed MoE prefill (166,660 tokens clean) but not dense (lost near 92,160).
-Fix: every active section here uses `ubatch-size = 2048` (+4.5 to 7% prefill over 1024, measured 2026-11-17). It is the riskiest setting on the box and is survivable only because of the raised timeout. At 401 tok/s one 2048 submit is about 5.1 s (arithmetic, not measured), under 20 s but over the 2 s default. Never swept at 262k; drop to 512 first if you see device-lost. Upstream PR #24872 (reduce submission batches) did not remove the crash on b11103.
+Fix: every active section here uses `ubatch-size = 2048`. It is probably the riskiest setting on the box and has only been run with the raised timeout. Drop to 512 first if you see device-lost.
+Evidence: +4.5 to 7% prefill over 1024 (one pass, 2026-11-17, near the noise floor). At 401 t/s one 2048 submit is about 5.1 s (arithmetic, not measured): under 20 s, over the 2 s default. Never swept at 262k. Upstream PR #24872 (reduce submission batches) did not remove the crash on b11103.
 
 ### `q8_0` KV cache with speculative decoding
 Symptom: reports of device-lost with `q8_0` KV, an MTP drafter and long context.
 Cause: not established. llama.cpp issue #27076 (open on 2026-12-13) has one reporter running Qwen3.8 27B on an RDNA2 card, b10430, with `--cache-type-k/v q8_0` and `--spec-type draft-mtp`; the thread's later diagnoses point at the compute watchdog, not the KV type. An older note here measured a MoE decode drop with `q8_0` (57 to 37 t/s, 2026-08), while 2026-11-17 measurements on b12xxx show `q8_0` at 64k depth faster (qwen3.6 44.6 to 50.3 t/s, qwen3.8 10.45 to 11.43); those were not reconciled and the gain was measured without speculation.
-Fix: unknown to be needed. The live router runs `q8_0` KV together with MTP or DFlash2 drafters on `qwen3.6`, `qwen3.6-q3kxl`, `tiel-coder`, `gemma4-dense-mtp`, `gemma4-12b-mtp`, `qwen4-q2` and `qwen3.8-iq2xxs`, with the raised timeout; nothing recorded here shows a device-lost from it, but that is absence of evidence. If you hit device-lost, rule out the watchdog first, then try f16 KV.
-
-### whisper.cpp aborts on the Vulkan build
-Symptom: `GGML_ASSERT(device)` at startup.
-Cause: `ggml-vulkan` installed without the `ggml-cpu` backend.
-Fix: install both. Once fixed, transcription ran about 12 times faster than CPU-only.
+Fix: unknown to be needed; if you hit device-lost, rule out the watchdog first, then try f16 KV.
+Evidence: the live router runs `q8_0` KV together with MTP or DFlash2 drafters on `qwen3.6`, `qwen3.6-q3kxl`, `tiel-coder`, `gemma4-dense-mtp`, `gemma4-12b-mtp`, `qwen4-q2` and `qwen3.8-iq2xxs`, with the raised timeout; nothing recorded here shows a device-lost from it, but that is absence of evidence.
 
 ## 🧩 llama.cpp and templates
 
-### Every turn re-prefills the whole conversation past ~90k tokens
+### Every turn re-prefills the whole conversation once the parked state passes the cache limit
 Symptom: turns take minutes at long context; log line `prompt state size ... exceeds cache size limit 8192.000 MiB, skipping`.
-Cause: `--cache-ram` defaults to 8192 MiB and the parked prompt state at long context is larger. One request of 128,910 tokens took 3,009 s at 42.8 t/s.
+Cause: `--cache-ram` defaults to 8192 MiB and the parked prompt state at long context is larger. Observed once: a live ~143k-token session (state 11,978 MiB) had re-prefilled 128,910 tokens in 3,009 s (42.8 t/s) and was still going. The token count where 8 GiB is crossed depends on the model's KV size.
 Fix: `--cache-ram 28672` in the router unit and `ctx-checkpoints = 8` per model. Check this log line before blaming the model for "slow at depth".
 
 ### `--cache-reuse` does nothing for vision models
@@ -94,15 +80,10 @@ Symptom: `W srv load_model: cache_reuse is not supported by multimodal, it will 
 Cause: llama.cpp disables cache reuse when an `mmproj` is loaded. Seen live 2026-12-13 on b13146 for `qwen4-q2`; upstream issue #31700 and PR #31621 (reuse unless the prompt contains media) are both open. On MTP models it is probably a no-op anyway (unmeasured).
 Fix: nothing; the router passes `--cache-reuse 256` to every child and it takes effect only for text-only sections. Do not count on it for models with an `mmproj`.
 
-### HTTP 500 or empty output from a harness that sets reasoning effort
-Symptom: every request fails fast with HTTP 500, or scores 0%.
-Cause: the chat template raises on a `reasoning_effort` value it does not accept. Measured 2026-10-01: `qwen3.8` rejects `minimal` and `max`; `mistral-small4` (since removed) accepted only `none` and `high` and went from 0% to 28/28 once pinned to `high`.
-Fix: send only accepted values, or omit the field (omitting was never rejected). Probe each new model before pinning a level.
-
-### Effort setting has no effect
-Symptom: output is identical at every `reasoning_effort`.
-Cause: the template ignores the top-level field (observed on `lfm2.5`, `north-mini-code`, `minicpm-v-4.7`, `flint`; builds not recorded).
-Fix: use `chat_template_kwargs` where the template offers one (`north-mini-code`: `reasoning:false`), or `reasoning = off`, or bound thinking with `reasoning-budget`.
+### HTTP 500, empty output or no effect from a harness that sets reasoning effort
+Symptom: every request fails fast with HTTP 500 or scores 0%; or output is identical at every `reasoning_effort`.
+Cause: the chat template raises on a value it does not accept (2026-10-01: `qwen3.8` rejects `minimal` and `max`; the since-removed `mistral-small4` accepted only `none` and `high`), or ignores the top-level field (`lfm2.5`, `north-mini-code`, `minicpm-v-4.7`, `flint`; builds not recorded).
+Fix: send only accepted values, or omit the field (omitting was never rejected); probe each new model before pinning a level. Where the field is ignored, use `chat_template_kwargs` if the template offers one (`north-mini-code`: `reasoning:false`), or `reasoning = off`, or bound thinking with `reasoning-budget`.
 
 ### Thinking-only reply, no answer
 Symptom: empty answer or a stop before the tool call; `truncated=0`.
@@ -116,8 +97,8 @@ Fix: sweep temperature and top-k before declaring a checkpoint broken. The sweep
 
 ### `top-k = 0` is slow
 Symptom: decode loses about 25%.
-Cause: top-k 0 disables the fast sampling path; cause not isolated. `gpt-oss` measured 56.6 t/s at top-k 0 and 72.5 at 40 (2026-11-11 roster run; per-request A/B 59 to 73).
-Fix: set `top-k` to 40 or the model's published value, never 0.
+Cause: not isolated; a slow path in sampling is the suspect, not confirmed. `gpt-oss` measured 56.6 t/s at top-k 0 and 72.5 at 40 (2026-11-11 roster run; per-request A/B 59 to 73).
+Fix: set `top-k` to 40 or the model's published value; 0 cost about 25% decode on the models tested.
 
 ### A setting is silently ignored
 Symptom: no change and no warning after a config edit.
@@ -138,8 +119,8 @@ Fix: test the drafter on a spare port first and use a standalone head. `bench/gg
 
 ### Draft-model speculation slows a MoE model
 Symptom: slower than baseline.
-Likely cause (not isolated): expert scatter on verification cancels the gain. A plain draft model on `qwen3.6` gave 3.9 against 17 to 20 t/s (0.2x, 2026-09).
-Fix: on `qwen3.6` a plain draft model lost 5x while MTP and DFlash2 heads did not; prefer those on MoE.
+Likely cause (not isolated): expert scatter on verification cancels the gain. A plain draft model (`qwen3.6` drafting for a since-retired MoE) gave 3.9 against 17 to 20 t/s (0.2x, 2026-09-25); n-gram speculation was about 10% slower.
+Fix: on MoE targets try MTP or DFlash2 heads first; they gained on `qwen3.6` as target ([quant-choice](../bench/2026-11-20-quant-choice/RESULTS.md)), a plain draft model did not.
 
 ### The gain fades with context depth
 Symptom: a DSpark head (a speculative-decoding head type, only on `lfm2.5` here) on `lfm2.5` gave +1 to 2% shallow and lost 28% at 29k and 64% at 99k tokens against baseline.
@@ -170,7 +151,8 @@ Fix: edit the YAML; set levels in `modelRoles`. See `configs/harnesses/`.
 
 ### The NPU server is down and small-model roles fail
 Symptom: `flm.service` crash-loops with `Failed to open library '.../libxrt_driver_xdna.so.2': undefined symbol _ZN8xrt_core7elf_int18get_partition_sizeERKN3xrt3elfE`, then `Error: No NPU device available`; nothing listens on :52625. Any title, embedding or small-model role pointed there fails.
-Cause: unconfirmed. Observed 2026-12-13 with `fastflowlm 1.0.14`, `xrt 2.25.0` and `xrt-plugin-amdxdna 2.21.75`. On 2026-12-05 one update moved `xrt` (2.21.75 to 2.25.0), `fastflowlm` (1.0.9 to 1.0.14) and the kernel (7.2.15 to 7.3.6); the plugin stayed on 2.21.75. A version skew between `xrt` and the plugin fits an undefined symbol, but the kernel change and the FastFlowLM change are not ruled out, and no fix was tried.
+Cause: unconfirmed; a version skew between `xrt` and the plugin fits an undefined symbol.
+Evidence: 2026-12-13 with `fastflowlm 1.0.14`, `xrt 2.25.0`, `xrt-plugin-amdxdna 2.21.75`. On 2026-12-05 one update moved `xrt` (2.21.75 to 2.25.0), `fastflowlm` (1.0.9 to 1.0.14) and the kernel (7.2.15 to 7.3.6); the plugin stayed on 2.21.75. The kernel and FastFlowLM changes are not ruled out; no fix was tried.
 Fix: none verified. Until the NPU works, repoint or remove those roles, accepting that a router-backed small role evicts the resident model (see [Switching models mid-session is cold](#switching-models-mid-session-is-cold)).
 
 ### Oversized tool output looks like a model failure
@@ -205,12 +187,4 @@ Symptom: a `d32k` label is really about 7.2k tokens.
 Cause: the 32k fixture was a ~7.3k-token file, and repeated requests sharing a prefix also partly hit the prompt cache.
 Fix: unique nonce per request, real files for 32k and 110k, and check `prompt_tokens` in the response.
 
-### Scorers grade shape, not meaning
-Symptom: correct answers fail or fabricated ones pass. Anecdote, not checkable (private fleet, scorer deleted): re-scoring moved 26% of 42 cells; one model went from 24/28 to 28/28.
-Cause: first-match rows, digits matched anywhere, Unicode lookalikes (U+2011, U+202F, U+00D7).
-Fix: dry-run the scorer against a known-correct and a known-fabricated answer in the real format.
-
-### Unequal configs and blind efficiency metrics
-Symptom: a ranking that does not hold on equal settings.
-Cause: models compared at different `reasoning-budget` (1536 versus 4096), KV type, or ubatch. Separately, `usage.reasoning` read 0 over 125 turns while the transcript held about 53,000 thinking tokens.
-Fix: equalise budget, KV and ubatch and keep per-model sampling; count thinking from the transcript.
+More traps (unequal configs, blind efficiency metrics, tests too easy): [benchmarks](benchmarks.md#measurement-traps).
