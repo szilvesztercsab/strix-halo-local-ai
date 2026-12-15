@@ -509,8 +509,8 @@
             }
           }
         },
-        "flint": {
-          "name": "Flint 40B-A2.5B MoE · UD-Q4_K_XL · DFlash2 · 262k",
+        "flint-v1.1": {
+          "name": "Flint 1.1 40B-A2.5B MoE · Q4_K_M · DFlash2 · 262k",
           "limit": {
             "context": 262144,
             "output": 65536

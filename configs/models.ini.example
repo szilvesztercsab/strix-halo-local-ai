@@ -208,11 +208,12 @@ temp = 1.0
 top-p = 0.95
 top-k = 40
 
-; The live preset sets no reasoning-budget here; this section inherits the [*] cap.
-[flint]
-model = /path/to/models/flint/RecursiveSI_flint-Q4_0.gguf
+; Flint 1.1 (RecursiveSI). Drafter reused from flint v1 (incoai/Flint-DFlash2-GGUF,
+; Q8_0); gufo and superroc report it working on v1.1. Acceptance on v1.1 unmeasured.
+[flint-v1.1]
+model = /path/to/models/flint-v1.1/Flint-v1.1-Q4_K_M.gguf
 spec-type = draft-dflash2
-spec-draft-model = /path/to/models/flint/Flint-DFlash2-Q8_0.gguf
+spec-draft-model = /path/to/models/flint-v1.1/Flint-DFlash2-Q8_0.gguf
 ctx-size = 262144
 temp = 1.0
 top-p = 0.95

@@ -257,8 +257,8 @@ providers:
         top_p: 0.95
         top_k: 40
         min_p: 0
-    - id: flint
-      name: Flint 40B-A2.5B MoE · UD-Q4_K_XL · DFlash2 · 262k
+    - id: flint-v1.1
+      name: Flint 1.1 40B-A2.5B MoE · Q4_K_M · DFlash2 · 262k
       contextWindow: 262144
       maxTokens: 65536
       input:
