@@ -104,7 +104,7 @@ Full roster:
 | gemma4-moe-mtp | Gemma 4 26B-A4B QAT, UD-Q4_K_XL, vision | 14.2 | 262k | MTP drafter. |
 | gemma4-dense-mtp | Gemma 4 31B (dense) QAT, UD-Q4_K_XL, vision | 17.3 | 262k | MTP drafter. Dense; slow at depth. |
 | 🧪 gemma4-12b-mtp | Gemma 4 12B QAT, UD-Q4_K_XL, vision | 6.7 | 262k | MTP drafter. |
-| gpt-oss | gpt-oss-20b, MXFP4 | 12.1 | 131k | |
+| gpt-oss | gpt-oss-20b, UD-Q4_K_XL | 11.9 | 131k | Swapped from MXFP4 on 2026-12-15 (unsloth Dynamic). |
 | laguna-xs | Laguna-XS-2.1, Q4_K_M | 19.6 | 262k | No drafter. |
 | lfm2.5 | LFM2.5-24B-A2B, Q4_0 | 13.6 | 131k | Thinks long. |
 | nemotron-lightning | Nemotron-3.5-Lightning-30B-A3B, Q4_0 | 19.1 | 262k | MTP head in the file. |
