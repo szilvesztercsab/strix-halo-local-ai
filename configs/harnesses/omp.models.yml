@@ -139,7 +139,7 @@ providers:
         top_k: 64
         min_p: 0
     - id: gpt-oss
-      name: gpt-oss 20B-A3.6B MoE · MXFP4 · 131k
+      name: gpt-oss 20B-A3.6B MoE · UD-Q4_K_XL · 131k
       contextWindow: 131072
       maxTokens: 16384
       input:
