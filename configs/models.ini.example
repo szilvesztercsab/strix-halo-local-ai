@@ -138,7 +138,7 @@ top-p = 1.0
 top-k = 20
 
 [gpt-oss]
-model = /path/to/models/gpt-oss-20b/gpt-oss-20b-MXFP4.gguf
+model = /path/to/models/gpt-oss-20b/gpt-oss-20b-UD-Q4_K_XL.gguf
 ctx-size = 131072
 temp = 1.0
 top-p = 1.0
