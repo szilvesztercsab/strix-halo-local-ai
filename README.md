@@ -114,7 +114,7 @@ Full roster:
 | 🧪 minicpm5-1b | MiniCPM5-1B, Q8_0 | 1.2 | 131k | Small-task model. |
 | muse-glimmer | Muse-Glimmer-30B, UD-Q4_K_XL, vision | 15.9 | 131k | Slow without a drafter; DFlash2 roughly doubled short-prompt decode ([benchmarks](docs/benchmarks.md#results)). Only section using `mmap`. |
 | tiel-coder | Tiel-Coder-35B-A3B, UD-Q4_K_XL, vision | 22.7 | 262k | MTP head in the file. |
-| flint | RecursiveSI flint, Q4_0 | 22.8 | 262k | DFlash2 drafter (llama.cpp's default draft length; the preset sets none). |
+| flint-v1.1 | RecursiveSI Flint 1.1, Q4_K_M | 22.6 | 262k | DFlash2 drafter reused from flint v1 (incoai, Q8_0); no n-max set; acceptance on v1.1 unmeasured. |
 | k2-horizon | K2-Horizon-MoVA-36B-A4B, Q4_0 | 21.6 | 131k | Template kwargs `reasoning_effort=high`. No depth numbers. |
 | k2-horizon-q2 | K2-Horizon-MoVA-36B-A4B, Q2_K | 13.6 | 131k | Trial Q2; no quality measured. No depth numbers. |
 | k2-horizon-7b | K2-Horizon-7B, Q4_K_M | 5.6 | 262k | No depth numbers. |
