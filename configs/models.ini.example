@@ -70,6 +70,8 @@ top-k = 20
 [inkling-2-mini]
 model = /path/to/models/inkling-2-mini/Inkling-2-Mini-UD-Q4_K_XL.gguf
 mmproj = /path/to/models/inkling-2-mini/mmproj-F16.gguf
+spec-type = draft-dspark
+spec-draft-model = /path/to/models/inkling-2-mini/dspark-Inkling-2-Mini-Q8_0.gguf
 ctx-size = 262144
 temp = 1.0
 top-p = 1.0
