@@ -40,7 +40,7 @@ Write-ups dated 2026-12-30 or earlier use the old preset names. They were rename
 | `qwen3.6` | `qwen3.6-35b` |
 | `qwen3.6-q3kxl` | `qwen3.6-35b-q3` |
 | `qwen4-q2` | `qwen4-35b` |
-| `qwen4-heretic-dangerous` | `qwen4-35b-heretic-dangerous` |
+| `qwen4-heretic-dangerous` | `qwen4-35b-heretic` |
 | `qwen3.8-iq2xxs` | `qwen3.8-27b` |
 | `muse-glimmer-1.5` | `muse-glimmer-1.5-30b` |
 | `tiel-coder` | `tiel-coder-35b` |
@@ -57,6 +57,7 @@ Write-ups dated 2026-12-30 or earlier use the old preset names. They were rename
 | `k2-horizon` | `k2-horizon-36b` |
 | `k2-horizon-q2` | `k2-horizon-36b-q2` |
 | `flint-v1.1` | `flint-1.1-40b` |
+| `qwen3.8-9b-heretic-dangerous` | `qwen3.8-9b-heretic` |
 
 ## How to measure your own
 
