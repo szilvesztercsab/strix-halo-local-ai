@@ -47,6 +47,8 @@ Reading the table:
 - The hard battery ran on four finalists, n=1 per cell, with unequal probe counts per model (6 to 38 in the run), so one probe moves a score by 17-20 points. qwen3.6, tiel-coder and gemma4-moe-mtp were 100% accurate (intelligence score 83%, 83%, 100%); laguna-xs scored 60% accuracy (80% intelligence, 3451 tokens per correct answer).
 - Tokens per correct answer (tiel-coder 450 against about 3000) is a hint, not an efficiency ranking: it comes from `usage`, was not checked against transcripts, and thinking settings differ per model. gemma4-moe-mtp is known to under-report thinking in `usage` (see [operator-lessons](operator-lessons.md)), so its 3240 is a lower bound.
 
+A re-sweep of all 24 presets on b13732 (first request after load, shallow, 2k, 28k, 100k) is in [roster-depth](../bench/2026-12-30-roster-depth/RESULTS.md). It supersedes the speeds in the table above, which has not been rewritten.
+
 Newer readings. Not comparable with the table above unless stated; each carries its own build and conditions:
 
 - qwen3.6, Q4_0 with DFlash2 drafter and q8_0 KV: 105.4 and 107.0 t/s mean decode on short prompts (2026-11-20, b12378, direct server, two passes), against 95.6-97.2 for MTP n-max 2 on the same file. Not comparable with the table, which used longer prompts through the router. A depth sweep of this configuration was not run.
