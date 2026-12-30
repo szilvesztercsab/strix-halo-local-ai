@@ -56,7 +56,8 @@
           "maxTokens": 32768,
           "thinkingLevelMap": {
             "minimal": null,
-            "max": null
+            "max": null,
+            "medium": null
           }
         },
         {
