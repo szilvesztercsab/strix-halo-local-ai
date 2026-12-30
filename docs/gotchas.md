@@ -34,7 +34,7 @@ Fix: run `bench/ggufcheck.py <url>` first; it range-fetches only the header and 
 ### `load-mode = none` versus `mmap`
 Symptom: a model that fits still swaps and decode drops.
 Cause: llama-server's default `--load-mode auto` uses mmap. `none` disables it and reads weights into anonymous memory, which the kernel can only swap out, never drop. This matters mainly when some tensors stay host-side (the case above). With `qwen4-q2` resident on 2026-12-13 swap is 0, but the process holds about 12.9 GB of anonymous memory (RssAnon), so check where memory sits before assuming `none` is free.
-Fix: if `free -h` shows swap growing after load, set `load-mode = mmap` in that section; otherwise keep `none`. On this box `muse-glimmer` uses `mmap`, the other sections `none`.
+Fix: if `free -h` shows swap growing after load, set `load-mode = mmap` in that section; otherwise keep `none`. On this box `muse-glimmer-1.5` uses `mmap`, the other sections `none`.
 
 Evidence (2026-09-23, 26.8 GiB host-side tensor, 262k context, image server resident): `mmap` cut swap from 36.1 to 0.0 GiB and decode went 17.4 to 23.5 t/s. The shipped fix two days later was `none` at ctx 65536 (swap 0, 26.5 t/s), and the clean-box speed had already been 26.3 t/s, so the slowdown came from the memory split. Which of load mode and context size mattered more was not isolated.
 

@@ -79,7 +79,7 @@ Preset keys are llama-server long flag names without the leading dashes. The one
 | `parallel` | `1` | One slot, the full context for one conversation. |
 | `batch-size`, `ubatch-size` | `2048` | |
 | `ctx-checkpoints` | `8` | llama.cpp's default is 32, which filled `--cache-ram` on one hybrid model. Do not use `--swa-full` instead: it crashed on a 220 GiB allocation ([gotchas](gotchas.md)). |
-| `load-mode` | `none` | `mmap` for Muse-Glimmer. If a load makes the system swap, try `mmap` ([gotchas](gotchas.md)). |
+| `load-mode` | `none` | `mmap` for Muse-Glimmer 1.5. If a load makes the system swap, try `mmap` ([gotchas](gotchas.md)). |
 | `slot-save-path` | a directory | Enables saving slot state. |
 | `metrics` | `true` | Prometheus counters, see [Health checks](#health-checks). |
 | `reasoning`, `reasoning-budget` | `auto`, `4096` | See Reasoning under [Per-model settings](#per-model-settings). |

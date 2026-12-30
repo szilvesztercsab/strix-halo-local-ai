@@ -68,13 +68,13 @@ top-p = 0.95
 top-k = 20
 
 ; Loaded with mmap (load-mode override); DFlash2 drafter.
-[muse-glimmer]
-model = /path/to/models/muse-glimmer/Muse-Glimmer-30B-UD-Q4_K_XL.gguf
+[muse-glimmer-1.5]
+model = /path/to/models/muse-glimmer-1.5/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf
 spec-type = draft-dflash2
-spec-draft-model = /path/to/models/muse-glimmer/drafter/Muse-Glimmer-30B-DFlash2-Q8_0.gguf
-mmproj = /path/to/models/muse-glimmer/mmproj-Muse-Glimmer-30B-BF16.gguf
+spec-draft-model = /path/to/models/muse-glimmer-1.5/dflash/dflash-Muse-Glimmer-1.5-30B-Q8_0.gguf
+mmproj = /path/to/models/muse-glimmer-1.5/mmproj-Muse-Glimmer-1.5-30B-BF16.gguf
 load-mode = mmap
-ctx-size = 131072
+ctx-size = 262144
 temp = 1.0
 top-p = 0.95
 top-k = 64

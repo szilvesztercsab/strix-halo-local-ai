@@ -14,7 +14,7 @@ enabledModels:
 - llama-router/qwen3.8-iq2xxs
 - llama-router/gemma4-dense-mtp
 - llama-router/gemma4-12b-mtp
-- llama-router/muse-glimmer
+- llama-router/muse-glimmer-1.5
 - llama-router/gpt-oss
 - llama-router/lfm2.5
 - llama-router/minicpm-v-4.7

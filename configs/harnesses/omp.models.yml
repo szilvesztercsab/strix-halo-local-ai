@@ -125,10 +125,10 @@ providers:
         top_p: 0.95
         top_k: 64
         min_p: 0
-    - id: muse-glimmer
-      name: Muse Glimmer 30B · Q4_K_M · 131k
-      contextWindow: 131072
-      maxTokens: 16384
+    - id: muse-glimmer-1.5
+      name: Muse Glimmer 1.5 30B · UD-Q4_K_XL · 262k
+      contextWindow: 262144
+      maxTokens: 32768
       input:
       - text
       - image
