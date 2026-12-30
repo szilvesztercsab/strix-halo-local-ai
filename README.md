@@ -23,7 +23,7 @@ graph LR
 
 - A Strix Halo machine with 128 GB unified memory. The GTT value and the sizes below assume that; 64 GB is untested and fits only the smaller models.
 - Arch-family Linux (here Omarchy, kernel 7.3.6, Mesa 26.3.1 with RADV). Other distributions: adapt the package and bootloader steps.
-- Roughly 17 to 27 GB of disk per 35B-class model at the quants used here. The default `qwen4-q2` shows about 32 GB of GPU memory (GTT + VRAM) when loaded, plus host RAM for `--cache-ram` (see [setup](docs/setup.md#memory-budget)).
+- Roughly 17 to 27 GB of disk per 35B-class model at the quants used here. The default `qwen4-35b` shows about 32 GB of GPU memory (GTT + VRAM) when loaded, plus host RAM for `--cache-ram` (see [setup](docs/setup.md#memory-budget)).
 
 ## 🖥️ The machine
 
@@ -45,18 +45,18 @@ graph LR
 3. Make the directories the preset and unit expect:
 
    ```bash
-   mkdir -p ~/.config/systemd/user ~/.config/llama-router ~/llama-slots ~/models/qwen4/MTP
+   mkdir -p ~/.config/systemd/user ~/.config/llama-router ~/llama-slots ~/models/qwen4-35b/MTP
    ```
 
 4. Download and configure the default model.
 
-   `qwen4-q2` is what the author runs, a trial and not the best-measured choice; for `qwen3.6`, take its preset section and GGUF instead. Files for `qwen4-q2`, about 29 GB in all (needs the `hf` CLI: `pipx install huggingface_hub`, or `sudo pacman -S python-huggingface-hub` on Arch; search Hugging Face for each filename's repo, then `hf download <owner>/<repo> <file> --local-dir <dir>`):
+   `qwen4-35b` is what the author runs, a trial and not the best-measured choice; for `qwen3.6-35b`, take its preset section and GGUF instead. Files for `qwen4-35b`, about 29 GB in all (needs the `hf` CLI: `pipx install huggingface_hub`, or `sudo pacman -S python-huggingface-hub` on Arch; search Hugging Face for each filename's repo, then `hf download <owner>/<repo> <file> --local-dir <dir>`):
 
-   - `Qwen4-35B-A3B-Q2_K.gguf` (bartowski) into `~/models/qwen4`
-   - `mmproj-Qwen4-35B-A3B-f16.gguf` (bartowski, vision) into `~/models/qwen4`
-   - `mtp-Qwen4-35B-A3B-Q8_0.gguf` (unsloth, the MTP drafter: a small helper that speeds up decode) into `~/models/qwen4/MTP`
+   - `Qwen4-35B-A3B-Q2_K.gguf` (bartowski) into `~/models/qwen4-35b`
+   - `mmproj-Qwen4-35B-A3B-f16.gguf` (bartowski, vision) into `~/models/qwen4-35b`
+   - `mtp-Qwen4-35B-A3B-Q8_0.gguf` (unsloth, the MTP drafter: a small helper that speeds up decode) into `~/models/qwen4-35b/MTP`
 
-   To skip the drafter and vision, delete the `spec-type`, `spec-draft-model`, `spec-draft-n-max` and `mmproj` lines. Copy [configs/models.ini.example](configs/models.ini.example) to `~/.config/llama-router/models.ini`, keep the `[*]` section and the `[qwen4-q2]` section (delete the other model sections, or keep those you have downloaded), and replace every `/path/to/...` (including `slot-save-path`, here `~/llama-slots` written out in full) with your real paths.
+   To skip the drafter and vision, delete the `spec-type`, `spec-draft-model`, `spec-draft-n-max` and `mmproj` lines. Copy [configs/models.ini.example](configs/models.ini.example) to `~/.config/llama-router/models.ini`, keep the `[*]` section and the `[qwen4-35b]` section (delete the other model sections, or keep those you have downloaded), and replace every `/path/to/...` (including `slot-save-path`, here `~/llama-slots` written out in full) with your real paths.
 5. Install and start the user unit (check its `ExecStart` matches `which llama-server`; details in [setup](docs/setup.md#router)):
 
    ```bash
@@ -69,7 +69,7 @@ graph LR
 
    ```bash
    curl -s 127.0.0.1:8100/v1/chat/completions -H 'Content-Type: application/json' \
-     -d '{"model":"qwen4-q2","messages":[{"role":"user","content":"hi"}]}'
+     -d '{"model":"qwen4-35b","messages":[{"role":"user","content":"hi"}]}'
    ```
 
 7. Point a harness at `http://127.0.0.1:8100/v1` with a snippet from [configs/harnesses/](configs/harnesses/), then run the [health checks](docs/setup.md#health-checks). Budget memory before adding more models ([setup](docs/setup.md#memory-budget)). If something fails, check [gotchas](docs/gotchas.md).
@@ -80,16 +80,16 @@ The ids the router served on 2026-12-13, with the GGUF actually loaded. Sizes ar
 
 Markers: ⭐ default seat, ⚠️ sandbox only, 🧪 not benchmarked.
 
-**Current default seat: `qwen4-q2`, a trial since 2026-12-13** in pi, omp and opencode. Evidence is thin: see [benchmarks](docs/benchmarks.md#coverage-and-next-steps).
+**Current default seat: `qwen4-35b`, a trial since 2026-12-13** in pi, omp and opencode. Evidence is thin: see [benchmarks](docs/benchmarks.md#coverage-and-next-steps).
 
-Reference points, not a recommendation (decode at shallow context, 2026-11-11 table unless noted; the qwen3.6 figure predates its Q4_0 swap and drafter change):
+Reference points, not a recommendation (decode at shallow context, 2026-11-11 table unless noted; the qwen3.6-35b figure predates its Q4_0 swap and drafter change):
 
 | id | why | decode, tokens/s |
 |---|---|---:|
-| ⭐ qwen4-q2 | Current default, trial | 86.3 (smoke test, b13146) |
-| qwen3.6 | Appears in the most bench write-ups | 80.3 |
-| gemma4-moe-mtp | Fastest MTP row in the table; falls to 44 at 100k | 89.9 |
-| lfm2.5 | Fastest row in that table; thinks long | 100.9 |
+| ⭐ qwen4-35b | Current default, trial | 86.3 (smoke test, b13146) |
+| qwen3.6-35b | Appears in the most bench write-ups | 80.3 |
+| gemma4-26b | Fastest MTP row in the table; falls to 44 at 100k | 89.9 |
+| lfm2.5-24b | Fastest row in that table; thinks long | 100.9 |
 
 Full roster:
 
@@ -97,27 +97,27 @@ Full roster:
 
 | id | what it is | GGUF (GB) | ctx | note |
 |---|---|---:|---:|---|
-| ⭐ **qwen4-q2** | Qwen4-35B-A3B, Q2_K, vision | 26.3 | 262k | Trial default. MTP drafter. Needs llama.cpp b13007 or newer. |
-| qwen3.6 | Qwen3.6-35B-A3B, Q4_0, vision | 20.8 | 262k | DFlash2 drafter (an alternative draft model type). |
-| 🧪 qwen3.6-q3kxl | Qwen3.6-35B-A3B, UD-Q3_K_XL, vision | 16.8 | 262k | Smaller quant of the same model. |
-| 🧪 qwen3.8-iq2xxs | Qwen3.8-27B (dense), UD-IQ2_XXS, vision | 7.2 | 262k | MTP drafter. |
-| gemma4-moe-mtp | Gemma 4 26B-A4B QAT, UD-Q4_K_XL, vision | 14.2 | 262k | MTP drafter. |
-| gemma4-dense-mtp | Gemma 4 31B (dense) QAT, UD-Q4_K_XL, vision | 17.3 | 262k | MTP drafter. Dense; slow at depth. |
-| 🧪 gemma4-12b-mtp | Gemma 4 12B QAT, UD-Q4_K_XL, vision | 6.7 | 262k | MTP drafter. |
-| gpt-oss | gpt-oss-20b, UD-Q4_K_XL | 11.9 | 131k | Swapped from MXFP4 on 2026-12-15 (unsloth Dynamic). |
-| laguna-xs | Laguna-XS-2.1, Q4_K_M | 19.6 | 262k | No drafter. |
-| lfm2.5 | LFM2.5-24B-A2B, Q4_0 | 13.6 | 131k | Thinks long. |
-| nemotron-lightning | Nemotron-3.5-Lightning-30B-A3B, Q4_0 | 19.1 | 262k | MTP head in the file. |
-| north-mini-code | North-Mini-Code-1.0, Q4_0 | 17.5 | 262k | Function smoke test only. |
-| holo4 | Holo4, Q4_K_M, vision | 21.3 | 262k | Function smoke test only. |
-| minicpm-v-4.7 | MiniCPM-V-4.7-35B-A3B, Q4_0, vision | 19.7 | 262k | Reasoning off. Function smoke test only. |
+| ⭐ **qwen4-35b** | Qwen4-35B-A3B, Q2_K, vision | 26.3 | 262k | Trial default. MTP drafter. Needs llama.cpp b13007 or newer. |
+| qwen3.6-35b | Qwen3.6-35B-A3B, Q4_0, vision | 20.8 | 262k | DFlash2 drafter (an alternative draft model type). |
+| 🧪 qwen3.6-35b-q3 | Qwen3.6-35B-A3B, UD-Q3_K_XL, vision | 16.8 | 262k | Smaller quant of the same model. |
+| 🧪 qwen3.8-27b | Qwen3.8-27B (dense), UD-IQ2_XXS, vision | 7.2 | 262k | MTP drafter. |
+| gemma4-26b | Gemma 4 26B-A4B QAT, UD-Q4_K_XL, vision | 14.2 | 262k | MTP drafter. |
+| gemma4-31b | Gemma 4 31B (dense) QAT, UD-Q4_K_XL, vision | 17.3 | 262k | MTP drafter. Dense; slow at depth. |
+| 🧪 gemma4-12b | Gemma 4 12B QAT, UD-Q4_K_XL, vision | 6.7 | 262k | MTP drafter. |
+| gpt-oss-20b | gpt-oss-20b, UD-Q4_K_XL | 11.9 | 131k | Swapped from MXFP4 on 2026-12-15 (unsloth Dynamic). |
+| laguna-xs-2.1-33b | Laguna-XS-2.1, Q4_K_M | 19.6 | 262k | No drafter. |
+| lfm2.5-24b | LFM2.5-24B-A2B, Q4_0 | 13.6 | 131k | Thinks long. |
+| nemotron-3.5-lightning-30b | Nemotron-3.5-Lightning-30B-A3B, Q4_0 | 19.1 | 262k | MTP head in the file. |
+| north-mini-code-1.0-30b | North-Mini-Code-1.0, Q4_0 | 17.5 | 262k | Function smoke test only. |
+| holo4-35b | Holo4, Q4_K_M, vision | 21.3 | 262k | Function smoke test only. |
+| minicpm-v-4.7-35b | MiniCPM-V-4.7-35B-A3B, Q4_0, vision | 19.7 | 262k | Reasoning off. Function smoke test only. |
 | 🧪 minicpm5-1b | MiniCPM5-1B, Q8_0 | 1.2 | 131k | Small-task model. |
-| muse-glimmer-1.5 | Muse-Glimmer-1.5-30B, UD-Q4_K_XL, vision | 15.7 | 262k | DFlash2 drafter. Replaced Muse-Glimmer-30B on 2026-12-30; function smoke test only. Only section using `mmap`. |
+| muse-glimmer-1.5-30b | Muse-Glimmer-1.5-30B, UD-Q4_K_XL, vision | 15.7 | 262k | DFlash2 drafter. Replaced Muse-Glimmer-30B on 2026-12-30; function smoke test only. Only section using `mmap`. |
 | inkling-2-mini | Inkling-2-Mini (looped MoE), UD-Q4_K_XL, vision | 17.6 | 262k | Enabled 2026-12-30, DSpark drafter. Function smoke test only. |
-| tiel-coder | Tiel-Coder-35B-A3B, UD-Q4_K_XL, vision | 22.7 | 262k | MTP head in the file. |
-| flint-v1.1 | RecursiveSI Flint 1.1, Q4_K_M | 22.6 | 262k | DFlash2 drafter reused from flint v1 (incoai, Q8_0); no n-max set; acceptance on v1.1 unmeasured. |
-| k2-horizon | K2-Horizon-MoVA-36B-A4B, Q4_0 | 21.6 | 131k | Template kwargs `reasoning_effort=high`. No depth numbers. |
-| k2-horizon-q2 | K2-Horizon-MoVA-36B-A4B, Q2_K | 13.6 | 131k | Trial Q2; no quality measured. No depth numbers. |
+| tiel-coder-35b | Tiel-Coder-35B-A3B, UD-Q4_K_XL, vision | 22.7 | 262k | MTP head in the file. |
+| flint-1.1-40b | RecursiveSI Flint 1.1, Q4_K_M | 22.6 | 262k | DFlash2 drafter reused from flint v1 (incoai, Q8_0); no n-max set; acceptance on v1.1 unmeasured. |
+| k2-horizon-36b | K2-Horizon-MoVA-36B-A4B, Q4_0 | 21.6 | 131k | Template kwargs `reasoning_effort=high`. No depth numbers. |
+| k2-horizon-36b-q2 | K2-Horizon-MoVA-36B-A4B, Q2_K | 13.6 | 131k | Trial Q2; no quality measured. No depth numbers. |
 | k2-horizon-7b | K2-Horizon-7B, Q4_K_M | 5.6 | 262k | No depth numbers. |
 
 </details>
@@ -130,7 +130,7 @@ Image generation (stable-diffusion.cpp) and speech to text (whisper.cpp) also ru
 
 | Approach | Why not | Date |
 |---|---|---|
-| ROCm backend | Slower decode than Vulkan on gemma-4-26B-A4B Q4_0 (58.7 against 66.3 tokens/s), and a flash-attention deadlock on gpt-oss. Later ROCm releases may differ; re-test. | 2026-08-29 |
+| ROCm backend | Slower decode than Vulkan on gemma-4-26B-A4B Q4_0 (58.7 against 66.3 tokens/s), and a flash-attention deadlock on gpt-oss-20b. Later ROCm releases may differ; re-test. | 2026-08-29 |
 | A model with a host-side tensor (qwen3.8-flash-next) | A 26.8 GiB tensor had no Vulkan kernel and stayed in CPU memory; decode stayed at 26.3 tokens/s even on a clean box. Check files with [`bench/ggufcheck.py`](bench/ggufcheck.py) before downloading. | 2026-09-23 |
 | `amd_iommu=off`, `iommu=pt` | Not adopted: `iommu=off` gave under 2% decode in older notes, `iommu=pt` no gain. | undated |
 | `--swa-full` | Tried a 220 GiB allocation and crashed; context checkpoints replace it. | undated |

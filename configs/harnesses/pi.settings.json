@@ -1,5 +1,5 @@
 {
   "defaultProvider": "llama-router",
-  "defaultModel": "qwen4-q2",
+  "defaultModel": "qwen4-35b",
   "defaultThinkingLevel": "medium"
 }

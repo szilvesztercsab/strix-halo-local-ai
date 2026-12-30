@@ -33,8 +33,8 @@ Fix: run `bench/ggufcheck.py <url>` first; it range-fetches only the header and 
 
 ### `load-mode = none` versus `mmap`
 Symptom: a model that fits still swaps and decode drops.
-Cause: llama-server's default `--load-mode auto` uses mmap. `none` disables it and reads weights into anonymous memory, which the kernel can only swap out, never drop. This matters mainly when some tensors stay host-side (the case above). With `qwen4-q2` resident on 2026-12-13 swap is 0, but the process holds about 12.9 GB of anonymous memory (RssAnon), so check where memory sits before assuming `none` is free.
-Fix: if `free -h` shows swap growing after load, set `load-mode = mmap` in that section; otherwise keep `none`. On this box `muse-glimmer-1.5` uses `mmap`, the other sections `none`.
+Cause: llama-server's default `--load-mode auto` uses mmap. `none` disables it and reads weights into anonymous memory, which the kernel can only swap out, never drop. This matters mainly when some tensors stay host-side (the case above). With `qwen4-35b` resident on 2026-12-13 swap is 0, but the process holds about 12.9 GB of anonymous memory (RssAnon), so check where memory sits before assuming `none` is free.
+Fix: if `free -h` shows swap growing after load, set `load-mode = mmap` in that section; otherwise keep `none`. On this box `muse-glimmer-1.5-30b` uses `mmap`, the other sections `none`.
 
 Evidence (2026-09-23, 26.8 GiB host-side tensor, 262k context, image server resident): `mmap` cut swap from 36.1 to 0.0 GiB and decode went 17.4 to 23.5 t/s. The shipped fix two days later was `none` at ctx 65536 (swap 0, 26.5 t/s), and the clean-box speed had already been 26.3 t/s, so the slowdown came from the memory split. Which of load mode and context size mattered more was not isolated.
 
@@ -64,9 +64,9 @@ Evidence: +4.5 to 7% prefill over 1024 (one pass, 2026-11-17, near the noise flo
 
 ### `q8_0` KV cache with speculative decoding
 Symptom: reports of device-lost with `q8_0` KV, an MTP drafter and long context.
-Cause: not established. llama.cpp issue #27076 (open on 2026-12-13) has one reporter running Qwen3.8 27B on an RDNA2 card, b10430, with `--cache-type-k/v q8_0` and `--spec-type draft-mtp`; the thread's later diagnoses point at the compute watchdog, not the KV type. An older note here measured a MoE decode drop with `q8_0` (57 to 37 t/s, 2026-08), while 2026-11-17 measurements on b12xxx show `q8_0` at 64k depth faster (qwen3.6 44.6 to 50.3 t/s, qwen3.8 10.45 to 11.43); those were not reconciled and the gain was measured without speculation.
+Cause: not established. llama.cpp issue #27076 (open on 2026-12-13) has one reporter running Qwen3.8 27B on an RDNA2 card, b10430, with `--cache-type-k/v q8_0` and `--spec-type draft-mtp`; the thread's later diagnoses point at the compute watchdog, not the KV type. An older note here measured a MoE decode drop with `q8_0` (57 to 37 t/s, 2026-08), while 2026-11-17 measurements on b12xxx show `q8_0` at 64k depth faster (qwen3.6-35b 44.6 to 50.3 t/s, qwen3.8 10.45 to 11.43); those were not reconciled and the gain was measured without speculation.
 Fix: unknown to be needed; if you hit device-lost, rule out the watchdog first, then try f16 KV.
-Evidence: the live router runs `q8_0` KV together with MTP or DFlash2 drafters on `qwen3.6`, `qwen3.6-q3kxl`, `tiel-coder`, `gemma4-dense-mtp`, `gemma4-12b-mtp`, `qwen4-q2` and `qwen3.8-iq2xxs`, with the raised timeout; nothing recorded here shows a device-lost from it, but that is absence of evidence.
+Evidence: the live router runs `q8_0` KV together with MTP or DFlash2 drafters on `qwen3.6-35b`, `qwen3.6-35b-q3`, `tiel-coder-35b`, `gemma4-31b`, `gemma4-12b`, `qwen4-35b` and `qwen3.8-27b`, with the raised timeout; nothing recorded here shows a device-lost from it, but that is absence of evidence.
 
 ## 🧩 llama.cpp and templates
 
@@ -77,13 +77,13 @@ Fix: `--cache-ram 28672` in the router unit and `ctx-checkpoints = 8` per model.
 
 ### `--cache-reuse` does nothing for vision models
 Symptom: `W srv load_model: cache_reuse is not supported by multimodal, it will be disabled`.
-Cause: llama.cpp disables cache reuse when an `mmproj` is loaded. Seen live 2026-12-13 on b13146 for `qwen4-q2`; upstream issue #31700 and PR #31621 (reuse unless the prompt contains media) are both open. On MTP models it is probably a no-op anyway (unmeasured).
+Cause: llama.cpp disables cache reuse when an `mmproj` is loaded. Seen live 2026-12-13 on b13146 for `qwen4-35b`; upstream issue #31700 and PR #31621 (reuse unless the prompt contains media) are both open. On MTP models it is probably a no-op anyway (unmeasured).
 Fix: nothing; the router passes `--cache-reuse 256` to every child and it takes effect only for text-only sections. Do not count on it for models with an `mmproj`.
 
 ### HTTP 500, empty output or no effect from a harness that sets reasoning effort
 Symptom: every request fails fast with HTTP 500 or scores 0%; or output is identical at every `reasoning_effort`.
-Cause: the chat template raises on a value it does not accept (2026-10-01: `qwen3.8` rejects `minimal` and `max`; the since-removed `mistral-small4` accepted only `none` and `high`), or ignores the top-level field (`lfm2.5`, `north-mini-code`, `minicpm-v-4.7`, `flint`; builds not recorded).
-Fix: send only accepted values, or omit the field (omitting was never rejected); probe each new model before pinning a level. Where the field is ignored, use `chat_template_kwargs` if the template offers one (`north-mini-code`: `reasoning:false`), or `reasoning = off`, or bound thinking with `reasoning-budget`.
+Cause: the chat template raises on a value it does not accept (2026-10-01: `qwen3.8` rejects `minimal` and `max`; the since-removed `mistral-small4` accepted only `none` and `high`), or ignores the top-level field (`lfm2.5-24b`, `north-mini-code-1.0-30b`, `minicpm-v-4.7-35b`, `flint`; builds not recorded).
+Fix: send only accepted values, or omit the field (omitting was never rejected); probe each new model before pinning a level. Where the field is ignored, use `chat_template_kwargs` if the template offers one (`north-mini-code-1.0-30b`: `reasoning:false`), or `reasoning = off`, or bound thinking with `reasoning-budget`.
 
 ### Thinking-only reply, no answer
 Symptom: empty answer or a stop before the tool call; `truncated=0`.
@@ -97,7 +97,7 @@ Fix: sweep temperature and top-k before declaring a checkpoint broken. The sweep
 
 ### `top-k = 0` is slow
 Symptom: decode loses about 25%.
-Cause: not isolated; a slow path in sampling is the suspect, not confirmed. `gpt-oss` measured 56.6 t/s at top-k 0 and 72.5 at 40 (2026-11-11 roster run; per-request A/B 59 to 73).
+Cause: not isolated; a slow path in sampling is the suspect, not confirmed. `gpt-oss-20b` measured 56.6 t/s at top-k 0 and 72.5 at 40 (2026-11-11 roster run; per-request A/B 59 to 73).
 Fix: set `top-k` to 40 or the model's published value; 0 cost about 25% decode on the models tested.
 
 ### A setting is silently ignored
@@ -119,17 +119,17 @@ Fix: test the drafter on a spare port first and use a standalone head. `bench/gg
 
 ### Draft-model speculation slows a MoE model
 Symptom: slower than baseline.
-Likely cause (not isolated): expert scatter on verification cancels the gain. A plain draft model (`qwen3.6` drafting for a since-retired MoE) gave 3.9 against 17 to 20 t/s (0.2x, 2026-09-25); n-gram speculation was about 10% slower.
-Fix: on MoE targets try MTP or DFlash2 heads first; they gained on `qwen3.6` as target ([quant-choice](../bench/2026-11-20-quant-choice/RESULTS.md)), a plain draft model did not.
+Likely cause (not isolated): expert scatter on verification cancels the gain. A plain draft model (`qwen3.6-35b` drafting for a since-retired MoE) gave 3.9 against 17 to 20 t/s (0.2x, 2026-09-25); n-gram speculation was about 10% slower.
+Fix: on MoE targets try MTP or DFlash2 heads first; they gained on `qwen3.6-35b` as target ([quant-choice](../bench/2026-11-20-quant-choice/RESULTS.md)), a plain draft model did not.
 
 ### The gain fades with context depth
-Symptom: a DSpark head (a speculative-decoding head type, only on `lfm2.5` here) on `lfm2.5` gave +1 to 2% shallow and lost 28% at 29k and 64% at 99k tokens against baseline.
+Symptom: a DSpark head (a speculative-decoding head type, only on `lfm2.5-24b` here) on `lfm2.5-24b` gave +1 to 2% shallow and lost 28% at 29k and 64% at 99k tokens against baseline.
 Cause: acceptance collapsed with depth while the draft attended the full context (2026-11-11, DSpark only).
 Fix: depth behaviour is per drafter; one MTP model gained more at 16k than shallow. Measure at your working depth.
 
 ### Longer drafts are not always better
 Symptom: raising `spec-draft-n-max` lowers speed.
-Cause: not isolated. `flint` (one pass per setting, means differ 2 to 8%): 85.9 / 84.2 / 79.2 t/s at n-max 3 / 5 / 7, 2026-11-17. The opposite held on `gemma4-dense-mtp` (standalone draft model): n-max 4 beat 2 by about 25% at 16k (2.52x vs 1.98x, 2026-09-30), while acceptance fell. Fused heads (`qwen3.8`) peaked at 2.
+Cause: not isolated. `flint` (one pass per setting, means differ 2 to 8%): 85.9 / 84.2 / 79.2 t/s at n-max 3 / 5 / 7, 2026-11-17. The opposite held on `gemma4-31b` (standalone draft model): n-max 4 beat 2 by about 25% at 16k (2.52x vs 1.98x, 2026-09-30), while acceptance fell. Fused heads (`qwen3.8`) peaked at 2.
 Fix: sweep per model; the roster here uses 1 to 4.
 
 ## 🛠️ Harness behaviour
@@ -163,7 +163,7 @@ Fix: bound tool output in the harness before blaming the model.
 ### A model reports edits it did not make
 Symptom: the transcript narrates a change; the files are untouched (coding score equalled the unmodified fixture's 42.9%).
 Cause: nothing in the loop checks the result.
-Fix: verify on the filesystem. Do not put a model that fabricated tool results (`gpt-oss` invented a hardware table in 1 of 5 runs) behind an `exec`-capable seat.
+Fix: verify on the filesystem. Do not put a model that fabricated tool results (`gpt-oss-20b` invented a hardware table in 1 of 5 runs) behind an `exec`-capable seat.
 
 ## Measurement traps
 
@@ -173,7 +173,7 @@ Cause: model reload after a context change, or Vulkan shader compilation.
 Fix: warm up and discard the first run; interleave configs and repeat the baseline.
 
 ### One run proves nothing
-Symptom: qwen3.6 discovery took 33 tool calls at `thinking=high` and 5 to 9 at medium or low; one high-thinking run once punted entirely, then re-ran fine.
+Symptom: qwen3.6-35b discovery took 33 tool calls at `thinking=high` and 5 to 9 at medium or low; one high-thinking run once punted entirely, then re-ran fine.
 Cause: N=1, and part of the spread is the thinking level.
 Fix: run at least three. Differences under about 5% are noise on this box.
 

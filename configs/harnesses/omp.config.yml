@@ -1,29 +1,29 @@
 modelRoles:
-  default: llama-router/qwen4-q2:medium
+  default: llama-router/qwen4-35b:medium
   slow: '@default'
   task: '@default'
   plan: '@default'
   vision: '@default'
 enabledModels:
-- llama-router/tiel-coder
-- llama-router/laguna-xs
-- llama-router/qwen4-q2
-- llama-router/gemma4-moe-mtp
-- llama-router/qwen3.6
-- llama-router/qwen3.6-q3kxl
-- llama-router/qwen3.8-iq2xxs
-- llama-router/gemma4-dense-mtp
-- llama-router/gemma4-12b-mtp
-- llama-router/muse-glimmer-1.5
+- llama-router/tiel-coder-35b
+- llama-router/laguna-xs-2.1-33b
+- llama-router/qwen4-35b
+- llama-router/gemma4-26b
+- llama-router/qwen3.6-35b
+- llama-router/qwen3.6-35b-q3
+- llama-router/qwen3.8-27b
+- llama-router/gemma4-31b
+- llama-router/gemma4-12b
+- llama-router/muse-glimmer-1.5-30b
 - llama-router/inkling-2-mini
-- llama-router/gpt-oss
-- llama-router/lfm2.5
-- llama-router/minicpm-v-4.7
-- llama-router/holo4
-- llama-router/north-mini-code
-- llama-router/nemotron-lightning
-- llama-router/k2-horizon
-- llama-router/k2-horizon-q2
+- llama-router/gpt-oss-20b
+- llama-router/lfm2.5-24b
+- llama-router/minicpm-v-4.7-35b
+- llama-router/holo4-35b
+- llama-router/north-mini-code-1.0-30b
+- llama-router/nemotron-3.5-lightning-30b
+- llama-router/k2-horizon-36b
+- llama-router/k2-horizon-36b-q2
 - llama-router/k2-horizon-7b
-- llama-router/flint-v1.1
+- llama-router/flint-1.1-40b
 - llama-router/minicpm5-1b

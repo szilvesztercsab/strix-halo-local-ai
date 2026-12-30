@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "llama-router/qwen4-q2",
+  "model": "llama-router/qwen4-35b",
   "provider": {
     "llama-router": {
       "npm": "@ai-sdk/openai-compatible",
@@ -9,8 +9,8 @@
         "baseURL": "http://127.0.0.1:8100/v1"
       },
       "models": {
-        "tiel-coder": {
-          "name": "Tiel-Coder 35B-A3B MoE · UD-Q4_K_XL + MTP · 262k",
+        "tiel-coder-35b": {
+          "name": "Tiel-Coder 35B-A3B · UD-Q4_K_XL · MTP · 262k",
           "limit": {
             "context": 262144,
             "output": 32768
@@ -42,8 +42,8 @@
             ]
           }
         },
-        "laguna-xs": {
-          "name": "Laguna-XS 2.1 33B-A3B MoE · Q4_K_M · 262k",
+        "laguna-xs-2.1-33b": {
+          "name": "Laguna-XS 2.1 33B-A3B · Q4_K_M · 262k",
           "limit": {
             "context": 262144,
             "output": 32768
@@ -65,8 +65,8 @@
             }
           }
         },
-        "qwen4-q2": {
-          "name": "Qwen4 35B-A3B MoE + MTP · Q2_K · 262k",
+        "qwen4-35b": {
+          "name": "Qwen4 35B-A3B · Q2_K · MTP · 262k",
           "limit": {
             "context": 262144,
             "output": 32768
@@ -98,140 +98,8 @@
             ]
           }
         },
-        "gemma4-moe-mtp": {
-          "name": "Gemma 4 26B-A4B MoE + MTP · Q4 QAT · 262k",
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          },
-          "options": {
-            "temperature": 1.0,
-            "top_p": 0.95,
-            "top_k": 64,
-            "min_p": 0
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low",
-              "textVerbosity": "medium"
-            },
-            "high": {
-              "reasoningEffort": "high",
-              "textVerbosity": "low"
-            }
-          },
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "qwen3.6": {
-          "name": "Qwen3.6 35B-A3B MoE · Q4_K_M · 262k",
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          },
-          "options": {
-            "temperature": 0.6,
-            "top_p": 0.95,
-            "top_k": 20,
-            "min_p": 0
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low",
-              "textVerbosity": "medium"
-            },
-            "high": {
-              "reasoningEffort": "high",
-              "textVerbosity": "low"
-            }
-          },
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "qwen3.6-q3kxl": {
-          "name": "Qwen3.6 35B-A3B MoE · UD-Q3_K_XL · 262k",
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          },
-          "options": {
-            "temperature": 0.6,
-            "top_p": 0.95,
-            "top_k": 20,
-            "min_p": 0
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low",
-              "textVerbosity": "medium"
-            },
-            "high": {
-              "reasoningEffort": "high",
-              "textVerbosity": "low"
-            }
-          },
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "qwen3.8-iq2xxs": {
-          "name": "Qwen3.8 27B hybrid · UD-IQ2_XXS · 262k",
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          },
-          "options": {
-            "temperature": 0.6,
-            "top_p": 0.95,
-            "top_k": 20,
-            "min_p": 0
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low",
-              "textVerbosity": "medium"
-            },
-            "high": {
-              "reasoningEffort": "high",
-              "textVerbosity": "low"
-            }
-          },
-          "attachment": true,
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "gemma4-dense-mtp": {
-          "name": "Gemma 4 31B dense + MTP · Q4 QAT · 262k",
+        "gemma4-26b": {
+          "name": "Gemma 4 26B-A4B · UD-Q4_K_XL QAT · MTP · 262k",
           "limit": {
             "context": 262144,
             "output": 32768
@@ -263,8 +131,107 @@
             ]
           }
         },
-        "gemma4-12b-mtp": {
-          "name": "Gemma 4 12B Unified + MTP · Q4 QAT · 262k",
+        "qwen3.6-35b": {
+          "name": "Qwen3.6 35B-A3B · Q4_0 · DFlash2 · 262k",
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          },
+          "options": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low",
+              "textVerbosity": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high",
+              "textVerbosity": "low"
+            }
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "qwen3.6-35b-q3": {
+          "name": "Qwen3.6 35B-A3B · UD-Q3_K_XL · DFlash2 · 262k",
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          },
+          "options": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low",
+              "textVerbosity": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high",
+              "textVerbosity": "low"
+            }
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "qwen3.8-27b": {
+          "name": "Qwen3.8 27B · UD-IQ2_XXS · MTP · 262k",
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          },
+          "options": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low",
+              "textVerbosity": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high",
+              "textVerbosity": "low"
+            }
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "gemma4-31b": {
+          "name": "Gemma 4 31B · UD-Q4_K_XL QAT · MTP · 262k",
           "limit": {
             "context": 262144,
             "output": 32768
@@ -296,8 +263,41 @@
             ]
           }
         },
-        "muse-glimmer-1.5": {
-          "name": "Muse Glimmer 1.5 30B · UD-Q4_K_XL · 262k",
+        "gemma4-12b": {
+          "name": "Gemma 4 12B · UD-Q4_K_XL QAT · MTP · 262k",
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          },
+          "options": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64,
+            "min_p": 0
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low",
+              "textVerbosity": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high",
+              "textVerbosity": "low"
+            }
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "muse-glimmer-1.5-30b": {
+          "name": "Muse Glimmer 1.5 30B · UD-Q4_K_XL · DFlash2 · 262k",
           "limit": {
             "context": 262144,
             "output": 32768
@@ -334,7 +334,7 @@
           }
         },
         "inkling-2-mini": {
-          "name": "Inkling 2 Mini · UD-Q4_K_XL · 262k",
+          "name": "Inkling 2 Mini · UD-Q4_K_XL · DSpark · 262k",
           "limit": {
             "context": 262144,
             "output": 32768
@@ -370,8 +370,8 @@
             ]
           }
         },
-        "gpt-oss": {
-          "name": "gpt-oss 20B-A3.6B MoE · UD-Q4_K_XL · 131k",
+        "gpt-oss-20b": {
+          "name": "gpt-oss 20B-A3.6B · UD-Q4_K_XL · 131k",
           "limit": {
             "context": 131072,
             "output": 16384
@@ -388,8 +388,8 @@
             }
           }
         },
-        "lfm2.5": {
-          "name": "LFM2.5 24B-A2B MoE · QAD Q4_0 · 131k",
+        "lfm2.5-24b": {
+          "name": "LFM2.5 24B-A2B · QAD Q4_0 · 131k",
           "limit": {
             "context": 131072,
             "output": 16384
@@ -401,8 +401,8 @@
             "min_p": 0
           }
         },
-        "minicpm-v-4.7": {
-          "name": "MiniCPM-V 4.7 35B-A3B MoE · Q4_K_M · 262k",
+        "minicpm-v-4.7-35b": {
+          "name": "MiniCPM-V 4.7 35B-A3B · Q4_0 · 262k",
           "limit": {
             "context": 262144,
             "output": 32768
@@ -424,8 +424,8 @@
             ]
           }
         },
-        "holo4": {
-          "name": "Holo4 35B-A3B MoE · Q4_K_M · 262k",
+        "holo4-35b": {
+          "name": "Holo4 35B-A3B · Q4_K_M · 262k",
           "limit": {
             "context": 262144,
             "output": 32768
@@ -457,8 +457,8 @@
             ]
           }
         },
-        "north-mini-code": {
-          "name": "North-Mini-Code 1.0 30B-A3B MoE · UD-Q4_K_XL · 262k",
+        "north-mini-code-1.0-30b": {
+          "name": "North-Mini-Code 1.0 30B-A3B · Q4_0 · 262k",
           "limit": {
             "context": 262144,
             "output": 32768
@@ -469,8 +469,8 @@
             "min_p": 0
           }
         },
-        "nemotron-lightning": {
-          "name": "Nemotron 3.5 Lightning 30B-A3B MoE · UD-Q4_K_XL · 262k",
+        "nemotron-3.5-lightning-30b": {
+          "name": "Nemotron 3.5 Lightning 30B-A3B · Q4_0 · MTP · 262k",
           "limit": {
             "context": 262144,
             "output": 32768
@@ -481,8 +481,8 @@
             "min_p": 0
           }
         },
-        "k2-horizon": {
-          "name": "K2 Horizon MoVA 36B-A4B MoE · Q4_K_M · 131k",
+        "k2-horizon-36b": {
+          "name": "K2 Horizon MoVA 36B-A4B · Q4_0 · 131k",
           "limit": {
             "context": 131072,
             "output": 32768
@@ -504,8 +504,8 @@
             }
           }
         },
-        "k2-horizon-q2": {
-          "name": "K2 Horizon MoVA 36B-A4B MoE · Q2_K · 131k",
+        "k2-horizon-36b-q2": {
+          "name": "K2 Horizon MoVA 36B-A4B · Q2_K · 131k",
           "limit": {
             "context": 131072,
             "output": 32768
@@ -528,7 +528,7 @@
           }
         },
         "k2-horizon-7b": {
-          "name": "K2 Horizon 7B dense · Q4_K_M · 262k",
+          "name": "K2 Horizon 7B · Q4_K_M · 262k",
           "limit": {
             "context": 262144,
             "output": 32768
@@ -550,8 +550,8 @@
             }
           }
         },
-        "flint-v1.1": {
-          "name": "Flint 1.1 40B-A2.5B MoE · Q4_K_M · DFlash2 · 262k",
+        "flint-1.1-40b": {
+          "name": "Flint 1.1 40B-A2.5B · Q4_K_M · DFlash2 · 262k",
           "limit": {
             "context": 262144,
             "output": 65536

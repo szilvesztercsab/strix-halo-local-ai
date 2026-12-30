@@ -46,7 +46,7 @@ Instead: `cd` into the directory and use relative paths, or let the model find p
 
 Decode speed tracks bytes read per token (active weights plus KV, which grows with depth); prefill is compute-bound. They rank models differently, and an agent loop with growing context and short replies mostly feels prefill.
 
-Measured 2026-11-11: at 100k context, `gemma4-dense-mtp` took about 12 minutes to ingest the prompt while decoding at 12.6 t/s. The hybrid `nemotron-lightning` lost 18% decode speed between shallow and 100k.
+Measured 2026-11-11: at 100k context, `gemma4-31b` took about 12 minutes to ingest the prompt while decoding at 12.6 t/s. The hybrid `nemotron-3.5-lightning-30b` lost 18% decode speed between shallow and 100k.
 
 Instead: state which regime a number was measured in, and choose for the one your workload spends time in. Tables: [benchmarks.md](benchmarks.md).
 
@@ -62,7 +62,7 @@ Chat templates differ in which effort values they accept, and a rejected value i
 
 Omitting the field is never rejected. On `mistral-small4` it behaved as `none`: 0 reasoning characters and 112 completion tokens, against 525 and 332 at `high`. It buys reachability by giving up reasoning, so record which you chose.
 
-On several models the level does nothing. Measured 2026-11-11: `lfm2.5` rendered an identical prompt at all seven levels, and `minicpm-v-4.7` produced 0 reasoning characters at every level. There the lever is `--reasoning-budget` or a `chat_template_kwargs` setting.
+On several models the level does nothing. Measured 2026-11-11: `lfm2.5-24b` rendered an identical prompt at all seven levels, and `minicpm-v-4.7-35b` produced 0 reasoning characters at every level. There the lever is `--reasoning-budget` or a `chat_template_kwargs` setting.
 
 A harness may also ignore your pin. omp (one of the three harnesses) honoured a per-model level only inside `modelRoles` and silently ignored the same syntax in `enabledModels`: pinning `mistral-small4:high` there still sent `medium`, giving 12 template rejections and 0 successes.
 

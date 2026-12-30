@@ -35,7 +35,7 @@ Where the parameters go depends on your bootloader. Here it is `/etc/default/lim
 
 The backend is Vulkan through Mesa RADV on the in-kernel `amdgpu` driver. Install `mesa` and `vulkan-radeon`; check with `vulkaninfo --summary` (package `vulkan-tools`).
 
-ROCm is not used: it was slower on one model (numbers in the [README](../README.md)). ROCm's flash-attention path also deadlocked gpt-oss at graph init on gfx1151. Later ROCm releases may support gfx1151 and may have changed this (unverified); re-test before copying the choice.
+ROCm is not used: it was slower on one model (numbers in the [README](../README.md)). ROCm's flash-attention path also deadlocked gpt-oss-20b at graph init on gfx1151. Later ROCm releases may support gfx1151 and may have changed this (unverified); re-test before copying the choice.
 
 `rocm-smi` is not useful here. Read `/sys/class/drm/card1/device/gpu_busy_percent` and `mem_info_gtt_used`, and `sensors` for package power.
 
@@ -45,7 +45,7 @@ Install a Vulkan build. On Arch the AUR package `llama.cpp-vulkan-bin` provides 
 
 Newer architectures need newer builds. Qwen4 needs b13007 or later (the `qwen4` pre-tokenizer); b12378 and b12752 fail with `unknown pre-tokenizer type: 'qwen4'`. After a system update, `llama-server --version` tells you what you have.
 
-Weights are plain GGUF files. On qwen3.6 only (speed only), plain Q4_0 and Q4_K_M decoded faster than unsloth dynamic (`UD-`) quants; other models were not re-tested, see [benchmarks](benchmarks.md).
+Weights are plain GGUF files. On qwen3.6-35b only (speed only), plain Q4_0 and Q4_K_M decoded faster than unsloth dynamic (`UD-`) quants; other models were not re-tested, see [benchmarks](benchmarks.md).
 
 ## Router
 
@@ -92,7 +92,7 @@ Take sampling values from the model card; they differ (temperature 0.1 to 1.0, t
 
 **KV cache type.** Use `q8_0` for K and V to save memory; on other hardware default to f16. If you see device-lost errors, set f16.
 
-- Speed: not a gain at short context. On qwen3.6 and a dense qwen3.8 it sped up decode at 64k depth (b12378, 2026-11-17; figures in [benchmarks](benchmarks.md#results)). Quality was not measured.
+- Speed: not a gain at short context. On qwen3.6-35b and a dense qwen3.8 it sped up decode at 64k depth (b12378, 2026-11-17; figures in [benchmarks](benchmarks.md#results)). Quality was not measured.
 - Risk: an older note names `q8_0` KV plus MTP plus long context as an RADV device-lost trigger (llama.cpp issue 27076). Configs here run that combination; it was never tested on its own.
 
 **Reasoning.** `reasoning-budget` caps thinking tokens and injects `reasoning-budget-message` when hit. End the message with an "or tool call" escape.
@@ -116,7 +116,7 @@ Take sampling values from the model card; they differ (temperature 0.1 to 1.0, t
 
 Budget a model as weights + mmproj + drafter + KV cache + compute buffers, never the main GGUF alone. All of it lives in one pool of about 121 GiB that the OS, the desktop and `--cache-ram` also use. GTT is pinned RAM, so "fits in GTT" does not mean "fits". Use the load log (`KV buffer size`, compute buffer lines) for the KV and compute terms: they depend on layers, KV heads, context and cache type. Weights are on disk: add the sizes of every file the section names.
 
-Worked example, `qwen4-q2` (Qwen4-35B-A3B MoE, Q2_K, MTP, vision):
+Worked example, `qwen4-35b` (Qwen4-35B-A3B MoE, Q2_K, MTP, vision):
 
 | Part | Size (GB) |
 |---|---|
@@ -147,7 +147,7 @@ Match `contextWindow` or `limit.context` to the section's `ctx-size`, and list t
 ```bash
 curl -s 127.0.0.1:8100/health                      # {"status":"ok"}
 curl -s 127.0.0.1:8100/v1/models                   # per-model status: loaded or unloaded
-curl -s "127.0.0.1:8100/metrics?model=qwen4-q2"    # counters of a loaded model
+curl -s "127.0.0.1:8100/metrics?model=qwen4-35b"    # counters of a loaded model
 cat /sys/class/drm/card1/device/mem_info_gtt_used  # GTT bytes in use
 systemctl --user status llama-router
 ```

@@ -29,10 +29,37 @@ Each directory holds one dated write-up. They state their own method, build and 
 | [2026-11-20-quant-choice](2026-11-20-quant-choice/RESULTS.md) | quant versus speed, DFlash2 versus MTP |
 | [2026-12-30-roster-depth](2026-12-30-roster-depth/RESULTS.md) | all 24 presets: first request, shallow, 2k, 28k and 100k |
 
-The speed write-ups (speed-tuning, quant-choice, sd-cache, lfm2.5) say at the top that quality was not measured. roster-tuned also reports a small auto-scored capability battery (n=1 per cell); roster-additions is a function check only.
+The speed write-ups (speed-tuning, quant-choice, sd-cache, lfm2.5-24b) say at the top that quality was not measured. roster-tuned also reports a small auto-scored capability battery (n=1 per cell); roster-additions is a function check only.
+
+## Model names
+
+Write-ups dated 2026-12-30 or earlier use the old preset names. They were renamed on 2026-12-31:
+
+| old | new |
+|---|---|
+| `qwen3.6` | `qwen3.6-35b` |
+| `qwen3.6-q3kxl` | `qwen3.6-35b-q3` |
+| `qwen4-q2` | `qwen4-35b` |
+| `qwen4-heretic-dangerous` | `qwen4-35b-heretic-dangerous` |
+| `qwen3.8-iq2xxs` | `qwen3.8-27b` |
+| `muse-glimmer-1.5` | `muse-glimmer-1.5-30b` |
+| `tiel-coder` | `tiel-coder-35b` |
+| `gemma4-moe-mtp` | `gemma4-26b` |
+| `gemma4-dense-mtp` | `gemma4-31b` |
+| `gemma4-12b-mtp` | `gemma4-12b` |
+| `lfm2.5` | `lfm2.5-24b` |
+| `minicpm-v-4.7` | `minicpm-v-4.7-35b` |
+| `gpt-oss` | `gpt-oss-20b` |
+| `laguna-xs` | `laguna-xs-2.1-33b` |
+| `holo4` | `holo4-35b` |
+| `north-mini-code` | `north-mini-code-1.0-30b` |
+| `nemotron-lightning` | `nemotron-3.5-lightning-30b` |
+| `k2-horizon` | `k2-horizon-36b` |
+| `k2-horizon-q2` | `k2-horizon-36b-q2` |
+| `flint-v1.1` | `flint-1.1-40b` |
 
 ## How to measure your own
 
 - Read speed from the server's own `timings` (`prompt_per_second`, `predicted_per_second`), not from wall time.
 - Method details and traps: [benchmarks](../docs/benchmarks.md#method), [gotchas](../docs/gotchas.md#measurement-traps).
-- Minimal read of speed from a running server: `curl -s 127.0.0.1:8100/v1/chat/completions -H 'Content-Type: application/json' -d '{"model":"qwen4-q2","messages":[{"role":"user","content":"Write a haiku. nonce 8123"}],"max_tokens":256}' | jq '.timings | {prompt_per_second, predicted_per_second}'` (needs `jq`; through the router `model` is required, so use a section name from your preset; for a direct llama-server drop it and change the port).
+- Minimal read of speed from a running server: `curl -s 127.0.0.1:8100/v1/chat/completions -H 'Content-Type: application/json' -d '{"model":"qwen4-35b","messages":[{"role":"user","content":"Write a haiku. nonce 8123"}],"max_tokens":256}' | jq '.timings | {prompt_per_second, predicted_per_second}'` (needs `jq`; through the router `model` is required, so use a section name from your preset; for a direct llama-server drop it and change the port).
