@@ -333,6 +333,43 @@
             ]
           }
         },
+        "inkling-2-mini": {
+          "name": "Inkling 2 Mini · UD-Q4_K_XL · 262k",
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          },
+          "options": {
+            "temperature": 1.0,
+            "top_p": 1.0,
+            "top_k": 40,
+            "min_p": 0
+          },
+          "variants": {
+            "low": {
+              "reasoningEffort": "low",
+              "textVerbosity": "medium"
+            },
+            "high": {
+              "reasoningEffort": "high",
+              "textVerbosity": "low"
+            },
+            "xhigh": {
+              "reasoningEffort": "xhigh",
+              "textVerbosity": "low"
+            }
+          },
+          "attachment": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
         "gpt-oss": {
           "name": "gpt-oss 20B-A3.6B MoE · UD-Q4_K_XL · 131k",
           "limit": {

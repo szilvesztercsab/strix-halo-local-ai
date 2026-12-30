@@ -15,6 +15,7 @@ enabledModels:
 - llama-router/gemma4-dense-mtp
 - llama-router/gemma4-12b-mtp
 - llama-router/muse-glimmer-1.5
+- llama-router/inkling-2-mini
 - llama-router/gpt-oss
 - llama-router/lfm2.5
 - llama-router/minicpm-v-4.7

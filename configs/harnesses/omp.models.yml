@@ -138,6 +138,19 @@ providers:
         top_p: 0.95
         top_k: 64
         min_p: 0
+    - id: inkling-2-mini
+      name: Inkling 2 Mini · UD-Q4_K_XL · 262k
+      contextWindow: 262144
+      maxTokens: 32768
+      input:
+      - text
+      - image
+      reasoning: true
+      samplingParams:
+        temperature: 1
+        top_p: 1.0
+        top_k: 40
+        min_p: 0
     - id: gpt-oss
       name: gpt-oss 20B-A3.6B MoE · UD-Q4_K_XL · 131k
       contextWindow: 131072

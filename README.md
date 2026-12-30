@@ -56,7 +56,7 @@ graph LR
    - `mmproj-Qwen4-35B-A3B-f16.gguf` (bartowski, vision) into `~/models/qwen4`
    - `mtp-Qwen4-35B-A3B-Q8_0.gguf` (unsloth, the MTP drafter: a small helper that speeds up decode) into `~/models/qwen4/MTP`
 
-   To skip the drafter and vision, delete the `spec-type`, `spec-draft-model`, `spec-draft-n-max` and `mmproj` lines. Copy [configs/models.ini.example](configs/models.ini.example) to `~/.config/llama-router/models.ini`, keep the `[*]` section and the `[qwen4-q2]` section (delete the other 20 model sections, or keep those you have downloaded), and replace every `/path/to/...` (including `slot-save-path`, here `~/llama-slots` written out in full) with your real paths.
+   To skip the drafter and vision, delete the `spec-type`, `spec-draft-model`, `spec-draft-n-max` and `mmproj` lines. Copy [configs/models.ini.example](configs/models.ini.example) to `~/.config/llama-router/models.ini`, keep the `[*]` section and the `[qwen4-q2]` section (delete the other model sections, or keep those you have downloaded), and replace every `/path/to/...` (including `slot-save-path`, here `~/llama-slots` written out in full) with your real paths.
 5. Install and start the user unit (check its `ExecStart` matches `which llama-server`; details in [setup](docs/setup.md#router)):
 
    ```bash
@@ -113,6 +113,7 @@ Full roster:
 | minicpm-v-4.7 | MiniCPM-V-4.7-35B-A3B, Q4_0, vision | 19.7 | 262k | Reasoning off. Function smoke test only. |
 | 🧪 minicpm5-1b | MiniCPM5-1B, Q8_0 | 1.2 | 131k | Small-task model. |
 | muse-glimmer-1.5 | Muse-Glimmer-1.5-30B, UD-Q4_K_XL, vision | 15.7 | 262k | DFlash2 drafter. Replaced Muse-Glimmer-30B on 2026-12-30; function smoke test only. Only section using `mmap`. |
+| inkling-2-mini | Inkling-2-Mini (looped MoE), UD-Q4_K_XL, vision | 17.6 | 262k | Enabled 2026-12-30, no drafter yet. Function smoke test only. |
 | tiel-coder | Tiel-Coder-35B-A3B, UD-Q4_K_XL, vision | 22.7 | 262k | MTP head in the file. |
 | flint-v1.1 | RecursiveSI Flint 1.1, Q4_K_M | 22.6 | 262k | DFlash2 drafter reused from flint v1 (incoai, Q8_0); no n-max set; acceptance on v1.1 unmeasured. |
 | k2-horizon | K2-Horizon-MoVA-36B-A4B, Q4_0 | 21.6 | 131k | Template kwargs `reasoning_effort=high`. No depth numbers. |
