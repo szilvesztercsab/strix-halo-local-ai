@@ -37,9 +37,13 @@ providers:
       - text
       - image
       reasoning: true
-      thinkingLevelMap:
-        minimal: null
-        max: null
+      compat:
+        supportsReasoningEffort: true
+        thinkingFormat: openai
+        reasoningEffortMap:
+          minimal: "none"
+          medium: "high"
+          max: "xhigh"
       samplingParams:
         temperature: 1
         top_p: 0.95
@@ -65,6 +69,11 @@ providers:
       - text
       - image
       reasoning: true
+      compat:
+        supportsReasoningEffort: true
+        thinkingFormat: openai
+        reasoningEffortMap:
+          minimal: "none"
       samplingParams:
         temperature: 0.6
         top_p: 0.95
@@ -120,6 +129,11 @@ providers:
       - text
       - image
       reasoning: true
+      compat:
+        supportsReasoningEffort: true
+        thinkingFormat: openai
+        reasoningEffortMap:
+          minimal: "none"
       samplingParams:
         temperature: 1
         top_p: 0.95
@@ -133,6 +147,12 @@ providers:
       - text
       - image
       reasoning: true
+      compat:
+        supportsReasoningEffort: true
+        thinkingFormat: openai
+        reasoningEffortMap:
+          minimal: "low"
+          max: "xhigh"
       samplingParams:
         temperature: 1
         top_p: 0.95
@@ -290,6 +310,11 @@ providers:
       - text
       - image
       reasoning: true
+      compat:
+        supportsReasoningEffort: true
+        thinkingFormat: openai
+        reasoningEffortMap:
+          minimal: "none"
       samplingParams:
         temperature: 0.1
         top_p: 1.0

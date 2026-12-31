@@ -55,9 +55,11 @@
           },
           "maxTokens": 32768,
           "thinkingLevelMap": {
+            "off": "none",
             "minimal": null,
-            "max": null,
-            "medium": null
+            "medium": null,
+            "xhigh": "xhigh",
+            "max": null
           }
         },
         {
@@ -92,7 +94,15 @@
             "min_p": 0
           },
           "name": "Qwen3.6 35B-A3B · Q4_0 · DFlash2 · 262k",
-          "maxTokens": 32768
+          "maxTokens": 32768,
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": null,
+            "low": null,
+            "medium": null,
+            "xhigh": null,
+            "max": null
+          }
         },
         {
           "id": "qwen3.6-35b-q3",
@@ -163,7 +173,15 @@
             "top_k": 64,
             "min_p": 0
           },
-          "maxTokens": 32768
+          "maxTokens": 32768,
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": null,
+            "low": null,
+            "medium": null,
+            "xhigh": null,
+            "max": null
+          }
         },
         {
           "id": "muse-glimmer-1.5-30b",
@@ -180,7 +198,13 @@
             "top_k": 64,
             "min_p": 0
           },
-          "maxTokens": 32768
+          "maxTokens": 32768,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "xhigh": "xhigh",
+            "max": null
+          }
         },
         {
           "id": "inkling-2-mini",
@@ -388,7 +412,15 @@
             "top_k": 50,
             "min_p": 0
           },
-          "maxTokens": 32768
+          "maxTokens": 32768,
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": null,
+            "low": null,
+            "medium": null,
+            "xhigh": null,
+            "max": null
+          }
         }
       ]
     }

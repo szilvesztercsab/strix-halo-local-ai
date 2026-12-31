@@ -144,6 +144,11 @@ Symptom: a stall of minutes after changing model, restarting the server, or comp
 Cause: with `--models-max 1 --parallel 1` any second model evicts the resident one and its KV. This includes a harness role (small model, vision, plan, task) that names a different router model.
 Fix: point every harness role at the one resident model and vary the thinking level; keep a small or vision role on a separate process (not the router) if you need one.
 
+### A thinking level does nothing, or "off" means maximum thinking
+Symptom: omp sends no `reasoning_effort` at all for `qwen` ids; a harness set to `off` omits the field, so the template default applies (`high` on qwen4-35b, `xhigh` on muse-glimmer-1.5-30b).
+Cause: omp auto-detects `qwen` ids as `enable_thinking` templates; neither pi nor omp turns "off" into a value unless mapped.
+Fix (2026-12-31, b13732, pi 1.5.2, omp 19.1.0, opencode 2.7.0): pi `thinkingLevelMap`, omp `compat` (`supportsReasoningEffort`, `thinkingFormat: openai`, `reasoningEffortMap`; omp sends `off` as `minimal`), opencode `variants`. The router takes `none` as off, except muse, whose lowest is `low`. qwen4-35b accepts `low`, `high`, `xhigh`; muse also `medium`; qwen3.6-35b, gemma4-12b and lfm3-vl-2b are only on or off.
+
 ### omp ignores a config edit or a thinking level
 Symptom: edits to `models.json` do nothing; `model:high` in `enabledModels` still sends the old level (12 template rejections, 0 successes).
 Cause: omp reads `models.yml`, and honours the `:level` suffix only in `modelRoles`.
