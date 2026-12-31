@@ -155,12 +155,12 @@ systemctl --user status llama-router
 
 ## Other services
 
-Each runs as its own user unit bound to loopback, outside the router, so none is evicted by `--models-max 1`. Status observed 2026-12-13.
+Each runs as its own user unit bound to loopback, outside the router, so none is evicted by `--models-max 1`. Status observed 2026-12-13 (FastFlowLM: 2026-12-31).
 
 | Service | What | Status |
 |---|---|---|
 | sd-server (stable-diffusion.cpp, Vulkan; AUR `stable-diffusion.cpp-vulkan-bin`) | FLUX.2 klein 4B Q8_0 with a Qwen3-4B Q8_0 text encoder and the flux2 VAE; `--flash-attn on --steps 4 --cfg-scale 1.0`, port 7860 | ✅ Unit active. cfg 7 (the default) washes out the distilled klein model. |
 | whisper-server (`whisper-cpp` with `ggml` and `ggml-vulkan`) | `ggml-large-v3-turbo-q5_0`, `-t 8`, port 8080, `--inference-path /v1/audio/transcriptions` | ✅ Active. Wants 16 kHz mono WAV; convert other formats first. On older Arch, `ggml-vulkan` alone crashed with `GGML_ASSERT(device)` until the separate `ggml-cpu` package was installed; today `ggml` provides it. |
-| FastFlowLM (`flm`, XDNA NPU) | `flm serve gemma4-it:e2b --ctx-len 65536 --pmode turbo --prefill-chunk-len 32768 --embed 1`, would bind port 52625 | ❌ Crash-looping, not fixed here; see [gotchas](gotchas.md). |
+| FastFlowLM (`flm`, XDNA NPU) | `flm serve gemma4-it:e2b --ctx-len 65536 --pmode turbo --prefill-chunk-len 32768 --embed 1`, port 52625 | ✅ Active, answers chat requests. Needs `xrt` 2.21.75; see [gotchas](gotchas.md). |
 
-Anything configured to use the NPU, such as a small-model or embedding role in a harness, is dead until `flm` runs again. The snippets in this repo do not depend on it.
+Anything configured to use the NPU, such as a small-model or embedding role in a harness, is dead whenever `flm` is down. The snippets in this repo do not depend on it.

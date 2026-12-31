@@ -151,9 +151,9 @@ Fix: edit the YAML; set levels in `modelRoles`. See `configs/harnesses/`.
 
 ### The NPU server is down and small-model roles fail
 Symptom: `flm.service` crash-loops with `Failed to open library '.../libxrt_driver_xdna.so.2': undefined symbol _ZN8xrt_core7elf_int18get_partition_sizeERKN3xrt3elfE`, then `Error: No NPU device available`; nothing listens on :52625. Any title, embedding or small-model role pointed there fails.
-Cause: unconfirmed; a version skew between `xrt` and the plugin fits an undefined symbol.
-Evidence: 2026-12-13 with `fastflowlm 1.0.14`, `xrt 2.25.0`, `xrt-plugin-amdxdna 2.21.75`. On 2026-12-05 one update moved `xrt` (2.21.75 to 2.25.0), `fastflowlm` (1.0.9 to 1.0.14) and the kernel (7.2.15 to 7.3.6); the plugin stayed on 2.21.75. The kernel and FastFlowLM changes are not ruled out; no fix was tried.
-Fix: none verified. Until the NPU works, repoint or remove those roles, accepting that a router-backed small role evicts the resident model (see [Switching models mid-session is cold](#switching-models-mid-session-is-cold)).
+Cause: version skew between `xrt` 2.25.0 and `xrt-plugin-amdxdna` 2.21.75.
+Evidence: 2026-12-13 with `fastflowlm 1.0.14`, `xrt 2.25.0`, `xrt-plugin-amdxdna 2.21.75`. On 2026-12-05 one update moved `xrt` (2.21.75 to 2.25.0), `fastflowlm` (1.0.9 to 1.0.14) and the kernel (7.2.15 to 7.3.6); the plugin stayed on 2.21.75. Downgrading `xrt` alone to 2.21.75 fixed it: on 2026-12-31, with `xrt 2.21.75-14`, `xrt-plugin-amdxdna 2.21.75-3` and `fastflowlm 1.0.14`, `flm` answered a chat request.
+Fix: downgrade `xrt` to the plugin's version. No `IgnorePkg` entry holds it, so a system update brings the newer `xrt` back. While the NPU is down, repoint or remove those roles, accepting that a router-backed small role evicts the resident model (see [Switching models mid-session is cold](#switching-models-mid-session-is-cold)).
 
 ### Oversized tool output looks like a model failure
 Symptom: an agent loops or confabulates after one tool call.
