@@ -85,7 +85,7 @@ Reference points, not a recommendation (decode at shallow context, 2026-11-11 ta
 
 | id | why | decode, tokens/s |
 |---|---|---:|
-| ⭐ qwen4-35b | Current default, trial | 67.5 (mean of 4 prompts, b13732, 2026-12-31) |
+| ⭐ qwen4-35b | Current default, trial | 65.4 (b13732, 2026-12-31) |
 | qwen3.6-35b | Appears in the most bench write-ups | 80.3 |
 | gemma4-26b | Fastest MTP row in the table; falls to 44 at 100k | 89.9 |
 | lfm2.5-24b | Fastest row in that table; thinks long | 100.9 |

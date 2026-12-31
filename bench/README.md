@@ -28,6 +28,7 @@ Each directory holds one dated write-up. They state their own method, build and 
 | [2026-11-17-sd-cache](2026-11-17-sd-cache/RESULTS.md) | image generation: step cache, FLUX.2 klein |
 | [2026-11-20-quant-choice](2026-11-20-quant-choice/RESULTS.md) | quant versus speed, DFlash2 versus MTP |
 | [2026-12-30-roster-depth](2026-12-30-roster-depth/RESULTS.md) | all 24 presets: first request, shallow, 2k, 28k and 100k |
+| [2026-12-31-qwen4-q4](2026-12-31-qwen4-q4/RESULTS.md) | Qwen4 moved from Q2_K to UD-Q4_K_XL: sweep and drafter tuning |
 
 The speed write-ups (speed-tuning, quant-choice, sd-cache, lfm2.5-24b) say at the top that quality was not measured. roster-tuned also reports a small auto-scored capability battery (n=1 per cell); roster-additions is a function check only.
 

@@ -47,7 +47,7 @@ Reading the table:
 - The hard battery ran on four finalists, n=1 per cell, with unequal probe counts per model (6 to 38 in the run), so one probe moves a score by 17-20 points. qwen3.6-35b, tiel-coder-35b and gemma4-26b were 100% accurate (intelligence score 83%, 83%, 100%); laguna-xs-2.1-33b scored 60% accuracy (80% intelligence, 3451 tokens per correct answer).
 - Tokens per correct answer (tiel-coder-35b 450 against about 3000) is a hint, not an efficiency ranking: it comes from `usage`, was not checked against transcripts, and thinking settings differ per model. gemma4-26b is known to under-report thinking in `usage` (see [operator-lessons](operator-lessons.md)), so its 3240 is a lower bound.
 
-A re-sweep of all 24 presets on b13732 (first request after load, shallow, 2k, 28k, 100k) is in [roster-depth](../bench/2026-12-30-roster-depth/RESULTS.md). It supersedes the speeds in the table above, which has not been rewritten.
+A re-sweep of all 24 presets on b13732 (first request after load, shallow, 2k, 28k, 100k) is in [roster-depth](../bench/2026-12-30-roster-depth/RESULTS.md). It supersedes the speeds in the table above, which has not been rewritten. `qwen4-35b` has since changed quant; its current numbers are in [qwen4-q4](../bench/2026-12-31-qwen4-q4/RESULTS.md).
 
 Newer readings. Not comparable with the table above unless stated; each carries its own build and conditions:
 
@@ -90,11 +90,11 @@ Operator-side lessons from the same runs: [operator-lessons.md](operator-lessons
 
 Benchmarking is ongoing. The gaps below are the current to-do list, not permanent omissions; this page is rewritten as each one is closed.
 
-- **qwen4-35b** (Qwen4-35B-A3B, Q2_K, MTP, the current trial default). Only a smoke test on b13146: 86.3 t/s decode and 62.7% draft acceptance (126 of 201) on one short prompt. Two read-only OpenCode observations: long-context use at about 14-58k context ran roughly 50-65 t/s decode, derived from request timestamps (2026-12-05); and one repo-audit session at about 58k context made 47 tool calls with 3 errors and no retry loops (2026-12-13). Neither is a benchmark. No depth sweep, no hard battery, and no quality evaluation at Q2.
+- **qwen4-35b** (Qwen4-35B-A3B, UD-Q4_K_XL since 2026-12-31, built-in MTP, the current trial default). Speed on b13732: 65.4 t/s decode shallow, 65.1 at 28k, 57.3 at 100k; prefill 1038 t/s at 100k ([write-up](../bench/2026-12-31-qwen4-q4/RESULTS.md)). Two read-only OpenCode observations were made on the earlier Q2_K file: long-context use at about 14-58k context ran roughly 50-65 t/s decode, derived from request timestamps (2026-12-05); and one repo-audit session at about 58k context made 47 tool calls with 3 errors and no retry loops (2026-12-13). Neither is a benchmark. No hard battery and no quality evaluation.
 - **Quality of every quant swap.** The Q4_0 files other than qwen3.6-35b were chosen by analogy from one model's speed result; Q4_0 has a known quality cost against K-quants, and none of this was measured. Same for q8_0 KV, `preserve_thinking`, and drafters (speculation should not change output; not verified).
 - **q8_0 KV together with MTP at long context.** The cause of an upstream device-lost report is not established; the live roster runs the combination and no dedicated test was written down. See [gotchas](gotchas.md#q8_0-kv-cache-with-speculative-decoding).
 - **Little beyond decode speed:** holo4-35b, minicpm-v-4.7-35b, north-mini-code-1.0-30b and nemotron-3.5-lightning-30b (no prefill at depth, no hard battery; function smoke test only). **No numbers at all:** gemma4-12b, minicpm5-1b, K2 Horizon (three variants), qwen3.6-35b-q3, qwen3.8-27b; flint beyond one speed reading. Rows for qwen3.6-35b, nemotron-3.5-lightning-30b, north-mini-code-1.0-30b, minicpm-v-4.7-35b, tiel-coder-35b and laguna-xs-2.1-33b predate the Q4_0 swap and q8_0 KV or drafter changes.
 - **Judged quality** (helpfulness, planning, writing, research): not scored.
-- **Anything on b13146** except the qwen4-35b smoke test. No roster-wide re-sweep after the llama.cpp or kernel updates.
+- **Anything on b13146** except the qwen4-35b smoke test on its earlier Q2_K file. No roster-wide re-sweep after the llama.cpp or kernel updates.
 - **Concurrency.** Every number is single-slot and sequential.
 - **Other hardware.** One machine; nothing here transfers by assumption.
