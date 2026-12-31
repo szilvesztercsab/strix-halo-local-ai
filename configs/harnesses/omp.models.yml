@@ -30,7 +30,7 @@ providers:
         top_k: 20
         min_p: 0
     - id: qwen4-35b
-      name: Qwen4 35B-A3B · Q2_K · MTP · 262k
+      name: Qwen4 35B-A3B · UD-Q4_K_XL · MTP · 262k
       contextWindow: 262144
       maxTokens: 32768
       input:

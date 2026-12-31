@@ -40,7 +40,7 @@
         },
         {
           "id": "qwen4-35b",
-          "name": "Qwen4 35B-A3B · Q2_K · MTP · 262k",
+          "name": "Qwen4 35B-A3B · UD-Q4_K_XL · MTP · 262k",
           "contextWindow": 262144,
           "input": [
             "text",

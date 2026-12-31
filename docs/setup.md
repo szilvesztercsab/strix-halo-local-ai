@@ -116,17 +116,16 @@ Take sampling values from the model card; they differ (temperature 0.1 to 1.0, t
 
 Budget a model as weights + mmproj + drafter + KV cache + compute buffers, never the main GGUF alone. All of it lives in one pool of about 121 GiB that the OS, the desktop and `--cache-ram` also use. GTT is pinned RAM, so "fits in GTT" does not mean "fits". Use the load log (`KV buffer size`, compute buffer lines) for the KV and compute terms: they depend on layers, KV heads, context and cache type. Weights are on disk: add the sizes of every file the section names.
 
-Worked example, `qwen4-35b` (Qwen4-35B-A3B MoE, Q2_K, MTP, vision):
+Worked example, `qwen4-35b` (Qwen4-35B-A3B MoE, UD-Q4_K_XL, MTP, vision):
 
 | Part | Size (GB) |
 |---|---|
-| Weights, `Qwen4-35B-A3B-Q2_K.gguf` | 26.3 |
-| MTP drafter, `Q8_0` | 2.0 |
+| Weights, `Qwen4-35B-A3B-UD-Q4_K_XL` (2 parts, MTP built in) | 36.6 |
 | mmproj, f16 | 0.9 |
-| Files total | 29.2 |
-| Measured, whole GPU, alone at 262144 ctx (GTT 27.5 + VRAM 4.2) | 31.7 |
+| Files total | 37.5 |
+| Measured, whole GPU, alone at 262144 ctx (GTT 31.6 + VRAM 4.2) | 35.8 |
 
-The 2.5 GB gap covers KV cache, compute buffers and the desktop, which this measurement does not separate. Measured 2026-12-13 on llama.cpp b13146; the sizes are decimal GB as recorded.
+The measured figure is below the file total, so do not read it as files plus overhead: this measurement does not show where the difference goes. Measured 2026-12-31 on llama.cpp b13732, after a few short requests; the sizes are decimal GB.
 
 Only one model is resident, so the largest single footprint plus `--cache-ram` is the number to keep under the pool. Watch `/proc/pressure/memory` rather than `MemAvailable`. GTT "used" lingers after a model unloads (reclaimable page pool); `/v1/models` shows which model is loaded.
 

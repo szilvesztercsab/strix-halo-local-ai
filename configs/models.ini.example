@@ -26,13 +26,12 @@ reasoning = auto
 reasoning-budget = 4096
 reasoning-budget-message = Reasoning budget reached. Stop analysing and give your best answer or tool call now.
 
-; MoE, 2-bit quant, vision, MTP drafter in its own GGUF. Default seat (trial).
+; MoE, 4-bit dynamic quant in two parts, vision, MTP drafter built into the GGUF. Default seat (trial).
 [qwen4-35b]
-model = /path/to/models/qwen4-35b/Qwen4-35B-A3B-Q2_K.gguf
+model = /path/to/models/qwen4-35b/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
 mmproj = /path/to/models/qwen4-35b/mmproj-Qwen4-35B-A3B-f16.gguf
-spec-draft-model = /path/to/models/qwen4-35b/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf
 spec-type = draft-mtp
-spec-draft-n-max = 3
+spec-draft-n-max = 2
 cache-type-k = q8_0
 cache-type-v = q8_0
 ctx-size = 262144

@@ -23,7 +23,7 @@ graph LR
 
 - A Strix Halo machine with 128 GB unified memory. The GTT value and the sizes below assume that; 64 GB is untested and fits only the smaller models.
 - Arch-family Linux (here Omarchy, kernel 7.3.6, Mesa 26.3.1 with RADV). Other distributions: adapt the package and bootloader steps.
-- Roughly 17 to 27 GB of disk per 35B-class model at the quants used here. The default `qwen4-35b` shows about 32 GB of GPU memory (GTT + VRAM) when loaded, plus host RAM for `--cache-ram` (see [setup](docs/setup.md#memory-budget)).
+- Roughly 17 to 37 GB of disk per 35B-class model at the quants used here. The default `qwen4-35b` shows about 36 GB of GPU memory (GTT + VRAM) when loaded, plus host RAM for `--cache-ram` (see [setup](docs/setup.md#memory-budget)).
 
 ## 🖥️ The machine
 
@@ -45,18 +45,17 @@ graph LR
 3. Make the directories the preset and unit expect:
 
    ```bash
-   mkdir -p ~/.config/systemd/user ~/.config/llama-router ~/llama-slots ~/models/qwen4-35b/MTP
+   mkdir -p ~/.config/systemd/user ~/.config/llama-router ~/llama-slots ~/models/qwen4-35b
    ```
 
 4. Download and configure the default model.
 
-   `qwen4-35b` is what the author runs, a trial and not the best-measured choice; for `qwen3.6-35b`, take its preset section and GGUF instead. Files for `qwen4-35b`, about 29 GB in all (needs the `hf` CLI: `pipx install huggingface_hub`, or `sudo pacman -S python-huggingface-hub` on Arch; search Hugging Face for each filename's repo, then `hf download <owner>/<repo> <file> --local-dir <dir>`):
+   `qwen4-35b` is what the author runs, a trial and not the best-measured choice; for `qwen3.6-35b`, take its preset section and GGUF instead. Files for `qwen4-35b`, about 38 GB in all (needs the `hf` CLI: `pipx install huggingface_hub`, or `sudo pacman -S python-huggingface-hub` on Arch; search Hugging Face for each filename's repo, then `hf download <owner>/<repo> <file> --local-dir <dir>`):
 
-   - `Qwen4-35B-A3B-Q2_K.gguf` (bartowski) into `~/models/qwen4-35b`
+   - `Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf` and `Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf` (unsloth, the MTP drafter is built in) into `~/models/qwen4-35b`
    - `mmproj-Qwen4-35B-A3B-f16.gguf` (bartowski, vision) into `~/models/qwen4-35b`
-   - `mtp-Qwen4-35B-A3B-Q8_0.gguf` (unsloth, the MTP drafter: a small helper that speeds up decode) into `~/models/qwen4-35b/MTP`
 
-   To skip the drafter and vision, delete the `spec-type`, `spec-draft-model`, `spec-draft-n-max` and `mmproj` lines. Copy [configs/models.ini.example](configs/models.ini.example) to `~/.config/llama-router/models.ini`, keep the `[*]` section and the `[qwen4-35b]` section (delete the other model sections, or keep those you have downloaded), and replace every `/path/to/...` (including `slot-save-path`, here `~/llama-slots` written out in full) with your real paths.
+   To skip the drafter and vision, delete the `spec-type`, `spec-draft-n-max` and `mmproj` lines. Copy [configs/models.ini.example](configs/models.ini.example) to `~/.config/llama-router/models.ini`, keep the `[*]` section and the `[qwen4-35b]` section (delete the other model sections, or keep those you have downloaded), and replace every `/path/to/...` (including `slot-save-path`, here `~/llama-slots` written out in full) with your real paths.
 5. Install and start the user unit (check its `ExecStart` matches `which llama-server`; details in [setup](docs/setup.md#router)):
 
    ```bash
@@ -86,7 +85,7 @@ Reference points, not a recommendation (decode at shallow context, 2026-11-11 ta
 
 | id | why | decode, tokens/s |
 |---|---|---:|
-| ⭐ qwen4-35b | Current default, trial | 86.3 (smoke test, b13146) |
+| ⭐ qwen4-35b | Current default, trial | 67.5 (mean of 4 prompts, b13732, 2026-12-31) |
 | qwen3.6-35b | Appears in the most bench write-ups | 80.3 |
 | gemma4-26b | Fastest MTP row in the table; falls to 44 at 100k | 89.9 |
 | lfm2.5-24b | Fastest row in that table; thinks long | 100.9 |
@@ -97,7 +96,7 @@ Full roster:
 
 | id | what it is | GGUF (GB) | ctx | note |
 |---|---|---:|---:|---|
-| ⭐ **qwen4-35b** | Qwen4-35B-A3B, Q2_K, vision | 26.3 | 262k | Trial default. MTP drafter. Needs llama.cpp b13007 or newer. |
+| ⭐ **qwen4-35b** | Qwen4-35B-A3B, UD-Q4_K_XL, vision | 36.6 | 262k | Trial default. MTP drafter. Needs llama.cpp b13007 or newer. |
 | qwen3.6-35b | Qwen3.6-35B-A3B, Q4_0, vision | 20.8 | 262k | DFlash2 drafter (an alternative draft model type). |
 | 🧪 qwen3.6-35b-q3 | Qwen3.6-35B-A3B, UD-Q3_K_XL, vision | 16.8 | 262k | Smaller quant of the same model. |
 | 🧪 qwen3.8-27b | Qwen3.8-27B (dense), UD-IQ2_XXS, vision | 7.2 | 262k | MTP drafter. |
