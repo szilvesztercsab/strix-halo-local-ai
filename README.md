@@ -77,13 +77,13 @@ graph LR
 
 **Default: `qwen4-35b`**, a trial since 2026-12-13 in pi, omp and opencode, on the UD-Q4_K_XL quant since 2026-12-31 ([why and how fast](bench/2026-12-31-qwen4-q4/RESULTS.md)). Evidence on quality is thin: see [benchmarks](docs/benchmarks.md#coverage-and-next-steps).
 
-Since 2026-12-31 the author serves six models. The rest are off the preset (most deleted locally, about 300 GB); their settings and numbers stay in this repo. Decode in tokens/s, [sweep](bench/2026-12-30-roster-depth/RESULTS.md) on b13732 (`qwen4-35b` from its [re-run](bench/2026-12-31-qwen4-q4/RESULTS.md), `lfm3-vl-2b` from the [tiny-seat bench](bench/2026-12-31-tiny/RESULTS.md)):
+Since 2026-12-31 the author serves six models. The rest are off the preset (most deleted locally, about 300 GB); their settings and numbers stay in this repo. Decode in tokens/s, [sweep](bench/2026-12-30-roster-depth/RESULTS.md) on b13732 (`qwen4-35b` from its [re-run](bench/2026-12-31-qwen4-q4/RESULTS.md), `lfm3-vl-2b` from the [tiny-seat bench](bench/2026-12-31-tiny/RESULTS.md), `muse-glimmer-1.5-30b` from its [drafter tuning](bench/2026-12-31-muse-speed/RESULTS.md)):
 
 | id | why kept | short prompt | 100k context |
 |---|---|---:|---:|
 | qwen4-35b | Default, trial | 65.4 | 57.3 |
 | qwen3.6-35b | Fastest 35B at depth | 98.6 | 78.9 |
-| muse-glimmer-1.5-30b | Highest published score | 24.7 | 23.4 |
+| muse-glimmer-1.5-30b | Highest published score | 26.5 | 21.6 |
 | qwen4-35b-heretic | ⚠️ Uncensored, sandbox only | 69.8 | 61.6 |
 | gemma4-12b | Small, takes audio | 63.2 | 37.2 |
 | lfm3-vl-2b | Tiny: tools, vision, thinking | 156.7 | 81.1 |
@@ -112,7 +112,7 @@ Full roster:
 | minicpm-v-4.7-35b | MiniCPM-V-4.7-35B-A3B, Q4_0, vision | 19.7 | 262k | Reasoning off. No quality test. |
 | 📌 lfm3-vl-2b | LFM3-VL-2B, QAD-Q4_0, vision | 1.1 | 128k | Small-task model since 2026-12-31 ([bench](bench/2026-12-31-tiny/RESULTS.md)). Card's sampling; card advises against coding and long multi-turn use. LFM Open License. |
 | minicpm5-1b | MiniCPM5-1B, Q8_0 | 1.2 | 131k | Replaced by lfm3-vl-2b on 2026-12-31. |
-| 📌 muse-glimmer-1.5-30b | Muse-Glimmer-1.5-30B, UD-Q4_K_XL, vision | 15.7 | 262k | DFlash2 drafter. Replaced Muse-Glimmer-30B on 2026-12-30; no quality test. Only section using `mmap`. |
+| 📌 muse-glimmer-1.5-30b | Muse-Glimmer-1.5-30B, UD-Q4_K_XL, vision | 15.7 | 262k | DFlash2 drafter (Q4_K_M, [tuned](bench/2026-12-31-muse-speed/RESULTS.md)). Replaced Muse-Glimmer-30B on 2026-12-30; no quality test. Only section using `mmap`. |
 | inkling-2-mini | Inkling-2-Mini (looped MoE), UD-Q4_K_XL, vision | 17.6 | 262k | Enabled 2026-12-30, DSpark drafter. No quality test. |
 | tiel-coder-35b | Tiel-Coder-35B-A3B, UD-Q4_K_XL, vision | 22.7 | 262k | MTP head in the file. |
 | flint-1.1-40b | RecursiveSI Flint 1.1, Q4_K_M | 22.6 | 262k | DFlash2 drafter reused from flint v1 (incoai, Q8_0); no n-max set; acceptance on v1.1 unmeasured. |

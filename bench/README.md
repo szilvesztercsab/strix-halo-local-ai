@@ -30,6 +30,7 @@ Each directory holds one dated write-up. They state their own method, build and 
 | [2026-12-30-roster-depth](2026-12-30-roster-depth/RESULTS.md) | all 24 presets: first request, shallow, 2k, 28k and 100k |
 | [2026-12-31-qwen4-q4](2026-12-31-qwen4-q4/RESULTS.md) | Qwen4 moved from Q2_K to UD-Q4_K_XL: sweep and drafter tuning |
 | [2026-12-31-tiny](2026-12-31-tiny/RESULTS.md) | the tiny seat: speed, tool calls and vision for LFM3 and MiniCPM5 |
+| [2026-12-31-muse-speed](2026-12-31-muse-speed/RESULTS.md) | Muse Glimmer 1.5: drafter quant and draft length, ubatch, KV type, 3-bit quant |
 
 The speed write-ups (speed-tuning, quant-choice, sd-cache, lfm2.5-24b) say at the top that quality was not measured. roster-tuned also reports a small auto-scored capability battery (n=1 per cell); roster-additions is a function check only.
 
