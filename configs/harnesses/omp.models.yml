@@ -282,14 +282,16 @@ providers:
         top_p: 0.95
         top_k: 20
         min_p: 0
-    - id: minicpm5-1b
-      name: MiniCPM5 1B · Q8_0 · 131k
-      contextWindow: 131072
+    - id: lfm3-vl-2b
+      name: LFM3 VL 2B · QAD-Q4_0 · vision · 128k
+      contextWindow: 128000
       maxTokens: 32768
       input:
       - text
+      - image
       reasoning: true
       samplingParams:
-        temperature: 0.9
-        top_p: 0.95
+        temperature: 0.1
+        top_p: 1.0
+        top_k: 50
         min_p: 0

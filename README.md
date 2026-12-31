@@ -77,7 +77,7 @@ graph LR
 
 **Default: `qwen4-35b`**, a trial since 2026-12-13 in pi, omp and opencode, on the UD-Q4_K_XL quant since 2026-12-31 ([why and how fast](bench/2026-12-31-qwen4-q4/RESULTS.md)). Evidence on quality is thin: see [benchmarks](docs/benchmarks.md#coverage-and-next-steps).
 
-Since 2026-12-31 the author keeps six models on the machine. The rest were deleted locally to save about 300 GB; their settings and numbers stay in this repo. Decode in tokens/s, [sweep](bench/2026-12-30-roster-depth/RESULTS.md) on b13732 (`qwen4-35b` from its [re-run](bench/2026-12-31-qwen4-q4/RESULTS.md)):
+Since 2026-12-31 the author serves six models. The rest are off the preset (most deleted locally, about 300 GB); their settings and numbers stay in this repo. Decode in tokens/s, [sweep](bench/2026-12-30-roster-depth/RESULTS.md) on b13732 (`qwen4-35b` from its [re-run](bench/2026-12-31-qwen4-q4/RESULTS.md), `lfm3-vl-2b` from the [tiny-seat bench](bench/2026-12-31-tiny/RESULTS.md)):
 
 | id | why kept | short prompt | 100k context |
 |---|---|---:|---:|
@@ -86,7 +86,7 @@ Since 2026-12-31 the author keeps six models on the machine. The rest were delet
 | muse-glimmer-1.5-30b | Highest published score | 24.7 | 23.4 |
 | qwen4-35b-heretic | ⚠️ Uncensored, sandbox only | 69.8 | 61.6 |
 | gemma4-12b | Small, takes audio | 63.2 | 37.2 |
-| minicpm5-1b | Tiny helper tasks | 201.3 | 61.7 |
+| lfm3-vl-2b | Tiny: tools, vision, thinking | 156.7 | 81.1 |
 
 Full roster:
 
@@ -110,7 +110,8 @@ Full roster:
 | north-mini-code-1.0-30b | North-Mini-Code-1.0, Q4_0 | 17.5 | 262k | No quality test. |
 | holo4-35b | Holo4, Q4_K_M, vision | 21.3 | 262k | No quality test. |
 | minicpm-v-4.7-35b | MiniCPM-V-4.7-35B-A3B, Q4_0, vision | 19.7 | 262k | Reasoning off. No quality test. |
-| 📌 minicpm5-1b | MiniCPM5-1B, Q8_0 | 1.2 | 131k | Small-task model. |
+| 📌 lfm3-vl-2b | LFM3-VL-2B, QAD-Q4_0, vision | 1.1 | 128k | Small-task model since 2026-12-31 ([bench](bench/2026-12-31-tiny/RESULTS.md)). Card's sampling; card advises against coding and long multi-turn use. LFM Open License. |
+| minicpm5-1b | MiniCPM5-1B, Q8_0 | 1.2 | 131k | Replaced by lfm3-vl-2b on 2026-12-31. |
 | 📌 muse-glimmer-1.5-30b | Muse-Glimmer-1.5-30B, UD-Q4_K_XL, vision | 15.7 | 262k | DFlash2 drafter. Replaced Muse-Glimmer-30B on 2026-12-30; no quality test. Only section using `mmap`. |
 | inkling-2-mini | Inkling-2-Mini (looped MoE), UD-Q4_K_XL, vision | 17.6 | 262k | Enabled 2026-12-30, DSpark drafter. No quality test. |
 | tiel-coder-35b | Tiel-Coder-35B-A3B, UD-Q4_K_XL, vision | 22.7 | 262k | MTP head in the file. |

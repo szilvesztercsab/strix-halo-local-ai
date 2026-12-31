@@ -566,18 +566,20 @@
             "min_p": 0
           }
         },
-        "minicpm5-1b": {
-          "name": "MiniCPM5 1B · Q8_0 · 131k",
+        "lfm3-vl-2b": {
+          "name": "LFM3 VL 2B · QAD-Q4_0 · vision · 128k",
           "limit": {
-            "context": 131072,
+            "context": 128000,
             "output": 32768
           },
           "options": {
-            "temperature": 0.9,
-            "top_p": 0.95,
+            "temperature": 0.1,
+            "top_p": 1.0,
+            "top_k": 50,
             "min_p": 0
           },
-          "attachment": false
+          "attachment": true,
+          "modalities": {"input": ["text", "image"], "output": ["text"]}
         }
       }
     }

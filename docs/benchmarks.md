@@ -60,6 +60,17 @@ Newer readings. Not comparable with the table above unless stated; each carries 
 
 Image generation (not an LLM; stable-diffusion.cpp master_1043_3be2378, 2026-11-17, 768x768): FLUX.1-dev Q8 64.4 s for 20 steps, 36-39 s with `--cache-mode spectrum`; FLUX.2 klein 4B Q8 7.9-8.4 s for 4 steps. [Details](../bench/2026-11-17-sd-cache/RESULTS.md).
 
+### Tiny seat (2026-12-31, b13732)
+
+Direct `llama-server`, sweep method of the roster sweep. Tool tests are 12 easy cases x 3 seeds. [Details](../bench/2026-12-31-tiny/RESULTS.md).
+
+| model | decode shallow | decode 28k | decode 100k | prefill 28k / 100k | tool tests | vision tests |
+|---|---:|---:|---:|---|---:|---:|
+| minicpm5-1b (Q8_0) | 204.0 | 116.6 | 60.0 | 3929 / 1490 | 22/36 | no vision |
+| lfm3-1.7b (QAD Q4_0) | 148.9 | 119.4 | 81.6 | 4756 / 3209 | 36/36 | no vision |
+| **lfm3-vl-2b** (QAD Q4_0, adopted) | 156.7 | 120.2 | 81.1 | 4777 / 3177 | 27/36 | 12/12 |
+| minicpm5-2b (Q4_K_M) | 128.7 | 74.4 | 37.2 | 1810 / 775 | 31/36 | no vision |
+
 ## Method
 
 **Speed probes.** Decode and prefill rates come from the server's own `timings` in each response, not from wall time. Each prompt carries a unique nonce and `cache_n` is checked, so the prompt cache cannot flatter a repeat run; depth is the real `prompt_tokens` (27-29k and 93-99k for the "28k" and "100k" cells). One model is resident, other GPU services are stopped, and cells are the mean of 4 runs. Kernel-level questions (ubatch, KV type, quant) use `llama-bench -fa 1 -ngl 999`; speculation uses a direct `llama-server` on a spare port with three short prompts (code, prose, edit). Speculation is only believed after `spec_decode_num_drafts_total` in `/metrics` is non-zero.
@@ -93,7 +104,7 @@ Benchmarking is ongoing. The gaps below are the current to-do list, not permanen
 - **qwen4-35b** (Qwen4-35B-A3B, UD-Q4_K_XL since 2026-12-31, built-in MTP, the current trial default). Speed on b13732: 65.4 t/s decode shallow, 65.1 at 28k, 57.3 at 100k; prefill 1038 t/s at 100k ([write-up](../bench/2026-12-31-qwen4-q4/RESULTS.md)). Two read-only OpenCode observations were made on the earlier Q2_K file: long-context use at about 14-58k context ran roughly 50-65 t/s decode, derived from request timestamps (2026-12-05); and one repo-audit session at about 58k context made 47 tool calls with 3 errors and no retry loops (2026-12-13). Neither is a benchmark. No hard battery and no quality evaluation.
 - **Quality of every quant swap.** The Q4_0 files other than qwen3.6-35b were chosen by analogy from one model's speed result; Q4_0 has a known quality cost against K-quants, and none of this was measured. Same for q8_0 KV, `preserve_thinking`, and drafters (speculation should not change output; not verified).
 - **q8_0 KV together with MTP at long context.** The cause of an upstream device-lost report is not established; the live roster runs the combination and no dedicated test was written down. See [gotchas](gotchas.md#q8_0-kv-cache-with-speculative-decoding).
-- **Little beyond decode speed:** holo4-35b, minicpm-v-4.7-35b, north-mini-code-1.0-30b and nemotron-3.5-lightning-30b (no prefill at depth, no hard battery; function smoke test only). **No numbers at all:** gemma4-12b, minicpm5-1b, K2 Horizon (three variants), qwen3.6-35b-q3, qwen3.8-27b; flint beyond one speed reading. Rows for qwen3.6-35b, nemotron-3.5-lightning-30b, north-mini-code-1.0-30b, minicpm-v-4.7-35b, tiel-coder-35b and laguna-xs-2.1-33b predate the Q4_0 swap and q8_0 KV or drafter changes.
+- **Little beyond decode speed:** holo4-35b, minicpm-v-4.7-35b, north-mini-code-1.0-30b and nemotron-3.5-lightning-30b (no prefill at depth, no hard battery; function smoke test only). **No numbers at all:** gemma4-12b, K2 Horizon (three variants), qwen3.6-35b-q3, qwen3.8-27b; flint beyond one speed reading. Rows for qwen3.6-35b, nemotron-3.5-lightning-30b, north-mini-code-1.0-30b, minicpm-v-4.7-35b, tiel-coder-35b and laguna-xs-2.1-33b predate the Q4_0 swap and q8_0 KV or drafter changes.
 - **Judged quality** (helpfulness, planning, writing, research): not scored.
 - **Anything on b13146** except the qwen4-35b smoke test on its earlier Q2_K file. No roster-wide re-sweep after the llama.cpp or kernel updates.
 - **Concurrency.** Every number is single-slot and sequential.

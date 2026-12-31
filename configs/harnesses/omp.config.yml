@@ -26,4 +26,4 @@ enabledModels:
 - llama-router/k2-horizon-36b-q2
 - llama-router/k2-horizon-7b
 - llama-router/flint-1.1-40b
-- llama-router/minicpm5-1b
+- llama-router/lfm3-vl-2b

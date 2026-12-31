@@ -24,6 +24,13 @@ Sweep method is the roster sweep's (`../2026-12-30-roster-depth/sweep.py`).
 
 LFM3-VL-2B vision (OCR, counting, bar chart, image to tool call): 12/12.
 
+## Decision
+
+`lfm3-vl-2b` replaces `minicpm5-1b`: the owner wants vision in the tiny seat. `lfm3-1.7b` had the
+better tool score. Served through the router with the model card's sampling (temp 0.1, top-k 50,
+repeat penalty 1.1), `lfm3-vl-2b` scored the same 27/36 and 12/12, and returned reasoning text.
+The card advises against it for coding, multi-turn conversations and complex reasoning.
+
 ## Limits
 
 - The cases are easy and LFM3-1.7B saturates them: they separate the models' basics, not agentic depth.

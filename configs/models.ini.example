@@ -228,12 +228,15 @@ temp = 1.0
 top-p = 0.95
 top-k = 20
 
-; Small plain model: no drafter, no vision, smaller context.
-[minicpm5-1b]
-model = /path/to/models/minicpm5-1b/MiniCPM5-1B-Q8_0.gguf
-ctx-size = 131072
-temp = 0.9
-top-p = 0.95
+; Tiny vision model: no drafter. Sampling is the model card's.
+[lfm3-vl-2b]
+model = /path/to/models/lfm3-vl-2b/LFM3-VL-2B-QAD-Q4_0.gguf
+mmproj = /path/to/models/lfm3-vl-2b/mmproj-LFM3-VL-2B-Q8_0.gguf
+ctx-size = 128000
+temp = 0.1
+top-p = 1.0
+top-k = 50
+repeat-penalty = 1.1
 
 [qwen3.8-27b]
 model = /path/to/models/qwen3.8-27b/Qwen3.8-27B-UD-IQ2_XXS.gguf
