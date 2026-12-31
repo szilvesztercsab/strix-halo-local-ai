@@ -4,12 +4,12 @@ Run a 35B-parameter MoE model locally at roughly 60 to 100 tokens/s on short pro
 
 > ⚠️ **Read this first: a snapshot, not a verdict.**
 > This repo is one person's subjective, point-in-time evaluation on one machine.
-> Config and live-box facts were checked on 2026-12-13 (llama.cpp b13146); almost all
-> benchmark numbers are older (2026-09 to 2026-11, mostly b12024 or b12378) and each
-> carries its own date and build. All of it will age quickly.
-> Parts of the roster have not been benchmarked yet; a deeper benchmark of the whole
-> roster is planned, and until it lands, treat everything here as a starting point
-> to test on your own hardware, not as absolute truth.
+> Config and live-box facts were checked on 2026-12-13 (llama.cpp b13146), and the
+> default model and roster on 2026-12-31 (b13732). Every speed number carries its own
+> date and build, and all of it will age quickly. All 24 models in the preset of
+> 2026-12-30 have [speed numbers at depth](bench/2026-12-30-roster-depth/RESULTS.md);
+> quality is measured for only a few. Treat everything here as a starting point to test
+> on your own hardware, not as absolute truth.
 
 ```mermaid
 graph LR
@@ -75,49 +75,49 @@ graph LR
 
 ## 📋 The roster
 
-The ids the router served on 2026-12-13, with the GGUF actually loaded. Sizes are decimal GB of the main file; most sections also load an mmproj and/or a drafter. Drafter and sampling settings are in the [example preset](configs/models.ini.example) and [setup](docs/setup.md#per-model-settings). Context is the `ctx-size` set. Coverage is uneven; see [benchmarks](docs/benchmarks.md#coverage-and-next-steps).
+**Default: `qwen4-35b`**, a trial since 2026-12-13 in pi, omp and opencode, on the UD-Q4_K_XL quant since 2026-12-31 ([why and how fast](bench/2026-12-31-qwen4-q4/RESULTS.md)). Evidence on quality is thin: see [benchmarks](docs/benchmarks.md#coverage-and-next-steps).
 
-Markers: ⭐ default seat, ⚠️ sandbox only, 🧪 not benchmarked.
+Since 2026-12-31 the author keeps six models on the machine. The rest were deleted locally to save about 300 GB; their settings and numbers stay in this repo. Decode in tokens/s, [sweep](bench/2026-12-30-roster-depth/RESULTS.md) on b13732 (`qwen4-35b` from its [re-run](bench/2026-12-31-qwen4-q4/RESULTS.md)):
 
-**Current default seat: `qwen4-35b`, a trial since 2026-12-13** in pi, omp and opencode. Evidence is thin: see [benchmarks](docs/benchmarks.md#coverage-and-next-steps).
-
-Reference points, not a recommendation (decode at shallow context, 2026-11-11 table unless noted; the qwen3.6-35b figure predates its Q4_0 swap and drafter change):
-
-| id | why | decode, tokens/s |
-|---|---|---:|
-| ⭐ qwen4-35b | Current default, trial | 65.4 (b13732, 2026-12-31) |
-| qwen3.6-35b | Appears in the most bench write-ups | 80.3 |
-| gemma4-26b | Fastest MTP row in the table; falls to 44 at 100k | 89.9 |
-| lfm2.5-24b | Fastest row in that table; thinks long | 100.9 |
+| id | why kept | short prompt | 100k context |
+|---|---|---:|---:|
+| qwen4-35b | Default, trial | 65.4 | 57.3 |
+| qwen3.6-35b | Fastest 35B at depth | 98.6 | 78.9 |
+| muse-glimmer-1.5-30b | Highest published score | 24.7 | 23.4 |
+| qwen4-35b-heretic | ⚠️ Uncensored, sandbox only | 69.8 | 61.6 |
+| gemma4-12b | Small, takes audio | 63.2 | 37.2 |
+| minicpm5-1b | Tiny helper tasks | 201.3 | 61.7 |
 
 Full roster:
 
-<details><summary>All models</summary>
+<details><summary>All models, including the ones no longer on the author's machine</summary>
+
+📌 marks a kept model. Sizes are decimal GB of the main file; most sections also load an mmproj and/or a drafter. Drafter and sampling settings are in the [example preset](configs/models.ini.example) and [setup](docs/setup.md#per-model-settings). Context is the `ctx-size` set. The sandbox-only `qwen4-35b-heretic` is not listed here.
 
 | id | what it is | GGUF (GB) | ctx | note |
 |---|---|---:|---:|---|
-| ⭐ **qwen4-35b** | Qwen4-35B-A3B, UD-Q4_K_XL, vision | 36.6 | 262k | Trial default. MTP drafter. Needs llama.cpp b13007 or newer. |
-| qwen3.6-35b | Qwen3.6-35B-A3B, Q4_0, vision | 20.8 | 262k | DFlash2 drafter (an alternative draft model type). |
-| 🧪 qwen3.6-35b-q3 | Qwen3.6-35B-A3B, UD-Q3_K_XL, vision | 16.8 | 262k | Smaller quant of the same model. |
-| 🧪 qwen3.8-27b | Qwen3.8-27B (dense), UD-IQ2_XXS, vision | 7.2 | 262k | MTP drafter. |
+| 📌 **qwen4-35b** | Qwen4-35B-A3B, UD-Q4_K_XL, vision | 36.6 | 262k | Default, trial. MTP drafter. Needs llama.cpp b13007 or newer. |
+| 📌 qwen3.6-35b | Qwen3.6-35B-A3B, Q4_0, vision | 20.8 | 262k | DFlash2 drafter (an alternative draft model type). |
+| qwen3.6-35b-q3 | Qwen3.6-35B-A3B, UD-Q3_K_XL, vision | 16.8 | 262k | Smaller quant of the same model. |
+| qwen3.8-27b | Qwen3.8-27B (dense), UD-IQ2_XXS, vision | 7.2 | 262k | MTP drafter. |
 | gemma4-26b | Gemma 4 26B-A4B QAT, UD-Q4_K_XL, vision | 14.2 | 262k | MTP drafter. |
 | gemma4-31b | Gemma 4 31B (dense) QAT, UD-Q4_K_XL, vision | 17.3 | 262k | MTP drafter. Dense; slow at depth. |
-| 🧪 gemma4-12b | Gemma 4 12B QAT, UD-Q4_K_XL, vision | 6.7 | 262k | MTP drafter. |
+| 📌 gemma4-12b | Gemma 4 12B QAT, UD-Q4_K_XL, vision | 6.7 | 262k | MTP drafter. |
 | gpt-oss-20b | gpt-oss-20b, UD-Q4_K_XL | 11.9 | 131k | Swapped from MXFP4 on 2026-12-15 (unsloth Dynamic). |
 | laguna-xs-2.1-33b | Laguna-XS-2.1, Q4_K_M | 19.6 | 262k | No drafter. |
 | lfm2.5-24b | LFM2.5-24B-A2B, Q4_0 | 13.6 | 131k | Thinks long. |
 | nemotron-3.5-lightning-30b | Nemotron-3.5-Lightning-30B-A3B, Q4_0 | 19.1 | 262k | MTP head in the file. |
-| north-mini-code-1.0-30b | North-Mini-Code-1.0, Q4_0 | 17.5 | 262k | Function smoke test only. |
-| holo4-35b | Holo4, Q4_K_M, vision | 21.3 | 262k | Function smoke test only. |
-| minicpm-v-4.7-35b | MiniCPM-V-4.7-35B-A3B, Q4_0, vision | 19.7 | 262k | Reasoning off. Function smoke test only. |
-| 🧪 minicpm5-1b | MiniCPM5-1B, Q8_0 | 1.2 | 131k | Small-task model. |
-| muse-glimmer-1.5-30b | Muse-Glimmer-1.5-30B, UD-Q4_K_XL, vision | 15.7 | 262k | DFlash2 drafter. Replaced Muse-Glimmer-30B on 2026-12-30; function smoke test only. Only section using `mmap`. |
-| inkling-2-mini | Inkling-2-Mini (looped MoE), UD-Q4_K_XL, vision | 17.6 | 262k | Enabled 2026-12-30, DSpark drafter. Function smoke test only. |
+| north-mini-code-1.0-30b | North-Mini-Code-1.0, Q4_0 | 17.5 | 262k | No quality test. |
+| holo4-35b | Holo4, Q4_K_M, vision | 21.3 | 262k | No quality test. |
+| minicpm-v-4.7-35b | MiniCPM-V-4.7-35B-A3B, Q4_0, vision | 19.7 | 262k | Reasoning off. No quality test. |
+| 📌 minicpm5-1b | MiniCPM5-1B, Q8_0 | 1.2 | 131k | Small-task model. |
+| 📌 muse-glimmer-1.5-30b | Muse-Glimmer-1.5-30B, UD-Q4_K_XL, vision | 15.7 | 262k | DFlash2 drafter. Replaced Muse-Glimmer-30B on 2026-12-30; no quality test. Only section using `mmap`. |
+| inkling-2-mini | Inkling-2-Mini (looped MoE), UD-Q4_K_XL, vision | 17.6 | 262k | Enabled 2026-12-30, DSpark drafter. No quality test. |
 | tiel-coder-35b | Tiel-Coder-35B-A3B, UD-Q4_K_XL, vision | 22.7 | 262k | MTP head in the file. |
 | flint-1.1-40b | RecursiveSI Flint 1.1, Q4_K_M | 22.6 | 262k | DFlash2 drafter reused from flint v1 (incoai, Q8_0); no n-max set; acceptance on v1.1 unmeasured. |
-| k2-horizon-36b | K2-Horizon-MoVA-36B-A4B, Q4_0 | 21.6 | 131k | Template kwargs `reasoning_effort=high`. No depth numbers. |
-| k2-horizon-36b-q2 | K2-Horizon-MoVA-36B-A4B, Q2_K | 13.6 | 131k | Trial Q2; no quality measured. No depth numbers. |
-| k2-horizon-7b | K2-Horizon-7B, Q4_K_M | 5.6 | 262k | No depth numbers. |
+| k2-horizon-36b | K2-Horizon-MoVA-36B-A4B, Q4_0 | 21.6 | 131k | Template kwargs `reasoning_effort=high`. |
+| k2-horizon-36b-q2 | K2-Horizon-MoVA-36B-A4B, Q2_K | 13.6 | 131k | Trial Q2; no quality measured. |
+| k2-horizon-7b | K2-Horizon-7B, Q4_K_M | 5.6 | 262k | |
 
 </details>
 
