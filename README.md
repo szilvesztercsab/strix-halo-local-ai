@@ -88,6 +88,8 @@ Since 2026-12-31 the author serves six models. The rest are off the preset (most
 | gemma4-12b | Small, takes audio | 63.2 | 37.2 |
 | lfm3-vl-2b | Tiny: tools, vision, thinking | 156.7 | 81.1 |
 
+Context is not maxed out: `qwen4-35b`, `qwen4-35b-heretic` and `muse-glimmer-1.5-30b` support 1M tokens (per their GGUF metadata) but run with `ctx-size = 262144` here. The other three run at their native window (262k; `lfm3-vl-2b` 128k). Quality and speed beyond the configured size are untested.
+
 Full roster:
 
 <details><summary>All models, including the ones no longer on the author's machine</summary>
